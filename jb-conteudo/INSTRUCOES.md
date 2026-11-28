@@ -21,6 +21,14 @@ A cada execução, produza **1 story** (1080×1920) de dicas OU curiosidades sob
    chamada para o direct da J&B, e 5 a 8 hashtags (#viagem #dicasdeviagem #turismo + específicas do tema).
 6. Adicione uma linha em `historico.md`: `AAAA-MM-DD HHhMM | tipo | tema | arquivo`.
 
+## Identidade visual (layout padrão)
+- Todas as artes usam o layout claro do `render.js`: fundo bege/areia, textos em marrom, título serifado
+  com destaque em itálico, conteúdo dentro de um cartão claro com bordas arredondadas. Visual limpo, sem poluição.
+- Toda arte leva o logo da J&B (`assets/logo-marrom.png`) no topo e o botão de WhatsApp no rodapé.
+- O número do WhatsApp fica em `assets/marca.json` (campo `whatsapp`). Se o render avisar que está vazio,
+  avise o usuário na resposta final.
+- Não volte ao layout escuro antigo nem crie outro estilo sem pedido do usuário.
+
 ## Regras de precisão (obrigatórias)
 - Só use fatos verificáveis. Para qualquer número, regra de entrada, documento, taxa ou recorde,
   confirme com uma pesquisa na web antes de publicar. Na dúvida, troque de tema.
