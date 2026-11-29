@@ -249,7 +249,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
       <label>Preço pedido (R$)<select id="s_precoSel" required><option value="">Escolha o preço</option></select>
         <input id="s_preco" type="number" inputmode="numeric" min="1000" max="5000000" placeholder="Digite o valor exato, ex.: 72490" hidden>
         <span class="hint" id="precoHint"></span></label>
-      <label>Valor FIPE do mês (R$), opcional<input id="s_fipe" type="number" inputmode="numeric" min="1000" max="5000000" placeholder="75000">
+      <label>Valor FIPE do mês (R$), opcional<select id="s_fipeSel"><option value="">Não sei, a equipe confere</option></select>
+        <input id="s_fipe" type="number" inputmode="numeric" min="1000" max="5000000" placeholder="Digite o valor exato da FIPE, ex.: 75836" hidden>
         <span class="hint">Consulte em veiculos.fipe.org.br. A equipe confere antes de publicar.</span></label>
       <label class="full">Descrição<textarea id="s_desc" maxlength="1500" placeholder="Único dono, revisões na concessionária, pneus novos..."></textarea></label>
       <div class="step">3. Fotos</div>
@@ -436,7 +437,8 @@ const liga = (selId, inId) => { const s = $(selId), i = $(inId);
   return () => { const v = i.value; if (v === '') { s.value = ''; i.hidden = true; i.required = false; return; } s.value = [...s.options].some(o => o.value === String(+v)) ? String(+v) : 'outro'; i.hidden = s.value !== 'outro'; i.required = s.value === 'outro'; }; };
 const precoInfo = () => { const p = +$('s_preco').value, f = +$('s_fipe').value, h = $('precoHint'); if (!h) return;
   h.textContent = p && f ? (p < f ? `${brl(f - p)} abaixo da FIPE informada (${(100 * (f - p) / f).toFixed(1).replace('.', ',')}%)` : p > f ? `${brl(p - f)} acima da FIPE informada` : 'Igual à FIPE informada') : ''; };
-const syncKm = liga('s_kmSel', 's_km'), syncPreco = liga('s_precoSel', 's_preco');
+$('s_fipeSel').insertAdjacentHTML('beforeend', '<option value="outro">Outro valor (exato)…</option>' + PRECOS.map(v => `<option value="${v}">${brl(v)}</option>`).join(''));
+const syncKm = liga('s_kmSel', 's_km'), syncPreco = liga('s_precoSel', 's_preco'), syncFipe = liga('s_fipeSel', 's_fipe');
 $('s_fipe').addEventListener('input', precoInfo);
 let CAT = null;
 const addOpt = (sel, v, into) => { if (v && ![...sel.options].some(o => o.value === v)) { const o = document.createElement('option'); o.textContent = v; (into || sel).append(o); } };
@@ -465,7 +467,7 @@ $('s_fotos').addEventListener('change', async e => { if (!S.assets) return; cons
   e.target.value = ''; thumbs(); });
 const preenche = () => { const a = S.uid && S.ads[S.uid]; if (!a) return;
   addOpt($('s_marca'), a.marca, $('marcasAll')); addOpt($('s_ano'), String(a.ano || '')); addOpt($('s_cor'), a.cor);
-  CAMPOS.forEach(k => { if (a[k] != null) $('s_' + k).value = a[k]; }); fillModelos(); syncKm(); syncPreco(); precoInfo();
+  CAMPOS.forEach(k => { if (a[k] != null) $('s_' + k).value = a[k]; }); fillModelos(); syncKm(); syncPreco(); syncFipe(); precoInfo();
   document.querySelectorAll('input[name=opc]').forEach(c => { c.checked = (a.opc || []).includes(c.value); });
   S.fotos = [...(a.fotos || [])]; const r = document.querySelector(`input[name=plano][value="${a.plano}"]`); if (r) r.checked = true;
   $('s_dono').checked = $('s_pub').checked = true; $('sellTitle').textContent = 'Editar meu anúncio'; $('sendBtn').textContent = 'Salvar alterações'; thumbs(); };
