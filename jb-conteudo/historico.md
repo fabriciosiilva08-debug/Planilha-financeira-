@@ -28,3 +28,4 @@
 2026-11-29 10h53 | dica | perda ou roubo do passaporte no exterior (B.O., consulado, ARB, cópias digitais) | posts/2026-11-29/10h53-perdeu-passaporte.json
 2026-11-29 12h54 | curiosidade | Ilha de Páscoa/Rapa Nui, mais de 900 moais, pedreira Rano Raraku, UNESCO 1995 | posts/2026-11-29/12h54-ilha-de-pascoa.json
 2026-11-29 14h54 | dica | viajar com remédios (bagagem de mão, embalagem original, receita em inglês, regras do destino) | posts/2026-11-29/14h54-viajar-com-remedios.json
+2026-11-29 16h53 | curiosidade | Burj Khalifa, 828 m, prédio mais alto do mundo desde 2010, mirante do andar 148 (~555 m) | posts/2026-11-29/16h53-burj-khalifa.json
