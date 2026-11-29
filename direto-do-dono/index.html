@@ -13,6 +13,7 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;margin:0;overflow-x:clip}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
@@ -238,13 +239,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
         <span class="hint" id="modeloHint">Digite parte do nome (ex.: Onix LT) e escolha na lista.</span></label>
       <datalist id="modelos"></datalist>
       <label>Ano do modelo<select id="s_ano" required><option value="">Escolha o ano</option></select></label>
-      <label>Quilometragem (km)<input id="s_km" type="number" inputmode="numeric" required min="0" max="999999" placeholder="48000"></label>
+      <label>Quilometragem (km)<select id="s_kmSel" required><option value="">Escolha a quilometragem</option></select>
+        <input id="s_km" type="number" inputmode="numeric" min="0" max="999999" placeholder="Digite os km exatos, ex.: 48350" hidden></label>
       <label>Câmbio<select id="s_cambio"><option>Manual</option><option>Automático</option></select></label>
       <label>Combustível<select id="s_comb"><option>Flex</option><option>Gasolina</option><option>Diesel</option><option>Híbrido</option><option>Elétrico</option><option>GNV</option></select></label>
       <label>Cor<select id="s_cor"><option value="">Escolha a cor</option><option>Branco</option><option>Preto</option><option>Prata</option><option>Cinza</option><option>Vermelho</option><option>Azul</option><option>Marrom</option><option>Bege</option><option>Verde</option><option>Amarelo</option><option>Laranja</option><option>Dourado</option><option>Vinho</option><option>Outra</option></select></label>
       <div></div>
       <div class="full"><div class="hint" style="margin-bottom:6px">Opcionais e situação (marque o que o carro tem)</div><div class="opcs" id="opcs"></div></div>
-      <label>Preço pedido (R$)<input id="s_preco" type="number" inputmode="numeric" required min="1000" max="5000000" placeholder="72000"></label>
+      <label>Preço pedido (R$)<select id="s_precoSel" required><option value="">Escolha o preço</option></select>
+        <input id="s_preco" type="number" inputmode="numeric" min="1000" max="5000000" placeholder="Digite o valor exato, ex.: 72490" hidden>
+        <span class="hint" id="precoHint"></span></label>
       <label>Valor FIPE do mês (R$), opcional<input id="s_fipe" type="number" inputmode="numeric" min="1000" max="5000000" placeholder="75000">
         <span class="hint">Consulte em veiculos.fipe.org.br. A equipe confere antes de publicar.</span></label>
       <label class="full">Descrição<textarea id="s_desc" maxlength="1500" placeholder="Único dono, revisões na concessionária, pneus novos..."></textarea></label>
@@ -420,6 +424,20 @@ const BAIRROS = ['Ana Rech', 'Bela Vista', 'Centro', 'Cidade Nova', 'Cinquenten�
 $('opcs').innerHTML = OPCS.map((o, i) => `<label><input type="checkbox" name="opc" value="${esc(o)}" id="opc${i}">${esc(o)}</label>`).join('');
 $('bairros').innerHTML = BAIRROS.map(b => `<option value="${esc(b)}">`).join('');
 $('s_ano').insertAdjacentHTML('beforeend', Array.from({length: new Date().getFullYear() + 2 - 1980}, (_, i) => new Date().getFullYear() + 1 - i).map(y => `<option>${y}</option>`).join(''));
+/* preço e km: lista com "Outro valor…" que abre o campo exato */
+const passos = (faixas) => { const v = []; let x = faixas[0][0]; for (const [ini, fim, p] of faixas) { for (x = Math.max(x, ini); x <= fim; x += p) v.push(x); } return [...new Set(v)]; };
+const KMS = passos([[1000, 100000, 1000], [105000, 300000, 5000]]);
+const PRECOS = passos([[5000, 50000, 500], [51000, 150000, 1000], [155000, 500000, 5000]]);
+$('s_kmSel').insertAdjacentHTML('beforeend', '<option value="0">0 km (novo)</option>' + KMS.map(v => `<option value="${v}">${v.toLocaleString('pt-BR')} km</option>`).join('') + '<option value="outro">Outro valor…</option>');
+$('s_precoSel').insertAdjacentHTML('beforeend', PRECOS.map(v => `<option value="${v}">${brl(v)}</option>`).join('') + '<option value="outro">Outro valor…</option>');
+const liga = (selId, inId) => { const s = $(selId), i = $(inId);
+  const sync = () => { const outro = s.value === 'outro'; i.hidden = !outro; i.required = outro; if (!outro) i.value = s.value; else if (document.activeElement === s) { i.value = ''; i.focus(); } precoInfo(); };
+  s.addEventListener('change', sync); i.addEventListener('input', precoInfo);
+  return () => { const v = i.value; if (v === '') { s.value = ''; i.hidden = true; i.required = false; return; } s.value = [...s.options].some(o => o.value === String(+v)) ? String(+v) : 'outro'; i.hidden = s.value !== 'outro'; i.required = s.value === 'outro'; }; };
+const precoInfo = () => { const p = +$('s_preco').value, f = +$('s_fipe').value, h = $('precoHint'); if (!h) return;
+  h.textContent = p && f ? (p < f ? `${brl(f - p)} abaixo da FIPE informada (${(100 * (f - p) / f).toFixed(1).replace('.', ',')}%)` : p > f ? `${brl(p - f)} acima da FIPE informada` : 'Igual à FIPE informada') : ''; };
+const syncKm = liga('s_kmSel', 's_km'), syncPreco = liga('s_precoSel', 's_preco');
+$('s_fipe').addEventListener('input', precoInfo);
 let CAT = null;
 const addOpt = (sel, v, into) => { if (v && ![...sel.options].some(o => o.value === v)) { const o = document.createElement('option'); o.textContent = v; (into || sel).append(o); } };
 const fillModelos = () => { const m = $('s_marca').value, ent = CAT && CAT.find(x => x.n === m);
@@ -447,7 +465,7 @@ $('s_fotos').addEventListener('change', async e => { if (!S.assets) return; cons
   e.target.value = ''; thumbs(); });
 const preenche = () => { const a = S.uid && S.ads[S.uid]; if (!a) return;
   addOpt($('s_marca'), a.marca, $('marcasAll')); addOpt($('s_ano'), String(a.ano || '')); addOpt($('s_cor'), a.cor);
-  CAMPOS.forEach(k => { if (a[k] != null) $('s_' + k).value = a[k]; }); fillModelos();
+  CAMPOS.forEach(k => { if (a[k] != null) $('s_' + k).value = a[k]; }); fillModelos(); syncKm(); syncPreco(); precoInfo();
   document.querySelectorAll('input[name=opc]').forEach(c => { c.checked = (a.opc || []).includes(c.value); });
   S.fotos = [...(a.fotos || [])]; const r = document.querySelector(`input[name=plano][value="${a.plano}"]`); if (r) r.checked = true;
   $('s_dono').checked = $('s_pub').checked = true; $('sellTitle').textContent = 'Editar meu anúncio'; $('sendBtn').textContent = 'Salvar alterações'; thumbs(); };
