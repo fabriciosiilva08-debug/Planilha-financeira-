@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Direto do Dono · Carros em Caxias do Sul</title>
+<meta name="description" content="Carros abaixo da FIPE em Caxias do Sul e anúncios de donos sem comissão, com planos a partir de R$ 39.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#15181c,#eef0f2);--mute:light-dark(#5b6370,#a3abb6);--line:light-dark(#e2e5e9,#2a2f36);--panel:light-dark(#f4f5f7,#1b1f24);--asf:#15181c;--asf2:#23282f;--yel:#ffd21f;--grn:light-dark(#0b8a46,#3ccf7d);--grnbg:light-dark(#e3f6ea,#123322);--red:light-dark(#c0392b,#ff7a6b)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:0;z-index:10;background:var(--asf);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+header.top .wrap{display:flex;align-items:center;gap:18px;min-height:62px;flex-wrap:wrap;padding-block:8px}
+.logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font:800 24px/1 "Barlow Condensed",sans-serif}
+.logo span{background:var(--yel);color:#15181c;padding:4px 8px 3px;border-radius:4px;transform:rotate(-2deg)}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+nav a{color:#d6dae0;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:8px;white-space:nowrap}
+nav a:hover{color:#fff;background:var(--asf2)}
+nav a.on{color:#15181c;background:var(--yel)}
+.hero{background:var(--asf2);color:#f3f4f6;padding-block:28px 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
+h1{font:800 clamp(34px,4.6vw,52px)/1.03 "Barlow Condensed",sans-serif;margin:0}
+h2{font:800 clamp(28px,3.4vw,38px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 6px}
+h3{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:0}
+.lead{color:#c5cad1;margin:10px 0 0;max-width:60ch}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#3a4049;border-radius:10px;overflow:hidden}
+.figs div{background:var(--asf);padding:12px 14px}
+.figs strong{display:block;font:700 clamp(19px,5.6vw,30px)/1 "Barlow Condensed",sans-serif;color:var(--yel);white-space:nowrap}
+.figs span{font-size:14px;color:#c5cad1}
+section.view{padding-block:24px 56px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:20px}
+label{font-size:14px;color:var(--mute);display:flex;flex-direction:column;gap:4px}
+input,select,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--mute) 45%,transparent);border-radius:8px;padding:9px 11px;min-height:44px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.tools label{flex:1 1 150px}
+.count{font-size:15px;color:var(--mute);white-space:nowrap;padding-bottom:10px}
+.hint{font-size:14px;color:var(--mute);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);color:inherit;text-decoration:none}
+.card:hover{border-color:var(--mute)}
+.ph{position:relative;aspect-ratio:4/3;background:var(--panel)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.sign{position:absolute;left:12px;bottom:-16px;background:var(--yel);color:#15181c;border-radius:6px;padding:6px 12px 5px;font:800 24px/1 "Barlow Condensed",sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.25);white-space:nowrap;transform:rotate(-1.5deg)}
+.flag{position:absolute;right:10px;top:10px;background:var(--panel);color:var(--ink);font:700 13px Barlow,sans-serif;border-radius:20px;padding:3px 10px}
+.cb{padding:26px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.spec{display:flex;flex-wrap:wrap;gap:6px}
+.spec span{background:var(--panel);border-radius:6px;padding:2px 8px;font-size:14px;white-space:nowrap}
+.fipe{font-size:14px;color:var(--mute)}
+.fipe b{color:var(--grn)}
+.fipe s{color:var(--red)}
+.meter{height:8px;border-radius:4px;background:var(--grnbg);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ink)}
+.price{font:800 46px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.price small{font:600 16px Barlow,sans-serif;color:var(--mute);margin-left:4px}
+.where{font-size:14px;color:var(--mute);margin-top:auto;border-top:1px solid var(--line);padding-top:8px}
+.empty{grid-column:1/-1;border:2px dashed var(--line);border-radius:16px;padding:40px 24px;text-align:center;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font:700 16px Barlow,sans-serif;cursor:pointer;text-decoration:none}
+.btn.y{background:var(--yel);color:#15181c}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.plan{border:2px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;position:relative;background:var(--bg);color:var(--ink);font-size:16px}
+.plan.rec{border-color:var(--ink)}
+.plan .tagr{position:absolute;top:-13px;left:18px;background:var(--yel);color:#15181c;font:700 13px Barlow,sans-serif;padding:3px 10px;border-radius:20px}
+.plan ul{margin:0;padding-left:18px}
+.plan .for{color:var(--mute);font-size:15px}
+.plan input[type=radio]{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;min-height:0;padding:0;left:0;top:0}
+label.plan{cursor:pointer}
+label.plan:has(input:checked){border-color:var(--grn);box-shadow:0 0 0 3px var(--grnbg)}
+.planbtn{margin-top:auto}
+.scroll{overflow-x:auto}
+.cmp{width:100%;border-collapse:collapse;margin-top:22px;font-size:15px}
+.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+.cmp th{font-weight:600;color:var(--mute)}
+.cmp tr.us td{font-weight:700}
+form.sell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 18px;margin-top:10px}
+form.sell .full{grid-column:1/-1}
+.step{grid-column:1/-1;font:700 20px "Barlow Condensed",sans-serif;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.opcs{display:flex;flex-wrap:wrap;gap:8px}
+.opcs label{flex-direction:row;align-items:center;gap:8px;border:1px solid var(--line);border-radius:22px;padding:6px 14px 6px 10px;color:var(--ink);font-size:15px;cursor:pointer;min-height:40px}
+.opcs input{width:18px;height:18px;min-height:0;padding:0;margin:0;flex:none;accent-color:var(--grn)}
+.opcs label:has(input:checked){border-color:var(--grn);background:var(--grnbg)}
+.check{flex-direction:row;align-items:flex-start;gap:10px;color:var(--ink);font-size:15px}
+.check input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none}
+.note{border-radius:12px;padding:14px 16px;background:var(--panel);font-size:15px}
+.note.ok{background:var(--grnbg)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(760px,calc(100vw - 24px));width:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.x{position:absolute;right:10px;top:10px;z-index:2;width:40px;height:40px;border-radius:20px;border:0;background:var(--ink);color:var(--bg);font-size:20px;cursor:pointer}
+.pay{border:2px solid var(--ink);border-radius:16px;padding:16px;display:grid;gap:12px}
+.payh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.payb{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start}
+.qr{width:200px;aspect-ratio:1;background:#fff;border-radius:10px;padding:4px}
+.qr svg{width:100%;height:100%;display:block}
+.cc{font:13px/1.35 ui-monospace,Menlo,monospace;min-height:0;word-break:break-all}
+footer{background:var(--asf);color:#aeb4bc;padding-block:26px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+footer a{color:#fff}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.plans{grid-template-columns:1fr}}
+@media(max-width:600px){form.sell{grid-template-columns:1fr}.payb{grid-template-columns:1fr;justify-items:center}.payb>div{width:100%}nav{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<header class="top band">
+  <div class="wrap">
+    <a class="logo" href="#ofertas"><span>VENDE-SE</span> Direto do Dono</a>
+    <nav>
+      <a href="#ofertas" data-v="ofertas">Abaixo da FIPE</a>
+      <a href="#planos" data-v="planos">Planos</a>
+      <a href="#anunciar" data-v="anunciar">Anunciar meu carro</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero band" id="hero">
+  <div class="wrap">
+    <div>
+      <h1>Carros abaixo da FIPE em Caxias do Sul</h1>
+      <p class="lead">Ofertas com boa quilometragem nas garagens da cidade, com a diferença para a Tabela FIPE em destaque. Vai vender o seu? Anuncie direto com o comprador, sem comissão.</p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+</div>
+
+<main>
+<section class="view band" id="v-ofertas">
+  <div class="wrap">
+    <p class="hint" id="lead" style="margin-bottom:14px"></p>
+    <div class="tools">
+      <label>Buscar<input id="gq" type="search" placeholder="Modelo ou garagem"></label>
+      <label>Preço até<select id="gp"><option value="">Qualquer</option><option value="40000">R$ 40.000</option><option value="60000">R$ 60.000</option><option value="80000">R$ 80.000</option><option value="120000">R$ 120.000</option></select></label>
+      <label>Ordenar<select id="go"><option value="pct">Maior % abaixo da FIPE</option><option value="rs">Maior economia em R$</option><option value="preco">Menor preço</option><option value="km">Menos km</option></select></label>
+      <span class="count" id="gcount"></span>
+    </div>
+    <div class="grid" id="ggrid"><div class="empty">Carregando ofertas…</div></div>
+    <p class="hint" style="margin-top:20px">Anúncios de garagens, levantados no Napista e no Chaves na Mão. FIPE casada automaticamente com a versão anunciada; "confiança média" quer dizer que o anúncio não informa algum detalhe da versão. Preços mudam todo dia: confirme com a garagem.</p>
+  </div>
+</section>
+
+<section class="view band" id="v-planos" hidden>
+  <div class="wrap">
+    <h2>Planos sem comissão</h2>
+    <p class="hint">Clique no plano para abrir o QR code do Pix. Você paga só para anunciar; o valor da venda é todo seu.</p>
+    <div class="plans" id="planCards"></div>
+    <div class="scroll">
+      <table class="cmp">
+        <thead><tr><th>Como vender</th><th>Quanto custa ao vendedor</th></tr></thead>
+        <tbody>
+          <tr class="us"><td>Direto do Dono, plano Único</td><td>R$ 89 fixos, 0% de comissão</td></tr>
+          <tr><td>Portal grande, plano intermediário</td><td>Cerca de R$ 260 (Webmotors Plus, relato de 2026)</td></tr>
+          <tr><td>Consignação na garagem</td><td>Comissão ou diferença combinada em contrato</td></tr>
+          <tr><td>Vender para a garagem</td><td>A margem da loja: em Caxias, a mediana dos carros de garagem está 3,8% acima da FIPE</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="view band" id="v-anunciar" hidden>
+  <div class="wrap">
+    <h2>Anunciar meu carro</h2>
+    <p class="hint">Preencha os dados e toque em "Enviar pelo WhatsApp": a mensagem abre pronta para a nossa equipe. Lá mesmo você envia as fotos do carro.</p>
+    <div id="pagoNote"></div>
+    <form class="sell" id="sell" novalidate>
+      <div class="step">1. Plano</div>
+      <div class="plans full" id="planPick" style="margin-top:4px"></div>
+      <div class="step">2. O carro</div>
+      <label>Marca<select id="s_marca" required><option value="">Escolha a marca</option>
+        <optgroup label="Mais vendidas"><option>Chevrolet</option><option>Volkswagen</option><option>Fiat</option><option>Ford</option><option>Hyundai</option><option>Toyota</option><option>Renault</option><option>Honda</option><option>Jeep</option><option>Nissan</option><option>Peugeot</option><option>Citroën</option><option>BYD</option><option>Caoa Chery</option><option>Mitsubishi</option><option>Kia</option></optgroup>
+        <optgroup label="Todas as marcas" id="marcasAll"></optgroup></select></label>
+      <label>Modelo e versão<input id="s_modelo" list="modelos" required maxlength="80" placeholder="Escolha a marca primeiro" autocomplete="off">
+        <span class="hint" id="modeloHint">Digite parte do nome (ex.: Onix LT) e escolha na lista.</span></label>
+      <datalist id="modelos"></datalist>
+      <label>Ano do modelo<select id="s_ano" required><option value="">Escolha o ano</option></select></label>
+      <label>Quilometragem<select id="s_kmSel" required><option value="">Escolha a quilometragem</option></select>
+        <input id="s_km" type="number" inputmode="numeric" min="0" max="999999" placeholder="Digite os km exatos" hidden></label>
+      <label>Câmbio<select id="s_cambio"><option>Manual</option><option>Automático</option></select></label>
+      <label>Combustível<select id="s_comb"><option>Flex</option><option>Gasolina</option><option>Diesel</option><option>Híbrido</option><option>Elétrico</option><option>GNV</option></select></label>
+      <label>Cor<select id="s_cor"><option value="">Escolha a cor</option><option>Branco</option><option>Preto</option><option>Prata</option><option>Cinza</option><option>Vermelho</option><option>Azul</option><option>Marrom</option><option>Bege</option><option>Verde</option><option>Amarelo</option><option>Laranja</option><option>Dourado</option><option>Vinho</option><option>Outra</option></select></label>
+      <label>Preço pedido<select id="s_precoSel" required><option value="">Escolha o preço</option></select>
+        <input id="s_preco" type="number" inputmode="numeric" min="1000" max="5000000" placeholder="Digite o valor exato" hidden></label>
+      <div class="full"><div class="hint" style="margin-bottom:6px">Opcionais e situação (marque o que o carro tem)</div><div class="opcs" id="opcs"></div></div>
+      <label class="full">Descrição<textarea id="s_desc" maxlength="1500" placeholder="Único dono, revisões na concessionária, pneus novos..."></textarea></label>
+      <div class="step">3. Contato</div>
+      <label>Seu nome<input id="s_nome" required maxlength="40" placeholder="Ana"></label>
+      <label>Seu WhatsApp com DDD<input id="s_whats" type="tel" inputmode="tel" required maxlength="20" placeholder="(54) 99999-0000"></label>
+      <label>Bairro<input id="s_bairro" list="bairros" required maxlength="40" placeholder="Escolha ou digite o bairro" autocomplete="off"></label>
+      <datalist id="bairros"></datalist>
+      <div></div>
+      <label class="check full"><input type="checkbox" id="s_dono" required> Sou o dono do carro (ou o carro está no nome de alguém da minha família) e não sou revendedor.</label>
+      <div class="full actions"><button class="btn y" type="submit">Enviar pelo WhatsApp</button><span class="hint" id="sendMsg" aria-live="polite"></span></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<dialog id="dlg"></dialog>
+
+<footer class="band">
+  <div class="wrap">
+    <span>Direto do Dono · Caxias do Sul/RS · WhatsApp <a href="https://wa.me/5554991725011">(54) 99172-5011</a></span>
+    <span>Visite o carro em lugar público e nunca pague sinal antes de ver o carro e o documento.</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+{
+const WHATS = '5554991725011';
+const PIX = {chave: '+5554991725011', nome: 'Direto do Dono', cidade: 'Caxias do Sul'};
+const PLANOS = {
+  mensal: {nome: 'Mensal', preco: 39, unid: 'por mês', for: 'Quem espera vender em até 2 meses', itens: ['1 carro', 'Até 10 fotos', 'Contato direto por WhatsApp', 'Renova todo mês, cancela quando quiser']},
+  unico: {nome: 'Único', preco: 89, unid: 'uma vez', for: 'Quem não quer se preocupar com prazo', rec: true, itens: ['Tudo do Mensal', 'No ar até vender, por até 90 dias', 'Mais 30 dias grátis se não vender']},
+  destaque: {nome: 'Único Destaque', preco: 149, unid: 'uma vez', for: 'Carros acima de R$ 80 mil', itens: ['Tudo do Único', 'Topo da lista por 15 dias', 'Selo de destaque no anúncio']}
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = v => 'R$ ' + Math.round(+v || 0).toLocaleString('pt-BR');
+const kmf = v => Math.round(+v || 0).toLocaleString('pt-BR') + ' km';
+const S = {ofertas: [], planoPre: null, pago: null};
+
+/* ---------- ofertas ---------- */
+const gcard = o => { const pct = Math.min(100, 100 * o.preco / o.fipe), url = /^https:\/\//.test(o.url || '') ? o.url : '';
+  const outras = (o.outras_lojas || []).length ? ` (também em ${esc(o.outras_lojas.join(', '))})` : '';
+  return `<a class="card" ${url ? `href="${esc(url)}" target="_blank" rel="noopener"` : ''}>
+    <div class="ph"><img src="${esc(o.foto)}" alt="${esc(o.versao)}" loading="lazy"><span class="flag">Garagem</span><span class="sign">${brl(o.economia)} abaixo</span></div>
+    <div class="cb"><h3>${esc(o.versao)}</h3>
+      <div class="spec"><span>${esc(o.ano_modelo)}</span><span>${kmf(o.km)}</span><span>${kmf(o.km_ano)}/ano</span>${o.cambio ? `<span>${esc(o.cambio)}</span>` : ''}</div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span class="price" style="font-size:32px">${brl(o.preco)}</span>
+        <span class="fipe">FIPE <s>${brl(o.fipe)}</s><br><b>−${esc(String(o.economia_pct).replace('.', ','))}%</b></span></div>
+      <div class="meter" title="Preço é ${pct.toFixed(1).replace('.', ',')}% da FIPE"><i style="width:${pct}%"></i></div>
+      <div class="fipe">FIPE ${esc(o.fipe_codigo)}: ${esc(o.fipe_modelo)} · confiança ${esc(o.confianca)}</div>
+      <div class="where"><b>${esc(o.loja)}</b>${outras}${o.endereco ? ` · ${esc(o.endereco)}` : ''} · via ${esc(o.fonte)}${url ? ' · ver anúncio ↗' : ''}</div></div></a>`; };
+const renderOfertas = () => { const q = $('gq').value.trim().toLowerCase(), p = +$('gp').value || 0, o = $('go').value;
+  let L = S.ofertas.filter(x => (!q || `${x.versao} ${x.loja}`.toLowerCase().includes(q)) && (!p || x.preco <= p));
+  const k = {pct: x => -x.economia_pct, rs: x => -x.economia, preco: x => x.preco, km: x => x.km}[o]; L.sort((a, b) => k(a) - k(b));
+  $('gcount').textContent = `${L.length} carro${L.length === 1 ? '' : 's'}`;
+  $('ggrid').innerHTML = L.length ? L.map(gcard).join('') : '<div class="empty">Nenhuma oferta com esses filtros. Aumente o preço máximo ou limpe a busca.</div>'; };
+['gq', 'gp', 'go'].forEach(i => $(i).addEventListener('input', renderOfertas));
+fetch('ofertas.json').then(r => r.json()).then(j => { S.ofertas = j.ofertas || [];
+  const mes = S.ofertas[0]?.fipe_mes || '';
+  $('lead').textContent = `${S.ofertas.length} carros com até 15 mil km por ano, anunciados abaixo da Tabela FIPE de ${mes}. Levantamento de ${j.coletadoEm}.`;
+  const maior = Math.max(...S.ofertas.map(o => o.economia)), lojas = new Set(S.ofertas.map(o => o.loja)).size;
+  $('figs').innerHTML = [[S.ofertas.length, 'carros abaixo da FIPE'], [lojas, 'garagens'], [brl(maior), 'maior economia']].map(([a, b]) => `<div><strong>${esc(a)}</strong><span>${esc(b)}</span></div>`).join('');
+  renderOfertas(); }).catch(() => { $('ggrid').innerHTML = '<div class="empty">Não foi possível carregar as ofertas. Recarregue a página.</div>'; });
+
+/* ---------- planos e Pix ---------- */
+const planCard = (k, pick) => { const p = PLANOS[k]; const tag = pick ? 'label' : 'div';
+  return `<${tag} class="plan${p.rec ? ' rec' : ''}">${p.rec ? '<span class="tagr">Recomendado</span>' : ''}${pick ? `<input type="radio" name="plano" value="${k}"${p.rec ? ' checked' : ''}>` : ''}
+    <h3>${p.nome}</h3><div class="price">${brl(p.preco)}<small>${p.unid}</small></div>
+    <ul>${p.itens.map(i => `<li>${i}</li>`).join('')}</ul><div class="for">${p.for}</div>
+    ${pick ? '' : `<button type="button" class="btn${p.rec ? ' y' : ' ghost'} planbtn" data-plano="${k}">${k === 'mensal' ? 'Assinar por ' + brl(p.preco) + '/mês' : 'Assinar por ' + brl(p.preco)}</button><span class="hint">Abre o QR code do Pix na hora</span>`}</${tag}>`; };
+$('planCards').innerHTML = Object.keys(PLANOS).map(k => planCard(k, false)).join('');
+$('planPick').innerHTML = Object.keys(PLANOS).map(k => planCard(k, true)).join('');
+const crc16 = s => { let c = 0xFFFF; for (let i = 0; i < s.length; i++) { c ^= s.charCodeAt(i) << 8; for (let k = 0; k < 8; k++) c = (c & 0x8000) ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF; } return c.toString(16).toUpperCase().padStart(4, '0'); };
+const campo = (id, v) => id + String(v.length).padStart(2, '0') + v;
+const pixCodigo = (valor, txid) => { const s = campo('00', '01') + campo('26', campo('00', 'br.gov.bcb.pix') + campo('01', PIX.chave)) + campo('52', '0000') + campo('53', '986')
+  + campo('54', valor.toFixed(2)) + campo('58', 'BR') + campo('59', PIX.nome) + campo('60', PIX.cidade) + campo('62', campo('05', txid)) + '6304'; return s + crc16(s); };
+const dlg = $('dlg');
+const abrirPix = k => { const p = PLANOS[k], tx = 'DD' + k.toUpperCase() + Date.now().toString(36).toUpperCase().slice(-6), cod = pixCodigo(p.preco, tx); S.planoPre = k;
+  dlg.innerHTML = `<div style="position:relative;padding:58px 18px 18px"><button class="x" id="dx" aria-label="Fechar">×</button>
+    <div class="pay"><div class="payh"><b>Plano ${esc(p.nome)}${k === 'mensal' ? ' (por mês)' : ''}</b><span class="price" style="font-size:34px">${brl(p.preco)}</span></div>
+      <div class="payb"><div class="qr" id="qr"></div>
+        <div style="display:grid;gap:8px;align-content:start"><ol class="hint" style="margin:0;padding-left:18px"><li>Abra o app do seu banco e escolha Pix.</li><li>Leia o QR code ou cole o código abaixo.</li><li>Confira o valor de ${brl(p.preco)} e conclua.</li></ol>
+          <textarea readonly class="cc" id="cc" rows="3" aria-label="Pix copia e cola">${esc(cod)}</textarea>
+          <button type="button" class="btn ghost" id="copy">Copiar código Pix</button><span class="hint">Código da cobrança: ${esc(tx)}</span></div></div>
+      <div class="actions" style="border-top:1px solid var(--line);padding-top:12px"><button type="button" class="btn y" id="paguei">Já paguei, cadastrar meu carro</button></div></div></div>`;
+  try { const q = qrcode(0, 'M'); q.addData(cod); q.make(); $('qr').innerHTML = q.createSvgTag({cellSize: 5, margin: 2, scalable: true}); }
+  catch (e) { $('qr').innerHTML = '<p class="hint" style="padding:12px">Use o código copia e cola ao lado.</p>'; }
+  $('dx').onclick = () => dlg.close();
+  $('copy').onclick = async () => { $('cc').select(); try { await navigator.clipboard.writeText(cod); $('copy').textContent = 'Código copiado'; } catch (e) { $('copy').textContent = 'Selecione o código e copie'; } };
+  $('paguei').onclick = () => { S.pago = {plano: k, tx}; dlg.close(); location.hash = '#anunciar'; route(); };
+  dlg.showModal(); };
+$('planCards').addEventListener('click', e => { const b = e.target.closest('[data-plano]'); if (b) abrirPix(b.dataset.plano); });
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+/* ---------- formulário ---------- */
+const OPCS = ['Ar-condicionado', 'Direção elétrica ou hidráulica', 'Vidros elétricos', 'Travas elétricas', 'Airbag', 'Freios ABS', 'Multimídia', 'Câmera de ré', 'Sensor de estacionamento', 'Rodas de liga leve', 'Bancos de couro', 'Teto solar', 'Piloto automático', 'Único dono', 'Revisões em dia', 'Manual e chave reserva', 'IPVA pago', 'Aceita troca'];
+const BAIRROS = ['Ana Rech', 'Bela Vista', 'Centro', 'Cidade Nova', 'Cinquentenário', 'Cruzeiro', 'De Lazzer', 'Desvio Rizzo', 'Exposição', 'Jardim América', 'Jardim Eldorado', 'Kayser', 'Madureira', 'Marechal Floriano', 'Nossa Senhora de Fátima', 'Nossa Senhora de Lourdes', 'Panazzolo', 'Petrópolis', 'Pio X', 'Planalto', 'Rio Branco', 'Sagrada Família', 'Santa Catarina', 'São Ciro', 'São Leopoldo', 'São Pelegrino', 'Universitário'];
+$('opcs').innerHTML = OPCS.map((o, i) => `<label><input type="checkbox" name="opc" value="${esc(o)}">${esc(o)}</label>`).join('');
+$('bairros').innerHTML = BAIRROS.map(b => `<option value="${esc(b)}">`).join('');
+const ano = new Date().getFullYear();
+$('s_ano').insertAdjacentHTML('beforeend', Array.from({length: ano + 2 - 1980}, (_, i) => `<option>${ano + 1 - i}</option>`).join(''));
+const passos = f => { const v = []; let x = f[0][0]; for (const [ini, fim, p] of f) for (x = Math.max(x, ini); x <= fim; x += p) v.push(x); return v; };
+$('s_kmSel').insertAdjacentHTML('beforeend', '<option value="0">0 km (novo)</option>' + passos([[1000, 100000, 1000], [105000, 300000, 5000]]).map(v => `<option value="${v}">${v.toLocaleString('pt-BR')} km</option>`).join('') + '<option value="outro">Outro valor…</option>');
+$('s_precoSel').insertAdjacentHTML('beforeend', passos([[5000, 50000, 500], [51000, 150000, 1000], [155000, 500000, 5000]]).map(v => `<option value="${v}">${brl(v)}</option>`).join('') + '<option value="outro">Outro valor…</option>');
+const liga = (sel, inp) => $(sel).addEventListener('change', () => { const o = $(sel).value === 'outro'; $(inp).hidden = !o; $(inp).required = o; $(inp).value = o ? '' : $(sel).value; if (o) $(inp).focus(); });
+liga('s_kmSel', 's_km'); liga('s_precoSel', 's_preco');
+let CAT = null;
+const fillModelos = () => { const m = $('s_marca').value, ent = CAT && CAT.find(x => x.n === m);
+  $('modelos').innerHTML = ent ? ent.m.map(x => `<option value="${esc(x)}">`).join('') : '';
+  $('s_modelo').placeholder = m ? 'Digite o modelo (ex.: Onix LT)' : 'Escolha a marca primeiro';
+  $('modeloHint').textContent = ent ? `${ent.m.length} versões de ${m} na Tabela FIPE. Digite parte do nome e escolha, ou escreva do seu jeito.` : 'Digite parte do nome (ex.: Onix LT) e escolha na lista.'; };
+$('s_marca').addEventListener('change', fillModelos);
+$('s_modelo').addEventListener('change', () => { const v = $('s_modelo').value.toLowerCase();
+  if (/\baut\b|\baut\.|\bcvt\b|\bdsg\b|automático/.test(v)) $('s_cambio').value = 'Automático'; else if (/\bmec\b|\bmec\./.test(v)) $('s_cambio').value = 'Manual';
+  if (/diesel|\bdies\b/.test(v)) $('s_comb').value = 'Diesel'; else if (/h[íi]brido|hybrid|\bhev\b|phev/.test(v)) $('s_comb').value = 'Híbrido'; else if (/el[ée]tric|\bev\b|\bbev\b/.test(v)) $('s_comb').value = 'Elétrico'; else if (/flex/.test(v)) $('s_comb').value = 'Flex'; });
+fetch('fipe-modelos.json').then(r => r.json()).then(j => { CAT = j; $('marcasAll').innerHTML = j.map(x => `<option>${esc(x.n)}</option>`).join(''); fillModelos(); }).catch(() => {});
+$('sell').addEventListener('submit', e => { e.preventDefault(); const f = e.target; if (!f.reportValidity()) return;
+  const v = id => $(id).value.trim(), plano = (document.querySelector('input[name=plano]:checked') || {}).value || 'unico', p = PLANOS[plano];
+  const opc = [...document.querySelectorAll('input[name=opc]:checked')].map(c => c.value);
+  const linhas = ['Olá! Quero anunciar meu carro no Direto do Dono.', '',
+    `*Plano:* ${p.nome} (${brl(p.preco)}${plano === 'mensal' ? '/mês' : ''})`,
+    S.pago ? `*Pagamento:* já paguei o Pix (código ${S.pago.tx})` : '*Pagamento:* ainda vou pagar o Pix',
+    '', `*Carro:* ${v('s_marca')} ${v('s_modelo')}`, `*Ano:* ${v('s_ano')}`, `*Km:* ${kmf(v('s_km'))}`,
+    `*Câmbio:* ${v('s_cambio')} · *Combustível:* ${v('s_comb')}${v('s_cor') ? ` · *Cor:* ${v('s_cor')}` : ''}`,
+    `*Preço:* ${brl(v('s_preco'))}`, opc.length ? `*Opcionais:* ${opc.join(', ')}` : '', v('s_desc') ? `*Descrição:* ${v('s_desc')}` : '',
+    '', `*Nome:* ${v('s_nome')}`, `*WhatsApp:* ${v('s_whats')}`, `*Bairro:* ${v('s_bairro')}`, '', 'Sou o dono do carro. Vou enviar as fotos aqui na conversa.'].filter((l, i, a) => l !== '' || a[i - 1] !== '');
+  const url = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(linhas.join('\n'));
+  $('sendMsg').innerHTML = `Se o WhatsApp não abrir, <a href="${esc(url)}" target="_blank" rel="noopener">toque aqui</a>.`;
+  location.href = url; });
+
+/* ---------- rotas ---------- */
+const VIEWS = ['ofertas', 'planos', 'anunciar'];
+const route = () => { let v = location.hash.slice(1); if (!VIEWS.includes(v)) v = 'ofertas';
+  VIEWS.forEach(x => { $('v-' + x).hidden = x !== v; }); $('hero').hidden = v !== 'ofertas';
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
+  if (v === 'anunciar') { const k = S.pago?.plano || S.planoPre; if (k) { const r = document.querySelector(`input[name=plano][value="${k}"]`); if (r) r.checked = true; }
+    $('pagoNote').innerHTML = S.pago ? `<div class="note ok" style="margin-top:14px"><b>Pix do plano ${esc(PLANOS[S.pago.plano].nome)} informado.</b> Agora preencha os dados do carro e envie pelo WhatsApp junto com as fotos.</div>` : ''; }
+  scrollTo(0, 0); };
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
