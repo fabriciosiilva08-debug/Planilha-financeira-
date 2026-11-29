@@ -27,3 +27,4 @@
 2026-11-29 08h53 | curiosidade | Veneza sobre 118 ilhas, mais de 400 pontes, UNESCO 1987 | posts/2026-11-29/08h53-veneza-ilhas.json
 2026-11-29 10h53 | dica | perda ou roubo do passaporte no exterior (B.O., consulado, ARB, cópias digitais) | posts/2026-11-29/10h53-perdeu-passaporte.json
 2026-11-29 12h54 | curiosidade | Ilha de Páscoa/Rapa Nui, mais de 900 moais, pedreira Rano Raraku, UNESCO 1995 | posts/2026-11-29/12h54-ilha-de-pascoa.json
+2026-11-29 14h54 | dica | viajar com remédios (bagagem de mão, embalagem original, receita em inglês, regras do destino) | posts/2026-11-29/14h54-viajar-com-remedios.json
