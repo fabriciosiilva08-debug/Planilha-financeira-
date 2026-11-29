@@ -349,9 +349,9 @@ const planCard = (k, pick) => { const p = PLANOS[k]; const tag = pick ? 'label' 
   return `<${tag} class="plan${p.rec ? ' rec' : ''}">${p.rec ? '<span class="tagr">Recomendado</span>' : ''}${pick ? `<input type="radio" name="plano" value="${k}"${p.rec ? ' checked' : ''}>` : ''}
     <h3>${p.nome}</h3><div class="price">${brl(p.preco)}<small>${p.unid}</small></div>
     <ul>${p.itens.map(i => `<li>${i}</li>`).join('')}</ul><div class="for">${p.for}</div>
-    ${pick ? '' : `<a class="btn${p.rec ? ' y' : ' ghost'} planbtn" href="#anunciar" data-plano="${k}">${k === 'mensal' ? 'Assinar por ' + brl(p.preco) + '/mês' : 'Assinar por ' + brl(p.preco)}</a><span class="hint">Pix com QR code ou cartão de crédito</span>`}</${tag}>`; };
+    ${pick ? '' : `<button type="button" class="btn${p.rec ? ' y' : ' ghost'} planbtn" data-plano="${k}">${k === 'mensal' ? 'Assinar por ' + brl(p.preco) + '/mês' : 'Assinar por ' + brl(p.preco)}</button><span class="hint">Abre o QR code do Pix na hora</span>`}</${tag}>`; };
 $('planCards').innerHTML = Object.keys(PLANOS).map(k => planCard(k, false)).join('');
-$('planCards').addEventListener('click', e => { const a = e.target.closest('[data-plano]'); if (!a) return; S.planoPre = a.dataset.plano; });
+$('planCards').addEventListener('click', e => { const a = e.target.closest('[data-plano]'); if (a) abrirPagamento(a.dataset.plano); });
 $('planPick').innerHTML = Object.keys(PLANOS).map(k => planCard(k, true)).join('');
 const calc = () => { const m = +$('meses').value; $('mv').textContent = m === 4 ? '4 ou mais' : m;
   const c = [['Mensal', 39 * m], ['Único', 89], ['Destaque', 149]]; const min = Math.min(...c.map(x => x[1])), max = Math.max(...c.map(x => x[1]));
@@ -497,7 +497,8 @@ const preenche = () => { const a = S.uid && S.ads[S.uid]; if (!a) return;
   $('s_dono').checked = $('s_pub').checked = true; $('sellTitle').textContent = 'Editar meu anúncio'; $('sendBtn').textContent = 'Salvar alterações'; thumbs(); };
 const gateSell = () => { const ok = S.db && S.uid && S.canWrite !== false;
   $('sell').hidden = !ok;
-  $('sellGate').innerHTML = ok ? '' : `<div class="note warn" style="margin-top:14px">${!S.db || !S.uid ? 'Entre na sua conta para anunciar.' : 'Sua conta pode ver os anúncios, mas não publicar. Peça acesso de Colaborador a quem compartilhou o site.'}</div>`; };
+  $('sellGate').innerHTML = S.pagouAntes ? `<div class="note ok" style="margin-top:14px"><b>Pagamento do plano ${esc((PLANOS[S.pagouAntes.plano] || {}).nome || '')} informado.</b> Agora cadastre o carro: o anúncio entra no ar quando o pagamento for conferido.</div>` : '';
+  if (!ok) $('sellGate').innerHTML += `<div class="note warn" style="margin-top:14px">${!S.db || !S.uid ? 'Entre na sua conta para anunciar.' : 'Sua conta pode ver os anúncios, mas não publicar. Peça acesso de Colaborador a quem compartilhou o site.'}</div>`; };
 $('sell').addEventListener('submit', async e => { e.preventDefault(); const f = e.target;
   if (!f.reportValidity()) return;
   const d = {}; CAMPOS.forEach(k => { const v = $('s_' + k).value.trim(); d[k] = NUM.includes(k) ? (v ? +v : null) : v; });
@@ -507,6 +508,7 @@ $('sell').addEventListener('submit', async e => { e.preventDefault(); const f = 
   d.fotos = S.fotos.slice(0, 10); d.vendido = false; d.atualizadoEm = now();
   d.revisarPreco = !!(d.fipe && d.preco < d.fipe * 0.75);
   const novo = !S.ads[S.uid]; if (novo) d.criadoEm = now(); else d.criadoEm = S.ads[S.uid].criadoEm || now();
+  const piAntigo = !novo && S.ads[S.uid].pagamentoInformado; if (S.pagouAntes) d.pagamentoInformado = S.pagouAntes; else if (piAntigo) d.pagamentoInformado = piAntigo;
   $('sendBtn').disabled = true; $('sendMsg').textContent = 'Enviando…';
   try { await S.db.doc('anuncios/' + S.uid).set(d); $('sendMsg').textContent = ''; location.hash = '#meu'; }
   catch (err) { $('sendMsg').textContent = 'Não foi possível salvar. Tente de novo em instantes.'; }
@@ -522,8 +524,10 @@ const chavePix = c => { const v = String(c.pix || '').trim(), d = digits(v);
   return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v) ? v.toLowerCase() : null; };
 const crc16 = s => { let c = 0xFFFF; for (let i = 0; i < s.length; i++) { c ^= s.charCodeAt(i) << 8; for (let k = 0; k < 8; k++) c = (c & 0x8000) ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF; } return c.toString(16).toUpperCase().padStart(4, '0'); };
 const campo = (id, v) => id + String(v.length).padStart(2, '0') + v;
-const pixCodigo = (valor, txid) => { const chave = chavePix(S.cfg); if (!chave) return null;
-  const nome = semAcento(S.cfg.pixNome || 'Direto do Dono').slice(0, 25) || 'Direto do Dono', cidade = semAcento(S.cfg.pixCidade || 'Caxias do Sul').slice(0, 15) || 'Caxias do Sul';
+const PIX_PADRAO = {pixTipo: 'cel', pix: '54991725011', pixNome: 'Direto do Dono', pixCidade: 'Caxias do Sul'};
+const pixCfg = () => S.cfg.pix ? S.cfg : {...S.cfg, ...PIX_PADRAO};
+const pixCodigo = (valor, txid) => { const c = pixCfg(), chave = chavePix(c); if (!chave) return null;
+  const nome = semAcento(c.pixNome || 'Direto do Dono').slice(0, 25) || 'Direto do Dono', cidade = semAcento(c.pixCidade || 'Caxias do Sul').slice(0, 15) || 'Caxias do Sul';
   const s = campo('00', '01') + campo('26', campo('00', 'br.gov.bcb.pix') + campo('01', chave)) + campo('52', '0000') + campo('53', '986') + campo('54', valor.toFixed(2))
     + campo('58', 'BR') + campo('59', nome) + campo('60', cidade) + campo('62', campo('05', txid.replace(/[^A-Za-z0-9]/g, '').slice(0, 25) || '***')) + '6304';
   return s + crc16(s); };
@@ -531,10 +535,10 @@ const txidDe = (uid, plano) => ('DD' + plano.slice(0, 1).toUpperCase() + String(
 const informou = uid => { const pi = S.ads[uid]?.pagamentoInformado, ap = S.aprov[uid]; return pi && pi.em > (ap?.pagoEm || 0) ? pi.em : 0; };
 const pagBox = (valor, titulo, plano, txid, teste) => { const cod = pixCodigo(valor, txid), card = S.cfg['card_' + plano], cardOk = /^https:\/\//.test(card || '');
   if (!cod && !cardOk) return `<div class="note warn"><b>${esc(titulo)}</b><br>A equipe ainda está configurando os pagamentos. ${S.cfg.whats ? `Fale com ${esc(S.cfg.whats)}.` : 'Volte em breve.'}</div>`;
-  return `<div class="pay"><div class="payh"><b>${esc(titulo)}</b><span class="price" style="font-size:34px">${brl(valor)}</span></div>
+  return `<div class="pay" data-plano="${plano}"><div class="payh"><b>${esc(titulo)}</b><span class="price" style="font-size:34px">${brl(valor)}</span></div>
     <div class="tabs" role="tablist">${cod ? '<button type="button" role="tab" class="tab on" data-tab="pix">Pix com QR code</button>' : ''}${cardOk ? `<button type="button" role="tab" class="tab${cod ? '' : ' on'}" data-tab="card">Cartão de crédito</button>` : ''}</div>
     ${cod ? `<div class="tabp" data-p="pix"><div class="qr" data-code="${esc(cod)}"></div>
-      <div style="display:grid;gap:8px;align-content:start"><ol class="hint" style="margin:0;padding-left:18px"><li>Abra o app do seu banco e escolha Pix.</li><li>Leia o QR code ou cole o código abaixo.</li><li>Confira o valor de ${brl(valor)} e o recebedor ${esc(semAcento(S.cfg.pixNome || 'Direto do Dono'))}.</li></ol>
+      <div style="display:grid;gap:8px;align-content:start"><ol class="hint" style="margin:0;padding-left:18px"><li>Abra o app do seu banco e escolha Pix.</li><li>Leia o QR code ou cole o código abaixo.</li><li>Confira o valor de ${brl(valor)} e o recebedor que o banco mostrar.</li></ol>
       <textarea readonly class="cc" rows="3" aria-label="Pix copia e cola">${esc(cod)}</textarea><button type="button" class="btn ghost copy">Copiar código Pix</button>
       <span class="hint">Código da cobrança: ${esc(txid)}</span></div></div>` : ''}
     ${cardOk ? `<div class="tabp" data-p="card"${cod ? ' hidden' : ''}><p style="margin:0">${plano === 'mensal' ? 'Assinatura mensal no cartão: a cobrança se repete todo mês e você cancela quando quiser.' : 'Pagamento único no cartão, em ambiente seguro da empresa de pagamentos.'}</p>
@@ -547,8 +551,14 @@ document.addEventListener('click', async e => { const t = e.target;
   const tab = t.closest('.tab'); if (tab) { const box = tab.closest('.pay'); box.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === tab)); box.querySelectorAll('.tabp').forEach(p => { p.hidden = p.dataset.p !== tab.dataset.tab; }); return; }
   if (t.closest('.copy')) { const b = t.closest('.copy'), txt = b.closest('.pay').querySelector('.cc'); txt.select();
     try { await navigator.clipboard.writeText(txt.value); b.textContent = 'Código copiado'; } catch (err) { b.textContent = 'Selecione o código e copie'; } return; }
-  if (t.closest('.paguei')) { const b = t.closest('.paguei'), metodo = b.closest('.pay').querySelector('.tab.on')?.dataset.tab || 'pix'; b.disabled = true;
-    try { await S.db.doc('anuncios/' + S.uid).update({pagamentoInformado: {em: now(), metodo}}); } catch (err) { b.disabled = false; b.textContent = 'Erro, tente de novo'; } } });
+  if (t.closest('.paguei')) { const b = t.closest('.paguei'), box = b.closest('.pay'), metodo = box.querySelector('.tab.on')?.dataset.tab || 'pix', pi = {em: now(), metodo, plano: box.dataset.plano || ''};
+    if (!(S.db && S.uid && S.ads[S.uid])) { S.pagouAntes = pi; S.planoPre = box.dataset.plano || S.planoPre; if (dlg.open) dlg.close(); location.hash = '#anunciar'; route(); return; }
+    b.disabled = true; if (dlg.open) dlg.close();
+    try { await S.db.doc('anuncios/' + S.uid).update({pagamentoInformado: pi}); location.hash = '#meu'; } catch (err) { b.disabled = false; b.textContent = 'Erro, tente de novo'; } } });
+const abrirPagamento = k => { const p = PLANOS[k]; S.planoPre = k;
+  dlg.innerHTML = `<div style="position:relative;padding:58px 18px 18px"><button class="x" id="dx" aria-label="Fechar" style="background:var(--ink);color:var(--bg)">×</button>${pagBox(p.preco, `Plano ${p.nome}${k === 'mensal' ? ' (por mês)' : ''}`, k, txidDe(S.uid || 'novo', k))}
+    <p class="hint" style="margin:12px 0 0">Depois de pagar, clique em "Já paguei" e cadastre seu carro. O anúncio entra no ar assim que o pagamento for conferido.</p></div>`;
+  $('dx').onclick = () => dlg.close(); desenhaQR(dlg); dlg.showModal(); };
 
 /* ---------- meu anúncio ---------- */
 const renderMine = () => { const el = $('mine');
@@ -606,7 +616,7 @@ $('cfg').addEventListener('submit', async e => { e.preventDefault();
   if (d.pix && !chavePix(d)) { $('cfgMsg').textContent = 'Confira a chave Pix: ela não combina com o tipo escolhido.'; return; }
   try { await S.db.doc('config/geral').set(d); $('cfgMsg').textContent = d.pix ? 'Salvo. Teste o QR code abaixo com o app do seu banco antes de divulgar.' : 'Salvo.'; renderTestePix(); }
   catch (err) { $('cfgMsg').textContent = 'Não foi possível salvar.'; } });
-const renderTestePix = () => { const el = $('pixTeste'); if (!el) return; el.innerHTML = S.cfg.pix ? pagBox(1, 'Teste: R$ 1,00 para você mesmo', 'unico', 'TESTE', true) : ''; desenhaQR(el); };
+const renderTestePix = () => { const el = $('pixTeste'); if (!el) return; el.innerHTML = `<p class="hint">${S.cfg.pix ? 'Chave configurada acima.' : 'Usando a chave padrão: celular (54) 99172-5011.'} Pague o teste com o app do seu banco para conferir.</p>` + pagBox(1, 'Teste: R$ 1,00 para você mesmo', 'unico', 'TESTE', true); desenhaQR(el); };
 
 /* ---------- rotas ---------- */
 const VIEWS = ['comprar', 'fipe', 'planos', 'anunciar', 'meu', 'painel'];
