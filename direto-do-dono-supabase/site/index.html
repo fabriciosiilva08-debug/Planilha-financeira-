@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Direto do Dono · Carros em Caxias do Sul</title>
+<meta name="description" content="Carros de donos e ofertas abaixo da FIPE em Caxias do Sul. Anuncie sem comissão, planos a partir de R$ 39.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#15181c,#eef0f2);--mute:light-dark(#5b6370,#a3abb6);--line:light-dark(#e2e5e9,#2a2f36);--panel:light-dark(#f4f5f7,#1b1f24);--asf:#15181c;--asf2:#23282f;--yel:#ffd21f;--grn:light-dark(#0b8a46,#3ccf7d);--grnbg:light-dark(#e3f6ea,#123322);--red:light-dark(#c0392b,#ff7a6b);--warn:light-dark(#9a6700,#e9b949)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:0;z-index:10;background:var(--asf);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+header.top .wrap{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap;padding-block:8px}
+.logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font:800 24px/1 "Barlow Condensed",sans-serif}
+.logo span{background:var(--yel);color:#15181c;padding:4px 8px 3px;border-radius:4px;transform:rotate(-2deg)}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+nav a{color:#d6dae0;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:8px;white-space:nowrap}
+nav a:hover{color:#fff;background:var(--asf2)}
+nav a.on{color:#15181c;background:var(--yel)}
+.acct{display:flex;align-items:center;gap:8px;font-size:14px;color:#c5cad1}
+.acct button{background:transparent;border:1px solid #3a4049;color:#fff;border-radius:8px;padding:6px 10px;font:600 14px Barlow,sans-serif;cursor:pointer;min-height:36px}
+.hero{background:var(--asf2);color:#f3f4f6;padding-block:28px 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
+h1{font:800 clamp(34px,4.6vw,52px)/1.03 "Barlow Condensed",sans-serif;margin:0}
+h2{font:800 clamp(28px,3.4vw,38px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 6px}
+h3{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:0}
+.lead{color:#c5cad1;margin:10px 0 0;max-width:60ch}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#3a4049;border-radius:10px;overflow:hidden}
+.figs div{background:var(--asf);padding:12px 14px}
+.figs strong{display:block;font:700 clamp(19px,5.6vw,30px)/1 "Barlow Condensed",sans-serif;color:var(--yel);white-space:nowrap}
+.figs span{font-size:14px;color:#c5cad1}
+section.view{padding-block:24px 56px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:20px}
+label{font-size:14px;color:var(--mute);display:flex;flex-direction:column;gap:4px}
+input,select,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--mute) 45%,transparent);border-radius:8px;padding:9px 11px;min-height:44px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.tools label{flex:1 1 150px}
+.count{font-size:15px;color:var(--mute);white-space:nowrap;padding-bottom:10px}
+.hint{font-size:14px;color:var(--mute);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);color:inherit;text-decoration:none;text-align:left;padding:0;font:inherit;cursor:pointer}
+.card:hover{border-color:var(--mute)}
+.ph{position:relative;aspect-ratio:4/3;background:var(--panel);display:grid;place-items:center;color:var(--mute);font-size:14px}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.sign{position:absolute;left:12px;bottom:-16px;background:var(--yel);color:#15181c;border-radius:6px;padding:6px 12px 5px;font:800 24px/1 "Barlow Condensed",sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.25);white-space:nowrap;transform:rotate(-1.5deg)}
+.flag{position:absolute;right:10px;top:10px;background:var(--panel);color:var(--ink);font:700 13px Barlow,sans-serif;border-radius:20px;padding:3px 10px}
+.flag.dest{background:var(--yel);color:#15181c}
+.cb{padding:26px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1;width:100%}
+.spec{display:flex;flex-wrap:wrap;gap:6px}
+.spec span{background:var(--panel);border-radius:6px;padding:2px 8px;font-size:14px;white-space:nowrap}
+.fipe{font-size:14px;color:var(--mute)}
+.fipe b{color:var(--grn)}
+.fipe s{color:var(--red)}
+.meter{height:8px;border-radius:4px;background:var(--grnbg);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ink)}
+.price{font:800 46px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.price small{font:600 16px Barlow,sans-serif;color:var(--mute);margin-left:4px}
+.where{font-size:14px;color:var(--mute);margin-top:auto;border-top:1px solid var(--line);padding-top:8px}
+.empty{grid-column:1/-1;border:2px dashed var(--line);border-radius:16px;padding:40px 24px;text-align:center}
+.empty p{color:var(--mute);max-width:46ch;margin:8px auto 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font:700 16px Barlow,sans-serif;cursor:pointer;text-decoration:none}
+.btn.y{background:var(--yel);color:#15181c}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:transparent;color:var(--red);border:1px solid color-mix(in srgb,var(--red) 50%,transparent)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.plan{border:2px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;position:relative;background:var(--bg);color:var(--ink);font-size:16px}
+.plan.rec{border-color:var(--ink)}
+.plan .tagr{position:absolute;top:-13px;left:18px;background:var(--yel);color:#15181c;font:700 13px Barlow,sans-serif;padding:3px 10px;border-radius:20px}
+.plan ul{margin:0;padding-left:18px}
+.plan .for{color:var(--mute);font-size:15px}
+.plan input[type=radio]{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;min-height:0;padding:0;left:0;top:0}
+label.plan{cursor:pointer}
+label.plan:has(input:checked){border-color:var(--grn);box-shadow:0 0 0 3px var(--grnbg)}
+.planbtn{margin-top:auto}
+.scroll{overflow-x:auto}
+.cmp{width:100%;border-collapse:collapse;margin-top:22px;font-size:15px}
+.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+.cmp th{font-weight:600;color:var(--mute)}
+.cmp tr.us td{font-weight:700}
+form.sell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 18px;margin-top:10px}
+form.sell .full{grid-column:1/-1}
+.step{grid-column:1/-1;font:700 20px "Barlow Condensed",sans-serif;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.opcs{display:flex;flex-wrap:wrap;gap:8px}
+.opcs label{flex-direction:row;align-items:center;gap:8px;border:1px solid var(--line);border-radius:22px;padding:6px 14px 6px 10px;color:var(--ink);font-size:15px;cursor:pointer;min-height:40px}
+.opcs input{width:18px;height:18px;min-height:0;padding:0;margin:0;flex:none;accent-color:var(--grn)}
+.opcs label:has(input:checked){border-color:var(--grn);background:var(--grnbg)}
+.check{flex-direction:row;align-items:flex-start;gap:10px;color:var(--ink);font-size:15px}
+.check input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.thumbs div{position:relative;width:96px;height:72px;border-radius:8px;overflow:hidden;background:var(--panel)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:2px;right:2px;width:26px;height:26px;border-radius:13px;border:0;background:rgba(0,0,0,.7);color:#fff;cursor:pointer}
+.note{border-radius:12px;padding:14px 16px;background:var(--panel);font-size:15px}
+.note.ok{background:var(--grnbg)}
+.note.warn{background:color-mix(in srgb,var(--yel) 22%,var(--bg))}
+.status{display:inline-block;font:700 14px Barlow,sans-serif;border-radius:20px;padding:3px 12px;background:var(--panel)}
+.status.ativo{background:var(--grnbg);color:var(--grn)}
+.status.aguardando{background:color-mix(in srgb,var(--yel) 30%,var(--bg));color:var(--warn)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mine{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;margin-top:16px}
+.adm{display:grid;gap:12px;margin-top:14px}
+.admrow{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px}
+.admrow img,.admrow .noimg{width:110px;height:80px;object-fit:cover;border-radius:8px;background:var(--panel)}
+.admrow input{width:120px;min-height:40px}
+.login{max-width:440px;margin:24px auto;display:grid;gap:12px}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(860px,calc(100vw - 24px));width:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.x{position:absolute;right:10px;top:10px;z-index:2;width:40px;height:40px;border-radius:20px;border:0;background:var(--ink);color:var(--bg);font-size:20px;cursor:pointer}
+.dlg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.gal{background:#000;position:relative;aspect-ratio:4/3}
+.gal img{width:100%;height:100%;object-fit:contain}
+.gal .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:22px;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:22px;cursor:pointer}
+.gal .prev{left:8px}.gal .next{right:8px}
+.dinfo{padding:20px;display:flex;flex-direction:column;gap:10px}
+.desc{white-space:pre-wrap;font-size:15px}
+.pay{border:2px solid var(--ink);border-radius:16px;padding:16px;display:grid;gap:12px}
+.payh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.payb{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start}
+.qr{width:200px;aspect-ratio:1;background:#fff;border-radius:10px;padding:4px}
+.qr svg{width:100%;height:100%;display:block}
+.cc{font:13px/1.35 ui-monospace,Menlo,monospace;min-height:0;word-break:break-all}
+footer{background:var(--asf);color:#aeb4bc;padding-block:26px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+footer a{color:#fff}
+@media(max-width:860px){.hero .wrap,.mine{grid-template-columns:1fr}.plans{grid-template-columns:1fr}.dlg{grid-template-columns:1fr}}
+@media(max-width:600px){form.sell{grid-template-columns:1fr}.payb{grid-template-columns:1fr;justify-items:center}.payb>div{width:100%}nav{margin-left:0;width:100%;order:3}.acct{margin-left:auto}.admrow{grid-template-columns:80px minmax(0,1fr)}.admrow img,.admrow .noimg{width:80px;height:60px}.admrow .actions{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="top band">
+  <div class="wrap">
+    <a class="logo" href="#donos"><span>VENDE-SE</span> Direto do Dono</a>
+    <nav>
+      <a href="#donos" data-v="donos">Carros de donos</a>
+      <a href="#ofertas" data-v="ofertas">Abaixo da FIPE</a>
+      <a href="#planos" data-v="planos">Planos</a>
+      <a href="#anunciar" data-v="anunciar">Anunciar</a>
+      <a href="#meu" data-v="meu">Meu anúncio</a>
+      <a href="#painel" data-v="painel" id="navPainel" hidden>Painel</a>
+    </nav>
+    <div class="acct" id="acct"></div>
+  </div>
+</header>
+
+<div class="hero band" id="hero">
+  <div class="wrap">
+    <div>
+      <h1>Carros de donos de Caxias do Sul, sem garagem no meio</h1>
+      <p class="lead">Quem vende paga um plano fixo e fica com todo o valor da venda. Quem compra fala direto com o dono, de graça.</p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+</div>
+
+<main>
+<div class="band" id="setup" hidden><div class="wrap note warn" style="margin-top:20px">O site ainda não está ligado ao banco de dados. Preencha o arquivo <b>config.js</b> com o endereço e a chave pública do Supabase.</div></div>
+
+<section class="view band" id="v-donos">
+  <div class="wrap">
+    <div class="tools">
+      <label>Buscar<input id="fq" type="search" placeholder="Modelo, bairro..."></label>
+      <label>Preço até<select id="fp"><option value="">Qualquer</option><option value="30000">R$ 30.000</option><option value="50000">R$ 50.000</option><option value="80000">R$ 80.000</option><option value="120000">R$ 120.000</option></select></label>
+      <label>Câmbio<select id="fc"><option value="">Todos</option><option>Manual</option><option>Automático</option></select></label>
+      <label>Ordenar<select id="fo"><option value="novo">Mais recentes</option><option value="preco">Menor preço</option><option value="km">Menos km</option><option value="fipe">Mais abaixo da FIPE</option></select></label>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="grid" id="grid"><div class="empty"><h3>Carregando anúncios…</h3></div></div>
+  </div>
+</section>
+
+<section class="view band" id="v-ofertas" hidden>
+  <div class="wrap">
+    <h2>Abaixo da FIPE nas garagens de Caxias</h2>
+    <p class="hint" id="olead">Anúncios de lojas, não de donos: o card leva ao anúncio original.</p>
+    <div class="tools" style="margin-top:14px">
+      <label>Buscar<input id="gq" type="search" placeholder="Modelo ou garagem"></label>
+      <label>Preço até<select id="gp"><option value="">Qualquer</option><option value="40000">R$ 40.000</option><option value="60000">R$ 60.000</option><option value="80000">R$ 80.000</option><option value="120000">R$ 120.000</option></select></label>
+      <label>Ordenar<select id="go"><option value="pct">Maior % abaixo da FIPE</option><option value="rs">Maior economia em R$</option><option value="preco">Menor preço</option><option value="km">Menos km</option></select></label>
+      <span class="count" id="gcount"></span>
+    </div>
+    <div class="grid" id="ggrid"></div>
+    <p class="hint" style="margin-top:20px">FIPE casada automaticamente com a versão anunciada; "confiança média" quer dizer que o anúncio não informa algum detalhe da versão. Preços mudam todo dia: confirme com a garagem.</p>
+  </div>
+</section>
+
+<section class="view band" id="v-planos" hidden>
+  <div class="wrap">
+    <h2>Planos sem comissão</h2>
+    <p class="hint">Clique no plano para abrir o QR code do Pix. Você paga só para anunciar; o valor da venda é todo seu.</p>
+    <div class="plans" id="planCards"></div>
+    <div class="scroll"><table class="cmp">
+      <thead><tr><th>Como vender</th><th>Quanto custa ao vendedor</th></tr></thead>
+      <tbody>
+        <tr class="us"><td>Direto do Dono, plano Único</td><td>R$ 89 fixos, 0% de comissão</td></tr>
+        <tr><td>Portal grande, plano intermediário</td><td>Cerca de R$ 260 (Webmotors Plus, relato de 2026)</td></tr>
+        <tr><td>Consignação na garagem</td><td>Comissão ou diferença combinada em contrato</td></tr>
+        <tr><td>Vender para a garagem</td><td>A margem da loja: em Caxias, a mediana dos carros de garagem está 3,8% acima da FIPE</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="view band" id="v-entrar" hidden>
+  <div class="wrap">
+    <form class="login" id="loginForm">
+      <h2>Entrar</h2>
+      <p class="hint">Digite seu e-mail. Enviamos um link de acesso: é só abrir e você já entra, sem senha.</p>
+      <label>E-mail<input id="lemail" type="email" required autocomplete="email" placeholder="voce@email.com"></label>
+      <button class="btn y" type="submit" id="lbtn">Receber link de acesso</button>
+      <p class="hint" id="lmsg" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section class="view band" id="v-anunciar" hidden>
+  <div class="wrap">
+    <h2 id="sellTitle">Anunciar meu carro</h2>
+    <p class="hint">Um anúncio por conta, só para donos. O anúncio entra no ar quando o pagamento do plano for confirmado.</p>
+    <div id="sellGate"></div>
+    <form class="sell" id="sell" novalidate>
+      <div class="step">1. Plano</div>
+      <div class="plans full" id="planPick" style="margin-top:4px"></div>
+      <div class="step">2. O carro</div>
+      <label>Marca<select id="s_marca" required><option value="">Escolha a marca</option>
+        <optgroup label="Mais vendidas"><option>Chevrolet</option><option>Volkswagen</option><option>Fiat</option><option>Ford</option><option>Hyundai</option><option>Toyota</option><option>Renault</option><option>Honda</option><option>Jeep</option><option>Nissan</option><option>Peugeot</option><option>Citroën</option><option>BYD</option><option>Caoa Chery</option><option>Mitsubishi</option><option>Kia</option></optgroup>
+        <optgroup label="Todas as marcas" id="marcasAll"></optgroup></select></label>
+      <label>Modelo e versão<input id="s_modelo" list="modelos" required maxlength="100" placeholder="Escolha a marca primeiro" autocomplete="off">
+        <span class="hint" id="modeloHint">Digite parte do nome (ex.: Onix LT) e escolha na lista.</span></label>
+      <datalist id="modelos"></datalist>
+      <label>Ano do modelo<select id="s_ano" required><option value="">Escolha o ano</option></select></label>
+      <label>Quilometragem<select id="s_kmSel" required><option value="">Escolha a quilometragem</option></select>
+        <input id="s_km" type="number" inputmode="numeric" min="0" max="999999" placeholder="Digite os km exatos" hidden></label>
+      <label>Câmbio<select id="s_cambio"><option>Manual</option><option>Automático</option></select></label>
+      <label>Combustível<select id="s_comb"><option>Flex</option><option>Gasolina</option><option>Diesel</option><option>Híbrido</option><option>Elétrico</option><option>GNV</option></select></label>
+      <label>Cor<select id="s_cor"><option value="">Escolha a cor</option><option>Branco</option><option>Preto</option><option>Prata</option><option>Cinza</option><option>Vermelho</option><option>Azul</option><option>Marrom</option><option>Bege</option><option>Verde</option><option>Amarelo</option><option>Laranja</option><option>Dourado</option><option>Vinho</option><option>Outra</option></select></label>
+      <label>Preço pedido<select id="s_precoSel" required><option value="">Escolha o preço</option></select>
+        <input id="s_preco" type="number" inputmode="numeric" min="1000" max="5000000" placeholder="Digite o valor exato" hidden></label>
+      <label>Valor FIPE do mês, opcional<select id="s_fipeSel"><option value="">Não sei, a equipe confere</option></select>
+        <input id="s_fipe" type="number" inputmode="numeric" min="1000" max="5000000" placeholder="Digite o valor exato da FIPE" hidden>
+        <span class="hint" id="precoHint"></span></label>
+      <div class="full"><div class="hint" style="margin-bottom:6px">Opcionais e situação (marque o que o carro tem)</div><div class="opcs" id="opcs"></div></div>
+      <label class="full">Descrição<textarea id="s_desc" maxlength="1500" placeholder="Único dono, revisões na concessionária, pneus novos..."></textarea></label>
+      <div class="step">3. Fotos</div>
+      <div class="full"><input type="file" id="s_fotos" accept="image/*" multiple><p class="hint" id="fotoHint">Até 10 fotos. Frente, traseira, laterais, painel e bancos ajudam a vender.</p><div class="thumbs" id="thumbs"></div></div>
+      <div class="step">4. Contato</div>
+      <label>Seu nome para contato<input id="s_nome" required maxlength="40" placeholder="Ana"></label>
+      <label>WhatsApp com DDD<input id="s_whats" type="tel" inputmode="tel" required maxlength="20" placeholder="(54) 99999-0000"></label>
+      <label>Bairro<input id="s_bairro" list="bairros" required maxlength="40" placeholder="Escolha ou digite o bairro" autocomplete="off"></label>
+      <datalist id="bairros"></datalist>
+      <div></div>
+      <label class="check full"><input type="checkbox" id="s_dono" required> Sou o dono do carro (ou o carro está no nome de alguém da minha família) e não sou revendedor.</label>
+      <label class="check full"><input type="checkbox" id="s_pub" required> Concordo que meu nome, WhatsApp e bairro apareçam no anúncio.</label>
+      <div class="full actions"><button class="btn y" type="submit" id="sendBtn">Enviar anúncio</button><span class="hint" id="sendMsg" aria-live="polite"></span></div>
+    </form>
+  </div>
+</section>
+
+<section class="view band" id="v-meu" hidden><div class="wrap"><h2>Meu anúncio</h2><div id="mine"></div></div></section>
+
+<section class="view band" id="v-painel" hidden>
+  <div class="wrap">
+    <h2>Painel da equipe</h2>
+    <p class="hint">Quem informou pagamento aparece primeiro. Confira o Pix no extrato pelo código da cobrança e clique em "Pagamento recebido".</p>
+    <h3 style="margin-top:22px">Aguardando pagamento</h3>
+    <div class="adm" id="admPend"></div>
+    <h3 style="margin-top:28px">No ar e encerrados</h3>
+    <div class="adm" id="admAll"></div>
+  </div>
+</section>
+</main>
+
+<dialog id="dlg"></dialog>
+
+<footer class="band">
+  <div class="wrap">
+    <span>Direto do Dono · Caxias do Sul/RS · <a id="fwhats" href="#">WhatsApp</a></span>
+    <span>Visite o carro em lugar público e nunca pague sinal antes de ver o carro e o documento.</span>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const C = window.DD_CONFIG || {};
+const PLANOS = {
+  mensal: {nome: 'Mensal', preco: 39, dias: 30, unid: 'por mês', for: 'Quem espera vender em até 2 meses', itens: ['1 carro', 'Até 10 fotos', 'Contato direto por WhatsApp', 'Renova todo mês, cancela quando quiser']},
+  unico: {nome: 'Único', preco: 89, dias: 90, unid: 'uma vez', for: 'Quem não quer se preocupar com prazo', rec: true, itens: ['Tudo do Mensal', 'No ar até vender, por até 90 dias', 'Mais 30 dias grátis se não vender']},
+  destaque: {nome: 'Único Destaque', preco: 149, dias: 90, destaque: 15, unid: 'uma vez', for: 'Carros acima de R$ 80 mil', itens: ['Tudo do Único', 'Topo da lista por 15 dias', 'Selo de destaque no anúncio']}
+};
+const DIA = 864e5;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = v => 'R$ ' + Math.round(+v || 0).toLocaleString('pt-BR');
+const kmf = v => Math.round(+v || 0).toLocaleString('pt-BR') + ' km';
+const dataf = t => new Date(t).toLocaleDateString('pt-BR');
+const horaf = t => new Date(t).toLocaleString('pt-BR', {dateStyle: 'short', timeStyle: 'short'});
+const digits = s => String(s || '').replace(/\D/g, '');
+const T = t => t ? new Date(t).getTime() : 0;
+const now = () => Date.now();
+const store = {get: k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
+$('fwhats').href = 'https://wa.me/' + (C.whatsEquipe || ''); $('fwhats').textContent = 'WhatsApp ' + (C.whatsEquipe || '').replace(/^55(\d\d)(\d{5})(\d{4})$/, '($1) $2-$3');
+
+const S = {sb: null, user: null, admin: false, ads: [], ofertas: [], loaded: false, fotos: [], planoPre: null};
+const ok = !!(C.supabaseUrl && C.supabaseAnonKey && window.supabase);
+if (ok) S.sb = window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey);
+$('setup').hidden = ok;
+const fotoUrl = p => /^https?:|^fotos\//.test(p) ? p : S.sb.storage.from('fotos').getPublicUrl(p).data.publicUrl;
+
+/* ---------- estado de um anúncio ---------- */
+const apDe = a => Array.isArray(a.aprovacoes) ? a.aprovacoes[0] : a.aprovacoes;
+const estado = a => { if (!a) return null; const ap = apDe(a);
+  if (a.vendido) return 'vendido'; if (!ap) return 'aguardando'; if (ap.status === 'suspenso') return 'suspenso'; if (T(ap.expira_em) < now()) return 'expirado'; return 'ativo'; };
+const NOMES = {ativo: 'No ar', aguardando: 'Aguardando pagamento', vendido: 'Vendido', expirado: 'Expirado', suspenso: 'Suspenso'};
+const informou = a => { const ap = apDe(a); return a.pagamento_informado_em && T(a.pagamento_informado_em) > T(ap?.pago_em) ? T(a.pagamento_informado_em) : 0; };
+const meu = () => S.user && S.ads.find(a => a.owner === S.user.id);
+const fipeDe = a => apDe(a)?.fipe || a.fipe || null;
+const txidDe = (a, plano) => ('DD' + plano.slice(0, 1).toUpperCase() + String(a?.id || 'NOVO').replace(/[^A-Za-z0-9]/g, '')).slice(0, 25);
+
+/* ---------- carregar ---------- */
+const carregar = async () => { if (!S.sb) { S.loaded = true; render(); return; }
+  const [ads, ofs] = await Promise.all([S.sb.from('anuncios').select('*, aprovacoes(*)').order('criado_em', {ascending: false}), S.sb.from('ofertas').select('dados')]);
+  S.ads = ads.data || []; S.ofertas = (ofs.data || []).map(r => r.dados);
+  if (!S.ofertas.length) { try { const j = await (await fetch('ofertas.json')).json(); S.ofertas = (j.ofertas || []).map(o => ({...o, coletadoEm: j.coletadoEm})); } catch (e) {} }
+  S.loaded = true; render(); };
+const sessao = async session => { S.user = session?.user || null; S.admin = false;
+  if (S.user) { const r = await S.sb.rpc('is_admin'); S.admin = !!r.data; }
+  $('navPainel').hidden = !S.admin;
+  $('acct').innerHTML = S.user ? `<span>${esc(S.user.email)}</span><button type="button" id="sair">Sair</button>` : '<button type="button" id="entrar">Entrar</button>';
+  if ($('sair')) $('sair').onclick = async () => { await S.sb.auth.signOut(); };
+  if ($('entrar')) $('entrar').onclick = () => { location.hash = '#entrar'; };
+  await carregar(); route(); };
+
+/* ---------- carros de donos ---------- */
+const ativos = () => S.ads.filter(a => estado(a) === 'ativo');
+const card = a => { const f = fipeDe(a), dif = f ? f - a.preco : 0, dest = T(apDe(a)?.destaque_ate) > now();
+  return `<button class="card" type="button" data-id="${esc(a.id)}">
+    <div class="ph">${a.fotos?.length ? `<img src="${esc(fotoUrl(a.fotos[0]))}" alt="${esc(a.marca + ' ' + a.modelo)}" loading="lazy">` : 'Sem foto'}
+      ${dest ? '<span class="flag dest">Destaque</span>' : ''}<span class="sign">${brl(a.preco)}</span></div>
+    <div class="cb"><h3>${esc(a.marca)} ${esc(a.modelo)}</h3>
+      <div class="spec"><span>${esc(a.ano)}</span><span>${kmf(a.km)}</span><span>${esc(a.cambio)}</span></div>
+      ${f ? `<div class="fipe">FIPE ${brl(f)} · ${dif > 0 ? `<b>${brl(dif)} abaixo</b>` : dif < 0 ? `${brl(-dif)} acima` : 'igual à FIPE'}</div>` : ''}
+      <div class="where">${esc(a.bairro)} · anunciado por ${esc(a.nome)}, dono</div></div></button>`; };
+const renderDonos = () => { const L0 = ativos();
+  const comF = L0.filter(fipeDe), med = comF.length ? comF.reduce((s, a) => s + (a.preco / fipeDe(a) - 1), 0) / comF.length * 100 : null;
+  $('figs').innerHTML = [[L0.length, 'carros de donos no ar'], [med == null ? '—' : (med > 0 ? '+' : '') + med.toFixed(1).replace('.', ',') + '%', 'preço médio x FIPE'], ['0%', 'de comissão']].map(([a, b]) => `<div><strong>${esc(a)}</strong><span>${esc(b)}</span></div>`).join('');
+  if (!S.loaded) return;
+  const q = $('fq').value.trim().toLowerCase(), p = +$('fp').value || 0, c = $('fc').value, o = $('fo').value;
+  let L = L0.filter(a => (!q || `${a.marca} ${a.modelo} ${a.bairro} ${a.cor || ''}`.toLowerCase().includes(q)) && (!p || a.preco <= p) && (!c || a.cambio === c));
+  const k = {novo: a => -T(apDe(a)?.ativado_em), preco: a => a.preco, km: a => a.km, fipe: a => fipeDe(a) ? a.preco / fipeDe(a) : 9}[o];
+  L.sort((a, b) => ((T(apDe(b)?.destaque_ate) > now()) - (T(apDe(a)?.destaque_ate) > now())) || k(a) - k(b));
+  $('count').textContent = `${L.length} carro${L.length === 1 ? '' : 's'}`;
+  $('grid').innerHTML = L.length ? L.map(card).join('') : L0.length ? '<div class="empty"><h3>Nenhum carro com esses filtros</h3><p>Aumente o preço máximo ou limpe a busca.</p></div>'
+    : '<div class="empty"><h3>Ainda não há carros de donos no ar</h3><p>Seja o primeiro a anunciar: plano fixo, sem comissão. Enquanto isso, veja as ofertas de garagens abaixo da FIPE.</p><div class="actions" style="justify-content:center"><a class="btn y" href="#planos">Ver planos</a><a class="btn ghost" href="#ofertas">Abaixo da FIPE</a></div></div>'; };
+['fq', 'fp', 'fc', 'fo'].forEach(i => $(i).addEventListener('input', renderDonos));
+
+const dlg = $('dlg');
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+const abrir = id => { const a = S.ads.find(x => x.id === id); if (!a) return; const f = fipeDe(a), fotos = a.fotos || []; let i = 0; const wa = digits(a.whats);
+  const link = 'https://wa.me/55' + wa.replace(/^55/, '') + '?text=' + encodeURIComponent(`Olá ${a.nome}, vi seu ${a.marca} ${a.modelo} ${a.ano} no Direto do Dono. Ainda está à venda?`);
+  dlg.innerHTML = `<div style="position:relative"><button class="x" id="dx" aria-label="Fechar">×</button><div class="dlg">
+    <div class="gal">${fotos.length ? `<img id="gimg" src="${esc(fotoUrl(fotos[0]))}" alt="Foto do carro">` : '<div class="ph" style="height:100%">Sem foto</div>'}
+      ${fotos.length > 1 ? '<button class="nav prev" id="galp" aria-label="Foto anterior">‹</button><button class="nav next" id="galn" aria-label="Próxima foto">›</button>' : ''}</div>
+    <div class="dinfo"><h3>${esc(a.marca)} ${esc(a.modelo)}</h3><div class="price" style="font-size:40px">${brl(a.preco)}</div>
+      ${f ? `<div class="fipe">FIPE: ${brl(f)} · ${f > a.preco ? `<b>${brl(f - a.preco)} abaixo</b>` : f < a.preco ? `${brl(a.preco - f)} acima` : 'igual à FIPE'}</div>` : ''}
+      <div class="spec"><span>${esc(a.ano)}</span><span>${kmf(a.km)}</span><span>${esc(a.cambio)}</span><span>${esc(a.comb)}</span>${a.cor ? `<span>${esc(a.cor)}</span>` : ''}</div>
+      ${(a.opcionais || []).length ? `<div class="spec">${a.opcionais.map(o => `<span style="background:var(--grnbg)">${esc(o)}</span>`).join('')}</div>` : ''}
+      ${a.descricao ? `<div class="desc">${esc(a.descricao)}</div>` : ''}
+      <div><b>${esc(a.nome)}</b>, dono · ${esc(a.bairro)}<br>WhatsApp: ${esc(a.whats)}</div>
+      ${wa.length >= 10 ? `<a class="btn y" href="${esc(link)}" target="_blank" rel="noopener">Chamar no WhatsApp</a>` : ''}
+      <p class="hint">Veja o carro pessoalmente, faça vistoria cautelar e só pague com o documento em mãos. Nunca deposite sinal antes da visita.</p></div></div></div>`;
+  $('dx').onclick = () => dlg.close();
+  if ($('galp')) { const show = () => { $('gimg').src = fotoUrl(fotos[i]); }; $('galp').onclick = () => { i = (i + fotos.length - 1) % fotos.length; show(); }; $('galn').onclick = () => { i = (i + 1) % fotos.length; show(); }; }
+  dlg.showModal(); };
+$('grid').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) abrir(c.dataset.id); });
+
+/* ---------- ofertas de garagens ---------- */
+const gcard = o => { const pct = Math.min(100, 100 * o.preco / o.fipe), url = /^https:\/\//.test(o.url || '') ? o.url : '';
+  return `<a class="card" ${url ? `href="${esc(url)}" target="_blank" rel="noopener"` : ''}>
+    <div class="ph"><img src="${esc(o.foto)}" alt="${esc(o.versao)}" loading="lazy"><span class="flag">Garagem</span><span class="sign">${brl(o.economia)} abaixo</span></div>
+    <div class="cb"><h3>${esc(o.versao)}</h3>
+      <div class="spec"><span>${esc(o.ano_modelo)}</span><span>${kmf(o.km)}</span><span>${kmf(o.km_ano)}/ano</span>${o.cambio ? `<span>${esc(o.cambio)}</span>` : ''}</div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span class="price" style="font-size:32px">${brl(o.preco)}</span>
+        <span class="fipe">FIPE <s>${brl(o.fipe)}</s><br><b>−${esc(String(o.economia_pct).replace('.', ','))}%</b></span></div>
+      <div class="meter"><i style="width:${pct}%"></i></div>
+      <div class="fipe">FIPE ${esc(o.fipe_codigo)}: ${esc(o.fipe_modelo)} · confiança ${esc(o.confianca)}</div>
+      <div class="where"><b>${esc(o.loja)}</b>${o.endereco ? ` · ${esc(o.endereco)}` : ''} · via ${esc(o.fonte)}${url ? ' · ver anúncio ↗' : ''}</div></div></a>`; };
+const renderOfertas = () => { if (!S.loaded) return; const q = $('gq').value.trim().toLowerCase(), p = +$('gp').value || 0, o = $('go').value;
+  let L = S.ofertas.filter(x => x.fipe && (!q || `${x.versao} ${x.loja}`.toLowerCase().includes(q)) && (!p || x.preco <= p));
+  const k = {pct: x => -x.economia_pct, rs: x => -x.economia, preco: x => x.preco, km: x => x.km}[o]; L.sort((a, b) => k(a) - k(b));
+  if (S.ofertas[0]) $('olead').textContent = `Carros com até 15 mil km por ano anunciados por garagens abaixo da Tabela FIPE de ${S.ofertas[0].fipe_mes || ''}, levantamento de ${S.ofertas[0].coletadoEm || ''}. São anúncios de lojas, não de donos: o card leva ao anúncio original.`;
+  $('gcount').textContent = `${L.length} carro${L.length === 1 ? '' : 's'}`;
+  $('ggrid').innerHTML = L.length ? L.map(gcard).join('') : '<div class="empty"><h3>Nenhuma oferta com esses filtros</h3></div>'; };
+['gq', 'gp', 'go'].forEach(i => $(i).addEventListener('input', renderOfertas));
+
+/* ---------- planos e Pix ---------- */
+const planCard = (k, pick) => { const p = PLANOS[k]; const tag = pick ? 'label' : 'div';
+  return `<${tag} class="plan${p.rec ? ' rec' : ''}">${p.rec ? '<span class="tagr">Recomendado</span>' : ''}${pick ? `<input type="radio" name="plano" value="${k}"${p.rec ? ' checked' : ''}>` : ''}
+    <h3>${p.nome}</h3><div class="price">${brl(p.preco)}<small>${p.unid}</small></div>
+    <ul>${p.itens.map(i => `<li>${i}</li>`).join('')}</ul><div class="for">${p.for}</div>
+    ${pick ? '' : `<button type="button" class="btn${p.rec ? ' y' : ' ghost'} planbtn" data-plano="${k}">${k === 'mensal' ? 'Assinar por ' + brl(p.preco) + '/mês' : 'Assinar por ' + brl(p.preco)}</button><span class="hint">Abre o QR code do Pix na hora</span>`}</${tag}>`; };
+$('planCards').innerHTML = Object.keys(PLANOS).map(k => planCard(k, false)).join('');
+$('planPick').innerHTML = Object.keys(PLANOS).map(k => planCard(k, true)).join('');
+const semAcento = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\x20-\x7E]/g, '').trim();
+const crc16 = s => { let c = 0xFFFF; for (let i = 0; i < s.length; i++) { c ^= s.charCodeAt(i) << 8; for (let k = 0; k < 8; k++) c = (c & 0x8000) ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF; } return c.toString(16).toUpperCase().padStart(4, '0'); };
+const campo = (id, v) => id + String(v.length).padStart(2, '0') + v;
+const pixCodigo = (valor, txid) => { const s = campo('00', '01') + campo('26', campo('00', 'br.gov.bcb.pix') + campo('01', C.pixChave || '')) + campo('52', '0000') + campo('53', '986')
+  + campo('54', valor.toFixed(2)) + campo('58', 'BR') + campo('59', semAcento(C.pixNome || 'Direto do Dono').slice(0, 25)) + campo('60', semAcento(C.pixCidade || 'Caxias do Sul').slice(0, 15))
+  + campo('62', campo('05', txid.replace(/[^A-Za-z0-9]/g, '').slice(0, 25) || '***')) + '6304'; return s + crc16(s); };
+const payBox = (k, titulo, tx) => { const p = PLANOS[k], cod = pixCodigo(p.preco, tx);
+  return `<div class="pay" data-plano="${k}" data-tx="${esc(tx)}"><div class="payh"><b>${esc(titulo)}</b><span class="price" style="font-size:34px">${brl(p.preco)}</span></div>
+    <div class="payb"><div class="qr" data-code="${esc(cod)}"></div>
+      <div style="display:grid;gap:8px;align-content:start"><ol class="hint" style="margin:0;padding-left:18px"><li>Abra o app do seu banco e escolha Pix.</li><li>Leia o QR code ou cole o código abaixo.</li><li>Confira o valor de ${brl(p.preco)} e conclua.</li></ol>
+        <textarea readonly class="cc" rows="3" aria-label="Pix copia e cola">${esc(cod)}</textarea>
+        <button type="button" class="btn ghost copy">Copiar código Pix</button><span class="hint">Código da cobrança: ${esc(tx)}</span></div></div>
+    <div class="actions" style="border-top:1px solid var(--line);padding-top:12px"><button type="button" class="btn y paguei">Já paguei</button><span class="hint">O anúncio entra no ar quando o pagamento for conferido.</span></div></div>`; };
+const desenhaQR = root => root.querySelectorAll('.qr[data-code]').forEach(el => { try { const q = qrcode(0, 'M'); q.addData(el.dataset.code); q.make(); el.innerHTML = q.createSvgTag({cellSize: 5, margin: 2, scalable: true}); }
+  catch (e) { el.innerHTML = '<p class="hint" style="padding:12px">Use o código copia e cola ao lado.</p>'; } });
+const abrirPix = k => { const a = meu(), tx = txidDe(a, k) + (a ? '' : Date.now().toString(36).toUpperCase().slice(-6)); S.planoPre = k;
+  dlg.innerHTML = `<div style="position:relative;padding:58px 18px 18px"><button class="x" id="dx" aria-label="Fechar">×</button>${payBox(k, `Plano ${PLANOS[k].nome}${k === 'mensal' ? ' (por mês)' : ''}`, tx.slice(0, 25))}</div>`;
+  $('dx').onclick = () => dlg.close(); desenhaQR(dlg); dlg.showModal(); };
+$('planCards').addEventListener('click', e => { const b = e.target.closest('[data-plano]'); if (b) abrirPix(b.dataset.plano); });
+document.addEventListener('click', async e => { const t = e.target;
+  if (t.closest('.copy')) { const b = t.closest('.copy'), txt = b.closest('.pay').querySelector('.cc'); txt.select();
+    try { await navigator.clipboard.writeText(txt.value); b.textContent = 'Código copiado'; } catch (err) { b.textContent = 'Selecione o código e copie'; } return; }
+  if (t.closest('.paguei')) { const b = t.closest('.paguei'), box = b.closest('.pay'), pi = {plano: box.dataset.plano, tx: box.dataset.tx, em: new Date().toISOString()}, a = meu();
+    if (dlg.open) dlg.close();
+    if (!a) { store.set('dd-pago', pi); S.planoPre = pi.plano; location.hash = S.user ? '#anunciar' : '#entrar'; route(); return; }
+    b.disabled = true; const r = await S.sb.from('anuncios').update({pagamento_informado_em: pi.em, pagamento_metodo: 'pix', pix_txid: pi.tx}).eq('id', a.id);
+    if (r.error) { b.disabled = false; b.textContent = 'Erro, tente de novo'; return; } await carregar(); location.hash = '#meu'; } });
+
+/* ---------- entrar ---------- */
+$('loginForm').addEventListener('submit', async e => { e.preventDefault(); if (!S.sb) return; const email = $('lemail').value.trim(); if (!email) return;
+  $('lbtn').disabled = true; $('lmsg').textContent = 'Enviando…';
+  const r = await S.sb.auth.signInWithOtp({email, options: {emailRedirectTo: location.origin + location.pathname}});
+  $('lbtn').disabled = false;
+  $('lmsg').textContent = r.error ? 'Não foi possível enviar agora. Espere um minuto e tente de novo.' : `Pronto! Abra o link que enviamos para ${email} (veja também o spam).`; });
+
+/* ---------- formulário ---------- */
+const OPCS = ['Ar-condicionado', 'Direção elétrica ou hidráulica', 'Vidros elétricos', 'Travas elétricas', 'Airbag', 'Freios ABS', 'Multimídia', 'Câmera de ré', 'Sensor de estacionamento', 'Rodas de liga leve', 'Bancos de couro', 'Teto solar', 'Piloto automático', 'Único dono', 'Revisões em dia', 'Manual e chave reserva', 'IPVA pago', 'Aceita troca'];
+const BAIRROS = ['Ana Rech', 'Bela Vista', 'Centro', 'Cidade Nova', 'Cinquentenário', 'Cruzeiro', 'De Lazzer', 'Desvio Rizzo', 'Exposição', 'Jardim América', 'Jardim Eldorado', 'Kayser', 'Madureira', 'Marechal Floriano', 'Nossa Senhora de Fátima', 'Nossa Senhora de Lourdes', 'Panazzolo', 'Petrópolis', 'Pio X', 'Planalto', 'Rio Branco', 'Sagrada Família', 'Santa Catarina', 'São Ciro', 'São Leopoldo', 'São Pelegrino', 'Universitário'];
+$('opcs').innerHTML = OPCS.map(o => `<label><input type="checkbox" name="opc" value="${esc(o)}">${esc(o)}</label>`).join('');
+$('bairros').innerHTML = BAIRROS.map(b => `<option value="${esc(b)}">`).join('');
+const ano = new Date().getFullYear();
+$('s_ano').insertAdjacentHTML('beforeend', Array.from({length: ano + 2 - 1980}, (_, i) => `<option>${ano + 1 - i}</option>`).join(''));
+const passos = f => { const v = []; let x = f[0][0]; for (const [ini, fim, p] of f) for (x = Math.max(x, ini); x <= fim; x += p) v.push(x); return v; };
+const PRECOS = passos([[5000, 50000, 500], [51000, 150000, 1000], [155000, 500000, 5000]]);
+$('s_kmSel').insertAdjacentHTML('beforeend', '<option value="0">0 km (novo)</option>' + passos([[1000, 100000, 1000], [105000, 300000, 5000]]).map(v => `<option value="${v}">${v.toLocaleString('pt-BR')} km</option>`).join('') + '<option value="outro">Outro valor…</option>');
+$('s_precoSel').insertAdjacentHTML('beforeend', PRECOS.map(v => `<option value="${v}">${brl(v)}</option>`).join('') + '<option value="outro">Outro valor…</option>');
+$('s_fipeSel').insertAdjacentHTML('beforeend', '<option value="outro">Outro valor (exato)…</option>' + PRECOS.map(v => `<option value="${v}">${brl(v)}</option>`).join(''));
+const precoInfo = () => { const p = +$('s_preco').value, f = +$('s_fipe').value;
+  $('precoHint').textContent = p && f ? (p < f ? `${brl(f - p)} abaixo da FIPE (${(100 * (f - p) / f).toFixed(1).replace('.', ',')}%)` : p > f ? `${brl(p - f)} acima da FIPE` : 'Igual à FIPE') : ''; };
+const liga = (sel, inp) => { $(sel).addEventListener('change', () => { const o = $(sel).value === 'outro'; $(inp).hidden = !o; $(inp).required = o; $(inp).value = o ? '' : $(sel).value; if (o) $(inp).focus(); precoInfo(); });
+  $(inp).addEventListener('input', precoInfo);
+  return v => { if (v == null || v === '') { $(sel).value = ''; $(inp).value = ''; $(inp).hidden = true; $(inp).required = false; return; }
+    $(inp).value = v; $(sel).value = [...$(sel).options].some(o => o.value === String(v)) ? String(v) : 'outro'; $(inp).hidden = $(sel).value !== 'outro'; $(inp).required = $(sel).value === 'outro'; }; };
+const setKm = liga('s_kmSel', 's_km'), setPreco = liga('s_precoSel', 's_preco'), setFipe = liga('s_fipeSel', 's_fipe');
+let CAT = null;
+const fillModelos = () => { const m = $('s_marca').value, ent = CAT && CAT.find(x => x.n === m);
+  $('modelos').innerHTML = ent ? ent.m.map(x => `<option value="${esc(x)}">`).join('') : '';
+  $('s_modelo').placeholder = m ? 'Digite o modelo (ex.: Onix LT)' : 'Escolha a marca primeiro';
+  $('modeloHint').textContent = ent ? `${ent.m.length} versões de ${m} na Tabela FIPE. Digite parte do nome e escolha, ou escreva do seu jeito.` : 'Digite parte do nome (ex.: Onix LT) e escolha na lista.'; };
+$('s_marca').addEventListener('change', fillModelos);
+$('s_modelo').addEventListener('change', () => { const v = $('s_modelo').value.toLowerCase();
+  if (/\baut\b|\baut\.|\bcvt\b|\bdsg\b|automático/.test(v)) $('s_cambio').value = 'Automático'; else if (/\bmec\b|\bmec\./.test(v)) $('s_cambio').value = 'Manual';
+  if (/diesel|\bdies\b/.test(v)) $('s_comb').value = 'Diesel'; else if (/h[íi]brido|hybrid|\bhev\b|phev/.test(v)) $('s_comb').value = 'Híbrido'; else if (/el[ée]tric|\bev\b|\bbev\b/.test(v)) $('s_comb').value = 'Elétrico'; else if (/flex/.test(v)) $('s_comb').value = 'Flex'; });
+fetch('fipe-modelos.json').then(r => r.json()).then(j => { CAT = j; const cur = $('s_marca').value; $('marcasAll').innerHTML = j.map(x => `<option>${esc(x.n)}</option>`).join(''); if (cur) $('s_marca').value = cur; fillModelos(); }).catch(() => {});
+const thumbs = () => { $('thumbs').innerHTML = S.fotos.map((p, k) => `<div><img src="${esc(fotoUrl(p))}" alt="Foto ${k + 1}"><button type="button" data-k="${k}" aria-label="Remover foto">×</button></div>`).join('');
+  $('fotoHint').textContent = `${S.fotos.length} de 10 fotos. Frente, traseira, laterais, painel e bancos ajudam a vender.`; };
+$('thumbs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.fotos.splice(+b.dataset.k, 1); thumbs(); } });
+const reduz = file => new Promise((res, rej) => { const img = new Image(), u = URL.createObjectURL(file);
+  img.onload = () => { const r = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(b => b ? res(b) : rej(new Error('foto')), 'image/jpeg', 0.82); };
+  img.onerror = () => { URL.revokeObjectURL(u); rej(new Error('foto')); }; img.src = u; });
+$('s_fotos').addEventListener('change', async e => { if (!S.user) return; const files = [...e.target.files].slice(0, 10 - S.fotos.length);
+  for (const f of files) { $('fotoHint').textContent = 'Enviando fotos…';
+    try { const path = `${S.user.id}/${Date.now()}-${Math.random().toString(36).slice(2, 7)}.jpg`;
+      const r = await S.sb.storage.from('fotos').upload(path, await reduz(f), {contentType: 'image/jpeg'}); if (r.error) throw r.error; S.fotos.push(path); }
+    catch (err) { $('fotoHint').textContent = 'Uma foto não pôde ser enviada. Tente outra.'; } }
+  e.target.value = ''; thumbs(); });
+const preenche = () => { const a = meu(); $('sellTitle').textContent = a ? 'Editar meu anúncio' : 'Anunciar meu carro'; $('sendBtn').textContent = a ? 'Salvar alterações' : 'Enviar anúncio';
+  if (!a) { const k = store.get('dd-pago')?.plano || S.planoPre; if (k) { const r = document.querySelector(`input[name=plano][value="${k}"]`); if (r) r.checked = true; } S.fotos = S.fotos || []; thumbs(); return; }
+  const opt = (sel, v) => { if (v && ![...$(sel).options].some(o => o.value === v)) $(sel).insertAdjacentHTML('beforeend', `<option>${esc(v)}</option>`); };
+  opt('s_marca', a.marca); opt('s_cor', a.cor);
+  [['marca', a.marca], ['modelo', a.modelo], ['ano', a.ano], ['cambio', a.cambio], ['comb', a.comb], ['cor', a.cor || ''], ['desc', a.descricao || ''], ['nome', a.nome], ['whats', a.whats], ['bairro', a.bairro]].forEach(([k, v]) => { $('s_' + k).value = v; });
+  setKm(a.km); setPreco(a.preco); setFipe(a.fipe); precoInfo(); fillModelos();
+  document.querySelectorAll('input[name=opc]').forEach(c => { c.checked = (a.opcionais || []).includes(c.value); });
+  const r = document.querySelector(`input[name=plano][value="${a.plano}"]`); if (r) r.checked = true;
+  $('s_dono').checked = $('s_pub').checked = true; S.fotos = [...(a.fotos || [])]; thumbs(); };
+const gateSell = () => { const pago = store.get('dd-pago');
+  $('sell').hidden = !S.user;
+  $('sellGate').innerHTML = (pago && !meu() ? `<div class="note ok" style="margin-top:14px"><b>Pix do plano ${esc(PLANOS[pago.plano]?.nome || '')} informado.</b> Agora cadastre o carro: o anúncio entra no ar quando o pagamento for conferido.</div>` : '')
+    + (S.user ? '' : '<div class="note warn" style="margin-top:14px">Para anunciar, entre com seu e-mail: <a href="#entrar">receber link de acesso</a>.</div>'); };
+$('sell').addEventListener('submit', async e => { e.preventDefault(); if (!e.target.reportValidity()) return;
+  const v = id => $(id).value.trim(), a = meu(), pago = store.get('dd-pago');
+  if (digits(v('s_whats')).length < 10) { $('sendMsg').textContent = 'Confira o WhatsApp com DDD.'; return; }
+  const d = {plano: (document.querySelector('input[name=plano]:checked') || {}).value || 'unico', marca: v('s_marca'), modelo: v('s_modelo'), ano: +v('s_ano'), km: +v('s_km'), cambio: v('s_cambio'), comb: v('s_comb'),
+    cor: v('s_cor') || null, preco: +v('s_preco'), fipe: +v('s_fipe') || null, descricao: v('s_desc') || null, opcionais: [...document.querySelectorAll('input[name=opc]:checked')].map(c => c.value),
+    fotos: S.fotos.slice(0, 10), nome: v('s_nome'), whats: v('s_whats'), bairro: v('s_bairro')};
+  if (!a && pago) Object.assign(d, {pagamento_informado_em: pago.em, pagamento_metodo: 'pix', pix_txid: pago.tx});
+  $('sendBtn').disabled = true; $('sendMsg').textContent = 'Enviando…';
+  const r = a ? await S.sb.from('anuncios').update(d).eq('id', a.id) : await S.sb.from('anuncios').insert(d);
+  $('sendBtn').disabled = false;
+  if (r.error) { $('sendMsg').textContent = /duplicate|unique/i.test(r.error.message) ? 'Você já tem um anúncio. Abra "Meu anúncio" para editar.' : 'Não foi possível salvar: confira os campos e tente de novo.'; return; }
+  if (!a) store.set('dd-pago', null); $('sendMsg').textContent = ''; await carregar(); location.hash = '#meu'; });
+
+/* ---------- meu anúncio ---------- */
+const renderMine = () => { const el = $('mine');
+  if (!S.user) { el.innerHTML = '<div class="note warn" style="margin-top:14px">Entre com seu e-mail para ver seu anúncio: <a href="#entrar">receber link de acesso</a>.</div>'; return; }
+  const a = meu(); if (!a) { el.innerHTML = '<div class="empty" style="margin-top:16px"><h3>Você ainda não tem anúncio</h3><p>Escolha um plano, pague pelo Pix e cadastre o carro.</p><a class="btn y" href="#planos">Ver planos</a></div>'; return; }
+  const st = estado(a), ap = apDe(a), k = PLANOS[a.plano] ? a.plano : 'unico', p = PLANOS[k], inf = informou(a);
+  const renovar = st === 'expirado' || (st === 'ativo' && k === 'mensal' && T(ap.expira_em) - now() < 5 * DIA);
+  const pag = inf ? `<div class="note ok"><b>Pagamento informado em ${horaf(inf)}.</b><br>A equipe confere e põe o anúncio no ar.</div>`
+    : st === 'aguardando' ? payBox(k, `Pagar o plano ${p.nome}`, txidDe(a, k)) : renovar ? payBox(k, k === 'mensal' ? 'Renovar a assinatura Mensal (+30 dias)' : `Renovar o plano ${p.nome}`, txidDe(a, k)) : '';
+  const info = st === 'ativo' ? `<div class="note ok">No ar até <b>${dataf(ap.expira_em)}</b>${T(ap.destaque_ate) > now() ? `, com destaque até ${dataf(ap.destaque_ate)}` : ''}.</div>`
+    : st === 'expirado' ? `<div class="note">O prazo acabou em ${dataf(ap.expira_em)}. Pague a renovação para voltar ao ar.</div>` : st === 'suspenso' ? '<div class="note">Anúncio suspenso pela equipe. Fale com o atendimento.</div>' : st === 'vendido' ? '<div class="note ok">Parabéns pela venda!</div>' : '';
+  el.innerHTML = `<div class="mine"><div>${card(a)}</div><div style="display:grid;gap:14px;align-content:start"><div>Situação: <span class="status ${st}">${NOMES[st]}</span> · Plano ${esc(p.nome)}</div>${pag}${info}
+    <div class="actions"><a class="btn ghost" href="#anunciar">Editar anúncio</a>${st !== 'vendido' ? '<button class="btn" type="button" id="mVend">Marcar como vendido</button>' : '<button class="btn ghost" type="button" id="mVolta">Voltar a anunciar</button>'}<button class="btn danger" type="button" id="mDel">Excluir anúncio</button></div>
+    <p class="hint" id="mMsg" aria-live="polite"></p></div></div>`;
+  desenhaQR(el);
+  const up = async patch => { const r = await S.sb.from('anuncios').update(patch).eq('id', a.id); if (r.error) $('mMsg').textContent = 'Não foi possível salvar.'; else await carregar(); };
+  if ($('mVend')) $('mVend').onclick = () => up({vendido: true}); if ($('mVolta')) $('mVolta').onclick = () => up({vendido: false});
+  $('mDel').onclick = async () => { const b = $('mDel'); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Clique de novo para excluir'; return; }
+    const r = await S.sb.from('anuncios').delete().eq('id', a.id); if (r.error) { $('mMsg').textContent = 'Não foi possível excluir.'; return; }
+    if ((a.fotos || []).length) await S.sb.storage.from('fotos').remove(a.fotos); await carregar(); }; };
+
+/* ---------- painel ---------- */
+const admRow = (a, pend) => { const ap = apDe(a), st = estado(a), k = PLANOS[a.plano] ? a.plano : 'unico', p = PLANOS[k], inf = informou(a);
+  return `<div class="admrow" data-id="${esc(a.id)}">${a.fotos?.length ? `<img src="${esc(fotoUrl(a.fotos[0]))}" alt="">` : '<div class="noimg"></div>'}
+    <div><b>${esc(a.marca)} ${esc(a.modelo)} ${esc(a.ano)}</b> · ${brl(a.preco)} · ${kmf(a.km)}<br>
+      <span class="hint">${esc(a.nome)} · ${esc(a.whats)} · plano ${esc(p.nome)} (${brl(p.preco)}) · <span class="status ${st}">${NOMES[st]}</span>${ap?.expira_em ? ` até ${dataf(ap.expira_em)}` : ''}</span>
+      ${inf ? `<br><span class="status ativo">Informou Pix em ${horaf(inf)} · código ${esc(a.pix_txid || txidDe(a, k))}</span>` : ''}
+      ${a.fipe && a.preco < a.fipe * 0.75 ? '<br><span class="status aguardando">Preço mais de 25% abaixo da FIPE informada: confira</span>' : ''}</div>
+    <div class="actions"><label style="flex-direction:row;align-items:center;gap:6px">FIPE<input type="number" class="afipe" value="${esc(ap?.fipe || a.fipe || '')}" placeholder="R$"></label>
+      ${pend ? '<button class="btn y" data-a="ok">Pagamento recebido</button>' : `<button class="btn ghost" data-a="mais">+30 dias</button>${st === 'suspenso' ? '<button class="btn ghost" data-a="reativar">Reativar</button>' : '<button class="btn danger" data-a="susp">Suspender</button>'}`}</div></div>`; };
+const renderPainel = () => { if (!S.admin) return;
+  const pend = S.ads.filter(a => estado(a) === 'aguardando').sort((x, y) => informou(y) - informou(x)), out = S.ads.filter(a => estado(a) !== 'aguardando');
+  $('admPend').innerHTML = pend.length ? pend.map(a => admRow(a, true)).join('') : '<p class="hint">Nenhum anúncio esperando pagamento.</p>';
+  $('admAll').innerHTML = out.length ? out.map(a => admRow(a, false)).join('') : '<p class="hint">Nenhum anúncio publicado ainda.</p>'; };
+$('v-painel').addEventListener('click', async e => { const b = e.target.closest('button[data-a]'); if (!b) return; const row = b.closest('.admrow'), a = S.ads.find(x => x.id === row.dataset.id); if (!a) return;
+  const ap = apDe(a) || {}, k = PLANOS[a.plano] ? a.plano : 'unico', p = PLANOS[k], fipe = +row.querySelector('.afipe').value || null, t = now(), iso = x => new Date(x).toISOString(); let d;
+  if (b.dataset.a === 'ok') d = {status: 'ativo', fipe, pago_em: iso(t), ativado_em: iso(t), expira_em: iso(t + p.dias * DIA), destaque_ate: p.destaque ? iso(t + p.destaque * DIA) : null};
+  if (b.dataset.a === 'mais') d = {status: 'ativo', fipe, pago_em: iso(t), expira_em: iso(Math.max(T(ap.expira_em), t) + 30 * DIA)};
+  if (b.dataset.a === 'susp') d = {status: 'suspenso', fipe};
+  if (b.dataset.a === 'reativar') d = {status: 'ativo', fipe};
+  b.disabled = true; const r = await S.sb.from('aprovacoes').upsert({anuncio_id: a.id, ...(ap.anuncio_id ? {} : {expira_em: d.expira_em || iso(t + p.dias * DIA)}), ...d});
+  if (r.error) { b.disabled = false; b.textContent = 'Erro, tente de novo'; return; } await carregar(); });
+
+/* ---------- rotas ---------- */
+const VIEWS = ['donos', 'ofertas', 'planos', 'entrar', 'anunciar', 'meu', 'painel'];
+const render = () => { renderDonos(); renderOfertas(); renderMine(); renderPainel(); };
+const route = () => { let v = location.hash.slice(1); if (!VIEWS.includes(v) || (v === 'painel' && !S.admin)) v = 'donos';
+  if (v === 'entrar' && S.user) v = store.get('dd-pago') ? 'anunciar' : 'meu';
+  VIEWS.forEach(x => { $('v-' + x).hidden = x !== v; }); $('hero').hidden = v !== 'donos';
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
+  if (v === 'anunciar') { gateSell(); preenche(); }
+  render(); };
+addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
+route();
+if (S.sb) { S.sb.auth.getSession().then(({data}) => sessao(data.session)); S.sb.auth.onAuthStateChange((ev, session) => { if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT') sessao(session); }); }
+else carregar();
+}
+</script>
+</body>
+</html>
