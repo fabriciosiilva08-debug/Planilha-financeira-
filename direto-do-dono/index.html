@@ -103,6 +103,10 @@ fieldset{border:0;padding:0;margin:0;display:contents}
 .thumbs div{position:relative;width:96px;height:72px;border-radius:8px;overflow:hidden;background:var(--panel)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
 .thumbs button{position:absolute;top:2px;right:2px;width:26px;height:26px;border-radius:13px;border:0;background:rgba(0,0,0,.7);color:#fff;cursor:pointer;font-size:15px;line-height:1}
+.opcs{display:flex;flex-wrap:wrap;gap:8px}
+.opcs label{flex-direction:row;align-items:center;gap:8px;border:1px solid var(--line);border-radius:22px;padding:6px 14px 6px 10px;color:var(--ink);font-size:15px;cursor:pointer;min-height:40px}
+.opcs input{width:18px;height:18px;min-height:0;padding:0;margin:0;flex:none;accent-color:var(--grn)}
+.opcs label:has(input:checked){border-color:var(--grn);background:var(--grnbg)}
 .check{flex-direction:row;align-items:flex-start;gap:10px;color:var(--ink);font-size:15px}
 .check input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none}
 .note{border-radius:12px;padding:14px 16px;background:var(--panel);font-size:15px}
@@ -227,12 +231,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
       <div class="step">1. Escolha o plano</div>
       <div class="plans full" id="planPick" style="margin-top:4px"></div>
       <div class="step">2. O carro</div>
-      <label>Marca<input id="s_marca" required maxlength="30" placeholder="Chevrolet"></label>
-      <label>Modelo e versão<input id="s_modelo" required maxlength="60" placeholder="Onix LT 1.0 Turbo"></label>
-      <label>Ano do modelo<input id="s_ano" type="number" inputmode="numeric" required min="1960" max="2028" placeholder="2021"></label>
+      <label>Marca<select id="s_marca" required><option value="">Escolha a marca</option>
+        <optgroup label="Mais vendidas" id="marcasTop"><option>Chevrolet</option><option>Volkswagen</option><option>Fiat</option><option>Ford</option><option>Hyundai</option><option>Toyota</option><option>Renault</option><option>Honda</option><option>Jeep</option><option>Nissan</option><option>Peugeot</option><option>Citroën</option><option>BYD</option><option>Caoa Chery</option><option>Mitsubishi</option><option>Kia</option></optgroup>
+        <optgroup label="Todas as marcas" id="marcasAll"></optgroup></select></label>
+      <label>Modelo e versão<input id="s_modelo" list="modelos" required maxlength="80" placeholder="Escolha a marca primeiro" autocomplete="off">
+        <span class="hint" id="modeloHint">Digite parte do nome (ex.: Onix LT) e escolha na lista.</span></label>
+      <datalist id="modelos"></datalist>
+      <label>Ano do modelo<select id="s_ano" required><option value="">Escolha o ano</option></select></label>
       <label>Quilometragem (km)<input id="s_km" type="number" inputmode="numeric" required min="0" max="999999" placeholder="48000"></label>
       <label>Câmbio<select id="s_cambio"><option>Manual</option><option>Automático</option></select></label>
-      <label>Cor<input id="s_cor" maxlength="20" placeholder="Prata"></label>
+      <label>Combustível<select id="s_comb"><option>Flex</option><option>Gasolina</option><option>Diesel</option><option>Híbrido</option><option>Elétrico</option><option>GNV</option></select></label>
+      <label>Cor<select id="s_cor"><option value="">Escolha a cor</option><option>Branco</option><option>Preto</option><option>Prata</option><option>Cinza</option><option>Vermelho</option><option>Azul</option><option>Marrom</option><option>Bege</option><option>Verde</option><option>Amarelo</option><option>Laranja</option><option>Dourado</option><option>Vinho</option><option>Outra</option></select></label>
+      <div></div>
+      <div class="full"><div class="hint" style="margin-bottom:6px">Opcionais e situação (marque o que o carro tem)</div><div class="opcs" id="opcs"></div></div>
       <label>Preço pedido (R$)<input id="s_preco" type="number" inputmode="numeric" required min="1000" max="5000000" placeholder="72000"></label>
       <label>Valor FIPE do mês (R$), opcional<input id="s_fipe" type="number" inputmode="numeric" min="1000" max="5000000" placeholder="75000">
         <span class="hint">Consulte em veiculos.fipe.org.br. A equipe confere antes de publicar.</span></label>
@@ -246,7 +257,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
       <div class="step">4. Contato</div>
       <label>Seu nome para contato<input id="s_nome" required maxlength="40" placeholder="Ana"></label>
       <label>WhatsApp com DDD<input id="s_whats" type="tel" inputmode="tel" required maxlength="20" placeholder="(54) 99999-0000"></label>
-      <label>Bairro<input id="s_bairro" required maxlength="40" placeholder="São Pelegrino"></label>
+      <label>Bairro<input id="s_bairro" list="bairros" required maxlength="40" placeholder="Escolha ou digite o bairro" autocomplete="off"></label>
+      <datalist id="bairros"></datalist>
       <div></div>
       <label class="check full"><input type="checkbox" id="s_dono" required> Sou o dono do carro (ou o carro está no nome de alguém da minha família) e não sou revendedor.</label>
       <label class="check full"><input type="checkbox" id="s_pub" required> Concordo que meu nome, WhatsApp e bairro apareçam no anúncio para quem visitar o site.</label>
@@ -388,7 +400,8 @@ const abrir = uid => { const a = {uid, ...S.ads[uid]}, f = fipeDe(uid); let i = 
       ${fotos.length > 1 ? '<button class="nav prev" id="galp" aria-label="Foto anterior">‹</button><button class="nav next" id="galn" aria-label="Próxima foto">›</button>' : ''}</div>
     <div class="dinfo"><h3>${esc(a.marca)} ${esc(a.modelo)}</h3><div class="big">${brl(a.preco)}</div>
       ${f ? `<div class="fipe">FIPE conferida: ${brl(f)} · ${f > a.preco ? `<b>${brl(f - a.preco)} abaixo</b>` : f < a.preco ? `${brl(a.preco - f)} acima` : 'igual à FIPE'}</div>` : ''}
-      <div class="spec"><span>${esc(a.ano)}</span><span>${kmf(a.km)}</span><span>${esc(a.cambio)}</span>${a.cor ? `<span>${esc(a.cor)}</span>` : ''}</div>
+      <div class="spec"><span>${esc(a.ano)}</span><span>${kmf(a.km)}</span><span>${esc(a.cambio)}</span>${a.comb ? `<span>${esc(a.comb)}</span>` : ''}${a.cor ? `<span>${esc(a.cor)}</span>` : ''}</div>
+      ${(a.opc || []).length ? `<div class="spec">${a.opc.map(o => `<span style="background:var(--grnbg)">${esc(o)}</span>`).join('')}</div>` : ''}
       ${a.desc ? `<div class="desc">${esc(a.desc)}</div>` : ''}
       <div><b>${esc(a.nome)}</b>, dono · ${esc(a.bairro)}<br>WhatsApp: ${esc(a.whats)}</div>
       ${wa.length >= 10 ? `<a class="btn y" href="${link}" target="_blank" rel="noopener">Chamar no WhatsApp</a>` : ''}
@@ -401,7 +414,24 @@ $('grid').addEventListener('click', e => { const c = e.target.closest('.card'); 
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
 /* ---------- anunciar ---------- */
-const CAMPOS = ['marca', 'modelo', 'ano', 'km', 'cambio', 'cor', 'preco', 'fipe', 'desc', 'nome', 'whats', 'bairro'];
+const CAMPOS = ['marca', 'modelo', 'ano', 'km', 'cambio', 'comb', 'cor', 'preco', 'fipe', 'desc', 'nome', 'whats', 'bairro'];
+const OPCS = ['Ar-condicionado', 'Direção elétrica ou hidráulica', 'Vidros elétricos', 'Travas elétricas', 'Airbag', 'Freios ABS', 'Multimídia', 'Câmera de ré', 'Sensor de estacionamento', 'Rodas de liga leve', 'Bancos de couro', 'Teto solar', 'Piloto automático', 'Único dono', 'Revisões em dia', 'Manual e chave reserva', 'IPVA pago', 'Aceita troca'];
+const BAIRROS = ['Ana Rech', 'Bela Vista', 'Centro', 'Cidade Nova', 'Cinquentenário', 'Cruzeiro', 'De Lazzer', 'Desvio Rizzo', 'Exposição', 'Jardim América', 'Jardim Eldorado', 'Kayser', 'Madureira', 'Marechal Floriano', 'Nossa Senhora de Fátima', 'Nossa Senhora de Lourdes', 'Panazzolo', 'Petrópolis', 'Pio X', 'Planalto', 'Rio Branco', 'Sagrada Família', 'Santa Catarina', 'São Ciro', 'São Leopoldo', 'São Pelegrino', 'Universitário'];
+$('opcs').innerHTML = OPCS.map((o, i) => `<label><input type="checkbox" name="opc" value="${esc(o)}" id="opc${i}">${esc(o)}</label>`).join('');
+$('bairros').innerHTML = BAIRROS.map(b => `<option value="${esc(b)}">`).join('');
+$('s_ano').insertAdjacentHTML('beforeend', Array.from({length: new Date().getFullYear() + 2 - 1980}, (_, i) => new Date().getFullYear() + 1 - i).map(y => `<option>${y}</option>`).join(''));
+let CAT = null;
+const addOpt = (sel, v, into) => { if (v && ![...sel.options].some(o => o.value === v)) { const o = document.createElement('option'); o.textContent = v; (into || sel).append(o); } };
+const fillModelos = () => { const m = $('s_marca').value, ent = CAT && CAT.find(x => x.n === m);
+  $('modelos').innerHTML = ent ? ent.m.map(x => `<option value="${esc(x)}">`).join('') : '';
+  $('s_modelo').placeholder = m ? 'Digite o modelo (ex.: Onix LT)' : 'Escolha a marca primeiro';
+  $('modeloHint').textContent = ent ? `${ent.m.length} versões de ${m} na Tabela FIPE. Digite parte do nome e escolha na lista, ou escreva do seu jeito.` : 'Digite parte do nome (ex.: Onix LT) e escolha na lista.'; };
+$('s_marca').addEventListener('change', fillModelos);
+$('s_modelo').addEventListener('change', () => { const v = $('s_modelo').value.toLowerCase();
+  if (/\baut\b|\baut\.|\bcvt\b|\bdsg\b|automático/.test(v)) $('s_cambio').value = 'Automático'; else if (/\bmec\b|\bmec\./.test(v)) $('s_cambio').value = 'Manual';
+  if (/diesel|\bdies\b/.test(v)) $('s_comb').value = 'Diesel'; else if (/h[íi]brido|hybrid|\bhev\b|phev/.test(v)) $('s_comb').value = 'Híbrido'; else if (/el[ée]tric|\bev\b|\bbev\b/.test(v)) $('s_comb').value = 'Elétrico'; else if (/flex/.test(v)) $('s_comb').value = 'Flex'; else if (/gasolina/.test(v)) $('s_comb').value = 'Gasolina'; });
+fetch('fipe-modelos.json').then(r => r.ok ? r.json() : null).then(j => { if (!Array.isArray(j)) return; CAT = j;
+  const cur = $('s_marca').value; $('marcasAll').innerHTML = j.map(x => `<option>${esc(x.n)}</option>`).join(''); if (cur) $('s_marca').value = cur; fillModelos(); }).catch(() => {});
 const NUM = ['ano', 'km', 'preco', 'fipe'];
 const thumbs = () => { $('thumbs').innerHTML = S.fotos.map((id, k) => `<div><img src="${blob(id)}" alt="Foto ${k + 1}"><button type="button" data-k="${k}" aria-label="Remover foto">×</button></div>`).join('');
   $('fotoHint').textContent = S.assets ? `${S.fotos.length} de 10 fotos. Frente, traseira, laterais, painel e bancos ajudam a vender.` : 'Envio de fotos indisponível para sua conta neste momento; o anúncio pode ir sem fotos.'; };
@@ -416,7 +446,9 @@ $('s_fotos').addEventListener('change', async e => { if (!S.assets) return; cons
     try { const r = await S.assets.upload(await reduz(f)); S.fotos.push(r.id); } catch (err) { $('fotoHint').textContent = 'Uma foto não pôde ser enviada. Tente outra.'; } }
   e.target.value = ''; thumbs(); });
 const preenche = () => { const a = S.uid && S.ads[S.uid]; if (!a) return;
-  CAMPOS.forEach(k => { if (a[k] != null) $('s_' + k).value = a[k]; });
+  addOpt($('s_marca'), a.marca, $('marcasAll')); addOpt($('s_ano'), String(a.ano || '')); addOpt($('s_cor'), a.cor);
+  CAMPOS.forEach(k => { if (a[k] != null) $('s_' + k).value = a[k]; }); fillModelos();
+  document.querySelectorAll('input[name=opc]').forEach(c => { c.checked = (a.opc || []).includes(c.value); });
   S.fotos = [...(a.fotos || [])]; const r = document.querySelector(`input[name=plano][value="${a.plano}"]`); if (r) r.checked = true;
   $('s_dono').checked = $('s_pub').checked = true; $('sellTitle').textContent = 'Editar meu anúncio'; $('sendBtn').textContent = 'Salvar alterações'; thumbs(); };
 const gateSell = () => { const ok = S.db && S.uid && S.canWrite !== false;
@@ -427,6 +459,7 @@ $('sell').addEventListener('submit', async e => { e.preventDefault(); const f = 
   const d = {}; CAMPOS.forEach(k => { const v = $('s_' + k).value.trim(); d[k] = NUM.includes(k) ? (v ? +v : null) : v; });
   if (digits(d.whats).length < 10) { $('sendMsg').textContent = 'Confira o WhatsApp com DDD.'; return; }
   d.plano = (document.querySelector('input[name=plano]:checked') || {}).value || 'unico';
+  d.opc = [...document.querySelectorAll('input[name=opc]:checked')].map(c => c.value);
   d.fotos = S.fotos.slice(0, 10); d.vendido = false; d.atualizadoEm = now();
   d.revisarPreco = !!(d.fipe && d.preco < d.fipe * 0.75);
   const novo = !S.ads[S.uid]; if (novo) d.criadoEm = now(); else d.criadoEm = S.ads[S.uid].criadoEm || now();
