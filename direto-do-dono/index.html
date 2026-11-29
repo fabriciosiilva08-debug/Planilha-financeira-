@@ -1,0 +1,468 @@
+<title>Direto do Dono</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday classifieds for private sellers, plain and trustworthy
+   IDEA the yellow "VENDE-SE" sign taped inside a car's rear window, owner's phone written on it
+   PICTURE the listing grid itself: each car with its sticker price and the FIPE beside it
+   COLOUR white ground, asphalt ink, sign yellow, savings green
+   TYPE Barlow Condensed for prices and titles + Barlow for text
+   LAYOUT laptop: slim asphalt header with nav, title band with figures, filters, card grid; phone: stacked, nav scrolls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#15181c,#eef0f2);--mute:light-dark(#5b6370,#a3abb6);--line:light-dark(#e2e5e9,#2a2f36);--panel:light-dark(#f4f5f7,#1b1f24);--asf:#15181c;--asf2:#23282f;--yel:#ffd21f;--grn:light-dark(#0b8a46,#3ccf7d);--grnbg:light-dark(#e3f6ea,#123322);--red:light-dark(#c0392b,#ff7a6b);--warn:light-dark(#9a6700,#e9b949)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--asf);color:#fff}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--asf);z-index:11}
+header.top .wrap{display:flex;align-items:center;gap:18px;min-height:62px;flex-wrap:wrap;padding-block:8px}
+.logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font:800 24px/1 "Barlow Condensed",sans-serif}
+.logo span{background:var(--yel);color:#15181c;padding:4px 8px 3px;border-radius:4px;transform:rotate(-2deg)}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+nav a{color:#d6dae0;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:8px;white-space:nowrap}
+nav a:hover{color:#fff;background:var(--asf2)}
+nav a.on{color:#15181c;background:var(--yel)}
+nav a[hidden]{display:none}
+.hero{background:var(--asf2);color:#f3f4f6;padding-block:28px 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
+h1{font:800 clamp(34px,4.6vw,52px)/1.03 "Barlow Condensed",sans-serif;margin:0;letter-spacing:-.01em}
+h2{font:800 clamp(28px,3.4vw,38px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 6px}
+h3{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:0}
+.lead{color:#c5cad1;margin:10px 0 0;max-width:60ch}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#3a4049;border-radius:10px;overflow:hidden}
+.figs div{background:var(--asf);padding:12px 14px}
+.figs strong{display:block;font:700 30px/1 "Barlow Condensed",sans-serif;color:var(--yel);white-space:nowrap}
+.figs span{font-size:14px;color:#c5cad1}
+section.view{padding-block:24px 56px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:20px}
+label{font-size:14px;color:var(--mute);display:flex;flex-direction:column;gap:4px}
+input,select,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--mute) 45%,transparent);border-radius:8px;padding:9px 11px;min-height:44px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.tools label{flex:1 1 150px}
+.count{font-size:15px;color:var(--mute);white-space:nowrap;padding-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit}
+.card:hover{border-color:var(--mute)}
+.ph{position:relative;aspect-ratio:4/3;background:var(--panel);display:grid;place-items:center;color:var(--mute);font-size:14px}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.sign{position:absolute;left:12px;bottom:-16px;background:var(--yel);color:#15181c;border-radius:6px;padding:6px 12px 5px;font:800 24px/1 "Barlow Condensed",sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.25);white-space:nowrap;transform:rotate(-1.5deg)}
+.flag{position:absolute;right:10px;top:10px;background:rgba(21,24,28,.85);color:#fff;font:700 13px Barlow,sans-serif;border-radius:20px;padding:3px 10px}
+.flag.dest{background:var(--yel);color:#15181c}
+.cb{padding:26px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.spec{display:flex;flex-wrap:wrap;gap:6px}
+.spec span{background:var(--panel);border-radius:6px;padding:2px 8px;font-size:14px;white-space:nowrap}
+.fipe{font-size:14px;color:var(--mute)}
+.fipe b{color:var(--grn)}
+.fipe s{color:var(--red)}
+.where{font-size:14px;color:var(--mute);margin-top:auto;border-top:1px solid var(--line);padding-top:8px}
+.empty{grid-column:1/-1;border:2px dashed var(--line);border-radius:16px;padding:40px 24px;text-align:center}
+.empty p{color:var(--mute);max-width:46ch;margin:8px auto 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font:700 16px Barlow,sans-serif;cursor:pointer;text-decoration:none}
+.btn.y{background:var(--yel);color:#15181c}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:transparent;color:var(--red);border:1px solid color-mix(in srgb,var(--red) 50%,transparent)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.plan{border:2px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;position:relative;background:var(--bg)}
+.plan.rec{border-color:var(--ink)}
+.plan .tagr{position:absolute;top:-13px;left:18px;background:var(--yel);color:#15181c;font:700 13px Barlow,sans-serif;padding:3px 10px;border-radius:20px}
+.price{font:800 46px/1 "Barlow Condensed",sans-serif}
+.price small{font:600 16px Barlow,sans-serif;color:var(--mute);margin-left:4px}
+.plan ul{margin:0;padding-left:18px;color:var(--ink)}
+.plan li{margin:3px 0}
+.plan .for{color:var(--mute);font-size:15px}
+.plan input[type=radio]{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;min-height:0;padding:0;left:0;top:0}
+label.plan{color:var(--ink);font-size:16px;cursor:pointer}
+label.plan:has(input:checked){border-color:var(--grn);box-shadow:0 0 0 3px var(--grnbg)}
+.calc{margin-top:22px;background:var(--panel);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr) 84px;gap:10px;align-items:center;font-size:15px}
+.row i{display:block;height:14px;border-radius:7px;background:var(--mute)}
+.row.best i{background:var(--grn)}
+.row b{white-space:nowrap;text-align:right}
+input[type=range]{accent-color:var(--grn);padding:0;min-height:30px;border:0}
+.cmp{width:100%;border-collapse:collapse;margin-top:22px;font-size:15px}
+.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+.cmp th{font-weight:600;color:var(--mute)}
+.cmp tr.us td{font-weight:700}
+.scroll{overflow-x:auto}
+form.sell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 18px;margin-top:10px}
+form.sell .full{grid-column:1/-1}
+fieldset{border:0;padding:0;margin:0;display:contents}
+.step{grid-column:1/-1;font:700 20px "Barlow Condensed",sans-serif;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.hint{font-size:14px;color:var(--mute);margin:0}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.thumbs div{position:relative;width:96px;height:72px;border-radius:8px;overflow:hidden;background:var(--panel)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:2px;right:2px;width:26px;height:26px;border-radius:13px;border:0;background:rgba(0,0,0,.7);color:#fff;cursor:pointer;font-size:15px;line-height:1}
+.check{flex-direction:row;align-items:flex-start;gap:10px;color:var(--ink);font-size:15px}
+.check input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none}
+.note{border-radius:12px;padding:14px 16px;background:var(--panel);font-size:15px}
+.note.ok{background:var(--grnbg)}
+.note.warn{background:color-mix(in srgb,var(--yel) 22%,var(--bg))}
+.status{display:inline-block;font:700 14px Barlow,sans-serif;border-radius:20px;padding:3px 12px;background:var(--panel)}
+.status.ativo{background:var(--grnbg);color:var(--grn)}
+.status.aguardando{background:color-mix(in srgb,var(--yel) 30%,var(--bg));color:var(--warn)}
+.status.vendido,.status.expirado,.status.suspenso{color:var(--mute)}
+.mine{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;margin-top:16px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.adm{display:grid;gap:12px;margin-top:14px}
+.admrow{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px}
+.admrow img,.admrow .noimg{width:110px;height:80px;object-fit:cover;border-radius:8px;background:var(--panel)}
+.admrow .actions{justify-content:flex-end}
+.admrow input{width:120px;min-height:40px}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(860px,calc(100vw - 24px));width:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.dlg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.gal{background:#000;position:relative;aspect-ratio:4/3}
+.gal img{width:100%;height:100%;object-fit:contain}
+.gal .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:22px;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:22px;cursor:pointer}
+.gal .prev{left:8px}.gal .next{right:8px}
+.dinfo{padding:20px;display:flex;flex-direction:column;gap:10px}
+.dinfo .big{font:800 40px/1 "Barlow Condensed",sans-serif}
+.x{position:absolute;right:10px;top:10px;z-index:2;width:40px;height:40px;border-radius:20px;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:20px;cursor:pointer}
+.desc{white-space:pre-wrap;font-size:15px}
+.safe{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+footer{background:var(--asf);color:#aeb4bc;padding-block:26px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+@media(max-width:860px){.hero .wrap,.calc,.mine{grid-template-columns:1fr}.plans{grid-template-columns:1fr}.dlg{grid-template-columns:1fr}}
+@media(max-width:600px){form.sell{grid-template-columns:1fr}.admrow{grid-template-columns:80px minmax(0,1fr)}.admrow img,.admrow .noimg{width:80px;height:60px}.admrow .actions{grid-column:1/-1;justify-content:flex-start}.row{grid-template-columns:90px minmax(0,1fr) 76px}nav{margin-left:0;width:100%}.figs strong{font-size:24px}}
+</style>
+
+<header class="top band">
+  <div class="wrap">
+    <a class="logo" href="#comprar"><span>VENDE-SE</span> Direto do Dono</a>
+    <nav>
+      <a href="#comprar" data-v="comprar">Comprar</a>
+      <a href="#planos" data-v="planos">Planos</a>
+      <a href="#anunciar" data-v="anunciar">Anunciar meu carro</a>
+      <a href="#meu" data-v="meu">Meu anúncio</a>
+      <a href="#painel" data-v="painel" id="navPainel" hidden>Painel</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero band" id="hero">
+  <div class="wrap">
+    <div>
+      <h1>Carros de donos de Caxias do Sul, sem garagem no meio</h1>
+      <p class="lead">Quem vende paga um plano fixo e fica com todo o valor da venda. Quem compra fala direto com o dono, de graça.</p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+</div>
+
+<main>
+<section class="view band" id="v-comprar">
+  <div class="wrap">
+    <div class="tools">
+      <label>Buscar<input id="fq" type="search" placeholder="Modelo, bairro..."></label>
+      <label>Preço até<select id="fp"><option value="">Qualquer</option><option>30000</option><option>50000</option><option>80000</option><option>120000</option></select></label>
+      <label>Câmbio<select id="fc"><option value="">Todos</option><option>Manual</option><option>Automático</option></select></label>
+      <label>Ordenar<select id="fo"><option value="novo">Mais recentes</option><option value="preco">Menor preço</option><option value="km">Menos km</option><option value="fipe">Mais abaixo da FIPE</option></select></label>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="view band" id="v-planos" hidden>
+  <div class="wrap">
+    <h2>Planos sem comissão</h2>
+    <p class="hint">Você paga só para anunciar. O valor da venda é todo seu, combinado direto com o comprador.</p>
+    <div class="plans" id="planCards"></div>
+    <div class="calc">
+      <div>
+        <h3>Qual sai mais barato para você?</h3>
+        <label style="margin-top:10px">Em quantos meses você espera vender? <b id="mv">2</b>
+          <input type="range" id="meses" min="1" max="4" value="2"></label>
+      </div>
+      <div class="rows" id="calcRows"></div>
+    </div>
+    <div class="scroll">
+      <table class="cmp">
+        <thead><tr><th>Como vender</th><th>Quanto custa ao vendedor</th></tr></thead>
+        <tbody>
+          <tr class="us"><td>Direto do Dono, plano Único</td><td>R$ 89 fixos, 0% de comissão</td></tr>
+          <tr><td>Portal grande, plano intermediário</td><td>Cerca de R$ 260 (Webmotors Plus, relato de 2026)</td></tr>
+          <tr><td>Consignação na garagem</td><td>Comissão ou diferença combinada em contrato</td></tr>
+          <tr><td>Vender para a garagem</td><td>A margem da loja: em Caxias, a mediana dos carros de garagem está 3,8% acima da FIPE</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:22px"><a class="btn y" href="#anunciar">Anunciar meu carro</a></p>
+  </div>
+</section>
+
+<section class="view band" id="v-anunciar" hidden>
+  <div class="wrap">
+    <h2 id="sellTitle">Anunciar meu carro</h2>
+    <p class="hint">Um anúncio por conta, só para donos. Depois de enviar, você paga o plano e o anúncio entra no ar quando o pagamento for confirmado.</p>
+    <div id="sellGate"></div>
+    <form class="sell" id="sell" novalidate>
+      <div class="step">1. Escolha o plano</div>
+      <div class="plans full" id="planPick" style="margin-top:4px"></div>
+      <div class="step">2. O carro</div>
+      <label>Marca<input id="s_marca" required maxlength="30" placeholder="Chevrolet"></label>
+      <label>Modelo e versão<input id="s_modelo" required maxlength="60" placeholder="Onix LT 1.0 Turbo"></label>
+      <label>Ano do modelo<input id="s_ano" type="number" inputmode="numeric" required min="1960" max="2028" placeholder="2021"></label>
+      <label>Quilometragem (km)<input id="s_km" type="number" inputmode="numeric" required min="0" max="999999" placeholder="48000"></label>
+      <label>Câmbio<select id="s_cambio"><option>Manual</option><option>Automático</option></select></label>
+      <label>Cor<input id="s_cor" maxlength="20" placeholder="Prata"></label>
+      <label>Preço pedido (R$)<input id="s_preco" type="number" inputmode="numeric" required min="1000" max="5000000" placeholder="72000"></label>
+      <label>Valor FIPE do mês (R$), opcional<input id="s_fipe" type="number" inputmode="numeric" min="1000" max="5000000" placeholder="75000">
+        <span class="hint">Consulte em veiculos.fipe.org.br. A equipe confere antes de publicar.</span></label>
+      <label class="full">Descrição<textarea id="s_desc" maxlength="1500" placeholder="Único dono, revisões na concessionária, pneus novos..."></textarea></label>
+      <div class="step">3. Fotos</div>
+      <div class="full">
+        <input type="file" id="s_fotos" accept="image/*" multiple>
+        <p class="hint" id="fotoHint">Até 10 fotos. Frente, traseira, laterais, painel e bancos ajudam a vender.</p>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+      <div class="step">4. Contato</div>
+      <label>Seu nome para contato<input id="s_nome" required maxlength="40" placeholder="Ana"></label>
+      <label>WhatsApp com DDD<input id="s_whats" type="tel" inputmode="tel" required maxlength="20" placeholder="(54) 99999-0000"></label>
+      <label>Bairro<input id="s_bairro" required maxlength="40" placeholder="São Pelegrino"></label>
+      <div></div>
+      <label class="check full"><input type="checkbox" id="s_dono" required> Sou o dono do carro (ou o carro está no nome de alguém da minha família) e não sou revendedor.</label>
+      <label class="check full"><input type="checkbox" id="s_pub" required> Concordo que meu nome, WhatsApp e bairro apareçam no anúncio para quem visitar o site.</label>
+      <div class="full actions"><button class="btn y" type="submit" id="sendBtn">Enviar anúncio</button><span class="hint" id="sendMsg" aria-live="polite"></span></div>
+    </form>
+  </div>
+</section>
+
+<section class="view band" id="v-meu" hidden>
+  <div class="wrap">
+    <h2>Meu anúncio</h2>
+    <div id="mine"></div>
+  </div>
+</section>
+
+<section class="view band" id="v-painel" hidden>
+  <div class="wrap">
+    <h2>Painel da equipe</h2>
+    <p class="hint">Confirme o pagamento para pôr o anúncio no ar. Só você e os editores veem esta tela.</p>
+    <form class="sell" id="cfg" style="margin-top:14px">
+      <label>Chave Pix para receber os planos<input id="c_pix" maxlength="80" placeholder="CNPJ, e-mail ou celular"></label>
+      <label>WhatsApp de atendimento<input id="c_whats" maxlength="20" placeholder="(54) 99999-0000"></label>
+      <div class="full actions"><button class="btn" type="submit">Salvar</button><span class="hint" id="cfgMsg" aria-live="polite"></span></div>
+    </form>
+    <h3 style="margin-top:28px">Aguardando pagamento</h3>
+    <div class="adm" id="admPend"></div>
+    <h3 style="margin-top:28px">No ar e encerrados</h3>
+    <div class="adm" id="admAll"></div>
+  </div>
+</section>
+</main>
+
+<dialog id="dlg"></dialog>
+
+<footer class="band">
+  <div class="wrap">
+    <span>Direto do Dono · Caxias do Sul/RS · anúncios só de donos, sem comissão</span>
+    <span>Visite o carro em lugar público e nunca pague sinal antes de ver o carro e o documento.</span>
+  </div>
+</footer>
+
+<script>
+{
+const PLANOS = {
+  mensal: {nome: 'Mensal', preco: 39, dias: 30, unid: 'por mês', for: 'Quem espera vender em até 2 meses', itens: ['1 carro', 'Até 10 fotos', 'Contato direto por WhatsApp', 'Renova todo mês, cancela quando quiser']},
+  unico: {nome: 'Único', preco: 89, dias: 90, unid: 'uma vez', for: 'Quem não quer se preocupar com prazo', rec: true, itens: ['Tudo do Mensal', 'No ar até vender, por até 90 dias', 'Mais 30 dias grátis se não vender']},
+  destaque: {nome: 'Único Destaque', preco: 149, dias: 90, destaque: 15, unid: 'uma vez', for: 'Carros acima de R$ 80 mil', itens: ['Tudo do Único', 'Topo da busca por 15 dias', 'Selo de destaque no anúncio']}
+};
+const DIA = 864e5;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = v => 'R$ ' + Math.round(+v || 0).toLocaleString('pt-BR');
+const kmf = v => Math.round(+v || 0).toLocaleString('pt-BR') + ' km';
+const dataf = t => new Date(t).toLocaleDateString('pt-BR');
+const digits = s => String(s || '').replace(/\D/g, '');
+const blob = id => '/_blob/' + encodeURIComponent(id);
+const S = {ads: {}, aprov: {}, cfg: {}, uid: null, admin: false, canWrite: null, db: null, assets: null, loaded: false, fotos: []};
+
+/* ---------- planos ---------- */
+const planCard = (k, pick) => { const p = PLANOS[k]; const tag = pick ? 'label' : 'div';
+  return `<${tag} class="plan${p.rec ? ' rec' : ''}">${p.rec ? '<span class="tagr">Recomendado</span>' : ''}${pick ? `<input type="radio" name="plano" value="${k}"${p.rec ? ' checked' : ''}>` : ''}
+    <h3>${p.nome}</h3><div class="price">${brl(p.preco)}<small>${p.unid}</small></div>
+    <ul>${p.itens.map(i => `<li>${i}</li>`).join('')}</ul><div class="for">${p.for}</div></${tag}>`; };
+$('planCards').innerHTML = Object.keys(PLANOS).map(k => planCard(k, false)).join('');
+$('planPick').innerHTML = Object.keys(PLANOS).map(k => planCard(k, true)).join('');
+const calc = () => { const m = +$('meses').value; $('mv').textContent = m === 4 ? '4 ou mais' : m;
+  const c = [['Mensal', 39 * m], ['Único', 89], ['Destaque', 149]]; const min = Math.min(...c.map(x => x[1])), max = Math.max(...c.map(x => x[1]));
+  $('calcRows').innerHTML = c.map(([n, v]) => `<div class="row${v === min ? ' best' : ''}"><span>${n}</span><i style="width:${100 * v / max}%"></i><b>${brl(v)}</b></div>`).join(''); };
+$('meses').addEventListener('input', calc); calc();
+
+/* ---------- estado dos anúncios ---------- */
+const now = () => Date.now();
+const estado = (uid) => { const a = S.ads[uid], ap = S.aprov[uid];
+  if (!a) return null;
+  if (a.vendido) return 'vendido';
+  if (!ap) return 'aguardando';
+  if (ap.status === 'suspenso') return 'suspenso';
+  if ((ap.expiraEm || 0) < now()) return 'expirado';
+  return 'ativo'; };
+const NOMES = {ativo: 'No ar', aguardando: 'Aguardando pagamento', vendido: 'Vendido', expirado: 'Expirado', suspenso: 'Suspenso'};
+const fipeDe = uid => { const ap = S.aprov[uid]; return +(ap?.fipe || 0) || null; };
+const ativos = () => Object.keys(S.ads).filter(u => estado(u) === 'ativo').map(u => ({uid: u, ...S.ads[u], ap: S.aprov[u], fipe: fipeDe(u)}));
+
+const figs = () => { const L = ativos(); const comF = L.filter(a => a.fipe);
+  const med = comF.length ? comF.reduce((s, a) => s + (a.preco / a.fipe - 1), 0) / comF.length * 100 : null;
+  $('figs').innerHTML = [[L.length, 'carros no ar'], [med == null ? '—' : (med > 0 ? '+' : '') + med.toFixed(1).replace('.', ',') + '%', 'preço médio x FIPE'], ['0%', 'de comissão']]
+    .map(([a, b]) => `<div><strong>${esc(a)}</strong><span>${esc(b)}</span></div>`).join(''); };
+
+const card = a => { const f = a.fipe, dif = f ? f - a.preco : 0, dest = (a.ap?.destaqueAte || 0) > now();
+  return `<button class="card" type="button" data-uid="${esc(a.uid)}">
+    <div class="ph">${a.fotos?.length ? `<img src="${blob(a.fotos[0])}" alt="${esc(a.marca + ' ' + a.modelo)}" loading="lazy">` : 'Sem foto'}
+      ${dest ? '<span class="flag dest">Destaque</span>' : ''}<span class="sign">${brl(a.preco)}</span></div>
+    <div class="cb"><h3>${esc(a.marca)} ${esc(a.modelo)}</h3>
+      <div class="spec"><span>${esc(a.ano)}</span><span>${kmf(a.km)}</span><span>${esc(a.cambio)}</span></div>
+      ${f ? `<div class="fipe">FIPE ${brl(f)} · ${dif > 0 ? `<b>${brl(dif)} abaixo</b>` : dif < 0 ? `${brl(-dif)} acima` : 'igual à FIPE'}</div>` : ''}
+      <div class="where">${esc(a.bairro)} · anunciado por ${esc(a.nome)}, dono</div></div></button>`; };
+
+const renderList = () => { figs();
+  const q = $('fq').value.trim().toLowerCase(), p = +$('fp').value || 0, c = $('fc').value, o = $('fo').value;
+  let L = ativos().filter(a => (!q || `${a.marca} ${a.modelo} ${a.bairro} ${a.cor}`.toLowerCase().includes(q)) && (!p || a.preco <= p) && (!c || a.cambio === c));
+  const k = {novo: a => -(a.ap?.ativadoEm || 0), preco: a => a.preco, km: a => a.km, fipe: a => a.fipe ? a.preco / a.fipe : 9}[o];
+  L.sort((a, b) => (((b.ap?.destaqueAte || 0) > now()) - ((a.ap?.destaqueAte || 0) > now())) || k(a) - k(b));
+  $('count').textContent = S.loaded ? `${L.length} carro${L.length === 1 ? '' : 's'}` : '';
+  if (!S.loaded) { $('grid').innerHTML = `<div class="empty"><h3>Carregando anúncios…</h3></div>`; return; }
+  if (!S.db) { $('grid').innerHTML = `<div class="empty"><h3>Entre na sua conta para ver os anúncios</h3><p>Os anúncios ficam guardados no site e só aparecem para quem está conectado.</p></div>`; return; }
+  $('grid').innerHTML = L.length ? L.map(card).join('') : ativos().length
+    ? `<div class="empty"><h3>Nenhum carro com esses filtros</h3><p>Aumente o preço máximo ou limpe a busca.</p></div>`
+    : `<div class="empty"><h3>Ainda não há carros no ar</h3><p>Seja o primeiro a anunciar: um plano fixo, sem comissão, e o comprador fala direto com você.</p><a class="btn y" href="#anunciar">Anunciar meu carro</a></div>`; };
+['fq', 'fp', 'fc', 'fo'].forEach(i => $(i).addEventListener('input', renderList));
+
+/* ---------- detalhe ---------- */
+const dlg = $('dlg');
+const abrir = uid => { const a = {uid, ...S.ads[uid]}, f = fipeDe(uid); let i = 0; const fotos = a.fotos || [];
+  const wa = digits(a.whats); const link = 'https://wa.me/55' + wa + '?text=' + encodeURIComponent(`Olá ${a.nome}, vi seu ${a.marca} ${a.modelo} ${a.ano} no Direto do Dono. Ainda está à venda?`);
+  dlg.innerHTML = `<div style="position:relative"><button class="x" id="dx" aria-label="Fechar">×</button><div class="dlg">
+    <div class="gal">${fotos.length ? `<img id="gimg" src="${blob(fotos[0])}" alt="Foto do carro">` : '<div class="ph" style="height:100%">Sem foto</div>'}
+      ${fotos.length > 1 ? '<button class="nav prev" id="gp" aria-label="Foto anterior">‹</button><button class="nav next" id="gn" aria-label="Próxima foto">›</button>' : ''}</div>
+    <div class="dinfo"><h3>${esc(a.marca)} ${esc(a.modelo)}</h3><div class="big">${brl(a.preco)}</div>
+      ${f ? `<div class="fipe">FIPE conferida: ${brl(f)} · ${f > a.preco ? `<b>${brl(f - a.preco)} abaixo</b>` : f < a.preco ? `${brl(a.preco - f)} acima` : 'igual à FIPE'}</div>` : ''}
+      <div class="spec"><span>${esc(a.ano)}</span><span>${kmf(a.km)}</span><span>${esc(a.cambio)}</span>${a.cor ? `<span>${esc(a.cor)}</span>` : ''}</div>
+      ${a.desc ? `<div class="desc">${esc(a.desc)}</div>` : ''}
+      <div><b>${esc(a.nome)}</b>, dono · ${esc(a.bairro)}<br>WhatsApp: ${esc(a.whats)}</div>
+      ${wa.length >= 10 ? `<a class="btn y" href="${link}" target="_blank" rel="noopener">Chamar no WhatsApp</a>` : ''}
+      <div class="safe">Veja o carro pessoalmente, faça vistoria cautelar e só pague com o documento em mãos. Nunca deposite sinal antes da visita.</div></div></div></div>`;
+  const show = () => { const g = $('gimg'); if (g) g.src = blob(fotos[i]); };
+  $('dx').onclick = () => dlg.close();
+  if ($('gp')) { $('gp').onclick = () => { i = (i + fotos.length - 1) % fotos.length; show(); }; $('gn').onclick = () => { i = (i + 1) % fotos.length; show(); }; }
+  dlg.showModal(); };
+$('grid').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) abrir(c.dataset.uid); });
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+/* ---------- anunciar ---------- */
+const CAMPOS = ['marca', 'modelo', 'ano', 'km', 'cambio', 'cor', 'preco', 'fipe', 'desc', 'nome', 'whats', 'bairro'];
+const NUM = ['ano', 'km', 'preco', 'fipe'];
+const thumbs = () => { $('thumbs').innerHTML = S.fotos.map((id, k) => `<div><img src="${blob(id)}" alt="Foto ${k + 1}"><button type="button" data-k="${k}" aria-label="Remover foto">×</button></div>`).join('');
+  $('fotoHint').textContent = S.assets ? `${S.fotos.length} de 10 fotos. Frente, traseira, laterais, painel e bancos ajudam a vender.` : 'Envio de fotos indisponível para sua conta neste momento; o anúncio pode ir sem fotos.'; };
+$('thumbs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.fotos.splice(+b.dataset.k, 1); thumbs(); } });
+const reduz = file => new Promise((ok, no) => { const img = new Image(), u = URL.createObjectURL(file);
+  img.onload = () => { const r = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+    c.width = Math.round(img.width * r); c.height = Math.round(img.height * r); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(u); c.toBlob(b => b ? ok(b) : no(new Error('foto')), 'image/jpeg', 0.82); };
+  img.onerror = () => { URL.revokeObjectURL(u); no(new Error('foto')); }; img.src = u; });
+$('s_fotos').addEventListener('change', async e => { if (!S.assets) return; const files = [...e.target.files].slice(0, 10 - S.fotos.length);
+  for (const f of files) { $('fotoHint').textContent = 'Enviando fotos…';
+    try { const r = await S.assets.upload(await reduz(f)); S.fotos.push(r.id); } catch (err) { $('fotoHint').textContent = 'Uma foto não pôde ser enviada. Tente outra.'; } }
+  e.target.value = ''; thumbs(); });
+const preenche = () => { const a = S.uid && S.ads[S.uid]; if (!a) return;
+  CAMPOS.forEach(k => { if (a[k] != null) $('s_' + k).value = a[k]; });
+  S.fotos = [...(a.fotos || [])]; const r = document.querySelector(`input[name=plano][value="${a.plano}"]`); if (r) r.checked = true;
+  $('s_dono').checked = $('s_pub').checked = true; $('sellTitle').textContent = 'Editar meu anúncio'; $('sendBtn').textContent = 'Salvar alterações'; thumbs(); };
+const gateSell = () => { const ok = S.db && S.uid && S.canWrite !== false;
+  $('sell').hidden = !ok;
+  $('sellGate').innerHTML = ok ? '' : `<div class="note warn" style="margin-top:14px">${!S.db || !S.uid ? 'Entre na sua conta para anunciar.' : 'Sua conta pode ver os anúncios, mas não publicar. Peça acesso de Colaborador a quem compartilhou o site.'}</div>`; };
+$('sell').addEventListener('submit', async e => { e.preventDefault(); const f = e.target;
+  if (!f.reportValidity()) return;
+  const d = {}; CAMPOS.forEach(k => { const v = $('s_' + k).value.trim(); d[k] = NUM.includes(k) ? (v ? +v : null) : v; });
+  if (digits(d.whats).length < 10) { $('sendMsg').textContent = 'Confira o WhatsApp com DDD.'; return; }
+  d.plano = (document.querySelector('input[name=plano]:checked') || {}).value || 'unico';
+  d.fotos = S.fotos.slice(0, 10); d.vendido = false; d.atualizadoEm = now();
+  d.revisarPreco = !!(d.fipe && d.preco < d.fipe * 0.75);
+  const novo = !S.ads[S.uid]; if (novo) d.criadoEm = now(); else d.criadoEm = S.ads[S.uid].criadoEm || now();
+  $('sendBtn').disabled = true; $('sendMsg').textContent = 'Enviando…';
+  try { await S.db.doc('anuncios/' + S.uid).set(d); $('sendMsg').textContent = ''; location.hash = '#meu'; }
+  catch (err) { $('sendMsg').textContent = 'Não foi possível salvar. Tente de novo em instantes.'; }
+  $('sendBtn').disabled = false; });
+
+/* ---------- meu anúncio ---------- */
+const renderMine = () => { const el = $('mine');
+  if (!S.db || !S.uid) { el.innerHTML = '<div class="note warn">Entre na sua conta para ver seu anúncio.</div>'; return; }
+  const a = S.ads[S.uid]; if (!a) { el.innerHTML = `<div class="empty" style="margin-top:16px"><h3>Você ainda não tem anúncio</h3><p>Escolha um plano, preencha os dados e o comprador fala direto com você.</p><a class="btn y" href="#anunciar">Anunciar meu carro</a></div>`; return; }
+  const st = estado(S.uid), ap = S.aprov[S.uid], p = PLANOS[a.plano] || PLANOS.unico, pix = S.cfg.pix, sw = S.cfg.whats;
+  const pag = st === 'aguardando' ? `<div class="note warn"><b>Falta o pagamento do plano ${esc(p.nome)}: ${brl(p.preco)}.</b><br>${pix ? `Pague por Pix para a chave <b>${esc(pix)}</b>` : 'A equipe vai enviar os dados de pagamento pelo seu WhatsApp'}${sw ? ` e mande o comprovante para ${esc(sw)}` : ''}. O anúncio entra no ar assim que o pagamento for confirmado.</div>` : '';
+  const info = st === 'ativo' ? `<div class="note ok">No ar até <b>${dataf(ap.expiraEm)}</b>${(ap.destaqueAte || 0) > now() ? `, com destaque até ${dataf(ap.destaqueAte)}` : ''}.</div>`
+    : st === 'expirado' ? `<div class="note">O prazo acabou em ${dataf(ap.expiraEm)}. Para voltar ao ar, pague a renovação${pix ? ` pelo Pix ${esc(pix)}` : ''} e avise a equipe.</div>`
+    : st === 'suspenso' ? '<div class="note">Anúncio suspenso pela equipe. Fale com o atendimento.</div>' : st === 'vendido' ? '<div class="note ok">Parabéns pela venda!</div>' : '';
+  el.innerHTML = `<div class="mine"><div>${card({uid: S.uid, ...a, ap, fipe: fipeDe(S.uid)})}</div>
+    <div style="display:grid;gap:14px;align-content:start"><div>Situação: <span class="status ${st}">${NOMES[st]}</span> · Plano ${esc(p.nome)}</div>${pag}${info}
+    <div class="actions"><a class="btn ghost" href="#anunciar">Editar anúncio</a>
+      ${st !== 'vendido' ? '<button class="btn" type="button" id="mVend">Marcar como vendido</button>' : '<button class="btn ghost" type="button" id="mVolta">Voltar a anunciar</button>'}
+      <button class="btn danger" type="button" id="mDel">Excluir anúncio</button></div>
+    <p class="hint" id="mMsg" aria-live="polite"></p></div></div>`;
+  const up = async (patch, msg) => { try { await S.db.doc('anuncios/' + S.uid).update(patch); } catch (e) { $('mMsg').textContent = msg; } };
+  if ($('mVend')) $('mVend').onclick = () => up({vendido: true, vendidoEm: now()}, 'Não foi possível salvar.');
+  if ($('mVolta')) $('mVolta').onclick = () => up({vendido: false}, 'Não foi possível salvar.');
+  $('mDel').onclick = () => { const b = $('mDel'); if (b.dataset.sure) { S.db.doc('anuncios/' + S.uid).delete().catch(() => { $('mMsg').textContent = 'Não foi possível excluir.'; }); }
+    else { b.dataset.sure = 1; b.textContent = 'Clique de novo para excluir'; } }; };
+
+/* ---------- painel ---------- */
+const admRow = (uid, pend) => { const a = S.ads[uid], ap = S.aprov[uid], st = estado(uid), p = PLANOS[a.plano] || PLANOS.unico;
+  return `<div class="admrow" data-uid="${esc(uid)}">${a.fotos?.length ? `<img src="${blob(a.fotos[0])}" alt="">` : '<div class="noimg"></div>'}
+    <div><b>${esc(a.marca)} ${esc(a.modelo)} ${esc(a.ano)}</b> · ${brl(a.preco)} · ${kmf(a.km)}<br>
+      <span class="hint">${esc(a.nome)} · ${esc(a.whats)} · plano ${esc(p.nome)} (${brl(p.preco)}) · <span class="status ${st}">${NOMES[st]}</span>${ap?.expiraEm ? ` até ${dataf(ap.expiraEm)}` : ''}</span>
+      ${a.revisarPreco ? '<br><span class="status aguardando">Preço mais de 25% abaixo da FIPE informada: confira antes</span>' : ''}</div>
+    <div class="actions"><label style="flex-direction:row;align-items:center;gap:6px">FIPE<input type="number" class="afipe" value="${esc(ap?.fipe || a.fipe || '')}" placeholder="R$"></label>
+      ${pend ? '<button class="btn y" data-a="ok">Pagamento recebido</button>' : `<button class="btn ghost" data-a="mais">+30 dias</button>${st === 'suspenso' ? '<button class="btn ghost" data-a="reativar">Reativar</button>' : '<button class="btn danger" data-a="susp">Suspender</button>'}`}</div></div>`; };
+const renderPainel = () => { if (!S.admin) return; $('c_pix').value = S.cfg.pix || ''; $('c_whats').value = S.cfg.whats || '';
+  const us = Object.keys(S.ads); const pend = us.filter(u => estado(u) === 'aguardando'), out = us.filter(u => estado(u) !== 'aguardando');
+  $('admPend').innerHTML = pend.length ? pend.map(u => admRow(u, true)).join('') : '<p class="hint">Nenhum anúncio esperando pagamento.</p>';
+  $('admAll').innerHTML = out.length ? out.map(u => admRow(u, false)).join('') : '<p class="hint">Nenhum anúncio publicado ainda.</p>'; };
+$('v-painel').addEventListener('click', async e => { const b = e.target.closest('button[data-a]'); if (!b) return; const row = b.closest('.admrow'), uid = row.dataset.uid;
+  const a = S.ads[uid], ap = S.aprov[uid] || {}, p = PLANOS[a.plano] || PLANOS.unico, fipe = +row.querySelector('.afipe').value || null; const t = now(); let d;
+  if (b.dataset.a === 'ok') d = {status: 'ativo', plano: a.plano, fipe, ativadoEm: t, expiraEm: t + p.dias * DIA, destaqueAte: p.destaque ? t + p.destaque * DIA : 0};
+  if (b.dataset.a === 'mais') d = {...ap, fipe, status: 'ativo', expiraEm: Math.max(ap.expiraEm || 0, t) + 30 * DIA};
+  if (b.dataset.a === 'susp') d = {...ap, fipe, status: 'suspenso'};
+  if (b.dataset.a === 'reativar') d = {...ap, fipe, status: 'ativo'};
+  b.disabled = true; try { await S.db.doc('aprovacoes/' + uid).set(d); } catch (err) { b.disabled = false; b.textContent = 'Erro, tente de novo'; } });
+$('cfg').addEventListener('submit', async e => { e.preventDefault();
+  try { await S.db.doc('config/geral').set({pix: $('c_pix').value.trim(), whats: $('c_whats').value.trim()}); $('cfgMsg').textContent = 'Salvo.'; }
+  catch (err) { $('cfgMsg').textContent = 'Não foi possível salvar.'; } });
+
+/* ---------- rotas ---------- */
+const VIEWS = ['comprar', 'planos', 'anunciar', 'meu', 'painel'];
+const route = () => { let v = location.hash.slice(1); if (!VIEWS.includes(v) || (v === 'painel' && !S.admin)) v = 'comprar';
+  VIEWS.forEach(x => { $('v-' + x).hidden = x !== v; });
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
+  $('hero').hidden = v !== 'comprar';
+  if (v === 'anunciar') { gateSell(); preenche(); thumbs(); }
+  render(); };
+const render = () => { renderList(); renderMine(); renderPainel(); };
+addEventListener('hashchange', route);
+route();
+
+/* ---------- dados ---------- */
+(async () => {
+  const use = n => (window.claude && window.claude.use) ? window.claude.use(n).catch(() => null) : Promise.resolve(null);
+  const [db, user, assets] = await Promise.all([use('db'), use('user'), use('assets')]);
+  S.db = db; S.assets = assets;
+  if (user) { S.uid = await user.id(); S.admin = (await user.canEdit()) || (await user.isOwner()); S.canWrite = await user.can('data.write'); }
+  $('navPainel').hidden = !S.admin;
+  if (!db) { S.loaded = true; route(); return; }
+  const timer = setTimeout(() => { S.loaded = true; render(); }, 10000);
+  let got = 0; const done = () => { if (++got >= 2) { clearTimeout(timer); S.loaded = true; } };
+  db.collection('anuncios').onSnapshot(snap => { const o = {}; snap.docs.forEach(d => { o[d.id] = d.data(); }); S.ads = o; done(); render(); }, () => { done(); render(); });
+  db.collection('aprovacoes').onSnapshot(snap => { const o = {}; snap.docs.forEach(d => { o[d.id] = d.data(); }); S.aprov = o; done(); render(); }, () => { done(); render(); });
+  db.doc('config/geral').onSnapshot(s => { S.cfg = s.exists ? s.data() : {}; render(); }, () => {});
+  route();
+})();
+}
+</script>
