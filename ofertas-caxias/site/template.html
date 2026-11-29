@@ -1,0 +1,203 @@
+<title>Abaixo da FIPE Caxias</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday classifieds, honest and fast to scan
+   IDEA the yellow price sticker on a dealer's windscreen, with the FIPE price struck through
+   PICTURE the ranking strip: every car as a bar of how far below FIPE it is, the biggest first
+   COLOUR asphalt ink, white ground, sticker yellow, savings green
+   TYPE Barlow Condensed for prices and titles + Barlow for text
+   LAYOUT laptop: title and figures on the asphalt band, ranking strip beneath, filters, card grid; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#15181c,#eef0f2);--mute:light-dark(#5b6370,#a3abb6);--line:light-dark(#e2e5e9,#2a2f36);--panel:light-dark(#f4f5f7,#1b1f24);--asf:#15181c;--asf2:#23282f;--yel:#ffd21f;--grn:light-dark(#0b8a46,#3ccf7d);--grnbg:light-dark(#e3f6ea,#123322);--red:light-dark(#c0392b,#ff7a6b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--asf);color:#f3f4f6;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem);padding-bottom:2rem}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+h1{font:800 clamp(38px,5.4vw,60px)/1.02 "Barlow Condensed",sans-serif;letter-spacing:-.01em;margin:0}
+h1 b{background:var(--yel);color:var(--asf);padding:0 .18em;border-radius:4px;font-weight:800}
+.lead{color:#c5cad1;margin:14px 0 0;max-width:60ch}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#3a4049;border-radius:10px;overflow:hidden}
+.figs div{background:var(--asf2);padding:14px 16px}
+.figs strong{display:block;font:700 clamp(26px,3vw,36px)/1 "Barlow Condensed",sans-serif;color:var(--yel);white-space:nowrap}
+.figs span{font-size:14px;color:#c5cad1}
+.rank{margin-top:28px;background:var(--asf2);border-radius:12px;padding:16px 18px 12px}
+.rank h2{font:700 20px/1.2 "Barlow Condensed",sans-serif;margin:0 0 4px;color:#fff}
+.rank p{margin:0 0 12px;font-size:14px;color:#aeb4bc}
+.bars{display:flex;align-items:flex-end;gap:3px;height:150px}
+.bars a{flex:1 1 0;background:#4a525d;border-radius:3px 3px 0 0;position:relative;transition:background .15s}
+.bars a.on{background:var(--yel)}
+.bars a:hover,.bars a:focus-visible{background:#fff;outline:none}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:#aeb4bc;margin-top:6px}
+.tip{min-height:22px;font-size:14px;color:#fff;margin-top:6px}
+.tools{z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding-block:12px}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tools label{font-size:14px;color:var(--mute);display:flex;flex-direction:column;gap:2px}
+select,input[type=search]{font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:42px}
+input[type=search]{width:min(260px,100%)}
+.count{margin-left:auto;font-size:15px;color:var(--mute);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px;padding-block:24px 40px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.ph{position:relative;aspect-ratio:4/3;background:var(--panel)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;left:12px;bottom:-18px;background:var(--yel);color:#15181c;border-radius:8px;padding:6px 12px 5px;font:800 22px/1 "Barlow Condensed",sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.25);white-space:nowrap}
+.tag small{font:700 14px Barlow,sans-serif;margin-left:6px}
+.rk{position:absolute;right:10px;top:10px;background:rgba(21,24,28,.82);color:#fff;font:700 14px Barlow,sans-serif;border-radius:20px;padding:3px 10px}
+.body{padding:28px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:0}
+.spec{display:flex;flex-wrap:wrap;gap:6px}
+.spec span{background:var(--panel);border-radius:6px;padding:2px 8px;font-size:14px;white-space:nowrap}
+.spec .good{background:var(--grnbg);color:var(--grn);font-weight:600}
+.prices{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 12px}
+.preco{font:800 34px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.fipe{text-align:right;font-size:14px;color:var(--mute);line-height:1.3}
+.fipe s{font:700 19px "Barlow Condensed",sans-serif;color:var(--red);white-space:nowrap}
+.meter{grid-column:1/-1;height:10px;border-radius:5px;background:var(--grnbg);overflow:hidden;position:relative}
+.meter i{display:block;height:100%;background:var(--ink);border-radius:5px 0 0 5px}
+.mlab{grid-column:1/-1;display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.mlab b{color:var(--grn)}
+.loja{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+.loja b{color:var(--ink);font-weight:600}
+.conf{font-size:13px;color:var(--mute)}
+.conf.media{color:light-dark(#9a6700,#e9b949)}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cta a{background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;border-radius:8px;padding:9px 14px;font-size:15px;white-space:nowrap}
+.cta a:hover{background:var(--grn)}
+.cta a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+.how{background:var(--panel);padding-block:32px 40px}
+.how .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:24px}
+.how h2{font:700 24px/1.1 "Barlow Condensed",sans-serif;margin:0 0 6px}
+.how p{margin:0;font-size:15px;color:var(--mute)}
+.how p+p{margin-top:8px}
+@media(min-width:821px){.tools{position:sticky;top:env(safe-area-inset-top,0px)}}
+@media(max-width:820px){.top{grid-template-columns:1fr}.bars{height:110px}}
+@media(max-width:600px){.count{margin-left:0;width:100%}.tools label{flex:1 1 140px}input[type=search]{width:100%}.figs strong{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.bars a{transition:none}}
+</style>
+
+<header class="hero band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Carros <b>abaixo da FIPE</b> nas garagens de Caxias do Sul</h1>
+        <p class="lead">Só carros com quilometragem boa (até 15 mil km por ano). Cada anúncio mostra quanto ele está abaixo da Tabela FIPE de <span id="mes"></span>.</p>
+      </div>
+      <div class="figs" id="figs"></div>
+    </div>
+    <div class="rank">
+      <h2 id="rankTitle"></h2>
+      <p>Cada barra é um carro, da maior para a menor diferença. Toque numa barra para ir até o anúncio.</p>
+      <div class="bars" id="bars"></div>
+      <div class="axis"><span id="axMax"></span><span>quanto abaixo da FIPE</span><span id="axMin"></span></div>
+      <div class="tip" id="tip" aria-live="polite"></div>
+    </div>
+  </div>
+</header>
+
+<div class="tools band">
+  <div class="wrap">
+    <label>Buscar<input type="search" id="q" placeholder="Modelo ou garagem"></label>
+    <label>Marca<select id="marca"><option value="">Todas</option></select></label>
+    <label>Preço até<select id="pmax"><option value="">Qualquer</option><option>40000</option><option>60000</option><option>80000</option><option>100000</option><option>150000</option></select></label>
+    <label>Câmbio<select id="cambio"><option value="">Todos</option><option value="aut">Automático</option><option value="man">Manual</option></select></label>
+    <label>Ordenar por<select id="ord"><option value="pct">Maior % abaixo da FIPE</option><option value="rs">Maior economia em R$</option><option value="preco">Menor preço</option><option value="km">Menos km</option><option value="ano">Mais novo</option></select></label>
+    <span class="count" id="count"></span>
+  </div>
+</div>
+
+<main class="band"><div class="wrap grid" id="grid"></div></main>
+
+<section class="how band">
+  <div class="wrap">
+    <div><h2>De onde vêm os anúncios</h2><p id="fontes"></p></div>
+    <div><h2>Como a FIPE foi calculada</h2><p>Cada versão anunciada foi casada com o modelo da Tabela FIPE de mesma marca, motor, acabamento, câmbio, combustível e ano-modelo. "Confiança alta" quer dizer que a versão bate exatamente; "média" quer dizer que o anúncio não informa algum detalhe (portas, acabamento) e a FIPE é a versão mais próxima.</p></div>
+    <div><h2>Antes de fechar negócio</h2><p>Preço e disponibilidade mudam todo dia. Confirme com a garagem, peça o histórico de revisões e faça uma vistoria. Entram só diferenças de 1% ou mais; acima de 40% foram descartadas, porque quase sempre é erro de anúncio.</p></div>
+  </div>
+</section>
+
+<script>
+{
+const D = /*DADOS*/;
+const O = D.ofertas;
+const brl = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+const km = v => Math.round(v).toLocaleString('pt-BR') + ' km';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const aut = o => { const c = (o.cambio || '').toLowerCase(), v = o.versao.toLowerCase();
+  if (c.includes('autom')) return 'aut'; if (c.includes('mec') || c.includes('manual')) return 'man';
+  if (/\b(aut|auto|cvt|dsg|dct|at\d?)\b/.test(v)) return 'aut'; if (/\bmec\b/.test(v)) return 'man'; return ''; };
+O.forEach((o, i) => { o.cx = aut(o); o.rank = i + 1; });
+
+document.getElementById('mes').textContent = D.fipe_mes;
+const lojas = new Set(O.flatMap(o => [o.loja, ...(o.outras_lojas || [])]));
+const top = O[0];
+document.getElementById('figs').innerHTML = [
+  [O.length, 'carros abaixo da FIPE'],
+  [lojas.size, 'garagens com oferta'],
+  [brl(Math.max(...O.map(o => o.economia))), 'maior economia']
+].map(([a, b]) => `<div><strong>${esc(a)}</strong><span>${esc(b)}</span></div>`).join('');
+document.getElementById('rankTitle').textContent = `${top.versao} ${top.ano_modelo} lidera: ${top.economia_pct.toLocaleString('pt-BR')}% abaixo da FIPE`;
+document.getElementById('axMax').textContent = top.economia_pct.toLocaleString('pt-BR') + '%';
+document.getElementById('axMin').textContent = O[O.length - 1].economia_pct.toLocaleString('pt-BR') + '%';
+document.getElementById('fontes').textContent = `Coletados em ${D.coletado_em} nas páginas de Caxias do Sul do Napista e do Chaves na Mão, que reúnem o estoque das garagens da cidade: ${D.total_anuncios} anúncios de ${D.total_lojas} garagens. Desses, ${D.total_km_bom} tinham quilometragem boa e ${O.length} estavam abaixo da FIPE.`;
+
+const max = top.economia_pct;
+const bars = document.getElementById('bars'), tip = document.getElementById('tip');
+bars.innerHTML = O.map(o => `<a href="#c-${esc(o.id)}" data-id="${esc(o.id)}" style="height:${Math.max(4, 100 * o.economia_pct / max)}%" aria-label="${esc(o.versao)}: ${o.economia_pct}% abaixo da FIPE"></a>`).join('');
+const show = id => { const o = O.find(x => x.id === id); if (o) tip.textContent = `${o.versao} ${o.ano_modelo} · ${brl(o.preco)} · ${brl(o.economia)} abaixo da FIPE (${o.economia_pct.toLocaleString('pt-BR')}%)`; };
+bars.addEventListener('mouseover', e => e.target.dataset.id && show(e.target.dataset.id));
+bars.addEventListener('focusin', e => e.target.dataset.id && show(e.target.dataset.id));
+
+const selM = document.getElementById('marca');
+[...new Set(O.map(o => o.marca))].sort().forEach(m => { const op = document.createElement('option'); op.value = op.textContent = m; selM.append(op); });
+[...document.getElementById('pmax').options].slice(1).forEach(op => op.textContent = brl(+op.value));
+
+const card = o => {
+  const pctPreco = 100 * o.preco / o.fipe;
+  const outras = (o.outras_lojas || []).length ? ` · também em ${esc(o.outras_lojas.join(', '))}` : '';
+  const onde = o.endereco ? ` · ${esc(o.endereco)}${o.bairro ? ', ' + esc(o.bairro.toLowerCase().replace(/\b\w/g, c => c.toUpperCase())) : ''}` : '';
+  return `<article class="card" id="c-${esc(o.id)}">
+    <div class="ph">${o.img ? `<img src="${o.img}" alt="${esc(o.versao)}" loading="lazy">` : ''}
+      <span class="rk">#${o.rank}</span>
+      <span class="tag">${brl(o.economia)} abaixo<small>−${o.economia_pct.toLocaleString('pt-BR')}%</small></span></div>
+    <div class="body">
+      <h3>${esc(o.versao)}</h3>
+      <div class="spec"><span>${o.ano_modelo}</span><span class="good">${km(o.km)}</span><span>${km(o.km_ano)}/ano</span>${o.cx ? `<span>${o.cx === 'aut' ? 'Automático' : 'Manual'}</span>` : ''}</div>
+      <div class="prices">
+        <div><div class="conf">Preço anunciado</div><div class="preco">${brl(o.preco)}</div></div>
+        <div class="fipe">FIPE<br><s>${brl(o.fipe)}</s></div>
+        <div class="meter" title="O preço anunciado é ${pctPreco.toFixed(1).replace('.', ',')}% da FIPE"><i style="width:${pctPreco}%"></i></div>
+        <div class="mlab"><span>preço</span><b>economia ${brl(o.economia)}</b></div>
+      </div>
+      <div class="conf ${o.confianca === 'alta' ? '' : 'media'}">FIPE ${esc(o.fipe_codigo)}: ${esc(o.fipe_modelo)} · confiança ${esc(o.confianca)}</div>
+      <div class="loja"><b>${esc(o.loja)}</b>${onde}${outras}</div>
+      <div class="cta"><span class="conf">via ${esc(o.fonte)}</span><a href="${esc(o.url)}" target="_blank" rel="noopener">Ver anúncio</a></div>
+    </div></article>`;
+};
+
+const ids = ['q', 'marca', 'pmax', 'cambio', 'ord'];
+const grid = document.getElementById('grid'), count = document.getElementById('count');
+const render = () => {
+  const [q, m, p, c, ord] = ids.map(i => document.getElementById(i).value);
+  const t = q.trim().toLowerCase();
+  let L = O.filter(o => (!t || (o.versao + ' ' + o.loja).toLowerCase().includes(t)) && (!m || o.marca === m) && (!p || o.preco <= +p) && (!c || o.cx === c));
+  const k = {pct: o => -o.economia_pct, rs: o => -o.economia, preco: o => o.preco, km: o => o.km, ano: o => -o.ano_modelo}[ord];
+  L.sort((a, b) => k(a) - k(b));
+  grid.innerHTML = L.length ? L.map(card).join('') : '<div class="empty">Nenhum carro com esses filtros. Tente ampliar o preço ou trocar a marca.</div>';
+  count.textContent = `${L.length} de ${O.length} carros`;
+  const vis = new Set(L.map(o => o.id));
+  bars.querySelectorAll('a').forEach(a => a.classList.toggle('on', vis.has(a.dataset.id)));
+};
+ids.forEach(i => document.getElementById(i).addEventListener('input', render));
+try { const s = JSON.parse(localStorage.getItem('fipe-filtros') || '{}'); ids.forEach(i => { if (s[i] != null) document.getElementById(i).value = s[i]; }); } catch (e) {}
+ids.forEach(i => document.getElementById(i).addEventListener('change', () => { try { localStorage.setItem('fipe-filtros', JSON.stringify(Object.fromEntries(ids.map(j => [j, document.getElementById(j).value])))); } catch (e) {} }));
+render();
+}
+</script>
