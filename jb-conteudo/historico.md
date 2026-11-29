@@ -25,3 +25,4 @@
 2026-11-22 14h53 | curiosidade | Cristo Redentor atingido por ~6 raios por ano (INPE), 30 m, 1931 | posts/2026-11-22/14h53-cristo-redentor.json
 2026-11-29 06h54 | dica | cartão no exterior (pagar na moeda local/DCC, dois meios de pagamento, IOF e câmbio) | posts/2026-11-29/06h54-pagar-no-exterior.json
 2026-11-29 08h53 | curiosidade | Veneza sobre 118 ilhas, mais de 400 pontes, UNESCO 1987 | posts/2026-11-29/08h53-veneza-ilhas.json
+2026-11-29 10h53 | dica | perda ou roubo do passaporte no exterior (B.O., consulado, ARB, cópias digitais) | posts/2026-11-29/10h53-perdeu-passaporte.json
