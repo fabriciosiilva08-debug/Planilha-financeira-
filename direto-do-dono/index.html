@@ -516,16 +516,17 @@ $('sell').addEventListener('submit', async e => { e.preventDefault(); const f = 
 
 /* ---------- pagamento: Pix (padrão BR Code do Banco Central) e cartão por link ---------- */
 const semAcento = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\x20-\x7E]/g, '').trim();
-const chavePix = c => { const v = String(c.pix || '').trim(), d = digits(v);
-  if (c.pixTipo === 'cpf') return d.length === 11 ? d : null;
-  if (c.pixTipo === 'cnpj') return d.length === 14 ? d : null;
-  if (c.pixTipo === 'cel') { const n = d.startsWith('55') && d.length >= 12 ? d : '55' + d; return n.length === 12 || n.length === 13 ? '+' + n : null; }
-  if (c.pixTipo === 'email') return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) ? v.toLowerCase() : null;
+const tipoDe = v => { const d = digits(v); if (/@/.test(v)) return 'email'; if (/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(String(v).trim())) return 'aleatoria'; if (d.length === 14) return 'cnpj'; if (d.length === 11 && d[2] !== '9') return 'cpf'; return 'cel'; };
+const chavePix = c => { const v = String(c.pix || '').trim(), d = digits(v), t = c.pixTipo || tipoDe(v);
+  if (t === 'cpf') return d.length === 11 ? d : null;
+  if (t === 'cnpj') return d.length === 14 ? d : null;
+  if (t === 'cel') { const n = d.startsWith('55') && d.length >= 12 ? d : '55' + d; return n.length === 12 || n.length === 13 ? '+' + n : null; }
+  if (t === 'email') return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) ? v.toLowerCase() : null;
   return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v) ? v.toLowerCase() : null; };
 const crc16 = s => { let c = 0xFFFF; for (let i = 0; i < s.length; i++) { c ^= s.charCodeAt(i) << 8; for (let k = 0; k < 8; k++) c = (c & 0x8000) ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF; } return c.toString(16).toUpperCase().padStart(4, '0'); };
 const campo = (id, v) => id + String(v.length).padStart(2, '0') + v;
 const PIX_PADRAO = {pixTipo: 'cel', pix: '54991725011', pixNome: 'Direto do Dono', pixCidade: 'Caxias do Sul'};
-const pixCfg = () => S.cfg.pix ? S.cfg : {...S.cfg, ...PIX_PADRAO};
+const pixCfg = () => { if (S.cfg.pix) { if (chavePix(S.cfg)) return S.cfg; const alt = {...S.cfg, pixTipo: tipoDe(S.cfg.pix)}; if (chavePix(alt)) return alt; } return {...S.cfg, ...PIX_PADRAO}; };
 const pixCodigo = (valor, txid) => { const c = pixCfg(), chave = chavePix(c); if (!chave) return null;
   const nome = semAcento(c.pixNome || 'Direto do Dono').slice(0, 25) || 'Direto do Dono', cidade = semAcento(c.pixCidade || 'Caxias do Sul').slice(0, 15) || 'Caxias do Sul';
   const s = campo('00', '01') + campo('26', campo('00', 'br.gov.bcb.pix') + campo('01', chave)) + campo('52', '0000') + campo('53', '986') + campo('54', valor.toFixed(2))
@@ -598,7 +599,7 @@ const admRow = (uid, pend) => { const a = S.ads[uid], ap = S.aprov[uid], st = es
 const CFG = ['pixTipo', 'pix', 'pixNome', 'pixCidade', 'card_mensal', 'card_unico', 'card_destaque', 'whats'];
 let cfgFilled = false;
 const renderPainel = () => { if (!S.admin) return;
-  if (!cfgFilled || !$('cfg').contains(document.activeElement)) { CFG.forEach(k => { $('c_' + k).value = S.cfg[k] || (k === 'pixTipo' ? 'cnpj' : ''); }); cfgFilled = true; renderTestePix(); }
+  if (!cfgFilled || !$('cfg').contains(document.activeElement)) { CFG.forEach(k => { $('c_' + k).value = k === 'pixTipo' ? (S.cfg.pixTipo || (S.cfg.pix ? tipoDe(S.cfg.pix) : 'cel')) : (S.cfg[k] || ''); }); cfgFilled = true; renderTestePix(); }
   const us = Object.keys(S.ads); const pend = us.filter(u => estado(u) === 'aguardando').sort((x, y) => informou(y) - informou(x)), out = us.filter(u => estado(u) !== 'aguardando');
   $('admPend').innerHTML = pend.length ? pend.map(u => admRow(u, true)).join('') : '<p class="hint">Nenhum anúncio esperando pagamento.</p>';
   $('admAll').innerHTML = out.length ? out.map(u => admRow(u, false)).join('') : '<p class="hint">Nenhum anúncio publicado ainda.</p>'; };
