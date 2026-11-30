@@ -49,4 +49,7 @@ for (let i = 0; i < 4; i++) await chama(A, 'POST', 'radar', { nome: 'b' + i, fil
 [s, j] = await chama(A, 'GET', 'radar'); const idR = j.buscas[0].id; [s, j] = await chama(A, 'POST', 'radar', { acao: 'apagar', id: idR }); ok('A apaga uma busca', j.buscas.length === 4);
 [s, j] = await chama(A, 'POST', 'anuncio', { ...carro, tipo: 'SUV' }); ok('anúncio guarda o tipo', j.tipo === 'SUV');
 [s, j] = await chama(A, 'POST', 'anuncio', { ...carro, tipo: 'Foguete' }); ok('tipo inválido vira vazio', j.tipo === null);
+globalThis.__contas = [{ id: 'uid-a', email: 'a@teste.com', createdAt: '2026-11-30T10:00:00Z', confirmedAt: '2026-11-30T10:05:00Z' }, { id: 'uid-c', email: 'c@teste.com', createdAt: '2026-11-30T11:00:00Z' }];
+[s, j] = await chama(A, 'GET', 'admin/usuarios'); ok('vendedor não vê cadastros', s === 403);
+[s, j] = await chama(EQ, 'GET', 'admin/usuarios'); ok('equipe vê cadastros com situação', s === 200 && j.length === 2 && j[0].email === 'c@teste.com' && j[0].situacao === 'sem anúncio' && j[1].situacao === 'aguardando pagamento' && j[1].anuncio?.carro === 'Fiat Mobi 2022', JSON.stringify(j.map(x => [x.email, x.situacao, x.confirmado])));
 console.log(falhas ? `${falhas} FALHA(S)` : 'TODOS OS TESTES PASSARAM'); process.exit(falhas ? 1 : 0);

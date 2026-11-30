@@ -10,6 +10,7 @@ http.createServer(async (req, res) => {
   if (url.pathname.startsWith('/api/')) {
     const email = decodeURIComponent((req.headers.cookie || '').match(/(?:^|; )mock_user=([^;]*)/)?.[1] || '');
     globalThis.__user = email ? { id: 'id-' + email.replace(/\W/g, ''), email, roles: [] } : null;
+    globalThis.__contas ||= []; if (email && !globalThis.__contas.some((u) => u.email === email)) globalThis.__contas.push({ id: 'id-' + email.replace(/\W/g, ''), email, createdAt: new Date().toISOString(), confirmedAt: email.startsWith('c') ? undefined : new Date().toISOString() });
     const chunks = []; for await (const c of req) chunks.push(c);
     const r = await api(new Request('http://localhost' + req.url, { method: req.method, headers: req.headers, body: ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(chunks) }), {});
     res.writeHead(r.status, Object.fromEntries(r.headers)); res.end(Buffer.from(await r.arrayBuffer())); return; }

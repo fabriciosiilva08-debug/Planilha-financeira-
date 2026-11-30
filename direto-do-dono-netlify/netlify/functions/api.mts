@@ -2,7 +2,7 @@
 // Quem é quem vem do Netlify Identity (cookie nf_jwt). A equipe é definida por
 // e-mail na variável de ambiente DD_ADMINS (separados por vírgula) ou pelo papel "admin" no Identity.
 import { getStore } from "@netlify/blobs";
-import { getUser } from "@netlify/identity";
+import { getUser, admin as idAdmin } from "@netlify/identity";
 import type { Config, Context } from "@netlify/functions";
 
 const DIA = 864e5;
@@ -163,6 +163,24 @@ export default async (req: Request, context: Context) => {
       await radares().setJSON(user.id, atual);
       return json(atual);
     }
+  }
+
+  // Cadastros: todas as contas do site, com a situação do anúncio de cada uma (só a equipe).
+  if (metodo === "GET" && rota === "admin/usuarios") {
+    if (!admin) return erro("Só a equipe pode ver os cadastros.", 403);
+    const contas: any[] = [];
+    for (let page = 1; page <= 20; page++) {
+      const lote = await idAdmin.listUsers({ page, perPage: 100 } as any);
+      contas.push(...lote);
+      if (lote.length < 100) break;
+    }
+    const L = await tudo(), porDono = new Map(L.map(({ a, p }) => [a.owner, { a, p }]));
+    return json(contas.map((u) => {
+      const x = porDono.get(u.id), a = x?.a, p = x?.p;
+      const situacao = !a ? "sem anúncio" : a.vendido ? "vendido" : !p ? "aguardando pagamento" : p.status === "suspenso" ? "suspenso" : new Date(p.expira_em).getTime() < Date.now() ? "expirado" : "no ar";
+      return { email: u.email || "", criado_em: u.createdAt || null, confirmado: !!u.confirmedAt, situacao,
+        anuncio: a ? { id: a.id, carro: `${a.marca} ${a.modelo} ${a.ano}`, preco: a.preco, plano: a.plano, whats: a.whats, nome: a.nome, pagamento_informado_em: a.pagamento_informado_em || null } : null };
+    }).sort((x, y) => String(y.criado_em).localeCompare(String(x.criado_em))));
   }
 
   if (metodo === "POST" && rota === "admin/aprovar") {

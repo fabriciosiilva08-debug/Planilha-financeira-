@@ -117,6 +117,10 @@ form.sell .full{grid-column:1/-1}
 .badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--grn);color:#fff;font:700 12px/20px Barlow,sans-serif;text-align:center;margin-left:4px}
 .radar{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px}
 .radar h3 .badge{vertical-align:middle}
+.resumo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.resumo div{background:var(--panel);border-radius:12px;padding:12px 14px}
+.resumo strong{display:block;font:800 30px/1 "Barlow Condensed",sans-serif}
+.resumo span{font-size:14px;color:var(--mute)}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .mine{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;margin-top:16px}
 .adm{display:grid;gap:12px;margin-top:14px}
@@ -144,7 +148,7 @@ footer{background:var(--asf);color:#aeb4bc;padding-block:26px;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 footer a{color:#fff}
 @media(max-width:860px){.vitrine{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .wrap,.mine{grid-template-columns:1fr}.plans{grid-template-columns:1fr}.dlg{grid-template-columns:1fr}}
-@media(max-width:600px){.filtros .q{grid-column:1/-1}.filtros{grid-template-columns:repeat(2,minmax(0,1fr))}.vitrine{grid-template-columns:1fr}form.sell{grid-template-columns:1fr}.payb{grid-template-columns:1fr;justify-items:center}.payb>div{width:100%}nav{margin-left:0;flex:1 1 100%;width:0;max-width:100%;order:3}.acct{margin-left:auto}.admrow{grid-template-columns:80px minmax(0,1fr)}.admrow img,.admrow .noimg{width:80px;height:60px}.admrow .actions{grid-column:1/-1}}
+@media(max-width:600px){.resumo{grid-template-columns:repeat(2,minmax(0,1fr))}.filtros .q{grid-column:1/-1}.filtros{grid-template-columns:repeat(2,minmax(0,1fr))}.vitrine{grid-template-columns:1fr}form.sell{grid-template-columns:1fr}.payb{grid-template-columns:1fr;justify-items:center}.payb>div{width:100%}nav{margin-left:0;flex:1 1 100%;width:0;max-width:100%;order:3}.acct{margin-left:auto}.admrow{grid-template-columns:80px minmax(0,1fr)}.admrow img,.admrow .noimg{width:80px;height:60px}.admrow .actions{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -290,10 +294,14 @@ footer a{color:#fff}
   <div class="wrap">
     <h2>Painel da equipe</h2>
     <p class="hint">Quem informou pagamento aparece primeiro. Confira o Pix no extrato pelo código da cobrança e clique em "Pagamento recebido".</p>
+    <div class="resumo" id="admResumo"></div>
     <h3 style="margin-top:22px">Aguardando pagamento</h3>
     <div class="adm" id="admPend"></div>
     <h3 style="margin-top:28px">No ar e encerrados</h3>
     <div class="adm" id="admAll"></div>
+    <h3 style="margin-top:28px">Cadastros</h3>
+    <p class="hint">Todas as contas criadas no site, das mais novas para as mais antigas.</p>
+    <div class="scroll"><table class="cmp" id="admUsers"><tbody><tr><td>Carregando…</td></tr></tbody></table></div>
   </div>
 </section>
 </main>
@@ -630,14 +638,25 @@ const admRow = (a, pend) => { const ap = apDe(a), st = estado(a), k = PLANOS[a.p
       ${inf ? `<br><span class="status ativo">Informou Pix em ${horaf(inf)} · código ${esc(a.pix_txid || txidDe(a, k))}</span>` : ''}
       ${a.fipe && a.preco < a.fipe * 0.75 ? '<br><span class="status aguardando">Preço mais de 25% abaixo da FIPE informada: confira</span>' : ''}</div>
     <div class="actions"><label style="flex-direction:row;align-items:center;gap:6px">FIPE<input type="number" class="afipe" value="${esc(ap?.fipe || a.fipe || '')}" placeholder="R$"></label>
-      ${pend ? '<button class="btn y" data-a="ok">Pagamento recebido</button>' : `<button class="btn ghost" data-a="mais">+30 dias</button>${st === 'suspenso' ? '<button class="btn ghost" data-a="reativar">Reativar</button>' : '<button class="btn danger" data-a="susp">Suspender</button>'}`}</div></div>`; };
-const renderPainel = () => { if (!S.admin) return;
+      ${pend ? '<button class="btn y" data-a="ok">Pagamento recebido</button><button class="btn ghost" data-a="ok">Liberar grátis</button>' : `<button class="btn ghost" data-a="mais">+30 dias</button>${st === 'suspenso' ? '<button class="btn ghost" data-a="reativar">Reativar</button>' : '<button class="btn danger" data-a="susp">Suspender</button>'}`}</div></div>`; };
+const carregarUsuarios = async () => { if (!S.admin) return; try { S.usuarios = await api('admin/usuarios'); } catch (e) { S.usuarios = {erro: e.message}; } renderPainel(); };
+const renderUsuarios = () => { const U = S.usuarios, el = $('admUsers');
+  if (!U) { el.innerHTML = '<tbody><tr><td>Carregando…</td></tr></tbody>'; return; }
+  if (U.erro) { el.innerHTML = `<tbody><tr><td>Não foi possível carregar os cadastros: ${esc(U.erro)}</td></tr></tbody>`; return; }
+  const n = s => U.filter(u => u.situacao === s).length;
+  $('admResumo').innerHTML = [[U.length, 'cadastros'], [U.filter(u => u.anuncio).length, 'com anúncio'], [n('aguardando pagamento'), 'aguardando pagamento'], [n('no ar'), 'no ar']]
+    .map(([a, b]) => `<div><strong>${a}</strong><span>${b}</span></div>`).join('');
+  el.innerHTML = '<thead><tr><th>E-mail</th><th>Cadastro</th><th>Confirmou e-mail</th><th>Anúncio</th><th>Contato</th></tr></thead><tbody>' + (U.length ? U.map(u => { const a = u.anuncio, w = a ? digits(a.whats) : '';
+    return `<tr><td>${esc(u.email)}</td><td>${u.criado_em ? horaf(u.criado_em) : ''}</td><td>${u.confirmado ? 'Sim' : 'Ainda não'}</td>
+      <td>${a ? `${esc(a.carro)} · ${brl(a.preco)}<br><span class="status ${u.situacao === 'no ar' ? 'ativo' : u.situacao === 'aguardando pagamento' ? 'aguardando' : ''}">${esc(u.situacao)}</span>${a.pagamento_informado_em ? ' · informou Pix' : ''}` : '<span class="hint">Sem anúncio</span>'}</td>
+      <td>${w.length >= 10 ? `<a href="https://wa.me/55${esc(w.replace(/^55/, ''))}" target="_blank" rel="noopener">${esc(a.whats)}</a>` : ''}</td></tr>`; }).join('') : '<tr><td colspan="5">Nenhum cadastro ainda.</td></tr>') + '</tbody>'; };
+const renderPainel = () => { if (!S.admin) return; renderUsuarios();
   const pend = S.ads.filter(a => estado(a) === 'aguardando').sort((x, y) => informou(y) - informou(x)), out = S.ads.filter(a => estado(a) !== 'aguardando');
   $('admPend').innerHTML = pend.length ? pend.map(a => admRow(a, true)).join('') : '<p class="hint">Nenhum anúncio esperando pagamento.</p>';
   $('admAll').innerHTML = out.length ? out.map(a => admRow(a, false)).join('') : '<p class="hint">Nenhum anúncio publicado ainda.</p>'; };
 $('v-painel').addEventListener('click', async e => { const b = e.target.closest('button[data-a]'); if (!b) return; const row = b.closest('.admrow'), a = S.ads.find(x => x.id === row.dataset.id); if (!a) return;
   const fipe = +row.querySelector('.afipe').value || null;
-  b.disabled = true; try { await api('admin/aprovar', 'POST', {id: a.id, acao: b.dataset.a, fipe}); } catch (err) { b.disabled = false; b.textContent = 'Erro, tente de novo'; return; } await carregar(); });
+  b.disabled = true; try { await api('admin/aprovar', 'POST', {id: a.id, acao: b.dataset.a, fipe}); } catch (err) { b.disabled = false; b.textContent = 'Erro, tente de novo'; return; } await carregar(); carregarUsuarios(); });
 
 /* ---------- rotas ---------- */
 const VIEWS = ['busca', 'radar', 'planos', 'entrar', 'anunciar', 'meu', 'painel'];
@@ -650,6 +669,7 @@ const route = () => { let v = location.hash.slice(1);
   if (v === 'radar' && S.user && S.radar) { renderRadar(); S.radarVisto = true; $('radarBadge').hidden = true; api('radar', 'POST', {acao: 'visto'}).catch(() => {}); }
   document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
   if (v === 'anunciar') { gateSell(); preenche(); }
+  if (v === 'painel') carregarUsuarios();
   render(); };
 addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
 route();
