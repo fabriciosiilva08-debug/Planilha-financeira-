@@ -24,6 +24,7 @@ A cada execução, produza **1 story** (1080×1920) de dicas OU curiosidades sob
 6. Adicione uma linha em `historico.md`: `AAAA-MM-DD HHhMM | tipo | tema | arquivo`.
 
 ## Identidade visual (layout padrão)
+- Formatos: story 1080x1920 (padrão) ou feed 1080x1350 com `"formato":"feed"` no JSON (mesmo visual).
 - Todas as artes usam o layout champanhe/dourado do `render.js` (definido pelo usuário em 30/11/2026):
   fundo dourado com moldura arredondada em dourado, papel creme por dentro, selo dourado ("Dica da consultora" /
   "Você sabia?"), título serifado marrom alinhado à esquerda com destaque em itálico dourado e traço sublinhado,

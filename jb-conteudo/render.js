@@ -3,7 +3,7 @@
 //   "titulo":"texto com *destaque*",
 //   dica: "itens":[{"t":"...","d":"...","icone":"opcional"}] (3 itens)
 //   curiosidade: "numero":"opcional", "texto":"..."
-//   "cta":"SALVE PARA LEMBRAR"}
+//   "cta":"SALVE PARA LEMBRAR", "formato":"feed" (opcional: 1080x1350 para o feed; sem ele, story 1080x1920)}
 // Ícones disponíveis: mala, moedas, alerta, aviao, passaporte, relogio, cartao, remedio, tomada,
 //   mapa, documento, check, lua, camera, globo. Sem ícone, o círculo mostra o número do item.
 // Layout champanhe/dourado com moldura, logo ORIGINAL da J&B (assets/logo.png, sem alteração)
@@ -71,18 +71,36 @@ h1{font-family:'Playfair Display',serif;font-weight:700;line-height:1.06;margin:
 .wa .sep{width:2px;height:70px;background:rgba(255,255,255,.45)}
 .wa .l{font-size:29px;font-weight:600;opacity:.95}.wa .num{font-size:52px;font-weight:800;letter-spacing:.01em;line-height:1.1}
 .cta{position:absolute;left:0;right:0;bottom:96px;display:flex;align-items:center;justify-content:center;gap:20px;
- font-size:32px;letter-spacing:.2em;color:var(--ink);font-weight:800}`;
-function html(p){let body;
+ font-size:32px;letter-spacing:.2em;color:var(--ink);font-weight:800}
+/* formato feed (4:5, 1080x1350) */
+body.feed{height:1350px}
+.feed .frame{inset:26px;border-radius:40px}.feed .paper{border-radius:36px}
+.feed .logo{top:30px;width:172px}
+.feed .wrap{left:74px;right:74px;top:222px}
+.feed .tag{padding:12px 44px;font-size:25px}
+.feed .kick{margin:28px 0 -18px;font-size:22px}
+.feed h1{margin:30px 0 6px}
+.feed .swoosh{width:330px;height:26px;margin:2px 0 18px 110px}
+.feed .item{gap:26px;padding:30px 0}
+.feed .ic{width:112px;height:112px}.feed .ic svg{width:60px;height:60px}.feed .ic b{font-size:46px}
+.feed .t{font-size:37px}.feed .d{font-size:29px;margin-top:6px}
+.feed .cur{padding:24px 10px 30px}.feed .big{font-size:170px}.feed .txt{font-size:36px}
+.feed .wave{height:220px}
+.feed .foot{bottom:128px}
+.feed .wa{gap:20px;padding:14px 44px 14px 30px;border-width:2.5px}.feed .wa svg{width:44px;height:44px}
+.feed .wa .sep{height:54px}.feed .wa .l{font-size:22px}.feed .wa .num{font-size:40px}
+.feed .cta{bottom:58px;font-size:25px;gap:14px}.feed .cta svg{width:27px;height:27px}`;
+function html(p){let body;const F=p.formato==='feed';const fs1=F?(p.titulo.length>40?64:74):(p.titulo.length>40?80:92);
  const kick=p.chapeu?`<div class=kick>${esc(p.chapeu)}</div>`:'';
  const sw=`<svg class=swoosh viewBox="0 0 420 34"><path d="M4 26 C120 6 300 4 416 20" fill="none" stroke="#5a3620" stroke-width="4" stroke-linecap="round"/></svg>`;
- if(p.tipo==='dica'){body=`${kick}<h1 style="font-size:${p.titulo.length>40?80:92}px">${hl(p.titulo)}</h1>${sw}<div class=items>`+
+ if(p.tipo==='dica'){body=`${kick}<h1 style="font-size:${fs1}px">${hl(p.titulo)}</h1>${sw}<div class=items>`+
   p.itens.map((x,i)=>`<div class=item><div class=ic>${ICONES[x.icone]||`<b>${i+1}</b>`}</div><div class=bar></div><div><div class=t>${esc(x.t)}</div><div class=d>${esc(x.d)}</div></div></div>`).join('')+`</div>`;}
- else{body=`${kick}<h1 style="font-size:${p.titulo.length>40?80:92}px">${hl(p.titulo)}</h1>${sw}<div class=cur>`+
+ else{body=`${kick}<h1 style="font-size:${fs1}px">${hl(p.titulo)}</h1>${sw}<div class=cur>`+
   (p.numero?`<div class=big>${esc(p.numero)}</div>`:'')+`<p class=txt style="margin-top:${p.numero?24:0}px">${hl(p.texto)}</p></div>`;}
  const num=(MARCA.whatsapp||'').trim();
  const wa=`<div class=wa>${WA}<div class=sep></div><div>`+(num?`<div class=l>Dúvidas? Chame no WhatsApp</div><div class=num>${esc(num)}</div>`
   :`<div class=num style="font-size:40px">${esc(MARCA.whatsapp_rotulo||'Fale com a J&B no WhatsApp')}</div>`)+`</div></div>`;
- return `<!doctype html><html><head><meta charset=utf-8><style>${css}</style></head><body><div class=frame><div class=paper><div class=glow></div>
+ return `<!doctype html><html><head><meta charset=utf-8><style>${css}</style></head><body class="${F?'feed':''}"><div class=frame><div class=paper><div class=glow></div>
  <img class=logo src="${LOGO}">
  <div class=wrap><div class=tag>${esc(p.tag||(p.tipo==='dica'?'Dica da consultora':'Você sabia?'))}</div>${body}</div>
  <svg class=wave viewBox="0 0 1000 300" preserveAspectRatio="none"><defs><linearGradient id=g x1=0 x2=1><stop offset=0 stop-color="#c3955c"/><stop offset=.5 stop-color="#f1d9ad"/><stop offset=1 stop-color="#b9864f"/></linearGradient></defs>
@@ -90,7 +108,8 @@ function html(p){let body;
  </div></div>
  <div class=foot>${wa}</div><div class=cta>${esc(p.cta||'SALVE PARA LEMBRAR')}${BOOK}</div></body></html>`;}
 (async()=>{const f=path.resolve(process.argv[2]);const p=JSON.parse(fs.readFileSync(f,'utf8'));
- const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:1920}});
+ const H=p.formato==='feed'?1350:1920;
+ const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:H}});
  await pg.setContent(html(p),{waitUntil:'networkidle'});await pg.evaluate(()=>document.fonts.ready);
  // checa se o conteúdo invade o rodapé (WhatsApp + CTA)
  const r=await pg.evaluate(()=>[document.querySelector('.wrap').getBoundingClientRect().bottom,document.querySelector('.foot').getBoundingClientRect().top]);
