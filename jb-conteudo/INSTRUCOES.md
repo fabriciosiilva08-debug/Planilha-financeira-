@@ -43,6 +43,8 @@ A cada execução, produza **1 story** (1080×1920) de dicas OU curiosidades sob
 - Nunca cite preços, promoções, disponibilidade ou prazos de visto como garantidos.
 - Regras de imigração e seguro mudam: prefira "verifique antes de viajar" a afirmações absolutas.
 - Não invente depoimentos, clientes ou números da agência.
+  Para depoimentos, use `node mockup.js posts/depoimentos/arquivo.json` (mockup de iPhone) só com textos reais
+  enviados pelo usuário, com autorização dos clientes. O modelo com campos [entre colchetes] não pode ser postado.
 
 ## Tom de voz
 Elegante, acolhedor e consultivo, em português do Brasil. Frases curtas, sem exagero de emojis
