@@ -34,3 +34,4 @@
 2026-11-30 08h53 | dica | ouvido tapado no avião (bocejar/engolir/chiclete, bebês mamadeira/chupeta, gripe = médico) | posts/2026-11-30/08h53-ouvido-no-voo.json
 2026-11-30 10h54 | curiosidade | Fernando de Noronha, 21 ilhas e ilhotas vulcânicas, UNESCO 2001 (com Atol das Rocas) | posts/2026-11-30/10h54-fernando-de-noronha.json
 2026-11-30 12h53 | dica | dirigir no exterior (PID no Detran, regras do país, contrato da locadora) | posts/2026-11-30/12h53-dirigir-exterior.json
+2026-11-30 14h54 | curiosidade | Torre de Pisa, inclinação pouco menos de 4° após estabilização 1993–2001 (antes >5°) | posts/2026-11-30/14h54-torre-de-pisa.json
