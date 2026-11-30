@@ -560,7 +560,7 @@ $('v-painel').addEventListener('click', async e => { const b = e.target.closest(
 const VIEWS = ['donos', 'ofertas', 'planos', 'entrar', 'anunciar', 'meu', 'painel'];
 const render = () => { renderDonos(); renderOfertas(); renderMine(); renderPainel(); };
 const route = () => { let v = location.hash.slice(1); if (!VIEWS.includes(v) || (v === 'painel' && !S.admin)) v = 'donos';
-  if (v === 'entrar' && S.user) v = store.get('dd-pago') ? 'anunciar' : 'meu';
+  if (v === 'entrar' && S.user) { v = store.get('dd-pago') ? 'anunciar' : 'meu'; history.replaceState(null, '', '#' + v); }
   VIEWS.forEach(x => { $('v-' + x).hidden = x !== v; }); $('hero').hidden = v !== 'donos';
   document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
   if (v === 'anunciar') { gateSell(); preenche(); }
