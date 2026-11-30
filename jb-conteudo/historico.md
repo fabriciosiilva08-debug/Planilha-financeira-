@@ -31,3 +31,4 @@
 2026-11-29 16h53 | curiosidade | Burj Khalifa, 828 m, prédio mais alto do mundo desde 2010, mirante do andar 148 (~555 m) | posts/2026-11-29/16h53-burj-khalifa.json
 2026-11-29 18h54 | dica | conexão internacional (bilhete único, bagagem na 1ª entrada nos EUA, folga entre voos) | posts/2026-11-29/18h54-conexao-internacional.json
 2026-11-30 06h53 | curiosidade | Monte Fuji, 3.776 m, mais alto do Japão, UNESCO cultural 2013 | posts/2026-11-30/06h53-monte-fuji.json
+2026-11-30 08h53 | dica | ouvido tapado no avião (bocejar/engolir/chiclete, bebês mamadeira/chupeta, gripe = médico) | posts/2026-11-30/08h53-ouvido-no-voo.json
