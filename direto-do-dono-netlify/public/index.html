@@ -135,6 +135,17 @@ form.sell .full{grid-column:1/-1}
 .legal h3{margin-top:20px}
 .legal p,.legal li{font-size:16px}
 footer nav2{display:flex;gap:14px;flex-wrap:wrap}
+.lock{background:var(--asf);color:#f3f4f6;border-radius:14px;padding:18px;display:grid;gap:12px}
+.lock h3{color:#fff}
+.lock .borrado{filter:blur(4px);user-select:none;font:600 17px ui-monospace,Menlo,monospace;text-align:center;color:#c5cad1}
+.lock .dest{color:var(--yel);font-weight:700}
+.lock p{margin:0;text-align:center;color:#d6dae0}
+.lock .opc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid #3a4049;border-radius:10px;padding:12px 14px;background:var(--asf2);color:#fff;text-align:left;font:inherit;cursor:pointer;width:100%}
+.lock .opc.rec{border-color:var(--yel)}
+.lock .opc b{font-size:17px}
+.lock .opc span{color:#c5cad1;font-size:14px}
+.lock a{color:#fff}
+.liberado{border:2px solid var(--grn);border-radius:14px;padding:16px;display:grid;gap:8px}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .mine{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;margin-top:16px}
 .adm{display:grid;gap:12px;margin-top:14px}
@@ -273,6 +284,9 @@ footer a{color:#fff}
     <h2>Planos sem comissão</h2>
     <p class="hint">Clique no plano para abrir o QR code do Pix. Você paga só para anunciar; o valor da venda é todo seu.</p>
     <div class="plans" id="planCards"></div>
+    <h2 style="margin-top:36px">Para quem compra</h2>
+    <p class="hint">Contato de anunciantes de garagens liberado na hora em que o Pix é conferido. Anúncios de donos têm contato grátis.</p>
+    <div class="plans" id="compraCards"></div>
     <div class="scroll"><table class="cmp">
       <thead><tr><th>Como vender</th><th>Quanto custa ao vendedor</th></tr></thead>
       <tbody>
@@ -354,6 +368,9 @@ footer a{color:#fff}
     <div class="adm" id="admPend"></div>
     <h3 style="margin-top:28px">No ar e encerrados</h3>
     <div class="adm" id="admAll"></div>
+    <h3 style="margin-top:28px">Pedidos de quem compra (contatos e assinaturas)</h3>
+    <p class="hint">Confira o Pix pelo código da cobrança e aprove para liberar na hora.</p>
+    <div class="adm" id="admCompras"></div>
     <h3 style="margin-top:28px">Pedidos de remoção de dados</h3>
     <p class="hint">Para ocultar uma oferta de garagem, abra a ficha do carro e toque em "Ocultar esta oferta".</p>
     <div class="adm" id="admRem"></div>
@@ -398,7 +415,7 @@ const now = () => Date.now();
 const store = {get: k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
 $('fwhats').href = 'https://wa.me/' + (C.whatsEquipe || ''); $('fwhats').textContent = 'WhatsApp ' + (C.whatsEquipe || '').replace(/^55(\d\d)(\d{5})(\d{4})$/, '($1) $2-$3');
 
-const S = {ocultas: new Set(), codigo: null, user: null, admin: false, ads: [], ofertas: [], loaded: false, fotos: [], planoPre: null, idOk: true};
+const S = {contatos: {}, acesso: null, ocultas: new Set(), codigo: null, user: null, admin: false, ads: [], ofertas: [], loaded: false, fotos: [], planoPre: null, idOk: true};
 const fotoUrl = p => /^https?:|^fotos\//.test(p) ? p : '/api/foto/' + encodeURIComponent(p);
 const api = async (rota, metodo = 'GET', corpo, bin) => { const r = await fetch('/api/' + rota, {method: metodo, credentials: 'same-origin',
     headers: bin ? {'content-type': 'image/jpeg'} : corpo ? {'content-type': 'application/json'} : {}, body: bin || (corpo ? JSON.stringify(corpo) : undefined)});
@@ -419,7 +436,8 @@ const txidDe = (a, plano) => ('DD' + plano.slice(0, 1).toUpperCase() + String(a?
 const carregar = async () => {
   try { S.ocultas = new Set(await api('ocultas')); } catch (e) {}
   try { S.ads = (await api('anuncios')).sort((a, b) => String(b.criado_em).localeCompare(String(a.criado_em))); } catch (e) { S.ads = []; }
-  if (!S.ofertas.length) { try { const j = await (await fetch('ofertas.json')).json(); S.ofertas = (j.ofertas || []).map(o => ({...o, coletadoEm: j.coletadoEm})); } catch (e) {} }
+  try { S.ofertas = await api('ofertas'); } catch (e) { S.ofertas = S.ofertas || []; }
+  if (S.user) { try { S.acesso = await api('acesso'); } catch (e) { S.acesso = null; } } else { S.acesso = null; S.contatos = {}; }
   S.loaded = true; render(); };
 const sessao = async () => { let u = null; try { u = await ID.getUser(); } catch (e) { u = null; }
   S.user = u ? {id: u.id, email: u.email} : null; S.admin = false;
@@ -455,9 +473,9 @@ const itens = () => {
   const donos = ativos().map(a => { const f = fipeDe(a); return {origem: 'dono', raw: a, codigo: 'D' + String(a.id).replace(/[^a-z0-9]/gi, '').slice(0, 7).toUpperCase(), id: a.id, marca: a.marca, titulo: `${a.marca} ${a.modelo}`, ano: +a.ano, km: +a.km, preco: +a.preco, fipe: f || null,
     cambio: a.cambio, comb: a.comb, tipo: a.tipo || tipoDe(a.modelo), onde: `${a.bairro} · ${a.nome}, dono`, foto: a.fotos?.[0] ? fotoUrl(a.fotos[0]) : '', quando: T(apDe(a)?.ativado_em),
     destaque: T(apDe(a)?.destaque_ate) > now(), busca: `${a.marca} ${a.modelo} ${a.bairro} ${a.cor || ''}`}; });
-  const garagens = S.ofertas.filter(o => o.fipe && o.preco).map(o => ({origem: 'garagem', raw: o, codigo: 'G' + String(o.foto).split('/').pop().replace(/\.jpg$/, '').replace(/[^a-z0-9]/gi, '').slice(0, 7).toUpperCase(), id: 'g' + o.foto, marca: o.marca, titulo: o.versao, ano: +o.ano_modelo, km: +o.km, preco: +o.preco, fipe: +o.fipe,
+  const garagens = S.ofertas.filter(o => o.fipe && o.preco).map(o => ({origem: 'garagem', raw: o, codigo: o.codigo, id: 'g' + o.foto, marca: o.marca, titulo: o.versao, ano: +o.ano_modelo, km: +o.km, preco: +o.preco, fipe: +o.fipe,
     cambio: /aut|cvt|dsg|dct/i.test((o.cambio || '') + ' ' + o.versao + ' ' + (o.fipe_modelo || '')) ? 'Automático' : 'Manual', comb: '', tipo: tipoDe(o.versao + ' ' + (o.fipe_modelo || '')),
-    onde: `${o.loja}${o.endereco ? ' · ' + o.endereco : ''}`, foto: o.foto, quando: dataBr(o.coletadoEm), url: /^https:\/\//.test(o.url || '') ? o.url : '', fonte: o.fonte, busca: `${o.versao} ${o.loja}`}));
+    onde: 'Garagem em Caxias do Sul', foto: o.foto, quando: dataBr(o.coletadoEm), fonte: o.fonte, busca: o.versao}));
   return [...donos, ...garagens].filter(x => !S.ocultas.has(x.codigo)).map(x => ({...x, desc: x.fipe ? Math.round(1000 * (x.fipe - x.preco) / x.fipe) / 10 : null})); };
 const FORA = 25;
 const foraPadrao = x => x.desc != null && x.desc >= FORA;
@@ -512,7 +530,7 @@ const renderFicha = () => { const el = $('ficha'); if (!S.codigo) return;
   const msgWa = 'https://wa.me/55' + wa.replace(/^55/, '') + '?text=' + encodeURIComponent(`Olá ${a.nome || ''}, vi seu ${x.titulo} ${x.ano} no Direto do Dono (${link}). Ainda está à venda?`);
   const kmAno = x.origem === 'garagem' ? a.km_ano : Math.round(x.km / Math.max(1, new Date().getFullYear() - x.ano));
   const linhas = [['Ano', x.ano], ['Quilometragem', kmf(x.km)], ['Km por ano', kmAno ? kmf(kmAno) : ''], ['Câmbio', x.cambio], ['Combustível', x.comb || ''], ['Tipo', x.tipo],
-    ['Cor', a.cor || ''], ['Local', x.origem === 'dono' ? `${a.bairro}, Caxias do Sul` : (a.endereco || 'Caxias do Sul')], ['Quem anuncia', x.origem === 'dono' ? `${a.nome}, dono` : a.loja],
+    ['Cor', a.cor || ''], ['Local', x.origem === 'dono' ? `${a.bairro}, Caxias do Sul` : 'Caxias do Sul'], ['Quem anuncia', x.origem === 'dono' ? `${a.nome}, dono` : (S.contatos[x.codigo]?.loja || 'Garagem')],
     ['Código', x.codigo], ['Chegou', quando(x.quando).replace('Chegou ', '')]].filter(([, v]) => v !== '' && v != null);
   const nota = o => (o.tipo === x.tipo ? 2 : 0) + (o.marca === x.marca ? 1 : 0) - 2 * Math.abs(Math.log(o.preco / x.preco)) + (o.desc > 0 ? o.desc / 50 : 0);
   const parecidos = todos.filter(o => o.codigo !== x.codigo).sort((p, q) => nota(q) - nota(p)).slice(0, 3);
@@ -526,7 +544,7 @@ const renderFicha = () => { const el = $('ficha'); if (!S.codigo) return;
       ${x.fipe ? (x.fipe > x.preco ? `<div class="econ">Economize ${brl(x.fipe - x.preco)}<small>${esc(String(x.desc).replace('.', ','))}% abaixo da FIPE (${brl(x.fipe)}${a.fipe_mes ? ', ' + esc(a.fipe_mes) : ''})</small></div>` : `<div class="fipe">FIPE ${brl(x.fipe)} · ${brl(x.preco - x.fipe)} acima</div>`) : '<div class="fipe">FIPE ainda não conferida.</div>'}
       ${foraPadrao(x) ? '<div class="alerta"><b>Desconto fora do padrão.</b> Pode ser erro no anúncio, carro com problema ou golpe. Confirme tudo com o anunciante e faça vistoria antes de pagar.</div>' : ''}
       ${x.origem === 'dono' ? (wa.length >= 10 ? `<a class="btn y" href="${esc(msgWa)}" target="_blank" rel="noopener">Chamar ${esc(a.nome)} no WhatsApp</a><span class="hint">WhatsApp: ${esc(a.whats)}</span>` : '')
-        : (x.url ? `<a class="btn y" href="${esc(x.url)}" target="_blank" rel="noopener">Ver anúncio na garagem (${esc(x.fonte)})</a>` : '') + `<span class="hint">${esc(a.loja)}${a.endereco ? ' · ' + esc(a.endereco) : ''}</span>`}
+        : contatoBox(x)}
       <button class="btn ghost" type="button" id="fcompart">Copiar link deste carro</button>
       <table class="tab2"><tbody>${linhas.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>
       <p class="hint">${x.origem === 'garagem' ? `Dados do anúncio público da garagem. FIPE ${esc(a.fipe_codigo || '')} (${esc(a.fipe_modelo || '')}), casada automaticamente, confiança ${esc(a.confianca || '')}.` : 'FIPE conferida pela equipe.'} Negócio direto com quem anunciou: confira documentos e faça vistoria antes de pagar.</p>
@@ -535,7 +553,47 @@ const renderFicha = () => { const el = $('ficha'); if (!S.codigo) return;
   if ($('fprev')) { const show = () => { $('fimg').src = fotos[i]; }; $('fprev').onclick = () => { i = (i + fotos.length - 1) % fotos.length; show(); }; $('fnext').onclick = () => { i = (i + 1) % fotos.length; show(); }; }
   $('fcompart').onclick = async () => { try { await navigator.clipboard.writeText(link); $('fcompart').textContent = 'Link copiado'; } catch (e) { $('fcompart').textContent = link; } };
   if ($('focultar')) $('focultar').onclick = async () => { try { S.ocultas = new Set(await api('admin/ocultar', 'POST', {codigo: x.codigo})); location.hash = '#busca'; } catch (e) { $('focultar').textContent = 'Erro: ' + e.message; } };
-  document.title = `${x.titulo} ${x.ano} · ${brl(x.preco)} · Direto do Dono`; };
+  document.title = `${x.titulo} ${x.ano} · ${brl(x.preco)} · Direto do Dono`;
+  if (x.origem === 'garagem' && !S.contatos[x.codigo] && gratis(x.codigo) && !S.buscandoContato) { S.buscandoContato = true;
+    api('contato/' + encodeURIComponent(x.codigo), 'POST').then(c => { S.contatos[x.codigo] = c; S.buscandoContato = false; renderFicha(); }).catch(() => { S.buscandoContato = false; }); } };
+
+/* ---------- contato das garagens (liberado para quem paga) ---------- */
+const PC = () => (S.acesso && S.acesso.precos) || {contato: {valor: 9.9}, basico: {valor: 49.9}, ilimitado: {valor: 79.9}};
+const reais = v => 'R$ ' + Number(v).toFixed(2).replace('.', ',');
+const temPlano = () => !!(S.acesso && S.acesso.plano);
+const restam = () => S.acesso ? Math.max(0, S.acesso.limite - S.acesso.usados) : 0;
+const podeVer = codigo => S.admin || (S.acesso && (S.acesso.liberados.includes(codigo) || S.acesso.plano === 'ilimitado' || (S.acesso.plano === 'basico' && restam() > 0)));
+const gratis = codigo => S.admin || (S.acesso && (S.acesso.liberados.includes(codigo) || S.acesso.plano === 'ilimitado'));
+const contatoBox = x => { const c = S.contatos[x.codigo];
+  if (c) return `<div class="liberado"><h3>Contato de quem anunciou</h3><div><b>${esc(c.loja)}</b>${c.endereco ? '<br>' + esc(c.endereco) : ''}</div>
+    ${(c.outras_lojas || []).length ? `<span class="hint">Também anunciado em: ${esc(c.outras_lojas.join(', '))}</span>` : ''}
+    ${/^https:\/\//.test(c.url || '') ? `<a class="btn y" href="${esc(c.url)}" target="_blank" rel="noopener">Ver anúncio original (${esc(c.fonte)})</a>` : ''}
+    <span class="hint">Fale direto com a garagem, sem intermediário e sem comissão.</span></div>`;
+  if (podeVer(x.codigo)) return `<div class="liberado"><h3>Contato de quem anunciou</h3><button class="btn y" type="button" id="verContato">${gratis(x.codigo) ? 'Ver contato' : `Ver contato (usa 1 dos ${S.acesso.limite} do mês; restam ${restam()})`}</button><span class="hint" id="contatoMsg"></span></div>`;
+  const pend = S.acesso && S.acesso.pendentes.find(p => p.tipo !== 'contato' || p.codigo === x.codigo), p = PC();
+  return `<div class="lock"><h3>Contato de quem anunciou</h3><div class="borrado">Garagem ●●●●●● · Rua ●●●●●●, ●●●</div>
+    <p><span class="dest">Fale direto com quem anunciou:</span> nome da garagem, endereço e anúncio original, sem intermediário e sem comissão.</p>
+    ${pend ? `<div class="alerta" style="color:var(--ink)"><b>Pagamento informado.</b> Liberamos assim que o Pix for conferido.</div>` : `<button class="btn y" type="button" data-compra="contato" data-codigo="${esc(x.codigo)}">Liberar só este contato por ${reais(p.contato.valor)} no Pix</button>
+    <p>ou assine e veja o contato de todos os carros:</p>
+    <button class="opc" type="button" data-compra="basico"><b>Básico · ${reais(p.basico.valor)}/mês</b><span>até ${(S.acesso && S.acesso.limite) || 30} contatos por mês</span></button>
+    <button class="opc rec" type="button" data-compra="ilimitado"><b>Ilimitado · ${reais(p.ilimitado.valor)}/mês</b><span>contatos ilimitados</span></button>`}
+    ${S.user ? (temPlano() && S.acesso.plano === 'basico' ? `<p>Você já usou os ${S.acesso.limite} contatos do mês no plano Básico.</p>` : '') : '<p><a href="#entrar" data-volta="1">Já sou assinante: entrar</a></p>'}</div>`; };
+const abrirCompra = (tipo, codigo) => { if (!S.user) { S.volta = location.hash; location.hash = '#entrar'; return; }
+  const p = PC()[tipo], nomes = {contato: 'Liberar este contato', basico: 'Plano Básico (30 dias)', ilimitado: 'Plano Ilimitado (30 dias)'};
+  const tx = ('DD' + tipo.slice(0, 1).toUpperCase() + (codigo || '') + Date.now().toString(36).toUpperCase().slice(-5)).replace(/[^A-Z0-9]/g, '').slice(0, 25);
+  dlg.innerHTML = `<div style="position:relative;padding:58px 18px 18px"><button class="x" id="dx" aria-label="Fechar">×</button>${payBoxV(p.valor, nomes[tipo], tx, `data-compra="${esc(tipo)}" data-codigo="${esc(codigo || '')}"`, tipo === 'contato' ? 'O contato aparece aqui assim que o Pix for conferido.' : 'O acesso vale 30 dias a partir da liberação.')}</div>`;
+  $('dx').onclick = () => dlg.close(); desenhaQR(dlg); dlg.showModal(); };
+document.addEventListener('click', async e => { const t = e.target;
+  const c = t.closest('button[data-compra]'); if (c && !c.closest('.pay')) { abrirCompra(c.dataset.compra, c.dataset.codigo || null); return; }
+  if (t.closest('[data-volta]')) S.volta = location.hash.startsWith('#carro/') ? location.hash : null;
+  if (t.id === 'verContato') { t.disabled = true; try { S.contatos[S.codigo] = await api('contato/' + encodeURIComponent(S.codigo), 'POST'); S.acesso = await api('acesso'); renderFicha(); }
+    catch (err) { t.disabled = false; $('contatoMsg').textContent = err.message; } } });
+const renderCompraCards = () => { const p = PC(), cards = [['contato', 'Avulso', reais(p.contato.valor), 'por contato', ['Contato de 1 garagem', 'Pix na hora, por QR code', 'Sem mensalidade'], 'Abra a ficha do carro e toque em "Liberar este contato".'],
+  ['basico', 'Básico', reais(p.basico.valor), 'por mês', ['Até 30 contatos de garagens por mês', 'Todas as oportunidades e filtros', 'Radar de buscas salvas'], ''],
+  ['ilimitado', 'Ilimitado', reais(p.ilimitado.valor), 'por mês', ['Contato de todas as garagens, sem limite', 'Todas as oportunidades e filtros', 'Radar de buscas salvas'], '']];
+  $('compraCards').innerHTML = cards.map(([k, n, v, u, itens, obs]) => `<div class="plan${k === 'ilimitado' ? ' rec' : ''}">${k === 'ilimitado' ? '<span class="tagr">Para quem compra sempre</span>' : ''}<h3>${n}</h3><div class="price">${v}<small>${u}</small></div>
+    <ul>${itens.map(i => `<li>${i}</li>`).join('')}</ul>${k === 'contato' ? `<p class="hint">${obs}</p><a class="btn ghost planbtn" href="#busca">Ver os carros</a>` : `<button type="button" class="btn${k === 'ilimitado' ? ' y' : ' ghost'} planbtn" data-compra="${k}">Assinar o ${n}</button>`}
+    ${k !== 'contato' && S.acesso && S.acesso.plano === k ? `<span class="status ativo">Ativo até ${dataf(S.acesso.plano_ate)}</span>` : ''}</div>`).join(''); };
 
 /* ---------- remoção de dados ---------- */
 $('remForm').addEventListener('submit', async e => { e.preventDefault(); if (!e.target.reportValidity()) return; const v = id => $(id).value.trim();
@@ -603,13 +661,14 @@ const campo = (id, v) => id + String(v.length).padStart(2, '0') + v;
 const pixCodigo = (valor, txid) => { const s = campo('00', '01') + campo('26', campo('00', 'br.gov.bcb.pix') + campo('01', C.pixChave || '')) + campo('52', '0000') + campo('53', '986')
   + campo('54', valor.toFixed(2)) + campo('58', 'BR') + campo('59', semAcento(C.pixNome || 'Direto do Dono').slice(0, 25)) + campo('60', semAcento(C.pixCidade || 'Caxias do Sul').slice(0, 15))
   + campo('62', campo('05', txid.replace(/[^A-Za-z0-9]/g, '').slice(0, 25) || '***')) + '6304'; return s + crc16(s); };
-const payBox = (k, titulo, tx) => { const p = PLANOS[k], cod = pixCodigo(p.preco, tx);
-  return `<div class="pay" data-plano="${k}" data-tx="${esc(tx)}"><div class="payh"><b>${esc(titulo)}</b><span class="price" style="font-size:34px">${brl(p.preco)}</span></div>
+const payBox = (k, titulo, tx) => payBoxV(PLANOS[k].preco, titulo, tx, `data-plano="${k}"`, 'O anúncio entra no ar quando o pagamento for conferido.');
+const payBoxV = (valor, titulo, tx, attrs, nota) => { const cod = pixCodigo(valor, tx), vf = Number.isInteger(valor) ? brl(valor) : reais(valor);
+  return `<div class="pay" ${attrs} data-tx="${esc(tx)}"><div class="payh"><b>${esc(titulo)}</b><span class="price" style="font-size:34px">${vf}</span></div>
     <div class="payb"><div class="qr" data-code="${esc(cod)}"></div>
-      <div style="display:grid;gap:8px;align-content:start"><ol class="hint" style="margin:0;padding-left:18px"><li>Abra o app do seu banco e escolha Pix.</li><li>Leia o QR code ou cole o código abaixo.</li><li>Confira o valor de ${brl(p.preco)} e conclua.</li></ol>
+      <div style="display:grid;gap:8px;align-content:start"><ol class="hint" style="margin:0;padding-left:18px"><li>Abra o app do seu banco e escolha Pix.</li><li>Leia o QR code ou cole o código abaixo.</li><li>Confira o valor de ${vf} e conclua.</li></ol>
         <textarea readonly class="cc" rows="3" aria-label="Pix copia e cola">${esc(cod)}</textarea>
         <button type="button" class="btn ghost copy">Copiar código Pix</button><span class="hint">Código da cobrança: ${esc(tx)}</span></div></div>
-    <div class="actions" style="border-top:1px solid var(--line);padding-top:12px"><button type="button" class="btn y paguei">Já paguei</button><span class="hint">O anúncio entra no ar quando o pagamento for conferido.</span></div></div>`; };
+    <div class="actions" style="border-top:1px solid var(--line);padding-top:12px"><button type="button" class="btn y paguei">Já paguei</button><span class="hint">${esc(nota)}</span></div></div>`; };
 const desenhaQR = root => root.querySelectorAll('.qr[data-code]').forEach(el => { try { const q = qrcode(0, 'M'); q.addData(el.dataset.code); q.make(); el.innerHTML = q.createSvgTag({cellSize: 5, margin: 2, scalable: true}); }
   catch (e) { el.innerHTML = '<p class="hint" style="padding:12px">Use o código copia e cola ao lado.</p>'; } });
 const abrirPix = k => { const a = meu(), tx = txidDe(a, k) + (a ? '' : Date.now().toString(36).toUpperCase().slice(-6)); S.planoPre = k;
@@ -619,6 +678,9 @@ $('planCards').addEventListener('click', e => { const b = e.target.closest('[dat
 document.addEventListener('click', async e => { const t = e.target;
   if (t.closest('.copy')) { const b = t.closest('.copy'), txt = b.closest('.pay').querySelector('.cc'); txt.select();
     try { await navigator.clipboard.writeText(txt.value); b.textContent = 'Código copiado'; } catch (err) { b.textContent = 'Selecione o código e copie'; } return; }
+  if (t.closest('.paguei') && t.closest('.pay').dataset.compra) { const b = t.closest('.paguei'), box = b.closest('.pay'); b.disabled = true;
+    try { await api('compra', 'POST', {tipo: box.dataset.compra, codigo: box.dataset.codigo || null, tx: box.dataset.tx}); S.acesso = await api('acesso'); } catch (err) { b.disabled = false; b.textContent = 'Erro: ' + err.message; return; }
+    if (dlg.open) dlg.close(); render(); return; }
   if (t.closest('.paguei')) { const b = t.closest('.paguei'), box = b.closest('.pay'), pi = {plano: box.dataset.plano, tx: box.dataset.tx, em: new Date().toISOString()}, a = meu();
     if (dlg.open) dlg.close();
     if (!a) { store.set('dd-pago', pi); S.planoPre = pi.plano; location.hash = S.user ? '#anunciar' : '#entrar'; route(); return; }
@@ -752,6 +814,12 @@ const admRow = (a, pend) => { const ap = apDe(a), st = estado(a), k = PLANOS[a.p
       ${a.fipe && a.preco < a.fipe * 0.75 ? '<br><span class="status aguardando">Preço mais de 25% abaixo da FIPE informada: confira</span>' : ''}</div>
     <div class="actions"><label style="flex-direction:row;align-items:center;gap:6px">FIPE<input type="number" class="afipe" value="${esc(ap?.fipe || a.fipe || '')}" placeholder="R$"></label>
       ${pend ? '<button class="btn y" data-a="ok">Pagamento recebido</button><button class="btn ghost" data-a="ok">Liberar grátis</button>' : `<button class="btn ghost" data-a="mais">+30 dias</button>${st === 'suspenso' ? '<button class="btn ghost" data-a="reativar">Reativar</button>' : '<button class="btn danger" data-a="susp">Suspender</button>'}`}</div></div>`; };
+const carregarCompras = async () => { if (!S.admin) return; try { S.compras = await api('admin/pedidos'); } catch (e) { S.compras = []; } renderCompras(); };
+const renderCompras = () => { const L = S.compras || [], nomes = {contato: 'Contato avulso', basico: 'Plano Básico', ilimitado: 'Plano Ilimitado'};
+  $('admCompras').innerHTML = L.length ? L.map(p => `<div class="admrow" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(nomes[p.tipo] || p.tipo)}</b> · ${reais(p.valor)} · ${esc(p.email)} · ${horaf(p.criado_em)}<br>
+    <span class="hint">${p.carro ? esc(p.carro) + ' · ' : ''}código do Pix ${esc(p.tx || '')}</span></div>
+    <div class="actions">${p.status === 'pendente' ? `<button class="btn y" type="button" data-ped="${esc(p.id)}" data-acao="ok">Pix recebido, liberar</button><button class="btn danger" type="button" data-ped="${esc(p.id)}" data-acao="recusar">Recusar</button>` : `<span class="status ${p.status === 'aprovado' ? 'ativo' : ''}">${p.status === 'aprovado' ? 'Liberado' : 'Recusado'}</span>`}</div></div>`).join('') : '<p class="hint">Nenhum pedido de compra.</p>'; };
+$('admCompras').addEventListener('click', async e => { const b = e.target.closest('[data-ped]'); if (!b) return; b.disabled = true; try { await api('admin/pedido', 'POST', {id: b.dataset.ped, acao: b.dataset.acao}); } catch (err) {} carregarCompras(); carregarUsuarios(); });
 const carregarRemocoes = async () => { if (!S.admin) return; try { S.remocoes = await api('admin/remocoes'); } catch (e) { S.remocoes = []; } renderRemocoes(); };
 const renderRemocoes = () => { const R = S.remocoes || [];
   $('admRem').innerHTML = R.length ? R.map(p => `<div class="admrow" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(p.nome)}</b> · ${esc(p.contato)}${p.email ? ' · ' + esc(p.email) : ''} · ${horaf(p.criado_em)}<br>
@@ -779,17 +847,18 @@ $('v-painel').addEventListener('click', async e => { const b = e.target.closest(
 
 /* ---------- rotas ---------- */
 const VIEWS = ['busca', 'carro', 'radar', 'planos', 'entrar', 'anunciar', 'meu', 'painel', 'termos', 'privacidade', 'remover'];
-const render = () => { renderBusca(); renderRadar(); renderMine(); renderPainel(); renderFicha(); };
+const render = () => { renderBusca(); renderRadar(); renderMine(); renderPainel(); renderFicha(); renderCompraCards(); };
 const route = () => { let v = location.hash.slice(1); S.codigo = null; document.title = 'Direto do Dono · Carros em Caxias do Sul';
   if (v.startsWith('carro/')) { S.codigo = decodeURIComponent(v.slice(6)); v = 'carro'; }
   if (v === 'donos' || v === 'ofertas') { $('f_origem').value = v === 'donos' ? 'dono' : 'garagem'; v = 'busca'; history.replaceState(null, '', '#busca'); }
   if (!VIEWS.includes(v) || (v === 'painel' && !S.admin)) v = 'busca';
+  if (v === 'entrar' && S.user && S.volta) { const h = S.volta; S.volta = null; location.hash = h; return; }
   if (v === 'entrar' && S.user) { v = store.get('dd-pago') ? 'anunciar' : 'meu'; history.replaceState(null, '', '#' + v); }
   VIEWS.forEach(x => { $('v-' + x).hidden = x !== v; }); $('hero').hidden = v !== 'busca';
   if (v === 'radar' && S.user && S.radar) { renderRadar(); S.radarVisto = true; $('radarBadge').hidden = true; api('radar', 'POST', {acao: 'visto'}).catch(() => {}); }
   document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
   if (v === 'anunciar') { gateSell(); preenche(); }
-  if (v === 'painel') { carregarUsuarios(); carregarRemocoes(); }
+  if (v === 'painel') { carregarUsuarios(); carregarRemocoes(); carregarCompras(); }
   render(); };
 addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
 route();

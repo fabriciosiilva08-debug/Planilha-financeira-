@@ -4,6 +4,7 @@
 import { getStore } from "@netlify/blobs";
 import { getUser, admin as idAdmin } from "@netlify/identity";
 import type { Config, Context } from "@netlify/functions";
+import OFERTAS_RAW from "./dados/ofertas.json";
 
 const DIA = 864e5;
 const PLANOS: Record<string, { dias: number; destaque?: number }> = { mensal: { dias: 30 }, unico: { dias: 90 }, destaque: { dias: 90, destaque: 15 } };
@@ -19,6 +20,22 @@ const fotos = () => getStore({ name: "fotos", consistency: "strong" });
 const radares = () => getStore({ name: "radares", consistency: "strong" });
 const remocoes = () => getStore({ name: "remocoes", consistency: "strong" });
 const ajustes = () => getStore({ name: "config", consistency: "strong" });
+const acessos = () => getStore({ name: "acessos", consistency: "strong" });
+const pedidos = () => getStore({ name: "pedidos", consistency: "strong" });
+
+// Quem compra: liberar o contato das ofertas de garagens. Valores em reais.
+const COMPRAS: Record<string, { nome: string; valor: number }> = {
+  contato: { nome: "Contato avulso", valor: 9.9 }, basico: { nome: "Plano Básico", valor: 49.9 }, ilimitado: { nome: "Plano Ilimitado", valor: 79.9 } };
+const LIMITE_BASICO = 30;
+const codigoOferta = (o: any) => "G" + String(o.foto).split("/").pop()!.replace(/\.jpg$/, "").replace(/[^a-z0-9]/gi, "").slice(0, 7).toUpperCase();
+const OFERTAS: any[] = ((OFERTAS_RAW as any).ofertas || []).map((o: any) => ({ ...o, codigo: codigoOferta(o), coletadoEm: (OFERTAS_RAW as any).coletadoEm }));
+// O que todo mundo vê de uma oferta: tudo menos quem anuncia e como chegar até ele.
+const ofertaPublica = ({ loja, endereco, url, outras_lojas, ...resto }: any) => resto;
+const contatoDe = (o: any) => ({ loja: o.loja, endereco: o.endereco || null, url: o.url || null, fonte: o.fonte, outras_lojas: o.outras_lojas || [] });
+const mesAtual = () => new Date().toISOString().slice(0, 7);
+type Acesso = { plano: "basico" | "ilimitado" | null; plano_ate: string | null; liberados: string[]; usados: Record<string, number> };
+const lerAcesso = async (uid: string): Promise<Acesso> => ({ plano: null, plano_ate: null, liberados: [], usados: {}, ...(((await acessos().get(uid, { type: "json" })) as any) || {}) });
+const planoAtivo = (a: Acesso) => !!a.plano && !!a.plano_ate && new Date(a.plano_ate).getTime() > Date.now();
 const TIPOS = ["Hatch", "Sedã", "SUV", "Picape", "Perua", "Minivan", "Cupê", "Conversível"];
 
 const json = (data: unknown, status = 200) => Response.json(data, { status, headers: { "cache-control": "no-store" } });
@@ -101,6 +118,9 @@ export default async (req: Request, context: Context) => {
     return json({ ok: true, id }, 201);
   }
 
+  // Ofertas de garagens sem o contato (público).
+  if (metodo === "GET" && rota === "ofertas") return json(OFERTAS.map(ofertaPublica));
+
   if (metodo === "GET" && rota === "eu") return json({ user: user ? { id: user.id, email: user.email } : null, admin });
 
   if (metodo === "GET" && rota === "anuncios") {
@@ -111,6 +131,67 @@ export default async (req: Request, context: Context) => {
 
   if (!user) return erro("Entre na sua conta.", 401);
   const meuAnuncio = (await anuncios().get(user.id, { type: "json" })) as Anuncio | null;
+
+  // ---------- quem compra: acesso aos contatos ----------
+  if (metodo === "GET" && rota === "acesso") {
+    const a = await lerAcesso(user.id);
+    const l = await pedidos().list({ prefix: user.id + "/" });
+    const meus = (await Promise.all(l.blobs.map((b) => pedidos().get(b.key, { type: "json" })))).filter(Boolean) as any[];
+    return json({ plano: planoAtivo(a) ? a.plano : null, plano_ate: a.plano_ate, usados: a.usados[mesAtual()] || 0, limite: LIMITE_BASICO, liberados: a.liberados,
+      pendentes: meus.filter((p) => p.status === "pendente").map((p) => ({ tipo: p.tipo, codigo: p.codigo || null, criado_em: p.criado_em })), precos: COMPRAS });
+  }
+  if (metodo === "POST" && rota.startsWith("contato/")) {
+    const codigo = decodeURIComponent(rota.slice(8));
+    const o = OFERTAS.find((x) => x.codigo === codigo);
+    if (!o) return erro("Oferta não encontrada.", 404);
+    if (admin) return json(contatoDe(o));
+    const a = await lerAcesso(user.id);
+    if (a.liberados.includes(codigo)) return json(contatoDe(o));
+    if (planoAtivo(a)) {
+      const mes = mesAtual(), usados = a.usados[mes] || 0;
+      if (a.plano === "basico" && usados >= LIMITE_BASICO) return erro(`Você já usou os ${LIMITE_BASICO} contatos do mês no plano Básico.`, 402);
+      a.liberados.push(codigo);
+      a.usados = { [mes]: usados + 1 };
+      await acessos().setJSON(user.id, a);
+      return json(contatoDe(o));
+    }
+    return erro("Contato bloqueado.", 402);
+  }
+  if (metodo === "POST" && rota === "compra") {
+    const b = await req.json().catch(() => ({}));
+    const c = COMPRAS[b.tipo];
+    if (!c) return erro("Compra inválida.");
+    const codigo = b.tipo === "contato" ? texto(b.codigo, 2, 20) : null;
+    if (b.tipo === "contato" && !OFERTAS.some((x) => x.codigo === codigo)) return erro("Oferta não encontrada.", 404);
+    const id = `${user.id}/${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    await pedidos().setJSON(id, { id, uid: user.id, email: user.email || "", tipo: b.tipo, codigo, valor: c.valor, tx: texto(b.tx, 1, 25), criado_em: new Date().toISOString(), status: "pendente" });
+    return json({ ok: true }, 201);
+  }
+  if (metodo === "GET" && rota === "admin/pedidos") {
+    if (!admin) return erro("Só a equipe.", 403);
+    const l = await pedidos().list();
+    const todos = (await Promise.all(l.blobs.map((b) => pedidos().get(b.key, { type: "json" })))).filter(Boolean) as any[];
+    return json(todos.map((p) => ({ ...p, carro: p.codigo ? (OFERTAS.find((o) => o.codigo === p.codigo)?.versao || p.codigo) : null }))
+      .sort((x, y) => (x.status === "pendente" ? 0 : 1) - (y.status === "pendente" ? 0 : 1) || String(y.criado_em).localeCompare(String(x.criado_em))));
+  }
+  if (metodo === "POST" && rota === "admin/pedido") {
+    if (!admin) return erro("Só a equipe.", 403);
+    const b = await req.json().catch(() => ({}));
+    const p = (await pedidos().get(String(b.id || ""), { type: "json" })) as any;
+    if (!p) return erro("Pedido não encontrado.", 404);
+    if (p.status !== "pendente") return erro("Esse pedido já foi resolvido.");
+    if (b.acao === "ok") {
+      const a = await lerAcesso(p.uid);
+      if (p.tipo === "contato" && p.codigo && !a.liberados.includes(p.codigo)) a.liberados.push(p.codigo);
+      if (p.tipo === "basico" || p.tipo === "ilimitado") {
+        const base = planoAtivo(a) ? new Date(a.plano_ate!).getTime() : Date.now();
+        a.plano = p.tipo; a.plano_ate = new Date(base + 30 * DIA).toISOString();
+      }
+      await acessos().setJSON(p.uid, a);
+    }
+    await pedidos().setJSON(p.id, { ...p, status: b.acao === "ok" ? "aprovado" : "recusado", resolvido_em: new Date().toISOString() });
+    return json({ ok: true });
+  }
 
   if (metodo === "POST" && rota === "foto") {
     const buf = await req.arrayBuffer();
