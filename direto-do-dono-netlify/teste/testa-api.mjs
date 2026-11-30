@@ -1,0 +1,44 @@
+// Testa as regras da API com armazenamento e login simulados.
+import { build } from 'esbuild';
+await build({ entryPoints: ['netlify/functions/api.mts'], bundle: true, format: 'esm', platform: 'node', outfile: 'teste/.api.mjs',
+  alias: { '@netlify/blobs': './teste/mock-blobs.js', '@netlify/identity': './teste/mock-identity.js' }, logLevel: 'error' });
+globalThis.Netlify = { env: { get: (k) => (k === 'DD_ADMINS' ? 'equipe@teste.com' : '') } };
+const { default: api } = await import('./.api.mjs');
+const A = { id: 'uid-a', email: 'a@teste.com' }, B = { id: 'uid-b', email: 'b@teste.com' }, EQ = { id: 'uid-eq', email: 'Equipe@Teste.com' };
+const chama = async (quem, metodo, rota, corpo, bin) => { globalThis.__user = quem;
+  const r = await api(new Request('https://x/api/' + rota, { method: metodo, body: bin ?? (corpo ? JSON.stringify(corpo) : undefined) }), {});
+  const t = await r.text(); let j; try { j = JSON.parse(t); } catch { j = t; } return [r.status, j]; };
+let falhas = 0; const ok = (nome, cond, extra = '') => { if (!cond) falhas++; console.log((cond ? 'OK   ' : 'FALHA') + ' ' + nome + (extra ? ' -> ' + extra : '')); };
+const carro = { plano: 'mensal', marca: 'Fiat', modelo: 'Mobi', ano: 2022, km: 30000, preco: 59000, fipe: 62000, nome: 'Ana', whats: '54999990000', bairro: 'Centro', opcionais: ['Único dono', '<script>'] };
+
+let [s, j] = await chama(null, 'POST', 'anuncio', carro); ok('visitante não cria anúncio', s === 401);
+[s, j] = await chama(A, 'POST', 'anuncio', { ...carro, preco: 5 }); ok('valida preço', s === 400, j.erro);
+[s, j] = await chama(A, 'POST', 'foto', null, new Uint8Array([0xff, 0xd8, 0xff, 1, 2])); ok('A envia foto JPEG', s === 200 && j.chave.startsWith('uid-a/'));
+const fotoA = j.chave;
+[s, j] = await chama(A, 'POST', 'foto', null, new Uint8Array([0x3c, 0x68, 0x74])); ok('recusa arquivo que não é JPEG', s === 400);
+[s, j] = await chama(A, 'POST', 'anuncio', { ...carro, fotos: [fotoA, 'uid-b/x.jpg'] }); ok('A cria anúncio', s === 201);
+ok('  ignora foto de outra pessoa e opcional inválido', j.fotos?.length === 1 && j.opcionais?.length === 1, JSON.stringify([j.fotos, j.opcionais]));
+const idA = j.id;
+[s, j] = await chama(A, 'POST', 'anuncio', { ...carro, fotos: [fotoA], preco: 58000 }); ok('A edita (continua 1 anúncio, mesmo id)', s === 200 && j.id === idA);
+[s, j] = await chama(A, 'POST', 'admin/aprovar', { id: idA, acao: 'ok' }); ok('A não se aprova', s === 403);
+[s, j] = await chama(null, 'GET', 'anuncios'); ok('visitante não vê anúncio pendente', s === 200 && j.length === 0);
+[s, j] = await chama(B, 'GET', 'anuncios'); ok('B não vê anúncio pendente de A', j.length === 0);
+[s, j] = await chama(A, 'POST', 'anuncio/pagamento', { tx: 'DDMTESTE1' }); ok('A informa pagamento', s === 200);
+[s, j] = await chama(EQ, 'GET', 'anuncios'); ok('equipe vê pendente com pagamento informado', j.length === 1 && j[0].pix_txid === 'DDMTESTE1' && !('owner' in j[0]));
+[s, j] = await chama(EQ, 'POST', 'admin/aprovar', { id: idA, acao: 'ok', fipe: 61000 }); ok('equipe aprova', s === 200);
+[s, j] = await chama(null, 'GET', 'anuncios'); ok('visitante vê aprovado', j.length === 1 && j[0].preco === 58000 && j[0].aprovacao?.fipe === 61000);
+ok('  visitante não vê dono nem código do Pix', !('owner' in j[0]) && j[0].pix_txid === undefined);
+const exp = new Date(j[0].aprovacao.expira_em).getTime() - Date.now(); ok('  prazo do Mensal = 30 dias', Math.round(exp / 864e5) === 30);
+[s, j] = await chama(null, 'GET', 'foto/' + encodeURIComponent(fotoA)); ok('foto é servida publicamente', s === 200);
+[s, j] = await chama(B, 'POST', 'anuncio/vendido', { vendido: true }); ok('B não marca o anúncio de A como vendido', s === 404);
+[s, j] = await chama(A, 'POST', 'anuncio/vendido', { vendido: true }); [s, j] = await chama(null, 'GET', 'anuncios'); ok('vendido some para o visitante', j.length === 0);
+[s, j] = await chama(A, 'POST', 'anuncio/vendido', { vendido: false });
+[s, j] = await chama(EQ, 'POST', 'admin/aprovar', { id: idA, acao: 'susp' }); [s, j] = await chama(null, 'GET', 'anuncios'); ok('suspenso some para o visitante', j.length === 0);
+[s, j] = await chama(EQ, 'POST', 'admin/aprovar', { id: idA, acao: 'reativar' }); [s, j] = await chama(null, 'GET', 'anuncios'); ok('reativado volta', j.length === 1);
+[s, j] = await chama(B, 'DELETE', 'anuncio'); [s, j] = await chama(null, 'GET', 'anuncios'); ok('B não apaga o anúncio de A', j.length === 1);
+[s, j] = await chama(A, 'DELETE', 'anuncio'); [s, j] = await chama(null, 'GET', 'anuncios'); ok('A apaga o próprio anúncio', j.length === 0);
+[s, j] = await chama(null, 'GET', 'foto/' + encodeURIComponent(fotoA)); ok('  e as fotos dele', s === 404);
+[s, j] = await chama(A, 'POST', 'foto', null, new Uint8Array([0xff, 0xd8, 0xff, 9])); const f2 = j.chave;
+await chama(A, 'POST', 'anuncio', { ...carro, fotos: [f2] }); await chama(A, 'POST', 'anuncio', { ...carro, fotos: [] });
+[s, j] = await chama(null, 'GET', 'foto/' + encodeURIComponent(f2)); ok('foto tirada na edição é apagada', s === 404);
+console.log(falhas ? `${falhas} FALHA(S)` : 'TODOS OS TESTES PASSARAM'); process.exit(falhas ? 1 : 0);

@@ -1,0 +1,165 @@
+// API do Direto do Dono: anúncios, fotos e aprovações guardados no Netlify Blobs.
+// Quem é quem vem do Netlify Identity (cookie nf_jwt). A equipe é definida por
+// e-mail na variável de ambiente DD_ADMINS (separados por vírgula) ou pelo papel "admin" no Identity.
+import { getStore } from "@netlify/blobs";
+import { getUser } from "@netlify/identity";
+import type { Config, Context } from "@netlify/functions";
+
+const DIA = 864e5;
+const PLANOS: Record<string, { dias: number; destaque?: number }> = { mensal: { dias: 30 }, unico: { dias: 90 }, destaque: { dias: 90, destaque: 15 } };
+const OPCS = ["Ar-condicionado", "Direção elétrica ou hidráulica", "Vidros elétricos", "Travas elétricas", "Airbag", "Freios ABS", "Multimídia", "Câmera de ré", "Sensor de estacionamento", "Rodas de liga leve", "Bancos de couro", "Teto solar", "Piloto automático", "Único dono", "Revisões em dia", "Manual e chave reserva", "IPVA pago", "Aceita troca"];
+const MAX_FOTO = 2 * 1024 * 1024;
+
+type Anuncio = Record<string, any> & { id: string; owner: string };
+type Aprovacao = { status: "ativo" | "suspenso"; fipe: number | null; pago_em: string | null; ativado_em: string; expira_em: string; destaque_ate: string | null };
+
+const anuncios = () => getStore({ name: "anuncios", consistency: "strong" });
+const aprovacoes = () => getStore({ name: "aprovacoes", consistency: "strong" });
+const fotos = () => getStore({ name: "fotos", consistency: "strong" });
+
+const json = (data: unknown, status = 200) => Response.json(data, { status, headers: { "cache-control": "no-store" } });
+const erro = (msg: string, status = 400) => json({ erro: msg }, status);
+
+const ehAdmin = (u: any) => {
+  if (!u) return false;
+  const lista = (Netlify.env.get("DD_ADMINS") || "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+  return lista.includes(String(u.email || "").toLowerCase()) || (u.roles || []).includes("admin");
+};
+const noAr = (a: Anuncio, p: Aprovacao | null) => !a.vendido && !!p && p.status === "ativo" && new Date(p.expira_em).getTime() > Date.now();
+
+const texto = (v: unknown, min: number, max: number) => { const s = String(v ?? "").trim(); return s.length >= min && s.length <= max ? s : null; };
+const inteiro = (v: unknown, min: number, max: number) => { const n = Number(v); return Number.isInteger(n) && n >= min && n <= max ? n : null; };
+
+// Valida e limpa o que o vendedor envia. Devolve [dados, null] ou [null, mensagem].
+function validar(b: any, uid: string): [Record<string, any> | null, string | null] {
+  const d: Record<string, any> = {
+    plano: ["mensal", "unico", "destaque"].includes(b.plano) ? b.plano : null,
+    marca: texto(b.marca, 1, 40), modelo: texto(b.modelo, 1, 100),
+    ano: inteiro(b.ano, 1950, 2100), km: inteiro(b.km, 0, 2000000),
+    cambio: ["Manual", "Automático"].includes(b.cambio) ? b.cambio : "Manual",
+    comb: ["Flex", "Gasolina", "Diesel", "Híbrido", "Elétrico", "GNV"].includes(b.comb) ? b.comb : "Flex",
+    cor: b.cor ? texto(b.cor, 1, 20) : null,
+    preco: inteiro(b.preco, 1000, 10000000),
+    fipe: b.fipe ? inteiro(b.fipe, 1000, 10000000) : null,
+    descricao: b.descricao ? texto(b.descricao, 1, 1500) : null,
+    opcionais: Array.isArray(b.opcionais) ? b.opcionais.filter((o: unknown) => OPCS.includes(String(o))) : [],
+    fotos: Array.isArray(b.fotos) ? b.fotos.filter((f: unknown) => typeof f === "string" && f.startsWith(uid + "/")).slice(0, 10) : [],
+    nome: texto(b.nome, 1, 40), whats: texto(b.whats, 10, 20), bairro: texto(b.bairro, 1, 40),
+  };
+  for (const k of ["plano", "marca", "modelo", "ano", "km", "preco", "nome", "whats", "bairro"]) if (d[k] == null) return [null, `Campo inválido: ${k}`];
+  if (String(d.whats).replace(/\D/g, "").length < 10) return [null, "Campo inválido: whats"];
+  return [d, null];
+}
+
+// Uma página só por enquanto: listar tudo e juntar aprovações (volume de uma cidade).
+async function tudo() {
+  const [la, lp] = await Promise.all([anuncios().list(), aprovacoes().list()]);
+  const [as, ps] = await Promise.all([
+    Promise.all(la.blobs.map((b) => anuncios().get(b.key, { type: "json" }))),
+    Promise.all(lp.blobs.map(async (b) => [b.key, await aprovacoes().get(b.key, { type: "json" })] as const)),
+  ]);
+  const ap = new Map(ps);
+  return (as.filter(Boolean) as Anuncio[]).map((a) => ({ a, p: (ap.get(a.owner) as Aprovacao) || null }));
+}
+const publico = (a: Anuncio, p: Aprovacao | null, completo: boolean) => {
+  const { owner, ...resto } = a;
+  return { ...resto, aprovacao: p, ...(completo ? {} : { pagamento_informado_em: undefined, pix_txid: undefined }) };
+};
+
+export default async (req: Request, context: Context) => {
+  const url = new URL(req.url);
+  const rota = url.pathname.replace(/^\/api\/?/, "");
+  const metodo = req.method;
+  let user: any = null;
+  try { user = await getUser(); } catch { user = null; }
+  const admin = ehAdmin(user);
+
+  // Fotos são públicas (só servimos o que está guardado).
+  if (metodo === "GET" && rota.startsWith("foto/")) {
+    const chave = decodeURIComponent(rota.slice(5));
+    const r = await fotos().getWithMetadata(chave, { type: "arrayBuffer" });
+    if (!r) return new Response("Não encontrada", { status: 404 });
+    return new Response(r.data, { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=86400" } });
+  }
+
+  if (metodo === "GET" && rota === "eu") return json({ user: user ? { id: user.id, email: user.email } : null, admin });
+
+  if (metodo === "GET" && rota === "anuncios") {
+    const L = await tudo();
+    return json(L.filter(({ a, p }) => noAr(a, p) || (user && a.owner === user.id) || admin)
+      .map(({ a, p }) => ({ ...publico(a, p, admin || (user && a.owner === user.id)), meu: !!(user && a.owner === user.id) })));
+  }
+
+  if (!user) return erro("Entre na sua conta.", 401);
+  const meuAnuncio = (await anuncios().get(user.id, { type: "json" })) as Anuncio | null;
+
+  if (metodo === "POST" && rota === "foto") {
+    const buf = await req.arrayBuffer();
+    if (!buf.byteLength || buf.byteLength > MAX_FOTO) return erro("Foto muito grande.");
+    const b = new Uint8Array(buf.slice(0, 3));
+    if (!(b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff)) return erro("Envie a foto em JPEG.");
+    const chave = `${user.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+    await fotos().set(chave, buf);
+    return json({ chave });
+  }
+
+  if (metodo === "POST" && rota === "anuncio") {
+    const [d, msg] = validar(await req.json().catch(() => ({})), user.id);
+    if (!d) return erro(msg!);
+    const agora = new Date().toISOString();
+    const novo: Anuncio = meuAnuncio
+      ? { ...meuAnuncio, ...d, atualizado_em: agora }
+      : { id: crypto.randomUUID(), owner: user.id, vendido: false, criado_em: agora, atualizado_em: agora, ...d };
+    await anuncios().setJSON(user.id, novo);
+    const tiradas = (meuAnuncio?.fotos || []).filter((f: string) => !novo.fotos.includes(f));
+    await Promise.all(tiradas.map((f: string) => fotos().delete(f)));
+    return json(publico(novo, null, true), meuAnuncio ? 200 : 201);
+  }
+
+  if (metodo === "POST" && rota === "anuncio/pagamento") {
+    if (!meuAnuncio) return erro("Você ainda não tem anúncio.", 404);
+    const b = await req.json().catch(() => ({}));
+    meuAnuncio.pagamento_informado_em = new Date().toISOString();
+    meuAnuncio.pix_txid = texto(b.tx, 1, 25);
+    await anuncios().setJSON(user.id, meuAnuncio);
+    return json({ ok: true });
+  }
+
+  if (metodo === "POST" && rota === "anuncio/vendido") {
+    if (!meuAnuncio) return erro("Você ainda não tem anúncio.", 404);
+    const b = await req.json().catch(() => ({}));
+    meuAnuncio.vendido = !!b.vendido;
+    await anuncios().setJSON(user.id, meuAnuncio);
+    return json({ ok: true });
+  }
+
+  if (metodo === "DELETE" && rota === "anuncio") {
+    if (!meuAnuncio) return json({ ok: true });
+    await Promise.all((meuAnuncio.fotos || []).map((f: string) => fotos().delete(f)));
+    await Promise.all([anuncios().delete(user.id), aprovacoes().delete(user.id)]);
+    return json({ ok: true });
+  }
+
+  if (metodo === "POST" && rota === "admin/aprovar") {
+    if (!admin) return erro("Só a equipe pode aprovar.", 403);
+    const b = await req.json().catch(() => ({}));
+    const L = await tudo();
+    const alvo = L.find(({ a }) => a.id === b.id);
+    if (!alvo) return erro("Anúncio não encontrado.", 404);
+    const plano = PLANOS[alvo.a.plano] || PLANOS.unico;
+    const t = Date.now(), iso = (x: number) => new Date(x).toISOString(), p = alvo.p;
+    const fipe = b.fipe ? inteiro(b.fipe, 1000, 10000000) : (p?.fipe ?? null);
+    let novo: Aprovacao;
+    if (b.acao === "ok") novo = { status: "ativo", fipe, pago_em: iso(t), ativado_em: iso(t), expira_em: iso(t + plano.dias * DIA), destaque_ate: plano.destaque ? iso(t + plano.destaque * DIA) : null };
+    else if (b.acao === "mais") novo = { ...(p || { ativado_em: iso(t), destaque_ate: null }), status: "ativo", fipe, pago_em: iso(t), expira_em: iso(Math.max(p ? new Date(p.expira_em).getTime() : 0, t) + 30 * DIA) } as Aprovacao;
+    else if (b.acao === "susp" && p) novo = { ...p, status: "suspenso", fipe };
+    else if (b.acao === "reativar" && p) novo = { ...p, status: "ativo", fipe };
+    else return erro("Ação inválida.");
+    await aprovacoes().setJSON(alvo.a.owner, novo);
+    return json({ ok: true });
+  }
+
+  return erro("Rota não encontrada.", 404);
+};
+
+export const config: Config = { path: "/api/*" };

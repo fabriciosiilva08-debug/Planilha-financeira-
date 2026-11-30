@@ -1,0 +1,16 @@
+{
+  "name": "direto-do-dono",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:auth": "esbuild src/auth-entry.js --bundle --format=esm --minify --outfile=public/auth.js"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.12",
+    "@netlify/identity": "2.0.1"
+  },
+  "devDependencies": {
+    "@netlify/functions": "6.1.2",
+    "esbuild": "0.25.10"
+  }
+}
