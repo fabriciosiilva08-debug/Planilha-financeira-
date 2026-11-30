@@ -33,3 +33,4 @@
 2026-11-30 06h53 | curiosidade | Monte Fuji, 3.776 m, mais alto do Japão, UNESCO cultural 2013 | posts/2026-11-30/06h53-monte-fuji.json
 2026-11-30 08h53 | dica | ouvido tapado no avião (bocejar/engolir/chiclete, bebês mamadeira/chupeta, gripe = médico) | posts/2026-11-30/08h53-ouvido-no-voo.json
 2026-11-30 10h54 | curiosidade | Fernando de Noronha, 21 ilhas e ilhotas vulcânicas, UNESCO 2001 (com Atol das Rocas) | posts/2026-11-30/10h54-fernando-de-noronha.json
+2026-11-30 12h53 | dica | dirigir no exterior (PID no Detran, regras do país, contrato da locadora) | posts/2026-11-30/12h53-dirigir-exterior.json
