@@ -238,7 +238,7 @@ footer a{color:#fff}
       <label>E-mail<input id="lemail" type="email" required autocomplete="email" placeholder="voce@email.com"></label>
       <label>Senha<input id="lsenha" type="password" required minlength="6" autocomplete="current-password" placeholder="Mínimo de 6 caracteres"></label>
       <button class="btn y" type="submit" id="lbtn">Entrar</button>
-      <div class="actions"><button class="btn ghost" type="button" id="lmodo">Criar conta</button><button class="btn ghost" type="button" id="lesqueci">Esqueci a senha</button></div>
+      <div class="actions"><button class="btn ghost" type="button" id="lmodo">Criar conta</button><button class="btn ghost" type="button" id="lesqueci">Esqueci a senha</button><button class="btn ghost" type="button" id="lreenviar" hidden>Reenviar e-mail de confirmação</button></div>
       <p class="hint" id="lmsg" aria-live="polite"></p>
     </form>
   </div>
@@ -521,8 +521,10 @@ document.addEventListener('click', async e => { const t = e.target;
 
 /* ---------- entrar ---------- */
 let modo = 'entrar';
-const setModo = m => { modo = m; $('ltitulo').textContent = m === 'criar' ? 'Criar conta' : m === 'nova' ? 'Nova senha' : 'Entrar';
-  $('lbtn').textContent = m === 'criar' ? 'Criar conta' : m === 'nova' ? 'Salvar nova senha' : 'Entrar';
+let conviteToken = null;
+const setModo = m => { modo = m === 'convite' ? 'nova' : m; $('ltitulo').textContent = m === 'criar' ? 'Criar conta' : m === 'nova' ? 'Nova senha' : m === 'convite' ? 'Aceitar convite' : 'Entrar';
+  $('lbtn').textContent = m === 'criar' ? 'Criar conta' : m === 'nova' ? 'Salvar nova senha' : m === 'convite' ? 'Criar minha senha' : 'Entrar';
+  if (m === 'convite') m = 'nova';
   $('lmodo').textContent = m === 'criar' ? 'Já tenho conta' : 'Criar conta'; $('lemail').parentElement.hidden = m === 'nova'; $('lemail').required = m !== 'nova';
   $('lsub').textContent = m === 'criar' ? 'Crie sua conta com e-mail e senha. Vamos enviar um e-mail para confirmar.' : m === 'nova' ? 'Escolha uma nova senha.' : 'Entre com seu e-mail e senha. Ainda não tem conta? Toque em "Criar conta".';
   $('lsenha').autocomplete = m === 'entrar' ? 'current-password' : 'new-password'; $('lmsg').textContent = ''; };
@@ -531,18 +533,24 @@ $('lesqueci').onclick = async () => { const email = $('lemail').value.trim(); if
   try { await ID.requestPasswordRecovery(email); $('lmsg').textContent = `Enviamos um link para criar uma nova senha em ${email}.`; } catch (err) { $('lmsg').textContent = 'Não foi possível enviar agora. Tente de novo em instantes.'; } };
 const erroLogin = err => { const m = String(err && err.message || '').toLowerCase();
   if (err && err.name === 'MissingIdentityError') return 'O login ainda está sendo ativado. Tente mais tarde ou fale pelo WhatsApp.';
-  if (m.includes('confirm')) return 'Confirme seu e-mail primeiro: abra o link que enviamos (veja também o spam).';
+  if (m.includes('confirm')) { $('lreenviar').hidden = false; return 'Seu e-mail ainda não foi confirmado. Abra o link que enviamos (veja o Lixo Eletrônico) ou toque em "Reenviar e-mail de confirmação".'; }
   if (m.includes('already') || m.includes('registered')) return 'Esse e-mail já tem conta. Toque em "Já tenho conta" e entre.';
   if (m.includes('invalid') || m.includes('password') || m.includes('grant')) return 'E-mail ou senha incorretos.';
   return 'Não foi possível agora. Tente de novo em instantes.'; };
+const detalhe = err => ` <span class="hint" style="font-size:12px">(detalhe: ${esc(String(err && err.message || err || '').slice(0, 120))})</span>`;
+$('lreenviar').onclick = async () => { const email = $('lemail').value.trim(), senha = $('lsenha').value;
+  if (!email || senha.length < 6) { $('lmsg').textContent = 'Preencha o e-mail e a senha acima e toque de novo.'; return; }
+  try { await ID.signup(email, senha); $('lmsg').textContent = `Enviamos de novo o e-mail de confirmação para ${email}. Veja também o Lixo Eletrônico.`; }
+  catch (err) { $('lmsg').innerHTML = esc(erroLogin(err)) + detalhe(err); } };
 $('loginForm').addEventListener('submit', async e => { e.preventDefault(); if (!e.target.reportValidity()) return; const email = $('lemail').value.trim(), senha = $('lsenha').value;
   $('lbtn').disabled = true; $('lmsg').textContent = 'Aguarde…';
   try {
-    if (modo === 'nova') { await ID.updateUser({password: senha}); $('lmsg').textContent = 'Senha alterada.'; await sessao(); }
+    if (modo === 'nova' && conviteToken) { await ID.acceptInvite(conviteToken, senha); conviteToken = null; $('lmsg').textContent = 'Conta criada.'; await sessao(); }
+    else if (modo === 'nova') { await ID.updateUser({password: senha}); $('lmsg').textContent = 'Senha alterada.'; await sessao(); }
     else if (modo === 'criar') { await ID.signup(email, senha); const u = await ID.getUser().catch(() => null);
       if (u) await sessao(); else { $('lmsg').textContent = `Conta criada! Abra o link que enviamos para ${email} para confirmar (veja também o spam).`; } }
     else { await ID.login(email, senha); await sessao(); }
-  } catch (err) { $('lmsg').textContent = erroLogin(err); }
+  } catch (err) { $('lmsg').innerHTML = esc(erroLogin(err)) + detalhe(err); }
   $('lbtn').disabled = false; });
 
 /* ---------- formulário ---------- */
@@ -673,7 +681,11 @@ const route = () => { let v = location.hash.slice(1);
   render(); };
 addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
 route();
-(async () => { try { const cb = await ID.handleAuthCallback(); if (cb && cb.type === 'recovery') { location.hash = '#entrar'; setModo('nova'); } } catch (e) {}
+(async () => { try { const cb = await ID.handleAuthCallback();
+    if (cb && cb.type === 'recovery') { location.hash = '#entrar'; setModo('nova'); }
+    else if (cb && cb.type === 'invite' && cb.token) { conviteToken = cb.token; location.hash = '#entrar'; setModo('convite'); $('lmsg').textContent = 'Escolha uma senha para terminar o cadastro.'; }
+    else if (cb && cb.user) { history.replaceState(null, '', location.pathname + '#meu'); } }
+  catch (e) { location.hash = '#entrar'; setTimeout(() => { $('lmsg').innerHTML = 'O link de confirmação expirou ou já foi usado. Tente entrar com seu e-mail e senha.' + detalhe(e); }, 300); }
   try { await ID.getSettings(); } catch (e) { if (e && e.name === 'MissingIdentityError') { S.idOk = false; $('setup').hidden = false; } }
   try { ID.onAuthChange(() => sessao()); } catch (e) {}
   await sessao(); })();
