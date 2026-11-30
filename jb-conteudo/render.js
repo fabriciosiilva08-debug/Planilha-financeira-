@@ -1,58 +1,101 @@
 // Uso: node render.js caminho/post.json  -> gera PNG 1080x1920 ao lado do JSON
-// post.json: {"tipo":"dica"|"curiosidade", "tag":"opcional", "titulo":"texto com *destaque*",
-//   dica: "itens":[{"t":"...","d":"..."}] (3 itens)   curiosidade: "numero":"opcional", "texto":"..."
+// post.json: {"tipo":"dica"|"curiosidade", "tag":"opcional", "chapeu":"opcional (linha pequena acima do título)",
+//   "titulo":"texto com *destaque*",
+//   dica: "itens":[{"t":"...","d":"...","icone":"opcional"}] (3 itens)
+//   curiosidade: "numero":"opcional", "texto":"..."
 //   "cta":"SALVE PARA LEMBRAR"}
-// Layout claro (bege/areia + marrom), com logo e WhatsApp da agência (assets/marca.json) em todas as artes.
+// Ícones disponíveis: mala, moedas, alerta, aviao, passaporte, relogio, cartao, remedio, tomada,
+//   mapa, documento, check, lua, camera, globo. Sem ícone, o círculo mostra o número do item.
+// Layout champanhe/dourado com moldura, logo ORIGINAL da J&B (assets/logo.png, sem alteração)
+// e WhatsApp da agência (assets/marca.json) em todas as artes.
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const d64=f=>fs.readFileSync(path.join(__dirname,'assets',f)).toString('base64');
-const LOGO='data:image/png;base64,'+d64('logo-marrom.png');
+const LOGO='data:image/png;base64,'+d64('logo.png');
 const MARCA=JSON.parse(fs.readFileSync(path.join(__dirname,'assets','marca.json'),'utf8'));
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const hl=s=>esc(s).replace(/\*(.+?)\*/g,'<span class="hi">$1</span>');
-const WA=`<svg viewBox="0 0 32 32" width="46" height="46"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.1-1.7-1.7-3.8-1.7-5.9C5.2 10 10 5.3 16 5.3S26.8 10 26.8 15.8 22 26.4 16 26.4zm5.9-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.9 8.9 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1 2.1 3.2 5.1 4.5c1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5s.3-1.4.2-1.5-.3-.2-.6-.3z"/></svg>`;
-const css=`@import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
+const S=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ICONES={
+ mala:S('<rect x="3" y="7.5" width="18" height="12.5" rx="2.2"/><path d="M9 7.5V5.2A1.2 1.2 0 0 1 10.2 4h3.6A1.2 1.2 0 0 1 15 5.2v2.3M7.5 7.5V20M16.5 7.5V20"/>'),
+ moedas:S('<ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v4c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 10v4c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-4M5 14v4c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-4"/>'),
+ alerta:S('<path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 9.5v4.6"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/>'),
+ aviao:S('<path d="M21 15.5v-1.8l-7.5-4.6V4.2a1.5 1.5 0 0 0-3 0v4.9L3 13.7v1.8l7.5-2.3v4.6l-2 1.5v1.4l3.5-1 3.5 1v-1.4l-2-1.5v-4.6z"/>'),
+ passaporte:S('<rect x="5" y="3" width="14" height="18" rx="1.8"/><circle cx="12" cy="10.5" r="3.4"/><path d="M8.6 10.5h6.8M12 7.1c1 1 1.4 2.2 1.4 3.4s-.4 2.4-1.4 3.4c-1-1-1.4-2.2-1.4-3.4s.4-2.4 1.4-3.4M9 17h6"/>'),
+ relogio:S('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+ cartao:S('<rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 9.5h19M6 14.5h4"/>'),
+ remedio:S('<rect x="3.2" y="8.6" width="17.6" height="6.8" rx="3.4" transform="rotate(-40 12 12)"/><path d="m9.8 9.4 4.8 5.2"/>'),
+ tomada:S('<path d="M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v4"/>'),
+ mapa:S('<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6zM9 4v14M15 6v14"/>'),
+ documento:S('<path d="M14 3H7a1.8 1.8 0 0 0-1.8 1.8v14.4A1.8 1.8 0 0 0 7 21h10a1.8 1.8 0 0 0 1.8-1.8V7.8z"/><path d="M14 3v4.8h4.8M8.6 12.5h6.8M8.6 16h6.8"/>'),
+ check:S('<circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.5 2.5 5.1-5.3"/>'),
+ lua:S('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'),
+ camera:S('<path d="M4 7.5h3.2L8.8 5h6.4l1.6 2.5H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/>'),
+ globo:S('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.3 3.4 5.2 3.4 8.5s-1.1 6.2-3.4 8.5c-2.3-2.3-3.4-5.2-3.4-8.5S9.7 5.8 12 3.5"/>'),
+};
+const WA=`<svg viewBox="0 0 32 32" width="58" height="58"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.1-1.7-1.7-3.8-1.7-5.9C5.2 10 10 5.3 16 5.3S26.8 10 26.8 15.8 22 26.4 16 26.4zm5.9-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.9 8.9 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1 2.1 3.2 5.1 4.5c1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5s.3-1.4.2-1.5-.3-.2-.6-.3z"/></svg>`;
+const BOOK=`<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg>`;
+const css=`@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg1:#f8ebe0;--bg2:#f1dccb;--ink:#3f2416;--brown:#7a4a2b;--soft:#8d6a55;--line:#b08a72;--card:#fbf3ec}
-body{width:1080px;height:1920px;font-family:Urbanist,sans-serif;color:var(--ink);position:relative;overflow:hidden;display:flow-root;
- background:radial-gradient(ellipse at 15% 0%,#fdf5ee 0,transparent 55%),linear-gradient(180deg,var(--bg1),var(--bg2))}
-.leaf{position:absolute;top:-80px;left:-120px;width:520px;height:520px;border-radius:50%;
- background:radial-gradient(circle,rgba(122,74,43,.10),transparent 65%);filter:blur(10px)}
-.logo{display:block;margin:120px auto 0;width:240px;position:relative}
-.wrap{position:absolute;left:90px;right:90px;top:440px}
-.tag{display:table;margin:0 auto;padding:16px 48px;border:2px solid var(--line);border-radius:60px;
- font-weight:700;letter-spacing:.16em;font-size:30px;color:var(--ink);text-transform:uppercase}
-h1{font-family:'Playfair Display',serif;font-weight:600;line-height:1.08;text-align:center;margin:44px 0 26px;color:var(--ink);font-variant-numeric:lining-nums}
-.hi{font-style:italic;color:var(--brown)}
-.rule{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 auto 54px}
-.rule i{width:70px;height:2px;background:var(--line)}.rule b{width:10px;height:10px;border-radius:50%;background:var(--brown)}
-.card{background:var(--card);border:2px solid #e3cdbd;border-radius:44px;padding:46px 46px 10px}
-.item{display:flex;gap:30px;margin-bottom:40px;align-items:flex-start}
-.n{flex:none;width:76px;height:76px;border-radius:50%;background:var(--brown);color:#fff;font-family:'Playfair Display';
- font-size:42px;display:flex;align-items:center;justify-content:center;font-variant-numeric:lining-nums}
-.t{font-size:42px;font-weight:700;line-height:1.15;color:var(--ink)}.d{font-size:32px;font-weight:500;line-height:1.35;margin-top:10px;color:var(--soft)}
-.big{font-family:'Playfair Display';font-size:240px;line-height:1;color:var(--brown);text-align:center;font-variant-numeric:lining-nums}
-.txt{font-size:44px;font-weight:500;line-height:1.45;text-align:center;color:var(--ink)}
-.foot{position:absolute;left:90px;right:90px;bottom:150px;text-align:center}
-.wa{display:flex;align-items:center;justify-content:center;gap:20px;background:var(--brown);color:#fff;border-radius:70px;padding:26px 40px}
-.wa .l{font-size:26px;font-weight:500;letter-spacing:.04em;opacity:.9;text-align:left}.wa .num{font-size:44px;font-weight:700;letter-spacing:.02em;text-align:left}
-.cta{margin-top:30px;font-size:28px;letter-spacing:.14em;color:var(--brown);font-weight:700}`;
+:root{--ink:#3b2314;--brown:#5a3620;--gold:#b0844f;--gold2:#d9b98c;--soft:#5e4636;--line:rgba(176,132,79,.45)}
+body{width:1080px;height:1920px;font-family:'Nunito Sans',sans-serif;color:var(--ink);position:relative;overflow:hidden;display:flow-root;
+ background:radial-gradient(ellipse at 50% 0%,#f3e2cc 0,transparent 60%),linear-gradient(160deg,#e9cfae 0%,#c99f74 45%,#e7cba8 75%,#b98d62 100%)}
+.frame{position:absolute;inset:34px;border-radius:46px;padding:4px;
+ background:linear-gradient(135deg,#f6e6c8,#c39760 30%,#f3ddb4 55%,#b5844f 80%,#ecd3a6)}
+.paper{position:absolute;inset:4px;border-radius:42px;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 18%,#fffcf7 0,#fbf3e8 40%,transparent 75%),linear-gradient(180deg,#fbf4ea 0%,#f6e9d8 60%,#eedcc3 100%)}
+.glow{position:absolute;left:-200px;right:-200px;bottom:-160px;height:560px;
+ background:radial-gradient(ellipse at 50% 100%,rgba(214,176,128,.55),transparent 65%)}
+.logo{position:absolute;top:56px;left:50%;width:270px;transform:translateX(-50%)}
+.wrap{position:absolute;left:86px;right:86px;top:385px}
+.tag{display:table;margin:0 auto;padding:18px 60px;border-radius:60px;font-weight:800;letter-spacing:.12em;font-size:32px;color:var(--ink);
+ text-transform:uppercase;background:linear-gradient(180deg,#f7e6cb,#ddbb8d);border:2.5px solid #c49a66;box-shadow:0 6px 18px rgba(150,105,60,.18),inset 0 2px 0 rgba(255,255,255,.6)}
+.kick{margin:46px 0 -26px;font-size:28px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--brown)}
+h1{font-family:'Playfair Display',serif;font-weight:700;line-height:1.06;margin:44px 0 8px;color:var(--ink);font-variant-numeric:lining-nums;letter-spacing:-.01em}
+.hi{font-style:italic;font-weight:600;background:linear-gradient(180deg,#c39456,#8a5b2e);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.02em}
+.swoosh{display:block;width:420px;height:34px;margin:4px 0 30px 150px}
+.items{border-top:2px solid var(--line)}
+.item{display:flex;align-items:center;gap:30px;padding:28px 0;border-bottom:2px solid var(--line)}
+.ic{flex:none;width:132px;height:132px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink);
+ background:radial-gradient(circle at 35% 30%,#fbeedb 0,#e8cda6 55%,#d3ad7c 100%);box-shadow:0 8px 20px rgba(150,105,60,.22),inset 0 2px 0 rgba(255,255,255,.7)}
+.ic svg{width:70px;height:70px}.ic b{font-family:'Playfair Display';font-size:62px;font-weight:700;color:var(--ink);font-variant-numeric:lining-nums}
+.bar{flex:none;width:3px;align-self:stretch;margin:8px 0;background:linear-gradient(180deg,transparent,#c39a66 20%,#c39a66 80%,transparent)}
+.t{font-size:41px;font-weight:800;line-height:1.12;color:var(--ink)}.d{font-size:31px;font-weight:600;line-height:1.32;margin-top:8px;color:var(--soft)}
+.cur{border-top:2px solid var(--line);border-bottom:2px solid var(--line);padding:40px 10px 46px;text-align:center}
+.big{font-family:'Playfair Display';font-weight:700;font-size:230px;line-height:1;font-variant-numeric:lining-nums;
+ background:linear-gradient(180deg,#c99a5c,#7e5128);-webkit-background-clip:text;background-clip:text;color:transparent}
+.txt{font-size:45px;font-weight:600;line-height:1.42;color:var(--ink)}
+.wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:300px}
+.foot{position:absolute;left:66px;right:66px;bottom:212px;display:flex;justify-content:center}
+.wa{display:flex;align-items:center;gap:26px;color:#fff;border-radius:80px;padding:24px 56px 24px 40px;
+ background:linear-gradient(180deg,#7a4c2c,#4b2b18);border:3px solid #d6b07c;box-shadow:0 12px 30px rgba(70,40,20,.35)}
+.wa .sep{width:2px;height:70px;background:rgba(255,255,255,.45)}
+.wa .l{font-size:29px;font-weight:600;opacity:.95}.wa .num{font-size:52px;font-weight:800;letter-spacing:.01em;line-height:1.1}
+.cta{position:absolute;left:0;right:0;bottom:96px;display:flex;align-items:center;justify-content:center;gap:20px;
+ font-size:32px;letter-spacing:.2em;color:var(--ink);font-weight:800}`;
 function html(p){let body;
- if(p.tipo==='dica'){body=`<h1 style="font-size:${p.titulo.length>45?76:88}px">${hl(p.titulo)}</h1><div class=rule><i></i><b></b><i></i></div><div class=card>`+
-  p.itens.map((x,i)=>`<div class=item><div class=n>${i+1}</div><div><div class=t>${esc(x.t)}</div><div class=d>${esc(x.d)}</div></div></div>`).join('')+`</div>`;}
- else{body=`<h1 style="font-size:${p.titulo.length>50?76:88}px">${hl(p.titulo)}</h1><div class=rule><i></i><b></b><i></i></div><div class=card style="padding:50px 54px 56px">`+
-  (p.numero?`<div class=big>${esc(p.numero)}</div>`:'')+`<p class=txt style="margin-top:${p.numero?30:0}px">${hl(p.texto)}</p></div>`;}
+ const kick=p.chapeu?`<div class=kick>${esc(p.chapeu)}</div>`:'';
+ const sw=`<svg class=swoosh viewBox="0 0 420 34"><path d="M4 26 C120 6 300 4 416 20" fill="none" stroke="#5a3620" stroke-width="4" stroke-linecap="round"/></svg>`;
+ if(p.tipo==='dica'){body=`${kick}<h1 style="font-size:${p.titulo.length>40?80:92}px">${hl(p.titulo)}</h1>${sw}<div class=items>`+
+  p.itens.map((x,i)=>`<div class=item><div class=ic>${ICONES[x.icone]||`<b>${i+1}</b>`}</div><div class=bar></div><div><div class=t>${esc(x.t)}</div><div class=d>${esc(x.d)}</div></div></div>`).join('')+`</div>`;}
+ else{body=`${kick}<h1 style="font-size:${p.titulo.length>40?80:92}px">${hl(p.titulo)}</h1>${sw}<div class=cur>`+
+  (p.numero?`<div class=big>${esc(p.numero)}</div>`:'')+`<p class=txt style="margin-top:${p.numero?24:0}px">${hl(p.texto)}</p></div>`;}
  const num=(MARCA.whatsapp||'').trim();
- const wa=num?`<div class=wa>${WA}<div><div class=l>WhatsApp</div><div class=num>${esc(num)}</div></div></div>`
-  :`<div class=wa>${WA}<div class=num style="font-size:38px">${esc(MARCA.whatsapp_rotulo||'Fale com a J&B no WhatsApp')}</div></div>`;
- return `<!doctype html><html><head><meta charset=utf-8><style>${css}</style></head><body><img class=logo src="${LOGO}">
+ const wa=`<div class=wa>${WA}<div class=sep></div><div>`+(num?`<div class=l>Dúvidas? Chame no WhatsApp</div><div class=num>${esc(num)}</div>`
+  :`<div class=num style="font-size:40px">${esc(MARCA.whatsapp_rotulo||'Fale com a J&B no WhatsApp')}</div>`)+`</div></div>`;
+ return `<!doctype html><html><head><meta charset=utf-8><style>${css}</style></head><body><div class=frame><div class=paper><div class=glow></div>
+ <img class=logo src="${LOGO}">
  <div class=wrap><div class=tag>${esc(p.tag||(p.tipo==='dica'?'Dica da consultora':'Você sabia?'))}</div>${body}</div>
- <div class=foot>${wa}<div class=cta>${esc(p.cta||'SALVE PARA LEMBRAR')}</div></div></body></html>`;}
+ <svg class=wave viewBox="0 0 1000 300" preserveAspectRatio="none"><defs><linearGradient id=g x1=0 x2=1><stop offset=0 stop-color="#c3955c"/><stop offset=.5 stop-color="#f1d9ad"/><stop offset=1 stop-color="#b9864f"/></linearGradient></defs>
+ <path d="M0 60 C250 120 520 0 1000 50 L1000 300 L0 300z" fill="rgba(226,196,156,.38)"/><path d="M0 60 C250 120 520 0 1000 50" fill="none" stroke="url(#g)" stroke-width="5"/></svg>
+ </div></div>
+ <div class=foot>${wa}</div><div class=cta>${esc(p.cta||'SALVE PARA LEMBRAR')}${BOOK}</div></body></html>`;}
 (async()=>{const f=path.resolve(process.argv[2]);const p=JSON.parse(fs.readFileSync(f,'utf8'));
  const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:1920}});
  await pg.setContent(html(p),{waitUntil:'networkidle'});await pg.evaluate(()=>document.fonts.ready);
  // checa se o conteúdo invade o rodapé (WhatsApp + CTA)
  const r=await pg.evaluate(()=>[document.querySelector('.wrap').getBoundingClientRect().bottom,document.querySelector('.foot').getBoundingClientRect().top]);
  const out=f.replace(/\.json$/,'.png');await pg.screenshot({path:out});await b.close();
- const avisos=[];if(r[0]>r[1]-50)avisos.push('AVISO: texto longo demais, encurte (bottom='+Math.round(r[0])+', limite='+Math.round(r[1]-50)+')');
+ const avisos=[];if(r[0]>r[1]-30)avisos.push('AVISO: texto longo demais, encurte (bottom='+Math.round(r[0])+', limite='+Math.round(r[1]-30)+')');
  if(!(MARCA.whatsapp||'').trim())avisos.push('AVISO: número de WhatsApp vazio em assets/marca.json');
+ if(p.tipo==='dica')p.itens.forEach((x,i)=>{if(x.icone&&!ICONES[x.icone])avisos.push('AVISO: ícone desconhecido no item '+(i+1)+': '+x.icone)});
  console.log(out,avisos.length?avisos.join(' | '):'ok');})();

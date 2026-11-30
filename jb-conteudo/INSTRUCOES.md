@@ -11,8 +11,10 @@ A cada execução, produza **1 story** (1080×1920) de dicas OU curiosidades sob
    - Curiosidades: geografia, cultura e costumes, gastronomia, recordes, aviação, história de destinos famosos,
      maravilhas naturais, festas e tradições pelo mundo.
 3. Escreva o post em `posts/AAAA-MM-DD/HHhMM-slug.json` (horário de Brasília) seguindo o formato de `render.js`:
-   - dica: `{"tipo":"dica","titulo":"... *destaque* ...","itens":[{"t":"...","d":"..."} x3],"cta":"..."}`
-   - curiosidade: `{"tipo":"curiosidade","titulo":"... *destaque* ...","numero":"opcional","texto":"...","cta":"..."}`
+   - dica: `{"tipo":"dica","chapeu":"opcional","titulo":"... *destaque* ...","itens":[{"t":"...","d":"...","icone":"..."} x3],"cta":"..."}`
+     Ícones: mala, moedas, alerta, aviao, passaporte, relogio, cartao, remedio, tomada, mapa, documento, check, lua, camera, globo.
+     Sempre escolha um ícone que combine com cada item. `chapeu` é uma linha curta em maiúsculas acima do título (ex.: "RECEITA FEDERAL").
+   - curiosidade: `{"tipo":"curiosidade","chapeu":"opcional","titulo":"... *destaque* ...","numero":"opcional","texto":"...","cta":"..."}`
    - Título até ~45 caracteres; "t" até ~40; "d" até ~90; "texto" até ~200. Uma só palavra/expressão entre *asteriscos*.
    - CTAs possíveis: "FALE COM A GENTE NO DIRECT", "SALVE PARA LEMBRAR", "MANDE PARA QUEM VAI VIAJAR", "PEÇA SEU ROTEIRO NO DIRECT".
 4. Rode `node render.js posts/AAAA-MM-DD/arquivo.json`. Se aparecer AVISO de texto longo, encurte e rode de novo.
@@ -22,12 +24,17 @@ A cada execução, produza **1 story** (1080×1920) de dicas OU curiosidades sob
 6. Adicione uma linha em `historico.md`: `AAAA-MM-DD HHhMM | tipo | tema | arquivo`.
 
 ## Identidade visual (layout padrão)
-- Todas as artes usam o layout claro do `render.js`: fundo bege/areia, textos em marrom, título serifado
-  com destaque em itálico, conteúdo dentro de um cartão claro com bordas arredondadas. Visual limpo, sem poluição.
-- Toda arte leva o logo da J&B (`assets/logo-marrom.png`) no topo e o botão de WhatsApp no rodapé.
-- O número do WhatsApp fica em `assets/marca.json` (campo `whatsapp`). Se o render avisar que está vazio,
-  avise o usuário na resposta final.
-- Não volte ao layout escuro antigo nem crie outro estilo sem pedido do usuário.
+- Todas as artes usam o layout champanhe/dourado do `render.js` (definido pelo usuário em 30/11/2026):
+  fundo dourado com moldura arredondada em dourado, papel creme por dentro, selo dourado ("Dica da consultora" /
+  "Você sabia?"), título serifado marrom alinhado à esquerda com destaque em itálico dourado e traço sublinhado,
+  itens com ícone em círculo dourado + barra vertical + divisórias finas, onda dourada no rodapé,
+  botão de WhatsApp marrom com borda dourada e CTA com ícone de marcador.
+- Logo: use SEMPRE o arquivo original `assets/logo.png`, sem recolorir, redesenhar, distorcer ou recriar.
+  Ele precisa sair 100% idêntico ao original (formas do J&B, do "&", do avião e do círculo).
+- O número do WhatsApp fica em `assets/marca.json` (campo `whatsapp`) e aparece em toda arte. Se o render avisar
+  que está vazio, avise o usuário na resposta final.
+- Não volte aos layouts anteriores (escuro ou bege liso) nem crie outro estilo sem pedido do usuário.
+- A fonte não tem bons glifos para "º"/"ª": escreva "primeiro", "segunda" etc.
 
 ## Regras de precisão (obrigatórias)
 - Só use fatos verificáveis. Para qualquer número, regra de entrada, documento, taxa ou recorde,
