@@ -21,7 +21,7 @@ header.top .wrap{display:flex;align-items:center;gap:14px;min-height:62px;flex-w
 .logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font:800 24px/1 "Barlow Condensed",sans-serif}
 .logo span{background:var(--yel);color:#15181c;padding:4px 8px 3px;border-radius:4px;transform:rotate(-2deg)}
 nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
-nav a{color:#d6dae0;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:8px;white-space:nowrap}
+nav a{color:#d6dae0;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:8px;white-space:nowrap;flex:none}
 nav a:hover{color:#fff;background:var(--asf2)}
 nav a.on{color:#15181c;background:var(--yel)}
 .acct{display:flex;align-items:center;gap:8px;font-size:14px;color:#c5cad1}
@@ -105,6 +105,18 @@ form.sell .full{grid-column:1/-1}
 .status{display:inline-block;font:700 14px Barlow,sans-serif;border-radius:20px;padding:3px 12px;background:var(--panel)}
 .status.ativo{background:var(--grnbg);color:var(--grn)}
 .status.aguardando{background:color-mix(in srgb,var(--yel) 30%,var(--bg));color:var(--warn)}
+.filtros{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;align-items:end;margin-bottom:14px}
+.filtros .q{grid-column:span 2}
+.barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.vitrine{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:6px 0 26px}
+.vitrine .card .cb{padding-top:22px}
+.desc{white-space:pre-wrap}
+.pct{position:absolute;left:10px;top:10px;background:var(--grn);color:#fff;font:800 17px/1 "Barlow Condensed",sans-serif;border-radius:6px;padding:5px 8px}
+.flag.dono{background:var(--yel);color:#15181c}
+.quando{font-size:13px;color:var(--mute)}
+.badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--grn);color:#fff;font:700 12px/20px Barlow,sans-serif;text-align:center;margin-left:4px}
+.radar{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px}
+.radar h3 .badge{vertical-align:middle}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .mine{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;margin-top:16px}
 .adm{display:grid;gap:12px;margin-top:14px}
@@ -131,17 +143,17 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 footer{background:var(--asf);color:#aeb4bc;padding-block:26px;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 footer a{color:#fff}
-@media(max-width:860px){.hero .wrap,.mine{grid-template-columns:1fr}.plans{grid-template-columns:1fr}.dlg{grid-template-columns:1fr}}
-@media(max-width:600px){form.sell{grid-template-columns:1fr}.payb{grid-template-columns:1fr;justify-items:center}.payb>div{width:100%}nav{margin-left:0;width:100%;order:3}.acct{margin-left:auto}.admrow{grid-template-columns:80px minmax(0,1fr)}.admrow img,.admrow .noimg{width:80px;height:60px}.admrow .actions{grid-column:1/-1}}
+@media(max-width:860px){.vitrine{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .wrap,.mine{grid-template-columns:1fr}.plans{grid-template-columns:1fr}.dlg{grid-template-columns:1fr}}
+@media(max-width:600px){.filtros .q{grid-column:1/-1}.filtros{grid-template-columns:repeat(2,minmax(0,1fr))}.vitrine{grid-template-columns:1fr}form.sell{grid-template-columns:1fr}.payb{grid-template-columns:1fr;justify-items:center}.payb>div{width:100%}nav{margin-left:0;flex:1 1 100%;width:0;max-width:100%;order:3}.acct{margin-left:auto}.admrow{grid-template-columns:80px minmax(0,1fr)}.admrow img,.admrow .noimg{width:80px;height:60px}.admrow .actions{grid-column:1/-1}}
 </style>
 </head>
 <body>
 <header class="top band">
   <div class="wrap">
-    <a class="logo" href="#donos"><span>VENDE-SE</span> Direto do Dono</a>
+    <a class="logo" href="#busca"><span>VENDE-SE</span> Direto do Dono</a>
     <nav>
-      <a href="#donos" data-v="donos">Carros de donos</a>
-      <a href="#ofertas" data-v="ofertas">Abaixo da FIPE</a>
+      <a href="#busca" data-v="busca">Oportunidades</a>
+      <a href="#radar" data-v="radar">Radar<span class="badge" id="radarBadge" hidden></span></a>
       <a href="#planos" data-v="planos">Planos</a>
       <a href="#anunciar" data-v="anunciar">Anunciar</a>
       <a href="#meu" data-v="meu">Meu anúncio</a>
@@ -154,8 +166,8 @@ footer a{color:#fff}
 <div class="hero band" id="hero">
   <div class="wrap">
     <div>
-      <h1>Carros de donos de Caxias do Sul, sem garagem no meio</h1>
-      <p class="lead">Quem vende paga um plano fixo e fica com todo o valor da venda. Quem compra fala direto com o dono, de graça.</p>
+      <h1>Carros abaixo da FIPE em Caxias do Sul, num lugar só</h1>
+      <p class="lead">Juntamos os anúncios de donos e as ofertas das garagens da cidade, comparamos com a Tabela FIPE e mostramos o desconto. Quem compra fala direto com quem anunciou, de graça.</p>
     </div>
     <div class="figs" id="figs"></div>
   </div>
@@ -164,31 +176,36 @@ footer a{color:#fff}
 <main>
 <div class="band" id="setup" hidden><div class="wrap note warn" style="margin-top:20px">O login de usuários ainda está sendo ativado. Enquanto isso, você pode ver os carros e os planos, e pedir seu anúncio pelo <a id="setupWhats" href="#">WhatsApp</a>.</div></div>
 
-<section class="view band" id="v-donos">
+<section class="view band" id="v-busca">
   <div class="wrap">
-    <div class="tools">
-      <label>Buscar<input id="fq" type="search" placeholder="Modelo, bairro..."></label>
-      <label>Preço até<select id="fp"><option value="">Qualquer</option><option value="30000">R$ 30.000</option><option value="50000">R$ 50.000</option><option value="80000">R$ 80.000</option><option value="120000">R$ 120.000</option></select></label>
-      <label>Câmbio<select id="fc"><option value="">Todos</option><option>Manual</option><option>Automático</option></select></label>
-      <label>Ordenar<select id="fo"><option value="novo">Mais recentes</option><option value="preco">Menor preço</option><option value="km">Menos km</option><option value="fipe">Mais abaixo da FIPE</option></select></label>
-      <span class="count" id="count"></span>
-    </div>
-    <div class="grid" id="grid"><div class="empty"><h3>Carregando anúncios…</h3></div></div>
+    <h2>Melhores oportunidades</h2>
+    <p class="hint">Os maiores descontos sobre a FIPE agora.</p>
+    <div class="vitrine" id="top"></div>
+    <h2>Encontre a oportunidade</h2>
+    <form class="filtros" id="filtros" onsubmit="return false">
+      <label class="q">Modelo, versão ou bairro<input id="f_q" type="search" placeholder="Ex.: Onix, Compass, Centro"></label>
+      <label>Marca<select id="f_marca"><option value="">Todas as marcas</option></select></label>
+      <label>Faixa de preço<select id="f_preco"><option value="">Qualquer valor</option><option value="0-40000">Até R$ 40 mil</option><option value="40000-70000">R$ 40 a 70 mil</option><option value="70000-100000">R$ 70 a 100 mil</option><option value="100000-150000">R$ 100 a 150 mil</option><option value="150000-99999999">Acima de R$ 150 mil</option></select></label>
+      <label>Tipo de carro<select id="f_tipo"><option value="">Todos</option></select></label>
+      <label>Ano a partir de<select id="f_ano"><option value="">Qualquer</option></select></label>
+      <label>Km até<select id="f_km"><option value="">Qualquer</option><option value="30000">30 mil km</option><option value="60000">60 mil km</option><option value="90000">90 mil km</option><option value="120000">120 mil km</option></select></label>
+      <label>Desconto na FIPE<select id="f_desc"><option value="">Qualquer</option><option value="5">5% ou mais</option><option value="10">10% ou mais</option><option value="15">15% ou mais</option><option value="20">20% ou mais</option><option value="30">30% ou mais</option></select></label>
+      <label>Quem anuncia<select id="f_origem"><option value="">Donos e garagens</option><option value="dono">Só donos</option><option value="garagem">Só garagens</option></select></label>
+      <label>Câmbio<select id="f_cambio"><option value="">Todos</option><option>Manual</option><option>Automático</option></select></label>
+      <label>Ordenar<select id="f_ordem"><option value="desc">Maior desconto na FIPE</option><option value="preco">Menor preço</option><option value="km">Menos km</option><option value="ano">Mais novo</option><option value="novo">Chegou por último</option></select></label>
+    </form>
+    <div class="barra"><span class="count" id="count" style="padding:0"></span><div class="actions"><button class="btn ghost" type="button" id="limpar">Limpar filtros</button><button class="btn" type="button" id="salvarRadar">Salvar no radar</button></div></div>
+    <p class="hint" id="radarMsg" aria-live="polite" style="margin:-8px 0 14px"></p>
+    <div class="grid" id="grid"><div class="empty"><h3>Carregando oportunidades…</h3></div></div>
+    <p class="hint" style="margin-top:20px">Ofertas de garagens levantadas no Napista e no Chaves na Mão; FIPE casada automaticamente com a versão anunciada. Anúncios de donos têm a FIPE conferida pela equipe. Preços mudam todo dia: confirme com quem anunciou.</p>
   </div>
 </section>
 
-<section class="view band" id="v-ofertas" hidden>
+<section class="view band" id="v-radar" hidden>
   <div class="wrap">
-    <h2>Abaixo da FIPE nas garagens de Caxias</h2>
-    <p class="hint" id="olead">Anúncios de lojas, não de donos: o card leva ao anúncio original.</p>
-    <div class="tools" style="margin-top:14px">
-      <label>Buscar<input id="gq" type="search" placeholder="Modelo ou garagem"></label>
-      <label>Preço até<select id="gp"><option value="">Qualquer</option><option value="40000">R$ 40.000</option><option value="60000">R$ 60.000</option><option value="80000">R$ 80.000</option><option value="120000">R$ 120.000</option></select></label>
-      <label>Ordenar<select id="go"><option value="pct">Maior % abaixo da FIPE</option><option value="rs">Maior economia em R$</option><option value="preco">Menor preço</option><option value="km">Menos km</option></select></label>
-      <span class="count" id="gcount"></span>
-    </div>
-    <div class="grid" id="ggrid"></div>
-    <p class="hint" style="margin-top:20px">FIPE casada automaticamente com a versão anunciada; "confiança média" quer dizer que o anúncio não informa algum detalhe da versão. Preços mudam todo dia: confirme com a garagem.</p>
+    <h2>Radar</h2>
+    <p class="hint">Salve até 5 buscas (por exemplo: "SUV até R$ 100 mil, 10% ou mais abaixo da FIPE"). Quando você voltar ao site, o radar mostra quantos carros novos bateram com cada uma.</p>
+    <div id="radarLista" style="display:grid;gap:12px;margin-top:16px"></div>
   </div>
 </section>
 
@@ -242,6 +259,7 @@ footer a{color:#fff}
       <label>Quilometragem<select id="s_kmSel" required><option value="">Escolha a quilometragem</option></select>
         <input id="s_km" type="number" inputmode="numeric" min="0" max="999999" placeholder="Digite os km exatos" hidden></label>
       <label>Câmbio<select id="s_cambio"><option>Manual</option><option>Automático</option></select></label>
+      <label>Tipo de carro<select id="s_tipo"><option value="">Escolha o tipo</option><option>Hatch</option><option>Sedã</option><option>SUV</option><option>Picape</option><option>Perua</option><option>Minivan</option><option>Cupê</option><option>Conversível</option></select></label>
       <label>Combustível<select id="s_comb"><option>Flex</option><option>Gasolina</option><option>Diesel</option><option>Híbrido</option><option>Elétrico</option><option>GNV</option></select></label>
       <label>Cor<select id="s_cor"><option value="">Escolha a cor</option><option>Branco</option><option>Preto</option><option>Prata</option><option>Cinza</option><option>Vermelho</option><option>Azul</option><option>Marrom</option><option>Bege</option><option>Verde</option><option>Amarelo</option><option>Laranja</option><option>Dourado</option><option>Vinho</option><option>Outra</option></select></label>
       <label>Preço pedido<select id="s_precoSel" required><option value="">Escolha o preço</option></select>
@@ -342,7 +360,7 @@ const sessao = async () => { let u = null; try { u = await ID.getUser(); } catch
   $('acct').innerHTML = S.user ? `<span>${esc(S.user.email)}</span><button type="button" id="sair">Sair</button>` : '<button type="button" id="entrar">Entrar</button>';
   if ($('sair')) $('sair').onclick = async () => { try { await ID.logout(); } catch (e) {} await sessao(); };
   if ($('entrar')) $('entrar').onclick = () => { location.hash = '#entrar'; };
-  await carregar(); route(); };
+  await carregarRadar(); await carregar(); route(); };
 
 /* ---------- carros de donos ---------- */
 const ativos = () => S.ads.filter(a => estado(a) === 'ativo');
@@ -354,18 +372,90 @@ const card = a => { const f = fipeDe(a), dif = f ? f - a.preco : 0, dest = T(apD
       <div class="spec"><span>${esc(a.ano)}</span><span>${kmf(a.km)}</span><span>${esc(a.cambio)}</span></div>
       ${f ? `<div class="fipe">FIPE ${brl(f)} · ${dif > 0 ? `<b>${brl(dif)} abaixo</b>` : dif < 0 ? `${brl(-dif)} acima` : 'igual à FIPE'}</div>` : ''}
       <div class="where">${esc(a.bairro)} · anunciado por ${esc(a.nome)}, dono</div></div></button>`; };
-const renderDonos = () => { const L0 = ativos();
-  const comF = L0.filter(fipeDe), med = comF.length ? comF.reduce((s, a) => s + (a.preco / fipeDe(a) - 1), 0) / comF.length * 100 : null;
-  $('figs').innerHTML = [[L0.length, 'carros de donos no ar'], [med == null ? '—' : (med > 0 ? '+' : '') + med.toFixed(1).replace('.', ',') + '%', 'preço médio x FIPE'], ['0%', 'de comissão']].map(([a, b]) => `<div><strong>${esc(a)}</strong><span>${esc(b)}</span></div>`).join('');
+
+/* ---------- busca: donos e garagens numa lista só ---------- */
+const TIPOS = ['Hatch', 'Sedã', 'SUV', 'Picape', 'Perua', 'Minivan', 'Cupê', 'Conversível'];
+const PALAVRAS = [['Picape', /\b(strada|toro|montana|s10|hilux|ranger|saveiro|oroch|frontier|l200|triton|amarok|ram|maverick|rampage|f-?250|silverado)\b/],
+  ['SUV', /\b(compass|renegade|commander|tracker|creta|hr-?v|kicks|t-?cross|nivus|taos|tiguan|tera|duster|captur|tucson|ix35|sportage|sorento|equinox|trailblazer|territory|ecosport|rav4|corolla cross|sw4|2008|3008|5008|c4 cactus|aircross|outlander|asx|eclipse cross|pajero|q3|q5|q7|x1|x3|x5|gla|glc|gle|evoque|discovery|velar|xc40|xc60|xc90|song|yuan|tang|haval|h6|tiggo|omoda|jaecoo|pulse|fastback|wr-?v|cr-?v|korando|tivoli|freemont|journey|santa fe|vera ?cruz)\b/],
+  ['Sedã', /\b(sedan|sed[ãa]|voyage|virtus|jetta|passat|cronos|grand siena|siena|linea|onix plus|prisma|cobalt|cruze (lt|ltz|premier)|hb20s|civic|city|corolla|yaris sedan|versa|sentra|logan|fluence|ka\+|fiesta sedan|focus sedan|fusion|cerato|accord|camry|c 180|c 200|c-class|a4|a3 sedan|320i|s60)\b/],
+  ['Perua', /\b(spacefox|space ?fox|weekend|parati|sw\b|variant|touring|avant)\b/], ['Minivan', /\b(spin|meriva|zafira|livina|idea|doblo|picasso|carens|grand c4)\b/],
+  ['Cupê', /\b(coupe|cup[êe]|koup)\b/], ['Conversível', /\b(cabrio|convers[íi]vel|roadster|spyder)\b/]];
+const tipoDe = txt => { const t = String(txt || '').toLowerCase(); for (const [n, re] of PALAVRAS) if (re.test(t)) return n; return 'Hatch'; };
+const dataBr = s => { const m = /^(\d\d)\/(\d\d)\/(\d{4})$/.exec(s || ''); return m ? new Date(+m[3], m[2] - 1, +m[1], 12).getTime() : 0; };
+const quando = t => { if (!t) return ''; const h = (now() - t) / 36e5; return h < 1 ? 'Chegou agora' : h < 24 ? `Chegou há ${Math.floor(h)} h` : `Chegou há ${Math.floor(h / 24)} dia${h < 48 ? '' : 's'}`; };
+const itens = () => {
+  const donos = ativos().map(a => { const f = fipeDe(a); return {origem: 'dono', id: a.id, marca: a.marca, titulo: `${a.marca} ${a.modelo}`, ano: +a.ano, km: +a.km, preco: +a.preco, fipe: f || null,
+    cambio: a.cambio, comb: a.comb, tipo: a.tipo || tipoDe(a.modelo), onde: `${a.bairro} · ${a.nome}, dono`, foto: a.fotos?.[0] ? fotoUrl(a.fotos[0]) : '', quando: T(apDe(a)?.ativado_em),
+    destaque: T(apDe(a)?.destaque_ate) > now(), busca: `${a.marca} ${a.modelo} ${a.bairro} ${a.cor || ''}`}; });
+  const garagens = S.ofertas.filter(o => o.fipe && o.preco).map(o => ({origem: 'garagem', id: 'g' + o.foto, marca: o.marca, titulo: o.versao, ano: +o.ano_modelo, km: +o.km, preco: +o.preco, fipe: +o.fipe,
+    cambio: /aut|cvt|dsg|dct/i.test((o.cambio || '') + ' ' + o.versao + ' ' + (o.fipe_modelo || '')) ? 'Automático' : 'Manual', comb: '', tipo: tipoDe(o.versao + ' ' + (o.fipe_modelo || '')),
+    onde: `${o.loja}${o.endereco ? ' · ' + o.endereco : ''}`, foto: o.foto, quando: dataBr(o.coletadoEm), url: /^https:\/\//.test(o.url || '') ? o.url : '', fonte: o.fonte, busca: `${o.versao} ${o.loja}`}));
+  return [...donos, ...garagens].map(x => ({...x, desc: x.fipe ? Math.round(1000 * (x.fipe - x.preco) / x.fipe) / 10 : null})); };
+const CAMPOS_F = ['q', 'marca', 'preco', 'tipo', 'ano', 'km', 'desc', 'origem', 'cambio', 'ordem'];
+const lerFiltros = () => Object.fromEntries(CAMPOS_F.map(k => [k, $('f_' + k).value.trim()]).filter(([k, v]) => v && !(k === 'ordem' && v === 'desc')));
+const passa = (x, f, sem) => { const [pmin, pmax] = (f.preco || '').split('-').map(Number);
+  return (sem === 'q' || !f.q || x.busca.toLowerCase().includes(f.q.toLowerCase())) && (sem === 'marca' || !f.marca || x.marca === f.marca)
+    && (!f.preco || (x.preco >= pmin && x.preco <= pmax)) && (sem === 'tipo' || !f.tipo || x.tipo === f.tipo) && (!f.ano || x.ano >= +f.ano) && (!f.km || x.km <= +f.km)
+    && (!f.desc || (x.desc != null && x.desc >= +f.desc)) && (!f.origem || x.origem === f.origem) && (!f.cambio || x.cambio === f.cambio); };
+const ucard = x => { const inner = `<div class="ph">${x.foto ? `<img src="${esc(x.foto)}" alt="${esc(x.titulo)}" loading="lazy">` : 'Sem foto'}
+      ${x.desc > 0 ? `<span class="pct">−${esc(String(x.desc).replace('.', ','))}% FIPE</span>` : ''}<span class="flag ${x.origem === 'dono' ? 'dono' : ''}">${x.destaque ? 'Destaque · ' : ''}${x.origem === 'dono' ? 'Dono' : 'Garagem'}</span>
+      <span class="sign">${brl(x.preco)}</span></div>
+    <div class="cb"><h3>${esc(x.titulo)}</h3>
+      <div class="spec"><span>${esc(x.ano)}</span><span>${kmf(x.km)}</span><span>${esc(x.cambio)}</span><span>${esc(x.tipo)}</span></div>
+      ${x.fipe ? `<div class="fipe">FIPE <s>${brl(x.fipe)}</s> · ${x.fipe > x.preco ? `<b>${brl(x.fipe - x.preco)} abaixo</b>` : x.fipe < x.preco ? `${brl(x.preco - x.fipe)} acima` : 'igual à FIPE'}</div>
+      <div class="meter"><i style="width:${Math.min(100, 100 * x.preco / x.fipe)}%"></i></div>` : ''}
+      <div class="where">${esc(x.onde)}${x.origem === 'garagem' ? ` · via ${esc(x.fonte)}${x.url ? ' · ver anúncio ↗' : ''}` : ''}<br><span class="quando">${esc(quando(x.quando))}</span></div></div>`;
+  return x.origem === 'dono' ? `<button class="card" type="button" data-id="${esc(x.id)}">${inner}</button>` : `<a class="card" ${x.url ? `href="${esc(x.url)}" target="_blank" rel="noopener"` : ''}>${inner}</a>`; };
+const opcoes = (sel, lista, todos) => { const el = $(sel), cur = el.value; el.innerHTML = `<option value="">${todos}</option>` + lista.map(([v, n]) => `<option value="${esc(v)}">${esc(v)} (${n})</option>`).join('');
+  if (cur && !lista.some(([v]) => v === cur)) el.insertAdjacentHTML('beforeend', `<option value="${esc(cur)}">${esc(cur)} (0)</option>`); el.value = cur; };
+const conta = (L, k) => [...L.reduce((m, x) => m.set(x[k], (m.get(x[k]) || 0) + 1), new Map())].sort((a, b) => b[1] - a[1]);
+const renderBusca = () => { const T0 = itens(), comDesc = T0.filter(x => x.desc > 0);
+  $('figs').innerHTML = [[T0.length, 'oportunidades no ar'], [T0.filter(x => now() - x.quando < 864e5).length, 'novas nas últimas 24 h'],
+    [comDesc.length ? (comDesc.reduce((s, x) => s + x.desc, 0) / comDesc.length).toFixed(1).replace('.', ',') + '%' : '—', 'desconto médio na FIPE']].map(([a, b]) => `<div><strong>${esc(a)}</strong><span>${esc(b)}</span></div>`).join('');
   if (!S.loaded) return;
-  const q = $('fq').value.trim().toLowerCase(), p = +$('fp').value || 0, c = $('fc').value, o = $('fo').value;
-  let L = L0.filter(a => (!q || `${a.marca} ${a.modelo} ${a.bairro} ${a.cor || ''}`.toLowerCase().includes(q)) && (!p || a.preco <= p) && (!c || a.cambio === c));
-  const k = {novo: a => -T(apDe(a)?.ativado_em), preco: a => a.preco, km: a => a.km, fipe: a => fipeDe(a) ? a.preco / fipeDe(a) : 9}[o];
-  L.sort((a, b) => ((T(apDe(b)?.destaque_ate) > now()) - (T(apDe(a)?.destaque_ate) > now())) || k(a) - k(b));
-  $('count').textContent = `${L.length} carro${L.length === 1 ? '' : 's'}`;
-  $('grid').innerHTML = L.length ? L.map(card).join('') : L0.length ? '<div class="empty"><h3>Nenhum carro com esses filtros</h3><p>Aumente o preço máximo ou limpe a busca.</p></div>'
-    : '<div class="empty"><h3>Ainda não há carros de donos no ar</h3><p>Seja o primeiro a anunciar: plano fixo, sem comissão. Enquanto isso, veja as ofertas de garagens abaixo da FIPE.</p><div class="actions" style="justify-content:center"><a class="btn y" href="#planos">Ver planos</a><a class="btn ghost" href="#ofertas">Abaixo da FIPE</a></div></div>'; };
-['fq', 'fp', 'fc', 'fo'].forEach(i => $(i).addEventListener('input', renderDonos));
+  const f = lerFiltros();
+  opcoes('f_marca', conta(T0.filter(x => passa(x, f, 'marca')), 'marca'), 'Todas as marcas');
+  opcoes('f_tipo', conta(T0.filter(x => passa(x, f, 'tipo')), 'tipo').sort((a, b) => TIPOS.indexOf(a[0]) - TIPOS.indexOf(b[0])), 'Todos');
+  $('top').innerHTML = comDesc.sort((a, b) => b.desc - a.desc).slice(0, 4).map(ucard).join('') || '<p class="hint">As melhores oportunidades aparecem aqui.</p>';
+  const L = T0.filter(x => passa(x, f)), o = f.ordem || 'desc';
+  const k = {desc: x => -(x.desc ?? -999), preco: x => x.preco, km: x => x.km, ano: x => -x.ano, novo: x => -x.quando}[o];
+  L.sort((a, b) => (b.destaque - a.destaque) || k(a) - k(b));
+  $('count').textContent = `${L.length} oportunidade${L.length === 1 ? '' : 's'} encontrada${L.length === 1 ? '' : 's'}`;
+  $('grid').innerHTML = L.length ? L.map(ucard).join('') : '<div class="empty"><h3>Nenhum carro com esses filtros</h3><p>Afrouxe algum filtro ou salve esta busca no radar para saber quando aparecer.</p></div>';
+  const qs = new URLSearchParams(f).toString(); if (location.hash === '#busca' || !location.hash) history.replaceState(null, '', (qs ? '?' + qs : location.pathname) + (location.hash || '')); };
+const aplicarFiltros = f => { CAMPOS_F.forEach(k => { const el = $('f_' + k); if (f[k] != null && el.tagName === 'SELECT' && ![...el.options].some(o => o.value === f[k])) el.insertAdjacentHTML('beforeend', `<option value="${esc(f[k])}">${esc(f[k])}</option>`); el.value = f[k] || (k === 'ordem' ? 'desc' : ''); }); };
+$('f_ano').insertAdjacentHTML('beforeend', Array.from({length: 17}, (_, i) => `<option value="${new Date().getFullYear() - i}">${new Date().getFullYear() - i}</option>`).join(''));
+aplicarFiltros(Object.fromEntries(new URLSearchParams(location.search)));
+CAMPOS_F.forEach(k => $('f_' + k).addEventListener('input', renderBusca));
+$('limpar').onclick = () => { aplicarFiltros({}); renderBusca(); };
+$('grid').addEventListener('click', e => { const c = e.target.closest('button.card'); if (c) abrir(c.dataset.id); });
+$('top').addEventListener('click', e => { const c = e.target.closest('button.card'); if (c) abrir(c.dataset.id); });
+
+/* ---------- radar ---------- */
+S.radar = null;
+const descreve = f => { const p = [];
+  if (f.q) p.push(`"${f.q}"`); if (f.marca) p.push(f.marca); if (f.tipo) p.push(f.tipo);
+  if (f.preco) { const [a, b] = f.preco.split('-').map(Number); p.push(a ? (b > 9e7 ? `acima de ${brl(a)}` : `${brl(a)} a ${brl(b)}`) : `até ${brl(b)}`); }
+  if (f.ano) p.push(`de ${f.ano} em diante`); if (f.km) p.push(`até ${kmf(f.km)}`); if (f.desc) p.push(`${f.desc}% ou mais abaixo da FIPE`);
+  if (f.origem) p.push(f.origem === 'dono' ? 'só donos' : 'só garagens'); if (f.cambio) p.push(f.cambio.toLowerCase());
+  return p.join(', ') || 'todas as oportunidades'; };
+const novosDe = (f, desde) => itens().filter(x => passa(x, f) && x.quando > desde);
+const carregarRadar = async () => { if (!S.user) { S.radar = null; return; } try { S.radar = await api('radar'); } catch (e) { S.radar = null; } };
+const renderRadar = () => { const el = $('radarLista'), badge = $('radarBadge');
+  if (!S.user) { badge.hidden = true; el.innerHTML = '<div class="note warn">Entre na sua conta para usar o radar: <a href="#entrar">entrar</a>.</div>'; return; }
+  const R = S.radar || {buscas: []}, desde = T(R.visto_em);
+  const total = R.buscas.reduce((s, b) => s + novosDe(b.filtros, desde).length, 0); badge.textContent = total; badge.hidden = !total || !!S.radarVisto;
+  el.innerHTML = R.buscas.length ? R.buscas.map(b => { const nov = novosDe(b.filtros, desde), todos = itens().filter(x => passa(x, b.filtros)).length;
+    return `<div class="radar" data-id="${esc(b.id)}"><h3>${esc(b.nome)} ${nov.length ? `<span class="badge">${nov.length} novo${nov.length > 1 ? 's' : ''}</span>` : ''}</h3>
+      <p class="hint">${esc(descreve(b.filtros))} · ${todos} no ar agora</p>
+      <div class="actions"><a class="btn y" href="?${esc(new URLSearchParams(b.filtros).toString())}#busca">Ver carros</a><button type="button" class="btn danger" data-apagar="${esc(b.id)}">Apagar</button></div></div>`; }).join('')
+    : '<div class="empty"><h3>Seu radar está vazio</h3><p>Faça uma busca em Oportunidades e toque em "Salvar no radar".</p><a class="btn y" href="#busca">Buscar carros</a></div>'; };
+$('radarLista').addEventListener('click', async e => { const b = e.target.closest('[data-apagar]'); if (!b) return;
+  try { S.radar = await api('radar', 'POST', {acao: 'apagar', id: b.dataset.apagar}); } catch (err) {} renderRadar(); });
+$('salvarRadar').onclick = async () => { const f = lerFiltros(); delete f.ordem;
+  if (!S.user) { $('radarMsg').innerHTML = 'Para salvar no radar, <a href="#entrar">entre na sua conta</a>.'; return; }
+  try { S.radar = await api('radar', 'POST', {nome: descreve(f).slice(0, 60), filtros: f}); $('radarMsg').textContent = 'Busca salva no radar. Quando aparecer carro novo nela, o número aparece no menu Radar.'; renderRadar(); }
+  catch (err) { $('radarMsg').textContent = err.message; } };
 
 const dlg = $('dlg');
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
@@ -385,26 +475,6 @@ const abrir = id => { const a = S.ads.find(x => x.id === id); if (!a) return; co
   $('dx').onclick = () => dlg.close();
   if ($('galp')) { const show = () => { $('gimg').src = fotoUrl(fotos[i]); }; $('galp').onclick = () => { i = (i + fotos.length - 1) % fotos.length; show(); }; $('galn').onclick = () => { i = (i + 1) % fotos.length; show(); }; }
   dlg.showModal(); };
-$('grid').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) abrir(c.dataset.id); });
-
-/* ---------- ofertas de garagens ---------- */
-const gcard = o => { const pct = Math.min(100, 100 * o.preco / o.fipe), url = /^https:\/\//.test(o.url || '') ? o.url : '';
-  return `<a class="card" ${url ? `href="${esc(url)}" target="_blank" rel="noopener"` : ''}>
-    <div class="ph"><img src="${esc(o.foto)}" alt="${esc(o.versao)}" loading="lazy"><span class="flag">Garagem</span><span class="sign">${brl(o.economia)} abaixo</span></div>
-    <div class="cb"><h3>${esc(o.versao)}</h3>
-      <div class="spec"><span>${esc(o.ano_modelo)}</span><span>${kmf(o.km)}</span><span>${kmf(o.km_ano)}/ano</span>${o.cambio ? `<span>${esc(o.cambio)}</span>` : ''}</div>
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span class="price" style="font-size:32px">${brl(o.preco)}</span>
-        <span class="fipe">FIPE <s>${brl(o.fipe)}</s><br><b>−${esc(String(o.economia_pct).replace('.', ','))}%</b></span></div>
-      <div class="meter"><i style="width:${pct}%"></i></div>
-      <div class="fipe">FIPE ${esc(o.fipe_codigo)}: ${esc(o.fipe_modelo)} · confiança ${esc(o.confianca)}</div>
-      <div class="where"><b>${esc(o.loja)}</b>${o.endereco ? ` · ${esc(o.endereco)}` : ''} · via ${esc(o.fonte)}${url ? ' · ver anúncio ↗' : ''}</div></div></a>`; };
-const renderOfertas = () => { if (!S.loaded) return; const q = $('gq').value.trim().toLowerCase(), p = +$('gp').value || 0, o = $('go').value;
-  let L = S.ofertas.filter(x => x.fipe && (!q || `${x.versao} ${x.loja}`.toLowerCase().includes(q)) && (!p || x.preco <= p));
-  const k = {pct: x => -x.economia_pct, rs: x => -x.economia, preco: x => x.preco, km: x => x.km}[o]; L.sort((a, b) => k(a) - k(b));
-  if (S.ofertas[0]) $('olead').textContent = `Carros com até 15 mil km por ano anunciados por garagens abaixo da Tabela FIPE de ${S.ofertas[0].fipe_mes || ''}, levantamento de ${S.ofertas[0].coletadoEm || ''}. São anúncios de lojas, não de donos: o card leva ao anúncio original.`;
-  $('gcount').textContent = `${L.length} carro${L.length === 1 ? '' : 's'}`;
-  $('ggrid').innerHTML = L.length ? L.map(gcard).join('') : '<div class="empty"><h3>Nenhuma oferta com esses filtros</h3></div>'; };
-['gq', 'gp', 'go'].forEach(i => $(i).addEventListener('input', renderOfertas));
 
 /* ---------- planos e Pix ---------- */
 const planCard = (k, pick) => { const p = PLANOS[k]; const tag = pick ? 'label' : 'div';
@@ -512,7 +582,7 @@ const preenche = () => { const a = meu(); $('sellTitle').textContent = a ? 'Edit
   if (!a) { const k = store.get('dd-pago')?.plano || S.planoPre; if (k) { const r = document.querySelector(`input[name=plano][value="${k}"]`); if (r) r.checked = true; } S.fotos = S.fotos || []; thumbs(); return; }
   const opt = (sel, v) => { if (v && ![...$(sel).options].some(o => o.value === v)) $(sel).insertAdjacentHTML('beforeend', `<option>${esc(v)}</option>`); };
   opt('s_marca', a.marca); opt('s_cor', a.cor);
-  [['marca', a.marca], ['modelo', a.modelo], ['ano', a.ano], ['cambio', a.cambio], ['comb', a.comb], ['cor', a.cor || ''], ['desc', a.descricao || ''], ['nome', a.nome], ['whats', a.whats], ['bairro', a.bairro]].forEach(([k, v]) => { $('s_' + k).value = v; });
+  [['marca', a.marca], ['modelo', a.modelo], ['ano', a.ano], ['cambio', a.cambio], ['comb', a.comb], ['tipo', a.tipo || ''], ['cor', a.cor || ''], ['desc', a.descricao || ''], ['nome', a.nome], ['whats', a.whats], ['bairro', a.bairro]].forEach(([k, v]) => { $('s_' + k).value = v; });
   setKm(a.km); setPreco(a.preco); setFipe(a.fipe); precoInfo(); fillModelos();
   document.querySelectorAll('input[name=opc]').forEach(c => { c.checked = (a.opcionais || []).includes(c.value); });
   const r = document.querySelector(`input[name=plano][value="${a.plano}"]`); if (r) r.checked = true;
@@ -524,7 +594,7 @@ const gateSell = () => { const pago = store.get('dd-pago');
 $('sell').addEventListener('submit', async e => { e.preventDefault(); if (!e.target.reportValidity()) return;
   const v = id => $(id).value.trim(), a = meu(), pago = store.get('dd-pago');
   if (digits(v('s_whats')).length < 10) { $('sendMsg').textContent = 'Confira o WhatsApp com DDD.'; return; }
-  const d = {plano: (document.querySelector('input[name=plano]:checked') || {}).value || 'unico', marca: v('s_marca'), modelo: v('s_modelo'), ano: +v('s_ano'), km: +v('s_km'), cambio: v('s_cambio'), comb: v('s_comb'),
+  const d = {plano: (document.querySelector('input[name=plano]:checked') || {}).value || 'unico', marca: v('s_marca'), modelo: v('s_modelo'), ano: +v('s_ano'), km: +v('s_km'), cambio: v('s_cambio'), comb: v('s_comb'), tipo: v('s_tipo') || null,
     cor: v('s_cor') || null, preco: +v('s_preco'), fipe: +v('s_fipe') || null, descricao: v('s_desc') || null, opcionais: [...document.querySelectorAll('input[name=opc]:checked')].map(c => c.value),
     fotos: S.fotos.slice(0, 10), nome: v('s_nome'), whats: v('s_whats'), bairro: v('s_bairro')};
   $('sendBtn').disabled = true; $('sendMsg').textContent = 'Enviando…';
@@ -570,11 +640,14 @@ $('v-painel').addEventListener('click', async e => { const b = e.target.closest(
   b.disabled = true; try { await api('admin/aprovar', 'POST', {id: a.id, acao: b.dataset.a, fipe}); } catch (err) { b.disabled = false; b.textContent = 'Erro, tente de novo'; return; } await carregar(); });
 
 /* ---------- rotas ---------- */
-const VIEWS = ['donos', 'ofertas', 'planos', 'entrar', 'anunciar', 'meu', 'painel'];
-const render = () => { renderDonos(); renderOfertas(); renderMine(); renderPainel(); };
-const route = () => { let v = location.hash.slice(1); if (!VIEWS.includes(v) || (v === 'painel' && !S.admin)) v = 'donos';
+const VIEWS = ['busca', 'radar', 'planos', 'entrar', 'anunciar', 'meu', 'painel'];
+const render = () => { renderBusca(); renderRadar(); renderMine(); renderPainel(); };
+const route = () => { let v = location.hash.slice(1);
+  if (v === 'donos' || v === 'ofertas') { $('f_origem').value = v === 'donos' ? 'dono' : 'garagem'; v = 'busca'; history.replaceState(null, '', '#busca'); }
+  if (!VIEWS.includes(v) || (v === 'painel' && !S.admin)) v = 'busca';
   if (v === 'entrar' && S.user) { v = store.get('dd-pago') ? 'anunciar' : 'meu'; history.replaceState(null, '', '#' + v); }
-  VIEWS.forEach(x => { $('v-' + x).hidden = x !== v; }); $('hero').hidden = v !== 'donos';
+  VIEWS.forEach(x => { $('v-' + x).hidden = x !== v; }); $('hero').hidden = v !== 'busca';
+  if (v === 'radar' && S.user && S.radar) { renderRadar(); S.radarVisto = true; $('radarBadge').hidden = true; api('radar', 'POST', {acao: 'visto'}).catch(() => {}); }
   document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
   if (v === 'anunciar') { gateSell(); preenche(); }
   render(); };

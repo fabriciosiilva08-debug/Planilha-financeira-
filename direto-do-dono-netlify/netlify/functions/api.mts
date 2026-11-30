@@ -16,6 +16,8 @@ type Aprovacao = { status: "ativo" | "suspenso"; fipe: number | null; pago_em: s
 const anuncios = () => getStore({ name: "anuncios", consistency: "strong" });
 const aprovacoes = () => getStore({ name: "aprovacoes", consistency: "strong" });
 const fotos = () => getStore({ name: "fotos", consistency: "strong" });
+const radares = () => getStore({ name: "radares", consistency: "strong" });
+const TIPOS = ["Hatch", "Sedã", "SUV", "Picape", "Perua", "Minivan", "Cupê", "Conversível"];
 
 const json = (data: unknown, status = 200) => Response.json(data, { status, headers: { "cache-control": "no-store" } });
 const erro = (msg: string, status = 400) => json({ erro: msg }, status);
@@ -38,6 +40,7 @@ function validar(b: any, uid: string): [Record<string, any> | null, string | nul
     ano: inteiro(b.ano, 1950, 2100), km: inteiro(b.km, 0, 2000000),
     cambio: ["Manual", "Automático"].includes(b.cambio) ? b.cambio : "Manual",
     comb: ["Flex", "Gasolina", "Diesel", "Híbrido", "Elétrico", "GNV"].includes(b.comb) ? b.comb : "Flex",
+    tipo: TIPOS.includes(b.tipo) ? b.tipo : null,
     cor: b.cor ? texto(b.cor, 1, 20) : null,
     preco: inteiro(b.preco, 1000, 10000000),
     fipe: b.fipe ? inteiro(b.fipe, 1000, 10000000) : null,
@@ -138,6 +141,28 @@ export default async (req: Request, context: Context) => {
     await Promise.all((meuAnuncio.fotos || []).map((f: string) => fotos().delete(f)));
     await Promise.all([anuncios().delete(user.id), aprovacoes().delete(user.id)]);
     return json({ ok: true });
+  }
+
+  // Radar: até 5 buscas salvas por pessoa; o site compara com os carros novos desde a última visita.
+  if (rota === "radar") {
+    const atual = ((await radares().get(user.id, { type: "json" })) as any) || { buscas: [], visto_em: null };
+    if (metodo === "GET") return json(atual);
+    if (metodo === "POST") {
+      const b = await req.json().catch(() => ({}));
+      if (b.acao === "visto") { atual.visto_em = new Date().toISOString(); }
+      else if (b.acao === "apagar") { atual.buscas = atual.buscas.filter((x: any) => x.id !== b.id); }
+      else {
+        const nome = texto(b.nome, 1, 60), filtros = b.filtros && typeof b.filtros === "object" ? b.filtros : null;
+        if (!nome || !filtros) return erro("Busca inválida.");
+        const limpo: Record<string, string> = {};
+        for (const [k, v] of Object.entries(filtros)) if (/^[a-z]{1,10}$/.test(k) && typeof v === "string" && v.length <= 60) limpo[k] = v;
+        if (atual.buscas.length >= 5) return erro("O radar guarda até 5 buscas. Apague uma para salvar outra.");
+        atual.buscas.push({ id: crypto.randomUUID(), nome, filtros: limpo, criado_em: new Date().toISOString() });
+        if (!atual.visto_em) atual.visto_em = new Date().toISOString();
+      }
+      await radares().setJSON(user.id, atual);
+      return json(atual);
+    }
   }
 
   if (metodo === "POST" && rota === "admin/aprovar") {

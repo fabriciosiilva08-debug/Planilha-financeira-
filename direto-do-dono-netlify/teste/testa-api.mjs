@@ -41,4 +41,12 @@ const exp = new Date(j[0].aprovacao.expira_em).getTime() - Date.now(); ok('  pra
 [s, j] = await chama(A, 'POST', 'foto', null, new Uint8Array([0xff, 0xd8, 0xff, 9])); const f2 = j.chave;
 await chama(A, 'POST', 'anuncio', { ...carro, fotos: [f2] }); await chama(A, 'POST', 'anuncio', { ...carro, fotos: [] });
 [s, j] = await chama(null, 'GET', 'foto/' + encodeURIComponent(f2)); ok('foto tirada na edição é apagada', s === 404);
+[s, j] = await chama(null, 'GET', 'radar'); ok('visitante não usa radar', s === 401);
+[s, j] = await chama(A, 'POST', 'radar', { nome: 'SUV até 100 mil', filtros: { tipo: 'SUV', preco: '0-100000', 'x<y': 'z' } }); ok('A salva busca no radar', s === 200 && j.buscas.length === 1 && !('x<y' in j.buscas[0].filtros));
+for (let i = 0; i < 4; i++) await chama(A, 'POST', 'radar', { nome: 'b' + i, filtros: {} });
+[s, j] = await chama(A, 'POST', 'radar', { nome: 'sexta', filtros: {} }); ok('radar limita a 5 buscas', s === 400);
+[s, j] = await chama(B, 'GET', 'radar'); ok('B não vê o radar de A', s === 200 && j.buscas.length === 0);
+[s, j] = await chama(A, 'GET', 'radar'); const idR = j.buscas[0].id; [s, j] = await chama(A, 'POST', 'radar', { acao: 'apagar', id: idR }); ok('A apaga uma busca', j.buscas.length === 4);
+[s, j] = await chama(A, 'POST', 'anuncio', { ...carro, tipo: 'SUV' }); ok('anúncio guarda o tipo', j.tipo === 'SUV');
+[s, j] = await chama(A, 'POST', 'anuncio', { ...carro, tipo: 'Foguete' }); ok('tipo inválido vira vazio', j.tipo === null);
 console.log(falhas ? `${falhas} FALHA(S)` : 'TODOS OS TESTES PASSARAM'); process.exit(falhas ? 1 : 0);
