@@ -17,6 +17,8 @@ const anuncios = () => getStore({ name: "anuncios", consistency: "strong" });
 const aprovacoes = () => getStore({ name: "aprovacoes", consistency: "strong" });
 const fotos = () => getStore({ name: "fotos", consistency: "strong" });
 const radares = () => getStore({ name: "radares", consistency: "strong" });
+const remocoes = () => getStore({ name: "remocoes", consistency: "strong" });
+const ajustes = () => getStore({ name: "config", consistency: "strong" });
 const TIPOS = ["Hatch", "Sedã", "SUV", "Picape", "Perua", "Minivan", "Cupê", "Conversível"];
 
 const json = (data: unknown, status = 200) => Response.json(data, { status, headers: { "cache-control": "no-store" } });
@@ -83,6 +85,20 @@ export default async (req: Request, context: Context) => {
     const r = await fotos().getWithMetadata(chave, { type: "arrayBuffer" });
     if (!r) return new Response("Não encontrada", { status: 404 });
     return new Response(r.data, { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=86400" } });
+  }
+
+  // Códigos de ofertas que a equipe ocultou (por pedido de remoção ou outro motivo). Público.
+  if (metodo === "GET" && rota === "ocultas") return json(((await ajustes().get("ocultas", { type: "json" })) as string[]) || []);
+
+  // Pedido de remoção de dados (LGPD): aberto a qualquer pessoa, sem login.
+  if (metodo === "POST" && rota === "remocao") {
+    const b = await req.json().catch(() => ({}));
+    const d = { nome: texto(b.nome, 1, 80), contato: texto(b.contato, 5, 80), email: b.email ? texto(b.email, 3, 120) : null,
+      veiculo: b.veiculo ? texto(b.veiculo, 1, 300) : null, obs: b.obs ? texto(b.obs, 1, 1000) : null };
+    if (!d.nome || !d.contato || b.declaro !== true) return erro("Preencha nome, contato e a declaração.");
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    await remocoes().setJSON(id, { id, ...d, criado_em: new Date().toISOString(), feito: false });
+    return json({ ok: true, id }, 201);
   }
 
   if (metodo === "GET" && rota === "eu") return json({ user: user ? { id: user.id, email: user.email } : null, admin });
@@ -181,6 +197,31 @@ export default async (req: Request, context: Context) => {
       return { email: u.email || "", criado_em: u.createdAt || null, confirmado: !!u.confirmedAt, situacao,
         anuncio: a ? { id: a.id, carro: `${a.marca} ${a.modelo} ${a.ano}`, preco: a.preco, plano: a.plano, whats: a.whats, nome: a.nome, pagamento_informado_em: a.pagamento_informado_em || null } : null };
     }).sort((x, y) => String(y.criado_em).localeCompare(String(x.criado_em))));
+  }
+
+  if (metodo === "GET" && rota === "admin/remocoes") {
+    if (!admin) return erro("Só a equipe.", 403);
+    const l = await remocoes().list();
+    const itens = await Promise.all(l.blobs.map((b) => remocoes().get(b.key, { type: "json" })));
+    return json((itens.filter(Boolean) as any[]).sort((x, y) => String(y.criado_em).localeCompare(String(x.criado_em))));
+  }
+  if (metodo === "POST" && rota === "admin/remocao-feita") {
+    if (!admin) return erro("Só a equipe.", 403);
+    const b = await req.json().catch(() => ({}));
+    const atual = (await remocoes().get(String(b.id || ""), { type: "json" })) as any;
+    if (!atual) return erro("Pedido não encontrado.", 404);
+    await remocoes().setJSON(atual.id, { ...atual, feito: true, feito_em: new Date().toISOString() });
+    return json({ ok: true });
+  }
+  if (metodo === "POST" && rota === "admin/ocultar") {
+    if (!admin) return erro("Só a equipe.", 403);
+    const b = await req.json().catch(() => ({}));
+    const codigo = texto(b.codigo, 2, 40);
+    if (!codigo) return erro("Código inválido.");
+    const atual = new Set(((await ajustes().get("ocultas", { type: "json" })) as string[]) || []);
+    if (b.mostrar) atual.delete(codigo); else atual.add(codigo);
+    await ajustes().setJSON("ocultas", [...atual]);
+    return json([...atual]);
   }
 
   if (metodo === "POST" && rota === "admin/aprovar") {

@@ -52,4 +52,12 @@ for (let i = 0; i < 4; i++) await chama(A, 'POST', 'radar', { nome: 'b' + i, fil
 globalThis.__contas = [{ id: 'uid-a', email: 'a@teste.com', createdAt: '2026-11-30T10:00:00Z', confirmedAt: '2026-11-30T10:05:00Z' }, { id: 'uid-c', email: 'c@teste.com', createdAt: '2026-11-30T11:00:00Z' }];
 [s, j] = await chama(A, 'GET', 'admin/usuarios'); ok('vendedor não vê cadastros', s === 403);
 [s, j] = await chama(EQ, 'GET', 'admin/usuarios'); ok('equipe vê cadastros com situação', s === 200 && j.length === 2 && j[0].email === 'c@teste.com' && j[0].situacao === 'sem anúncio' && j[1].situacao === 'aguardando pagamento' && j[1].anuncio?.carro === 'Fiat Mobi 2022', JSON.stringify(j.map(x => [x.email, x.situacao, x.confirmado])));
+[s, j] = await chama(null, 'POST', 'remocao', { nome: 'Loja X', contato: '54 3333-0000' }); ok('remoção exige declaração', s === 400);
+[s, j] = await chama(null, 'POST', 'remocao', { nome: 'Loja X', contato: '54 3333-0000', veiculo: 'Fiat Palio', declaro: true }); ok('visitante pede remoção', s === 201);
+[s, j] = await chama(A, 'GET', 'admin/remocoes'); ok('vendedor não vê pedidos', s === 403);
+[s, j] = await chama(EQ, 'GET', 'admin/remocoes'); ok('equipe vê pedido', j.length === 1 && j[0].veiculo === 'Fiat Palio' && !j[0].feito); const idRem = j[0].id;
+[s, j] = await chama(EQ, 'POST', 'admin/remocao-feita', { id: idRem }); [s, j] = await chama(EQ, 'GET', 'admin/remocoes'); ok('equipe marca como feito', j[0].feito === true);
+[s, j] = await chama(A, 'POST', 'admin/ocultar', { codigo: 'G1234' }); ok('vendedor não oculta oferta', s === 403);
+[s, j] = await chama(EQ, 'POST', 'admin/ocultar', { codigo: 'G1234' }); [s, j] = await chama(null, 'GET', 'ocultas'); ok('equipe oculta e todos veem a lista', j.includes('G1234'));
+[s, j] = await chama(EQ, 'POST', 'admin/ocultar', { codigo: 'G1234', mostrar: true }); ok('equipe volta a mostrar', !j.includes('G1234'));
 console.log(falhas ? `${falhas} FALHA(S)` : 'TODOS OS TESTES PASSARAM'); process.exit(falhas ? 1 : 0);

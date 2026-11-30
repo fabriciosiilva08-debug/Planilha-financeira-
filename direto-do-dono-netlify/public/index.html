@@ -121,6 +121,20 @@ form.sell .full{grid-column:1/-1}
 .resumo div{background:var(--panel);border-radius:12px;padding:12px 14px}
 .resumo strong{display:block;font:800 30px/1 "Barlow Condensed",sans-serif}
 .resumo span{font-size:14px;color:var(--mute)}
+.ficha{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:10px}
+.ficha .gal{border-radius:14px;overflow:hidden}
+.miga{font-size:14px;color:var(--mute);margin:0 0 10px}
+.miga a{color:inherit}
+.econ{background:var(--grnbg);color:var(--grn);border-radius:12px;padding:12px 14px;font:800 26px/1.1 "Barlow Condensed",sans-serif}
+.econ small{display:block;font:600 15px Barlow,sans-serif}
+.alerta{background:color-mix(in srgb,var(--yel) 25%,var(--bg));border-radius:10px;padding:10px 12px;font-size:14px}
+.tab2{width:100%;border-collapse:collapse;font-size:15px}
+.tab2 th,.tab2 td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
+.tab2 th{color:var(--mute);font-weight:500;width:42%}
+.legal{max-width:760px}
+.legal h3{margin-top:20px}
+.legal p,.legal li{font-size:16px}
+footer nav2{display:flex;gap:14px;flex-wrap:wrap}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .mine{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;margin-top:16px}
 .adm{display:grid;gap:12px;margin-top:14px}
@@ -147,7 +161,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 footer{background:var(--asf);color:#aeb4bc;padding-block:26px;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 footer a{color:#fff}
-@media(max-width:860px){.vitrine{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .wrap,.mine{grid-template-columns:1fr}.plans{grid-template-columns:1fr}.dlg{grid-template-columns:1fr}}
+@media(max-width:860px){.ficha{grid-template-columns:1fr}.vitrine{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .wrap,.mine{grid-template-columns:1fr}.plans{grid-template-columns:1fr}.dlg{grid-template-columns:1fr}}
 @media(max-width:600px){.resumo{grid-template-columns:repeat(2,minmax(0,1fr))}.filtros .q{grid-column:1/-1}.filtros{grid-template-columns:repeat(2,minmax(0,1fr))}.vitrine{grid-template-columns:1fr}form.sell{grid-template-columns:1fr}.payb{grid-template-columns:1fr;justify-items:center}.payb>div{width:100%}nav{margin-left:0;flex:1 1 100%;width:0;max-width:100%;order:3}.acct{margin-left:auto}.admrow{grid-template-columns:80px minmax(0,1fr)}.admrow img,.admrow .noimg{width:80px;height:60px}.admrow .actions{grid-column:1/-1}}
 </style>
 </head>
@@ -204,6 +218,47 @@ footer a{color:#fff}
     <p class="hint" style="margin-top:20px">Ofertas de garagens levantadas no Napista e no Chaves na Mão; FIPE casada automaticamente com a versão anunciada. Anúncios de donos têm a FIPE conferida pela equipe. Preços mudam todo dia: confirme com quem anunciou.</p>
   </div>
 </section>
+
+<section class="view band" id="v-carro" hidden><div class="wrap" id="ficha"></div></section>
+
+<section class="view band" id="v-termos" hidden><div class="wrap legal">
+  <h2>Termos de Uso</h2>
+  <p class="hint">Versão de 30/11/2026. Modelo inicial: revise com um advogado antes de lançar.</p>
+  <h3>1. O que é o Direto do Dono</h3><p>Um site de classificados de carros em Caxias do Sul e região. Publicamos anúncios de donos (pagos por plano) e reunimos ofertas de garagens encontradas em portais públicos, com link para o anúncio original. Não vendemos carros, não intermediamos negócios e não recebemos comissão sobre vendas.</p>
+  <h3>2. Ofertas de garagens</h3><p>Os dados vêm de anúncios públicos e podem mudar ou sair do ar a qualquer momento. A comparação com a Tabela FIPE é automática e serve de referência. Confirme preço, quilometragem e documentação direto com a garagem.</p>
+  <h3>3. Anúncios de donos</h3><p>Só o dono do carro (ou alguém da família dele) pode anunciar, um anúncio por conta. Quem anuncia é responsável pela veracidade das informações e das fotos. Podemos recusar, suspender ou retirar anúncios falsos, ofensivos, de revendedores ou com preço enganoso.</p>
+  <h3>4. Planos e pagamento</h3><p>Os planos (Mensal, Único e Único Destaque) cobram apenas a publicação do anúncio, nunca a venda. O anúncio entra no ar quando o pagamento é confirmado pela equipe. Se não for possível publicar, devolvemos o valor.</p>
+  <h3>5. Segurança na negociação</h3><p>Veja o carro pessoalmente, faça vistoria cautelar e só pague com o documento em mãos. Nunca deposite sinal antes de ver o carro. Não nos responsabilizamos por negociações entre compradores e anunciantes.</p>
+  <h3>6. Contato</h3><p>WhatsApp da equipe: <a class="zap" href="#">(54) 99172-5011</a>.</p>
+</div></section>
+
+<section class="view band" id="v-privacidade" hidden><div class="wrap legal">
+  <h2>Política de Privacidade</h2>
+  <p class="hint">Versão de 30/11/2026. Modelo inicial: revise com um advogado antes de lançar.</p>
+  <h3>Quais dados tratamos</h3><ul>
+    <li><b>Conta:</b> e-mail e senha (guardada de forma protegida pelo serviço de login).</li>
+    <li><b>Anúncio de dono:</b> nome, WhatsApp, bairro, fotos e dados do carro. Nome, WhatsApp e bairro ficam visíveis no anúncio, como o anunciante autoriza ao publicar.</li>
+    <li><b>Ofertas de garagens:</b> dados públicos de anúncios (carro, preço, loja, endereço e foto), com link para a origem. Não publicamos telefones de garagens.</li>
+    <li><b>Radar:</b> as buscas que você salva.</li></ul>
+  <h3>Para que usamos</h3><p>Para publicar anúncios, permitir o contato entre comprador e vendedor, confirmar pagamentos, avisar sobre carros do seu radar e manter a segurança do site. Não vendemos dados a terceiros.</p>
+  <h3>Bases legais (LGPD)</h3><p>Execução do serviço contratado (anúncios e conta), consentimento (dados exibidos no anúncio) e legítimo interesse (reunir ofertas públicas de veículos, com direito de oposição garantido).</p>
+  <h3>Seus direitos</h3><p>Você pode pedir acesso, correção ou exclusão dos seus dados, ou que um anúncio seu deixe de aparecer, pela página <a href="#remover">Remover meus dados</a> ou pelo WhatsApp da equipe. Excluir o anúncio em "Meu anúncio" apaga também as fotos.</p>
+  <h3>Por quanto tempo guardamos</h3><p>Enquanto a conta ou o anúncio existir, e pelo prazo exigido por lei para registros de pagamento.</p>
+</div></section>
+
+<section class="view band" id="v-remover" hidden><div class="wrap legal">
+  <h2>Remover meus dados</h2>
+  <p>Se um anúncio seu (de dono ou de garagem) aparece aqui e você não quer, faça o pedido abaixo. Sem custo e sem precisar justificar. Retiramos em até 2 dias úteis e avisamos pelo contato informado.</p>
+  <form class="sell" id="remForm" novalidate style="grid-template-columns:1fr">
+    <label>Seu nome ou o nome da loja<input id="r_nome" required maxlength="80"></label>
+    <label>Telefone ou WhatsApp com DDD<input id="r_contato" required maxlength="80" inputmode="tel"></label>
+    <label>E-mail para resposta (opcional)<input id="r_email" type="email" maxlength="120"></label>
+    <label>Qual carro ou link do anúncio (opcional)<input id="r_veiculo" maxlength="300" placeholder="Ex.: Fiat Palio 2011 da Loja X, ou o link da ficha"></label>
+    <label>Observação (opcional)<textarea id="r_obs" maxlength="1000"></textarea></label>
+    <label class="check"><input type="checkbox" id="r_declaro" required> Declaro que os dados são meus ou que tenho autorização do titular (ou da loja) para pedir a remoção.</label>
+    <div class="actions"><button class="btn y" type="submit">Enviar pedido de remoção</button><span class="hint" id="r_msg" aria-live="polite"></span></div>
+  </form>
+</div></section>
 
 <section class="view band" id="v-radar" hidden>
   <div class="wrap">
@@ -299,6 +354,9 @@ footer a{color:#fff}
     <div class="adm" id="admPend"></div>
     <h3 style="margin-top:28px">No ar e encerrados</h3>
     <div class="adm" id="admAll"></div>
+    <h3 style="margin-top:28px">Pedidos de remoção de dados</h3>
+    <p class="hint">Para ocultar uma oferta de garagem, abra a ficha do carro e toque em "Ocultar esta oferta".</p>
+    <div class="adm" id="admRem"></div>
     <h3 style="margin-top:28px">Cadastros</h3>
     <p class="hint">Todas as contas criadas no site, das mais novas para as mais antigas.</p>
     <div class="scroll"><table class="cmp" id="admUsers"><tbody><tr><td>Carregando…</td></tr></tbody></table></div>
@@ -311,6 +369,7 @@ footer a{color:#fff}
 <footer class="band">
   <div class="wrap">
     <span>Direto do Dono · Caxias do Sul/RS · <a id="fwhats" href="#">WhatsApp</a></span>
+    <span><a href="#termos">Termos de Uso</a> · <a href="#privacidade">Privacidade</a> · <a href="#remover">Remover meus dados</a></span>
     <span>Visite o carro em lugar público e nunca pague sinal antes de ver o carro e o documento.</span>
   </div>
 </footer>
@@ -339,7 +398,7 @@ const now = () => Date.now();
 const store = {get: k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
 $('fwhats').href = 'https://wa.me/' + (C.whatsEquipe || ''); $('fwhats').textContent = 'WhatsApp ' + (C.whatsEquipe || '').replace(/^55(\d\d)(\d{5})(\d{4})$/, '($1) $2-$3');
 
-const S = {user: null, admin: false, ads: [], ofertas: [], loaded: false, fotos: [], planoPre: null, idOk: true};
+const S = {ocultas: new Set(), codigo: null, user: null, admin: false, ads: [], ofertas: [], loaded: false, fotos: [], planoPre: null, idOk: true};
 const fotoUrl = p => /^https?:|^fotos\//.test(p) ? p : '/api/foto/' + encodeURIComponent(p);
 const api = async (rota, metodo = 'GET', corpo, bin) => { const r = await fetch('/api/' + rota, {method: metodo, credentials: 'same-origin',
     headers: bin ? {'content-type': 'image/jpeg'} : corpo ? {'content-type': 'application/json'} : {}, body: bin || (corpo ? JSON.stringify(corpo) : undefined)});
@@ -358,6 +417,7 @@ const txidDe = (a, plano) => ('DD' + plano.slice(0, 1).toUpperCase() + String(a?
 
 /* ---------- carregar ---------- */
 const carregar = async () => {
+  try { S.ocultas = new Set(await api('ocultas')); } catch (e) {}
   try { S.ads = (await api('anuncios')).sort((a, b) => String(b.criado_em).localeCompare(String(a.criado_em))); } catch (e) { S.ads = []; }
   if (!S.ofertas.length) { try { const j = await (await fetch('ofertas.json')).json(); S.ofertas = (j.ofertas || []).map(o => ({...o, coletadoEm: j.coletadoEm})); } catch (e) {} }
   S.loaded = true; render(); };
@@ -392,13 +452,15 @@ const tipoDe = txt => { const t = String(txt || '').toLowerCase(); for (const [n
 const dataBr = s => { const m = /^(\d\d)\/(\d\d)\/(\d{4})$/.exec(s || ''); return m ? new Date(+m[3], m[2] - 1, +m[1], 12).getTime() : 0; };
 const quando = t => { if (!t) return ''; const h = (now() - t) / 36e5; return h < 1 ? 'Chegou agora' : h < 24 ? `Chegou há ${Math.floor(h)} h` : `Chegou há ${Math.floor(h / 24)} dia${h < 48 ? '' : 's'}`; };
 const itens = () => {
-  const donos = ativos().map(a => { const f = fipeDe(a); return {origem: 'dono', id: a.id, marca: a.marca, titulo: `${a.marca} ${a.modelo}`, ano: +a.ano, km: +a.km, preco: +a.preco, fipe: f || null,
+  const donos = ativos().map(a => { const f = fipeDe(a); return {origem: 'dono', raw: a, codigo: 'D' + String(a.id).replace(/[^a-z0-9]/gi, '').slice(0, 7).toUpperCase(), id: a.id, marca: a.marca, titulo: `${a.marca} ${a.modelo}`, ano: +a.ano, km: +a.km, preco: +a.preco, fipe: f || null,
     cambio: a.cambio, comb: a.comb, tipo: a.tipo || tipoDe(a.modelo), onde: `${a.bairro} · ${a.nome}, dono`, foto: a.fotos?.[0] ? fotoUrl(a.fotos[0]) : '', quando: T(apDe(a)?.ativado_em),
     destaque: T(apDe(a)?.destaque_ate) > now(), busca: `${a.marca} ${a.modelo} ${a.bairro} ${a.cor || ''}`}; });
-  const garagens = S.ofertas.filter(o => o.fipe && o.preco).map(o => ({origem: 'garagem', id: 'g' + o.foto, marca: o.marca, titulo: o.versao, ano: +o.ano_modelo, km: +o.km, preco: +o.preco, fipe: +o.fipe,
+  const garagens = S.ofertas.filter(o => o.fipe && o.preco).map(o => ({origem: 'garagem', raw: o, codigo: 'G' + String(o.foto).split('/').pop().replace(/\.jpg$/, '').replace(/[^a-z0-9]/gi, '').slice(0, 7).toUpperCase(), id: 'g' + o.foto, marca: o.marca, titulo: o.versao, ano: +o.ano_modelo, km: +o.km, preco: +o.preco, fipe: +o.fipe,
     cambio: /aut|cvt|dsg|dct/i.test((o.cambio || '') + ' ' + o.versao + ' ' + (o.fipe_modelo || '')) ? 'Automático' : 'Manual', comb: '', tipo: tipoDe(o.versao + ' ' + (o.fipe_modelo || '')),
     onde: `${o.loja}${o.endereco ? ' · ' + o.endereco : ''}`, foto: o.foto, quando: dataBr(o.coletadoEm), url: /^https:\/\//.test(o.url || '') ? o.url : '', fonte: o.fonte, busca: `${o.versao} ${o.loja}`}));
-  return [...donos, ...garagens].map(x => ({...x, desc: x.fipe ? Math.round(1000 * (x.fipe - x.preco) / x.fipe) / 10 : null})); };
+  return [...donos, ...garagens].filter(x => !S.ocultas.has(x.codigo)).map(x => ({...x, desc: x.fipe ? Math.round(1000 * (x.fipe - x.preco) / x.fipe) / 10 : null})); };
+const FORA = 25;
+const foraPadrao = x => x.desc != null && x.desc >= FORA;
 const CAMPOS_F = ['q', 'marca', 'preco', 'tipo', 'ano', 'km', 'desc', 'origem', 'cambio', 'ordem'];
 const lerFiltros = () => Object.fromEntries(CAMPOS_F.map(k => [k, $('f_' + k).value.trim()]).filter(([k, v]) => v && !(k === 'ordem' && v === 'desc')));
 const passa = (x, f, sem) => { const [pmin, pmax] = (f.preco || '').split('-').map(Number);
@@ -412,8 +474,9 @@ const ucard = x => { const inner = `<div class="ph">${x.foto ? `<img src="${esc(
       <div class="spec"><span>${esc(x.ano)}</span><span>${kmf(x.km)}</span><span>${esc(x.cambio)}</span><span>${esc(x.tipo)}</span></div>
       ${x.fipe ? `<div class="fipe">FIPE <s>${brl(x.fipe)}</s> · ${x.fipe > x.preco ? `<b>${brl(x.fipe - x.preco)} abaixo</b>` : x.fipe < x.preco ? `${brl(x.preco - x.fipe)} acima` : 'igual à FIPE'}</div>
       <div class="meter"><i style="width:${Math.min(100, 100 * x.preco / x.fipe)}%"></i></div>` : ''}
-      <div class="where">${esc(x.onde)}${x.origem === 'garagem' ? ` · via ${esc(x.fonte)}${x.url ? ' · ver anúncio ↗' : ''}` : ''}<br><span class="quando">${esc(quando(x.quando))}</span></div></div>`;
-  return x.origem === 'dono' ? `<button class="card" type="button" data-id="${esc(x.id)}">${inner}</button>` : `<a class="card" ${x.url ? `href="${esc(x.url)}" target="_blank" rel="noopener"` : ''}>${inner}</a>`; };
+      ${foraPadrao(x) ? '<div class="alerta">Desconto fora do padrão: confirme com o anunciante.</div>' : ''}
+      <div class="where">${esc(x.onde)}${x.origem === 'garagem' ? ` · via ${esc(x.fonte)}` : ''}<br><span class="quando">${esc(quando(x.quando))}</span></div></div>`;
+  return `<a class="card" href="#carro/${esc(x.codigo)}">${inner}</a>`; };
 const opcoes = (sel, lista, todos) => { const el = $(sel), cur = el.value; el.innerHTML = `<option value="">${todos}</option>` + lista.map(([v, n]) => `<option value="${esc(v)}">${esc(v)} (${n})</option>`).join('');
   if (cur && !lista.some(([v]) => v === cur)) el.insertAdjacentHTML('beforeend', `<option value="${esc(cur)}">${esc(cur)} (0)</option>`); el.value = cur; };
 const conta = (L, k) => [...L.reduce((m, x) => m.set(x[k], (m.get(x[k]) || 0) + 1), new Map())].sort((a, b) => b[1] - a[1]);
@@ -438,6 +501,48 @@ CAMPOS_F.forEach(k => $('f_' + k).addEventListener('input', renderBusca));
 $('limpar').onclick = () => { aplicarFiltros({}); renderBusca(); };
 $('grid').addEventListener('click', e => { const c = e.target.closest('button.card'); if (c) abrir(c.dataset.id); });
 $('top').addEventListener('click', e => { const c = e.target.closest('button.card'); if (c) abrir(c.dataset.id); });
+
+/* ---------- ficha do carro ---------- */
+const renderFicha = () => { const el = $('ficha'); if (!S.codigo) return;
+  if (!S.loaded) { el.innerHTML = '<div class="empty"><h3>Carregando…</h3></div>'; return; }
+  const todos = itens(), x = todos.find(i => i.codigo === S.codigo);
+  if (!x) { el.innerHTML = `<div class="empty"><h3>Este carro não está mais disponível</h3><p>Pode ter sido vendido, retirado ou ter saído do ar.</p><a class="btn y" href="#busca">Ver outras oportunidades</a></div>`; return; }
+  const a = x.raw, fotos = x.origem === 'dono' ? (a.fotos || []).map(fotoUrl) : [x.foto].filter(Boolean); let i = 0;
+  const link = location.origin + location.pathname + '#carro/' + x.codigo, wa = x.origem === 'dono' ? digits(a.whats) : '';
+  const msgWa = 'https://wa.me/55' + wa.replace(/^55/, '') + '?text=' + encodeURIComponent(`Olá ${a.nome || ''}, vi seu ${x.titulo} ${x.ano} no Direto do Dono (${link}). Ainda está à venda?`);
+  const kmAno = x.origem === 'garagem' ? a.km_ano : Math.round(x.km / Math.max(1, new Date().getFullYear() - x.ano));
+  const linhas = [['Ano', x.ano], ['Quilometragem', kmf(x.km)], ['Km por ano', kmAno ? kmf(kmAno) : ''], ['Câmbio', x.cambio], ['Combustível', x.comb || ''], ['Tipo', x.tipo],
+    ['Cor', a.cor || ''], ['Local', x.origem === 'dono' ? `${a.bairro}, Caxias do Sul` : (a.endereco || 'Caxias do Sul')], ['Quem anuncia', x.origem === 'dono' ? `${a.nome}, dono` : a.loja],
+    ['Código', x.codigo], ['Chegou', quando(x.quando).replace('Chegou ', '')]].filter(([, v]) => v !== '' && v != null);
+  const nota = o => (o.tipo === x.tipo ? 2 : 0) + (o.marca === x.marca ? 1 : 0) - 2 * Math.abs(Math.log(o.preco / x.preco)) + (o.desc > 0 ? o.desc / 50 : 0);
+  const parecidos = todos.filter(o => o.codigo !== x.codigo).sort((p, q) => nota(q) - nota(p)).slice(0, 3);
+  el.innerHTML = `<p class="miga"><a href="#busca">Oportunidades</a> / ${esc(x.marca)} / ${esc(x.titulo)}</p>
+  <div class="ficha"><div><div class="gal">${fotos.length ? `<img id="fimg" src="${esc(fotos[0])}" alt="${esc(x.titulo)}">` : '<div class="ph" style="height:100%">Sem foto</div>'}
+      ${fotos.length > 1 ? '<button class="nav prev" id="fprev" aria-label="Foto anterior">‹</button><button class="nav next" id="fnext" aria-label="Próxima foto">›</button>' : ''}</div>
+      ${x.origem === 'dono' && a.descricao ? `<h3 style="margin-top:18px">Descrição</h3><p class="desc">${esc(a.descricao)}</p>` : ''}
+      ${x.origem === 'dono' && (a.opcionais || []).length ? `<h3 style="margin-top:18px">Opcionais e situação</h3><div class="spec">${a.opcionais.map(o => `<span style="background:var(--grnbg)">${esc(o)}</span>`).join('')}</div>` : ''}</div>
+    <div style="display:grid;gap:12px"><span class="flag ${x.origem === 'dono' ? 'dono' : ''}" style="position:static;justify-self:start">${x.origem === 'dono' ? 'Anúncio de dono' : 'Oferta de garagem'}</span>
+      <h2 style="margin:0">${esc(x.titulo)}</h2><div class="price">${brl(x.preco)}</div>
+      ${x.fipe ? (x.fipe > x.preco ? `<div class="econ">Economize ${brl(x.fipe - x.preco)}<small>${esc(String(x.desc).replace('.', ','))}% abaixo da FIPE (${brl(x.fipe)}${a.fipe_mes ? ', ' + esc(a.fipe_mes) : ''})</small></div>` : `<div class="fipe">FIPE ${brl(x.fipe)} · ${brl(x.preco - x.fipe)} acima</div>`) : '<div class="fipe">FIPE ainda não conferida.</div>'}
+      ${foraPadrao(x) ? '<div class="alerta"><b>Desconto fora do padrão.</b> Pode ser erro no anúncio, carro com problema ou golpe. Confirme tudo com o anunciante e faça vistoria antes de pagar.</div>' : ''}
+      ${x.origem === 'dono' ? (wa.length >= 10 ? `<a class="btn y" href="${esc(msgWa)}" target="_blank" rel="noopener">Chamar ${esc(a.nome)} no WhatsApp</a><span class="hint">WhatsApp: ${esc(a.whats)}</span>` : '')
+        : (x.url ? `<a class="btn y" href="${esc(x.url)}" target="_blank" rel="noopener">Ver anúncio na garagem (${esc(x.fonte)})</a>` : '') + `<span class="hint">${esc(a.loja)}${a.endereco ? ' · ' + esc(a.endereco) : ''}</span>`}
+      <button class="btn ghost" type="button" id="fcompart">Copiar link deste carro</button>
+      <table class="tab2"><tbody>${linhas.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>
+      <p class="hint">${x.origem === 'garagem' ? `Dados do anúncio público da garagem. FIPE ${esc(a.fipe_codigo || '')} (${esc(a.fipe_modelo || '')}), casada automaticamente, confiança ${esc(a.confianca || '')}.` : 'FIPE conferida pela equipe.'} Negócio direto com quem anunciou: confira documentos e faça vistoria antes de pagar.</p>
+      ${S.admin && x.origem === 'garagem' ? '<button class="btn danger" type="button" id="focultar">Ocultar esta oferta (equipe)</button>' : ''}</div></div>
+  ${parecidos.length ? `<h2 style="margin-top:34px">Oportunidades parecidas</h2><div class="vitrine" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">${parecidos.map(ucard).join('')}</div>` : ''}`;
+  if ($('fprev')) { const show = () => { $('fimg').src = fotos[i]; }; $('fprev').onclick = () => { i = (i + fotos.length - 1) % fotos.length; show(); }; $('fnext').onclick = () => { i = (i + 1) % fotos.length; show(); }; }
+  $('fcompart').onclick = async () => { try { await navigator.clipboard.writeText(link); $('fcompart').textContent = 'Link copiado'; } catch (e) { $('fcompart').textContent = link; } };
+  if ($('focultar')) $('focultar').onclick = async () => { try { S.ocultas = new Set(await api('admin/ocultar', 'POST', {codigo: x.codigo})); location.hash = '#busca'; } catch (e) { $('focultar').textContent = 'Erro: ' + e.message; } };
+  document.title = `${x.titulo} ${x.ano} · ${brl(x.preco)} · Direto do Dono`; };
+
+/* ---------- remoção de dados ---------- */
+$('remForm').addEventListener('submit', async e => { e.preventDefault(); if (!e.target.reportValidity()) return; const v = id => $(id).value.trim();
+  try { await api('remocao', 'POST', {nome: v('r_nome'), contato: v('r_contato'), email: v('r_email') || null, veiculo: v('r_veiculo') || null, obs: v('r_obs') || null, declaro: $('r_declaro').checked});
+    e.target.reset(); $('r_msg').textContent = 'Pedido enviado. Vamos retirar em até 2 dias úteis e avisar pelo contato informado.'; }
+  catch (err) { $('r_msg').textContent = 'Não foi possível enviar: ' + err.message; } });
+document.querySelectorAll('a.zap').forEach(a => { a.href = 'https://wa.me/' + (C.whatsEquipe || ''); });
 
 /* ---------- radar ---------- */
 S.radar = null;
@@ -647,6 +752,12 @@ const admRow = (a, pend) => { const ap = apDe(a), st = estado(a), k = PLANOS[a.p
       ${a.fipe && a.preco < a.fipe * 0.75 ? '<br><span class="status aguardando">Preço mais de 25% abaixo da FIPE informada: confira</span>' : ''}</div>
     <div class="actions"><label style="flex-direction:row;align-items:center;gap:6px">FIPE<input type="number" class="afipe" value="${esc(ap?.fipe || a.fipe || '')}" placeholder="R$"></label>
       ${pend ? '<button class="btn y" data-a="ok">Pagamento recebido</button><button class="btn ghost" data-a="ok">Liberar grátis</button>' : `<button class="btn ghost" data-a="mais">+30 dias</button>${st === 'suspenso' ? '<button class="btn ghost" data-a="reativar">Reativar</button>' : '<button class="btn danger" data-a="susp">Suspender</button>'}`}</div></div>`; };
+const carregarRemocoes = async () => { if (!S.admin) return; try { S.remocoes = await api('admin/remocoes'); } catch (e) { S.remocoes = []; } renderRemocoes(); };
+const renderRemocoes = () => { const R = S.remocoes || [];
+  $('admRem').innerHTML = R.length ? R.map(p => `<div class="admrow" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(p.nome)}</b> · ${esc(p.contato)}${p.email ? ' · ' + esc(p.email) : ''} · ${horaf(p.criado_em)}<br>
+    <span class="hint">${esc(p.veiculo || 'sem carro informado')}${p.obs ? ' · ' + esc(p.obs) : ''}</span></div>
+    <div class="actions">${p.feito ? '<span class="status ativo">Feito</span>' : `<button class="btn ghost" type="button" data-rem="${esc(p.id)}">Marcar como feito</button>`}</div></div>`).join('') : '<p class="hint">Nenhum pedido de remoção.</p>'; };
+$('admRem').addEventListener('click', async e => { const b = e.target.closest('[data-rem]'); if (!b) return; b.disabled = true; try { await api('admin/remocao-feita', 'POST', {id: b.dataset.rem}); } catch (err) {} carregarRemocoes(); });
 const carregarUsuarios = async () => { if (!S.admin) return; try { S.usuarios = await api('admin/usuarios'); } catch (e) { S.usuarios = {erro: e.message}; } renderPainel(); };
 const renderUsuarios = () => { const U = S.usuarios, el = $('admUsers');
   if (!U) { el.innerHTML = '<tbody><tr><td>Carregando…</td></tr></tbody>'; return; }
@@ -667,9 +778,10 @@ $('v-painel').addEventListener('click', async e => { const b = e.target.closest(
   b.disabled = true; try { await api('admin/aprovar', 'POST', {id: a.id, acao: b.dataset.a, fipe}); } catch (err) { b.disabled = false; b.textContent = 'Erro, tente de novo'; return; } await carregar(); carregarUsuarios(); });
 
 /* ---------- rotas ---------- */
-const VIEWS = ['busca', 'radar', 'planos', 'entrar', 'anunciar', 'meu', 'painel'];
-const render = () => { renderBusca(); renderRadar(); renderMine(); renderPainel(); };
-const route = () => { let v = location.hash.slice(1);
+const VIEWS = ['busca', 'carro', 'radar', 'planos', 'entrar', 'anunciar', 'meu', 'painel', 'termos', 'privacidade', 'remover'];
+const render = () => { renderBusca(); renderRadar(); renderMine(); renderPainel(); renderFicha(); };
+const route = () => { let v = location.hash.slice(1); S.codigo = null; document.title = 'Direto do Dono · Carros em Caxias do Sul';
+  if (v.startsWith('carro/')) { S.codigo = decodeURIComponent(v.slice(6)); v = 'carro'; }
   if (v === 'donos' || v === 'ofertas') { $('f_origem').value = v === 'donos' ? 'dono' : 'garagem'; v = 'busca'; history.replaceState(null, '', '#busca'); }
   if (!VIEWS.includes(v) || (v === 'painel' && !S.admin)) v = 'busca';
   if (v === 'entrar' && S.user) { v = store.get('dd-pago') ? 'anunciar' : 'meu'; history.replaceState(null, '', '#' + v); }
@@ -677,7 +789,7 @@ const route = () => { let v = location.hash.slice(1);
   if (v === 'radar' && S.user && S.radar) { renderRadar(); S.radarVisto = true; $('radarBadge').hidden = true; api('radar', 'POST', {acao: 'visto'}).catch(() => {}); }
   document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
   if (v === 'anunciar') { gateSell(); preenche(); }
-  if (v === 'painel') carregarUsuarios();
+  if (v === 'painel') { carregarUsuarios(); carregarRemocoes(); }
   render(); };
 addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
 route();
