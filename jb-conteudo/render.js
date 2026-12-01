@@ -107,7 +107,8 @@ function html(p){let body;const F=p.formato==='feed';const fs1=F?(p.titulo.lengt
  <path d="M0 60 C250 120 520 0 1000 50 L1000 300 L0 300z" fill="rgba(226,196,156,.38)"/><path d="M0 60 C250 120 520 0 1000 50" fill="none" stroke="url(#g)" stroke-width="5"/></svg>
  </div></div>
  <div class=foot>${wa}</div><div class=cta>${esc(p.cta||'SALVE PARA LEMBRAR')}${BOOK}</div></body></html>`;}
-(async()=>{const f=path.resolve(process.argv[2]);const p=JSON.parse(fs.readFileSync(f,'utf8'));
+module.exports={ICONES,WA,BOOK,LOGO,MARCA,esc,hl};
+if(require.main===module)(async()=>{const f=path.resolve(process.argv[2]);const p=JSON.parse(fs.readFileSync(f,'utf8'));
  const H=p.formato==='feed'?1350:1920;
  const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:H}});
  await pg.setContent(html(p),{waitUntil:'networkidle'});await pg.evaluate(()=>document.fonts.ready);

@@ -1,0 +1,41 @@
+{
+ "titulo": "Power bank no avião (regras da ANAC)",
+ "cenas": [
+  {
+   "tipo": "capa",
+   "chapeu": "Regras da ANAC",
+   "titulo": "Power bank no *avião*: o que mudou",
+   "fala": "Vai levar carregador portátil na viagem? Presta atenção, porque a ANAC mudou as regras."
+  },
+  {
+   "tipo": "item",
+   "icone": "tomada",
+   "n": "1 / 3",
+   "t": "Só na bagagem de mão",
+   "d": "Despachar é proibido. Leve na mala de mão ou junto ao corpo.",
+   "fala": "Primeiro: power bank só vai na bagagem de mão ou junto ao corpo. Despachar é proibido."
+  },
+  {
+   "tipo": "item",
+   "icone": "alerta",
+   "n": "2 / 3",
+   "t": "Não recarregue a bordo",
+   "d": "Recarregar o power bank durante o voo é proibido.",
+   "fala": "Segundo: durante o voo, é proibido recarregar o power bank a bordo."
+  },
+  {
+   "tipo": "item",
+   "icone": "check",
+   "n": "3 / 3",
+   "t": "Confira os limites",
+   "d": "Há limite de capacidade e de quantidade. Consulte sua companhia.",
+   "fala": "E terceiro: existe limite de capacidade e de quantidade. Confira com a sua companhia aérea antes de embarcar."
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Viaje *sem susto* com a J&B",
+   "cta": "SALVE E MANDE PARA QUEM VAI VIAJAR",
+   "fala": "Salva esse vídeo, manda pra quem vai viajar, e fala com a J&B no WhatsApp para planejar a sua viagem."
+  }
+ ]
+}

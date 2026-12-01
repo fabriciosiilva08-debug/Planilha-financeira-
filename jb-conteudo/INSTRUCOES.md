@@ -49,3 +49,12 @@ A cada execução, produza **1 story** (1080×1920) de dicas OU curiosidades sob
 ## Tom de voz
 Elegante, acolhedor e consultivo, em português do Brasil. Frases curtas, sem exagero de emojis
 (no máximo 2 na legenda, nenhum na arte). A J&B vende tranquilidade e viagens bem planejadas.
+
+## Vídeos (Reels/Stories)
+- Gerador: `node video.js videos/NN-slug.json` cria `NN-slug.mp4` (1080x1920, 30 fps, SEM áudio),
+  `NN-slug-capa.png` (capa) e `NN-slug-roteiro.md` (fala de cada cena com os tempos).
+- Cenas: `capa`, `item` (ícone + título + descrição), `numero` (número grande + frase), `texto`, `cta`.
+  A duração de cada cena sai da fala (cerca de 2,5 palavras/s); dá para fixar com `"dur"`.
+- A voz é gravada pelo usuário: entregue sempre o vídeo + o roteiro e peça a narração. Não gere voz artificial sem pedido.
+- Mesmas regras de precisão dos posts: só fatos já verificados (de preferência, temas já publicados e checados).
+- O botão do WhatsApp fica acima da área coberta pela interface do Reels.
