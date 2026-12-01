@@ -40,3 +40,4 @@
 2026-12-01 06h53 | dica | vacina e CIVP (febre amarela, emissão online Meu SUS Digital/gov.br, vale 10 dias após a dose) | posts/2026-12-01/06h53-vacina-civp.json
 2026-12-01 08h53 | curiosidade | Petra (Jordânia), revelada ao Ocidente em 1812 por Burckhardt, UNESCO 1985 | posts/2026-12-01/08h53-petra.json
 2026-12-01 10h54 | dica | power bank no avião (só bagagem de mão, proibido recarregar a bordo, limites Wh/quantidade — IS 175-001 ANAC) | posts/2026-12-01/10h54-power-bank.json
+2026-12-01 12h54 | curiosidade | Grande Barreira de Corais, ~2.300 km, quase 3 mil recifes, UNESCO 1981 | posts/2026-12-01/12h54-grande-barreira.json

@@ -111,6 +111,8 @@ function html(p){let body;const F=p.formato==='feed';const fs1=F?(p.titulo.lengt
  const H=p.formato==='feed'?1350:1920;
  const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:H}});
  await pg.setContent(html(p),{waitUntil:'networkidle'});await pg.evaluate(()=>document.fonts.ready);
+ // reduz o número grande (curiosidade) até caber na largura
+ await pg.evaluate(()=>{const e=document.querySelector('.big');if(!e)return;e.style.whiteSpace='nowrap';let fs=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&fs>80){fs-=6;e.style.fontSize=fs+'px';}});
  // checa se o conteúdo invade o rodapé (WhatsApp + CTA)
  const r=await pg.evaluate(()=>[document.querySelector('.wrap').getBoundingClientRect().bottom,document.querySelector('.foot').getBoundingClientRect().top]);
  const out=f.replace(/\.json$/,'.png');await pg.screenshot({path:out});await b.close();
