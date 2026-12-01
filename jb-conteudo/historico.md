@@ -37,3 +37,4 @@
 2026-11-30 14h54 | curiosidade | Torre de Pisa, inclinação pouco menos de 4° após estabilização 1993–2001 (antes >5°) | posts/2026-11-30/14h54-torre-de-pisa.json
 2026-11-30 16h54 | dica | golpes contra turistas (táxi oficial/app, distrações, discrição com objetos de valor) | posts/2026-11-30/16h54-golpes-turistas.json
 2026-11-30 18h53 | curiosidade | Cânion Itaimbezinho, até 720 m de profundidade, quase 6 km, Aparados da Serra (RS) | posts/2026-11-30/18h53-itaimbezinho.json
+2026-12-01 06h53 | dica | vacina e CIVP (febre amarela, emissão online Meu SUS Digital/gov.br, vale 10 dias após a dose) | posts/2026-12-01/06h53-vacina-civp.json
