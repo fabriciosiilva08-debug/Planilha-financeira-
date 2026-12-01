@@ -58,3 +58,8 @@ Elegante, acolhedor e consultivo, em português do Brasil. Frases curtas, sem ex
 - A voz é gravada pelo usuário: entregue sempre o vídeo + o roteiro e peça a narração. Não gere voz artificial sem pedido.
 - Mesmas regras de precisão dos posts: só fatos já verificados (de preferência, temas já publicados e checados).
 - O botão do WhatsApp fica acima da área coberta pela interface do Reels.
+- Vídeo com narração e fotos: `node video_fotos.js videos/NN-slug-v2.json` (fotos em tela cheia com movimento, números
+  animados, figuras e o áudio do usuário). Os tempos das cenas seguem as pausas da narração
+  (`ffmpeg -i audio -af silencedetect=noise=-30dB:d=0.18 -f null -`).
+- Fotos: só com licença de uso (ex.: Unsplash, registrando o download pela ferramenta) e conferindo que mostram o lugar certo.
+  Guarde em `assets/fotos/<lugar>/` com um CREDITOS.md.
