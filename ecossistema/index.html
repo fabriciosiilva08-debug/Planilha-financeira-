@@ -1,0 +1,208 @@
+<title>Ecossistema Fabrício</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, um painel pessoal com cara de brinquedo
+   IDEA uma ilha-cidade isométrica: cada prédio é um negócio, o centro é o Jarvis
+   PICTURE a ilha em SVG isométrico, prédios clicáveis, drone e avião animados
+   COLOUR céu menta, grama verde, azul J&B, laranja drone, vermelho para alertas
+   TYPE Outfit + Inter
+   LAYOUT laptop: ilha à esquerda, painel do negócio + Jarvis à direita; celular: ilha, barra, painel */
+:root{color-scheme:light dark;--bg:light-dark(#eaf4ee,#0d1a1f);--ink:light-dark(#12221c,#e6f1ec);--mute:light-dark(#55665f,#9db2aa);--card:light-dark(#ffffff,#15262c);--line:light-dark(#d3e2da,#26404a);--grass:light-dark(#a8d89a,#3f7a4d);--grass2:light-dark(#8cc67f,#356a42);--road:light-dark(#dfe8e2,#2b4148);--soil:light-dark(#b58f6a,#5b4434);--soil2:light-dark(#8e6c4f,#47352a);--jb:#2f6fe4;--dr:#f08a24;--alert:#e5484d;--ok:#1f9d57;--hub:light-dark(#f4f7f5,#cfe3dc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:20px 32px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 20px;margin-bottom:14px}
+h1{font:700 clamp(28px,4vw,40px)/1.05 Outfit,sans-serif;letter-spacing:-.02em;margin:0}
+.sub{color:var(--mute);margin:4px 0 0}
+.tag{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:4px 10px;background:var(--card)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:start}
+.city{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;position:sticky;top:12px}
+.fig{position:relative;aspect-ratio:16/11;background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--bg) 40%,var(--card)),var(--bg))}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));border-top:1px solid var(--line)}
+.stat{padding:10px 14px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font:700 20px/1.1 Outfit,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat span{font-size:13px;color:var(--mute)}
+.side{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.biz-h{display:flex;gap:12px;align-items:center}
+.dot{width:14px;height:14px;border-radius:5px;flex:none}
+h2{font:700 22px/1.1 Outfit,sans-serif;margin:0;letter-spacing:-.01em}
+h3{font:600 14px/1.3 Inter,sans-serif;margin:16px 0 8px;color:var(--mute)}
+.desc{color:var(--mute);margin:6px 0 0;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.kpi{background:color-mix(in srgb,var(--line) 35%,transparent);border-radius:12px;padding:8px 10px}
+.kpi b{font:700 18px Outfit,sans-serif;display:block;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mute)}
+ul{list-style:none;margin:0;padding:0}
+.agent{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.agent:first-child{border-top:0}
+.st{font-size:13px;white-space:nowrap;display:flex;align-items:center;gap:6px;color:var(--mute)}
+.st i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.st.run i{background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
+.st.wait i{background:var(--alert)}
+.ap{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px}
+.ap p{margin:0 0 8px}
+.ap small{color:var(--mute);display:block;margin-bottom:8px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 14px Inter,sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;cursor:pointer;min-height:40px}
+button:hover{border-color:var(--ink)}
+button.pri{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.empty{color:var(--mute);font-size:14px;padding:6px 0}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto;padding:4px 2px;margin:10px 0}
+.msg{padding:8px 12px;border-radius:14px;font-size:14px;max-width:88%}
+.msg.me{align-self:end;background:var(--ink);color:var(--card);border-bottom-right-radius:4px}
+.msg.bot{align-self:start;background:color-mix(in srgb,var(--jb) 12%,var(--card));border:1px solid var(--line);border-bottom-left-radius:4px}
+form{display:flex;gap:8px}
+input{flex:1;font:16px Inter,sans-serif;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{font-weight:500;font-size:13px;min-height:32px;padding:5px 10px;border-radius:99px}
+.bld{cursor:pointer}
+.bld:hover .lab rect{stroke:var(--ink)}
+.bob{animation:bob 3s ease-in-out infinite}
+.spin{animation:spin 0.25s linear infinite;transform-box:fill-box;transform-origin:center}
+.pulse{animation:pulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes spin{to{transform:scaleX(-1)}}
+@keyframes pulse{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.bob,.spin,.pulse{animation:none}}
+svg text{paint-order:stroke;stroke:var(--card);stroke-width:3px;font-family:Inter,sans-serif}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.city{position:static}}
+</style>
+
+<div class="band">
+  <header>
+    <div>
+      <h1>Meu ecossistema de IA</h1>
+      <p class="sub">Toque num prédio para ver os agentes do negócio. Fale com o Jarvis para perguntar sobre tudo.</p>
+    </div>
+    <span class="tag">Protótipo · dados de exemplo · IA ainda não conectada</span>
+  </header>
+
+  <div class="grid">
+    <section class="city">
+      <div class="fig"><svg id="map" viewBox="-330 -250 660 450" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Ilha com os negócios J&B Consultoria de Viagens e zero01drone em volta do Jarvis"></svg></div>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <aside class="side">
+      <div class="card" id="biz"></div>
+      <div class="card">
+        <div class="biz-h"><span class="dot" style="background:linear-gradient(135deg,var(--jb),var(--dr));border-radius:50%"></span><h2>Jarvis</h2></div>
+        <p class="desc">Orquestrador: recebe sua pergunta e chama o agente do negócio certo.</p>
+        <div class="chat" id="chat"></div>
+        <form id="f"><input id="q" placeholder="Pergunte sobre os negócios…" autocomplete="off"><button class="pri">Enviar</button></form>
+        <div class="chips" id="chips"></div>
+      </div>
+    </aside>
+  </div>
+  <p class="note">Próximos passos: conectar Claude (agentes), WhatsApp de cada empresa e o Instagram da J&B. Os números acima são ilustrativos.</p>
+</div>
+
+<script>
+{
+const B={
+  jb:{name:'J&B Consultoria de Viagens',color:'var(--jb)',desc:'Agência de viagens. Atendimento, cotações e Instagram.',
+    kpis:[['7','orçamentos abertos'],['3','vendas no mês'],['2,4 mil','seguidores IG']],
+    agents:[['Atendente WhatsApp','Responde clientes e coleta datas, destino e orçamento','run'],['Cotador de pacotes','Monta opções de aéreo + hotel','ready'],['Social media Instagram','Cria posts, legendas e responde DMs','run'],['Pós-viagem','Pede avaliação e oferece a próxima viagem','ready']],
+    pend:[['Publicar post "5 destinos para o Réveillon"','Agente Social media · carrossel pronto'],['Enviar cotação Gramado 4 noites, casal, R$ 4.380','Agente Cotador · cliente Mariana']]},
+  dr:{name:'zero01drone',color:'var(--dr)',desc:'Drone para eventos, imobiliárias e construção civil.',
+    kpis:[['4','voos agendados'],['2','orçamentos abertos'],['1','entrega pendente']],
+    agents:[['Orçamentos','Calcula preço por tipo de serviço e horas de voo','run'],['Prospecção','Procura imobiliárias e construtoras na região','ready'],['Agenda e clima','Checa vento, chuva e autorizações antes do voo','ready'],['Entregas','Avisa o cliente quando fotos e vídeos ficam prontos','ready']],
+    pend:[['Enviar orçamento casamento 14/12, 3h de cobertura, R$ 1.800','Agente Orçamentos · lead do WhatsApp']]}
+};
+let sel='jb',cost=1.37,wa=0;
+const svg=document.getElementById('map'),C=Math.cos(Math.PI/6),S=0.5,U=24;
+const P=(x,y,z=0)=>[((x-y)*C*U).toFixed(1),((x+y)*S*U-z*U).toFixed(1)];
+const poly=(pts,fill,extra='')=>`<polygon points="${pts.map(p=>P(...p).join(',')).join(' ')}" fill="${fill}" ${extra}/>`;
+const box=(x,y,z,w,d,h,top,l,r)=>poly([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],l)+poly([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],r)+poly([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],top);
+const ring=(r,z=0,n=72)=>Array.from({length:n},(_,i)=>{const t=i/n*Math.PI*2;return[r*Math.cos(t),r*Math.sin(t),z]});
+const sh=(c,p)=>`color-mix(in srgb,${c} ${p}%,black)`,tn=(c,p)=>`color-mix(in srgb,${c} ${p}%,white)`;
+const label=(x,y,z,t,c,alert)=>{const[sx,sy]=P(x,y,z);const w=t.length*6.6+28;return`<g class="lab"><rect x="${sx-w/2}" y="${sy-11}" width="${w}" height="22" rx="11" fill="var(--card)" stroke="var(--line)"/><circle cx="${sx-w/2+12}" cy="${sy}" r="4" fill="${alert?'var(--alert)':c}"/><text x="${sx-w/2+21}" y="${sy+4}" font-size="12" font-weight="600" fill="var(--ink)" style="stroke:none">${t}</text></g>`};
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+function draw(){
+  let o='';
+  o+=poly(ring(10,-1.6),'var(--soil2)')+poly(ring(10,-0.4),'var(--soil)')+poly(ring(10,0),'var(--grass)');
+  o+=poly(ring(3.1,0.02),'var(--road)')+poly(ring(6.9,0.01).map(p=>p),'none',`stroke="var(--road)" stroke-width="14" stroke-opacity=".9"`);
+  for(let i=0;i<6;i++){const t=i/6*Math.PI*2+Math.PI/12;o+=`<line x1="${P(3*Math.cos(t),3*Math.sin(t))[0]}" y1="${P(3*Math.cos(t),3*Math.sin(t))[1]}" x2="${P(6.9*Math.cos(t),6.9*Math.sin(t))[0]}" y2="${P(6.9*Math.cos(t),6.9*Math.sin(t))[1]}" stroke="var(--road)" stroke-width="9" stroke-linecap="round"/>`}
+  const items=[];
+  seed=7;for(let i=0;i<46;i++){const t=rnd()*Math.PI*2,r=7.9+rnd()*1.6,x=r*Math.cos(t),y=r*Math.sin(t);items.push({d:x+y,s:tree(x,y,0.35+rnd()*0.25)})}
+  [[-4.6,1.4],[4.4,-1.6],[1.6,4.6],[-1.8,-4.8]].forEach(([x,y])=>items.push({d:x+y,s:tree(x,y,.4)}));
+  items.push({d:-1.6,s:jb(-5.6,-0.4)});
+  items.push({d:0.2,s:dr(-0.2,-5.8)});
+  items.push({d:5.2,s:lot(3.6,1.6,'+ Novo negócio')});
+  items.push({d:4.6,s:lot(-1,5.2,'+ Novo negócio')});
+  items.push({d:0,s:hub()});
+  items.sort((a,b)=>a.d-b.d).forEach(i=>o+=i.s);
+  svg.innerHTML=o;
+  svg.querySelectorAll('.bld').forEach(g=>{g.onclick=()=>{sel=g.dataset.k;render()};g.onkeydown=e=>{if(e.key==='Enter'){sel=g.dataset.k;render()}}});
+}
+function tree(x,y,s){const[sx,sy]=P(x,y,0);return`<ellipse cx="${sx}" cy="${sy}" rx="${10*s*2}" ry="${5*s*2}" fill="black" opacity=".12"/><rect x="${sx-1.5}" y="${sy-14*s*2}" width="3" height="${14*s*2}" fill="var(--soil2)"/><circle cx="${sx}" cy="${sy-20*s*2}" r="${11*s*2}" fill="var(--grass2)"/><circle cx="${+sx-3*s}" cy="${sy-23*s*2}" r="${6*s*2}" fill="var(--grass)" opacity=".8"/>`}
+function ringAlert(x,y,k){return B[k].pend.length?poly(ring(2.9,0.03).map(([a,b,c])=>[a+x,b+y,c]),'none',`stroke="var(--alert)" stroke-width="2" stroke-opacity=".7" class="pulse"`):''}
+function jb(x,y){
+  const c='var(--jb)',sel_=sel==='jb';let s=`<g class="bld" data-k="jb" tabindex="0" role="button" aria-label="Abrir J&B Consultoria de Viagens">`;
+  s+=ringAlert(x+1,y+1,'jb');
+  s+=box(x-1.4,y-1.4,0,4.8,4.8,0.15,sel_?tn(c,70):'var(--road)','var(--soil)','var(--soil2)');
+  s+=box(x,y,0.15,2.2,2.2,4.2,tn(c,55),c,sh(c,72));
+  for(let z=0.8;z<4;z+=0.8){s+=poly([[x+0.3,y+2.2,0.15+z],[x+1.9,y+2.2,0.15+z],[x+1.9,y+2.2,0.45+z],[x+0.3,y+2.2,0.45+z]],tn(c,80));s+=poly([[x+2.2,y+0.3,0.15+z],[x+2.2,y+1.9,0.15+z],[x+2.2,y+1.9,0.45+z],[x+2.2,y+0.3,0.45+z]],tn(c,40))}
+  s+=box(x+2.3,y+0.2,0.15,1,1.6,1.4,tn(c,70),tn(c,30),sh(c,85));
+  const[px,py]=P(x+1.1,y+1.1,6.4);
+  s+=`<g class="bob"><g transform="translate(${px} ${py}) rotate(-18)"><path d="M-22 0 Q-24 -4 -18 -4 L14 -3 Q22 -2 22 0 Q22 2 14 3 L-18 4 Q-24 4 -22 0Z" fill="#fff" stroke="${'#9aa7b4'}"/><path d="M-4 -3 L-12 -16 L-6 -16 L6 -3Z M-4 3 L-12 16 L-6 16 L6 3Z M-18 -3 L-22 -10 L-18 -10 L-13 -3Z" fill="${'#2f6fe4'}"/></g></g>`;
+  s+=label(x+1.1,y+1.1,7.2,'J&B Viagens',c,B.jb.pend.length);
+  return s+'</g>'}
+function dr(x,y){
+  const c='var(--dr)',sel_=sel==='dr';let s=`<g class="bld" data-k="dr" tabindex="0" role="button" aria-label="Abrir zero01drone">`;
+  s+=ringAlert(x+1.2,y+1,'dr');
+  s+=box(x-1.2,y-1.3,0,4.8,4.6,0.15,sel_?tn(c,70):'var(--road)','var(--soil)','var(--soil2)');
+  s+=box(x,y,0.15,3,2,1.6,tn(c,55),c,sh(c,72));
+  s+=poly([[x+0.5,y+2,0.15],[x+2.5,y+2,0.15],[x+2.5,y+2,1.25],[x+0.5,y+2,1.25]],sh(c,45));
+  for(let i=0;i<5;i++)s+=poly([[x+0.5,y+2,0.35+i*0.2],[x+2.5,y+2,0.35+i*0.2],[x+2.5,y+2,0.4+i*0.2],[x+0.5,y+2,0.4+i*0.2]],sh(c,60));
+  s+=poly([[x,y,1.75],[x+3,y,1.75],[x+3,y+1,2.4],[x,y+1,2.4]],tn(c,30))+poly([[x,y+1,2.4],[x+3,y+1,2.4],[x+3,y+2,1.75],[x,y+2,1.75]],tn(c,60))+poly([[x+3,y,1.75],[x+3,y+2,1.75],[x+3,y+1,2.4]],sh(c,80));
+  const[dx,dy]=P(x+1.5,y+1,4.6);
+  s+=`<g class="bob"><ellipse cx="${dx}" cy="${+dy+50}" rx="16" ry="6" fill="black" opacity=".1"/><g transform="translate(${dx} ${dy})"><rect x="-10" y="-4" width="20" height="8" rx="3" fill="#2a2f36"/><circle cx="0" cy="5" r="3" fill="${'#f08a24'}"/><line x1="-10" y1="-2" x2="-20" y2="-7" stroke="#2a2f36" stroke-width="2.5"/><line x1="10" y1="-2" x2="20" y2="-7" stroke="#2a2f36" stroke-width="2.5"/><ellipse class="spin" cx="-20" cy="-9" rx="9" ry="2" fill="#9aa7b4"/><ellipse class="spin" cx="20" cy="-9" rx="9" ry="2" fill="#9aa7b4"/></g></g>`;
+  s+=label(x+1.5,y+1,6.1,'zero01drone',c,B.dr.pend.length);
+  return s+'</g>'}
+function lot(x,y,t){return poly([[x,y,0.03],[x+2.2,y,0.03],[x+2.2,y+2.2,0.03],[x,y+2.2,0.03]],'none','stroke="var(--mute)" stroke-dasharray="5 4" stroke-opacity=".6"')+label(x+1.1,y+1.1,0.6,t,'var(--mute)')}
+function hub(){let s=poly(ring(1.8,0.1),'var(--hub)','stroke="var(--line)"')+poly(ring(1.2,0.35),tn('var(--jb)',85));const[hx,hy]=P(0,0,1.9);
+  s+=`<circle cx="${hx}" cy="${hy}" r="15" fill="url(#orb)"/><ellipse cx="${hx}" cy="${hy}" rx="26" ry="8" fill="none" stroke="var(--jb)" stroke-width="1.5" transform="rotate(-15 ${hx} ${hy})"/><defs><radialGradient id="orb" cx=".35" cy=".35"><stop offset="0" stop-color="#bfe0ff"/><stop offset="1" stop-color="#2f6fe4"/></radialGradient></defs>`;
+  const[lx,ly]=P(1.7,1.7,0.6);
+  s+=`<g><rect x="${lx-58}" y="${ly-17}" width="116" height="34" rx="17" fill="#12221c"/><circle cx="${lx-42}" cy="${ly}" r="4" fill="#7be495" class="pulse"/><text x="${lx-32}" y="${ly-2}" font-size="13" font-weight="700" fill="#fff" style="stroke:none">Jarvis</text><text x="${lx-32}" y="${ly+11}" font-size="9.5" fill="#b9c9c2" style="stroke:none">pergunte sobre tudo</text></g>`;
+  return s}
+
+function stats(){
+  const all=Object.values(B),ag=all.flatMap(b=>b.agents),run=ag.filter(a=>a[2]==='run').length,pend=all.reduce((n,b)=>n+b.pend.length,0);
+  document.getElementById('stats').innerHTML=[[`${run}/${ag.length}`,'agentes rodando'],[`${wa}/2`,'WhatsApp conectados'],[`${ag.length}`,'agentes prontos'],[`${pend}`,'para aprovar'],[`R$ ${cost.toFixed(2).replace('.',',')}`,'IA hoje']].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('')}
+
+function biz(){
+  const b=B[sel];
+  document.getElementById('biz').innerHTML=`<div class="biz-h"><span class="dot" style="background:${b.color}"></span><h2>${b.name}</h2></div><p class="desc">${b.desc}</p>
+  <div class="kpis">${b.kpis.map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+  <h3>Agentes</h3><ul>${b.agents.map(([n,d,s])=>`<li class="agent"><div><b style="font-weight:600">${n}</b><div style="color:var(--mute);font-size:13px">${d}</div></div><span class="st ${s}"><i></i>${s==='run'?'rodando':'pronto'}</span></li>`).join('')}</ul>
+  <h3>Aguardando sua aprovação</h3>${b.pend.length?b.pend.map(([t,o],i)=>`<div class="ap"><p>${t}</p><small>${o}</small><div class="btns"><button class="pri" data-a="${i}">Aprovar</button><button data-r="${i}">Recusar</button></div></div>`).join(''):'<p class="empty">Nada pendente. Os agentes estão em dia.</p>'}`;
+  document.querySelectorAll('[data-a],[data-r]').forEach(el=>el.onclick=()=>{const i=+(el.dataset.a??el.dataset.r);const [t]=b.pend.splice(i,1);say('bot',el.dataset.a!==undefined?`Feito: "${t[0]}". Vou executar e te aviso.`:`Ok, cancelei: "${t[0]}".`);render()});
+}
+const chat=document.getElementById('chat');
+function say(who,t){const d=document.createElement('div');d.className='msg '+who;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function answer(q){
+  const s=q.toLowerCase();cost+=0.04;
+  if(/resumo|hoje|tudo|geral/.test(s))return'Resumo de hoje: J&B tem 7 orçamentos abertos e 1 post pronto para publicar. A zero01drone tem 4 voos agendados e 1 orçamento de casamento esperando você aprovar.';
+  if(/instagram|post|insta/.test(s)){sel='jb';render();return'O agente de Social media da J&B preparou o carrossel "5 destinos para o Réveillon". Está na fila de aprovação ao lado.'}
+  if(/voo|drone|clima|vento|agenda/.test(s)){sel='dr';render();return'Próximo voo: sábado 9h, obra residencial no Centro. Previsão de vento 12 km/h, dentro do limite. Lembrete: confirmar a autorização do voo na véspera.'}
+  if(/orçamento|orcamento|cota/.test(s))return'Há 7 orçamentos abertos na J&B (o mais antigo tem 3 dias sem resposta) e 2 na zero01drone. Quer que eu peça aos agentes para fazer follow-up?';
+  if(/imobili|constru|prospec/.test(s)){sel='dr';render();return'O agente de Prospecção pode montar uma lista de imobiliárias e construtoras da sua região com contato e lançamentos recentes. Quer começar?'}
+  return'Ainda sou um protótipo, sem IA conectada. Experimente perguntar sobre: resumo, Instagram, orçamentos, voos ou prospecção.'}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const q=document.getElementById('q').value.trim();if(!q)return;say('me',q);document.getElementById('q').value='';setTimeout(()=>{say('bot',answer(q));stats()},400)};
+document.getElementById('chips').innerHTML=['Resumo de hoje','Instagram da J&B','Próximo voo','Orçamentos abertos'].map(t=>`<button type="button">${t}</button>`).join('');
+document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>{say('me',b.textContent);setTimeout(()=>{say('bot',answer(b.textContent));stats()},400)});
+say('bot','Olá! Sou o Jarvis. Cuido da J&B Consultoria de Viagens e da zero01drone. O que você quer saber?');
+function render(){draw();stats();biz()}
+render();
+}
+</script>
