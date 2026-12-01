@@ -4,7 +4,7 @@
  "cenas": [
   {
    "ini": 0,
-   "fim": 6.8,
+   "fim": 5.8,
    "foto": "assets/fotos/power-bank/01-powerbank-celular.jpg",
    "mov": "in",
    "tipo": "capa",
@@ -13,8 +13,8 @@
    "titulo": "Power bank no *avião*: o que mudou"
   },
   {
-   "ini": 6.8,
-   "fim": 14.4,
+   "ini": 5.8,
+   "fim": 12.4,
    "foto": "assets/fotos/power-bank/02-mala-de-bordo.jpg",
    "mov": "out",
    "tipo": "itens",
@@ -23,17 +23,19 @@
    "itens": [
     {
      "icone": "check",
-     "t": "Mala de mão ou junto ao corpo"
+     "t": "Mala de mão ou junto ao corpo",
+     "em": 6.8
     },
     {
      "icone": "nao",
-     "t": "Despachar é proibido"
+     "t": "Despachar é proibido",
+     "em": 10.6
     }
    ]
   },
   {
-   "ini": 14.4,
-   "fim": 20.4,
+   "ini": 12.4,
+   "fim": 17.15,
    "foto": "assets/fotos/power-bank/03-cabine.jpg",
    "mov": "in",
    "tipo": "itens",
@@ -42,13 +44,14 @@
    "itens": [
     {
      "icone": "nao",
-     "t": "Proibido recarregar o power bank a bordo"
+     "t": "Proibido recarregar o power bank a bordo",
+     "em": 13.6
     }
    ]
   },
   {
-   "ini": 20.4,
-   "fim": 28.8,
+   "ini": 17.15,
+   "fim": 24.4,
    "foto": "assets/fotos/power-bank/04-dois-powerbanks.jpg",
    "mov": "dir",
    "tipo": "itens",
@@ -57,21 +60,24 @@
    "itens": [
     {
      "icone": "bateria",
-     "t": "Capacidade (Wh)"
+     "t": "Capacidade (Wh)",
+     "em": 18.3
     },
     {
      "icone": "moedas",
-     "t": "Quantidade por passageiro"
+     "t": "Quantidade por passageiro",
+     "em": 19.9
     },
     {
      "icone": "aviao",
-     "t": "Regras da sua companhia aérea"
+     "t": "Regras da sua companhia aérea",
+     "em": 21.6
     }
    ]
   },
   {
-   "ini": 28.8,
-   "fim": 38.0,
+   "ini": 24.4,
+   "fim": 30.6,
    "tipo": "cta",
    "titulo": "Viaje *sem susto* com a J&B",
    "cta": "SALVE E MANDE PARA QUEM VAI VIAJAR",
@@ -81,5 +87,6 @@
     "assets/fotos/power-bank/03-cabine.jpg"
    ]
   }
- ]
+ ],
+ "audio": "01-power-bank-narracao.mp3"
 }

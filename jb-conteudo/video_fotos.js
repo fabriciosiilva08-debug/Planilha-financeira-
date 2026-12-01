@@ -24,7 +24,7 @@ body{width:${W}px;height:${H}px;overflow:hidden;position:relative;background:#1b
 .sc{position:absolute;left:96px;right:96px;bottom:640px;opacity:0}
 .tag{display:inline-block;padding:16px 46px;border-radius:60px;font-weight:800;letter-spacing:.14em;font-size:30px;text-transform:uppercase;color:#3b2314;
  background:linear-gradient(180deg,#f7e6cb,#ddbb8d);border:2.5px solid #c49a66;margin-bottom:30px}
-.kick{font-size:30px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#f1d9ad;margin-bottom:14px;text-shadow:0 2px 6px rgba(0,0,0,.9),0 0 20px rgba(0,0,0,.6)}
+.kick{display:inline-block;padding:6px 14px;margin-left:-14px;border-radius:12px;background:rgba(20,12,6,.55);font-size:30px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#f1d9ad;margin-bottom:14px;text-shadow:0 2px 6px rgba(0,0,0,.9),0 0 20px rgba(0,0,0,.6)}
 h1{font-family:'Playfair Display',serif;font-weight:700;font-size:108px;line-height:1.04;text-shadow:0 4px 24px rgba(0,0,0,.45);font-variant-numeric:lining-nums}
 .hi{font-style:italic;font-weight:600;color:#f1d9ad}
 .sw{display:block;width:430px;height:34px;margin-top:12px}
@@ -57,7 +57,7 @@ const FIG={
 function sceneHTML(c,i){
  if(c.tipo==='capa')return `<div class=sc id=s${i}><div class=tag>${esc(c.tag||'Você sabia?')}</div>${c.chapeu?`<div class=kick>${esc(c.chapeu)}</div>`:''}<h1>${hl(c.titulo)}</h1>${SW}</div>`;
  if(c.tipo==='numero')return `${c.figura?FIG[c.figura].replace('class="fig','data-s="'+i+'" class="fig'):''}<div class=sc id=s${i}>${c.chapeu?`<div class=kick>${esc(c.chapeu)}</div>`:''}<div class=num><span data-count="${esc(c.numero)}">${esc(c.numero)}</span><small>${esc(c.unidade||'')}</small></div><div class=ntx>${hl(c.texto)}</div></div>`;
- if(c.tipo==='itens')return `<div class=sc id=s${i}>${c.chapeu?`<div class=kick>${esc(c.chapeu)}</div>`:''}<h1 style="font-size:84px">${hl(c.titulo)}</h1><div class=its>${c.itens.map(x=>`<div class=it><div class="ic${x.icone==='nao'?' no':''}">${ICX[x.icone]||''}</div><span>${esc(x.t)}</span></div>`).join('')}</div></div>`;
+ if(c.tipo==='itens')return `<div class=sc id=s${i}>${c.chapeu?`<div class=kick>${esc(c.chapeu)}</div>`:''}<h1 style="font-size:84px">${hl(c.titulo)}</h1><div class=its>${c.itens.map(x=>`<div class=it${x.em!=null?` data-em="${x.em}"`:''}><div class="ic${x.icone==='nao'?' no':''}">${ICX[x.icone]||''}</div><span>${esc(x.t)}</span></div>`).join('')}</div></div>`;
  if(c.tipo==='cta')return `<div class=ctaw id=s${i}><h1>${hl(c.titulo)}</h1><div class=pol>${(c.fotos||[]).map((f,k)=>`<div style="transform:rotate(${[-7,3,8][k%3]}deg)"><img src="${img(f)}"></div>`).join('')}</div><div class=ctat>${esc(c.cta||'').replace(/ PARA /,'<br>PARA ')}</div></div>`;
  throw new Error('tipo desconhecido '+c.tipo);}
 function page(p){
@@ -84,7 +84,7 @@ function page(p){
    // texto/conteúdo
    const s=document.getElementById('s'+i);const inn=ease(lt/0.55),out=last?1:1-ease((lt-(d-0.3))/0.3);
    s.style.opacity=(lt<0||lt>d)?0:Math.min(inn,out);s.style.transform='translateY('+((1-inn)*70)+'px)';
-   s.querySelectorAll('.it').forEach((e,j)=>{const q=ease((lt-0.35-j*0.45)/0.5);e.style.opacity=q;e.style.transform='translateX('+((1-q)*-80)+'px)'});
+   s.querySelectorAll('.it').forEach((e,j)=>{const q=e.dataset.em!=null?ease((t-parseFloat(e.dataset.em))/0.5):ease((lt-0.35-j*0.45)/0.5);e.style.opacity=q;e.style.transform='translateX('+((1-q)*-80)+'px)'});
    s.querySelectorAll('.pol div').forEach((e,j)=>{const q=ease((lt-0.4-j*0.25)/0.5);e.style.opacity=q;e.style.translate='0 '+((1-q)*120)+'px'});
    if(c.tipo==='cta')ctaOn=Math.max(ctaOn,cl((lt+0.2)/0.6)*(lt<=d+1?1:1));
    // figuras
