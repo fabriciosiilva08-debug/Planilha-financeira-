@@ -41,3 +41,4 @@
 2026-12-01 08h53 | curiosidade | Petra (Jordânia), revelada ao Ocidente em 1812 por Burckhardt, UNESCO 1985 | posts/2026-12-01/08h53-petra.json
 2026-12-01 10h54 | dica | power bank no avião (só bagagem de mão, proibido recarregar a bordo, limites Wh/quantidade — IS 175-001 ANAC) | posts/2026-12-01/10h54-power-bank.json
 2026-12-01 12h54 | curiosidade | Grande Barreira de Corais, ~2.300 km, quase 3 mil recifes, UNESCO 1981 | posts/2026-12-01/12h54-grande-barreira.json
+2026-12-01 14h53 | dica | peso da mala (franquia varia por tarifa, pesar em casa, espaço para compras; mão 10 kg ANAC) | posts/2026-12-01/14h53-peso-da-mala.json
