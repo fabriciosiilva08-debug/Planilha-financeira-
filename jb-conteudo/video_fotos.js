@@ -2,7 +2,7 @@
 // (movimento "Ken Burns"), figuras animadas e o visual dourado da J&B (logo original + WhatsApp).
 // projeto.json: {"titulo","audio":"caminho do mp3/m4a","creditos":"texto curto opcional","cenas":[
 //   {"ini":0,"fim":4.3,"foto":"assets/...jpg","mov":"in|out|esq|dir","tipo":"capa","tag":"Você sabia?","chapeu":"...","titulo":"*destaque*"},
-//   {"tipo":"numero","numero":"720","unidade":"m","texto":"...","figura":"profundidade|distancia"},
+//   {"tipo":"numero","numero":"720","unidade":"m","texto":"...","figura":"profundidade|distancia","ano":true (ano: sem ponto de milhar)},
 //   {"tipo":"itens","titulo":"...","itens":[{"icone":"mapa","t":"..."}]},
 //   {"tipo":"cta","titulo":"...","cta":"...","fotos":["a.jpg","b.jpg","c.jpg"]} ]}
 // Os tempos (ini/fim) devem seguir as pausas da narração (use ffmpeg silencedetect para achá-las).
@@ -56,7 +56,7 @@ const FIG={
  distancia:`<svg class="fig f-dist" style="left:96px;right:96px;top:560px;height:140px;width:888px" viewBox="0 0 888 140"><path d="M20 100 C220 20 520 140 868 60" fill="none" stroke="#f1d9ad" stroke-width="5" stroke-dasharray="1000" stroke-dashoffset="1000" class=draw /><circle cx="20" cy="100" r="14" fill="#f1d9ad"/><g class=tip opacity="0"><path d="M868 18 a22 22 0 0 1 22 22 c0 18 -22 44 -22 44 s-22 -26 -22 -44 a22 22 0 0 1 22 -22z" fill="#c39456" stroke="#f6e3bf" stroke-width="3"/><circle cx="868" cy="40" r="8" fill="#f6e3bf"/></g></svg>`};
 function sceneHTML(c,i){
  if(c.tipo==='capa')return `<div class=sc id=s${i}><div class=tag>${esc(c.tag||'Você sabia?')}</div>${c.chapeu?`<div class=kick>${esc(c.chapeu)}</div>`:''}<h1>${hl(c.titulo)}</h1>${SW}</div>`;
- if(c.tipo==='numero')return `${c.figura?FIG[c.figura].replace('class="fig','data-s="'+i+'" class="fig'):''}<div class=sc id=s${i}>${c.chapeu?`<div class=kick>${esc(c.chapeu)}</div>`:''}<div class=num><span data-count="${esc(c.numero)}">${esc(c.numero)}</span><small>${esc(c.unidade||'')}</small></div><div class=ntx>${hl(c.texto)}</div></div>`;
+ if(c.tipo==='numero')return `${c.figura?FIG[c.figura].replace('class="fig','data-s="'+i+'" class="fig'):''}<div class=sc id=s${i}>${c.chapeu?`<div class=kick>${esc(c.chapeu)}</div>`:''}<div class=num><span data-count="${esc(c.numero)}"${c.ano?' data-ano="1"':''}>${esc(c.numero)}</span><small>${esc(c.unidade||'')}</small></div><div class=ntx>${hl(c.texto)}</div></div>`;
  if(c.tipo==='itens')return `<div class=sc id=s${i}>${c.chapeu?`<div class=kick>${esc(c.chapeu)}</div>`:''}<h1 style="font-size:84px">${hl(c.titulo)}</h1><div class=its>${c.itens.map(x=>`<div class=it${x.em!=null?` data-em="${x.em}"`:''}><div class="ic${x.icone==='nao'?' no':''}">${ICX[x.icone]||''}</div><span>${esc(x.t)}</span></div>`).join('')}</div></div>`;
  if(c.tipo==='cta')return `<div class=ctaw id=s${i}><h1>${hl(c.titulo)}</h1><div class=pol>${(c.fotos||[]).map((f,k)=>`<div style="transform:rotate(${[-7,3,8][k%3]}deg)"><img src="${img(f)}"></div>`).join('')}</div><div class=ctat>${esc(c.cta||'').replace(/ PARA /,'<br>PARA ')}</div></div>`;
  throw new Error('tipo desconhecido '+c.tipo);}
@@ -70,7 +70,7 @@ function page(p){
  <script>
  const C=${JSON.stringify(p.cenas.map(c=>({ini:c.ini,fim:c.fim,tipo:c.tipo,mov:c.mov||'in',foto:!!c.foto,figura:c.figura||null})))};const TOT=${p.total};
  const cl=x=>Math.min(Math.max(x,0),1),ease=x=>1-Math.pow(1-cl(x),3),eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
- const counts=[...document.querySelectorAll('[data-count]')].map(e=>{const raw=e.dataset.count;const dec=(raw.split(',')[1]||'').length;return {e,v:parseFloat(raw.replace(/\\./g,'').replace(',','.')),dec}});
+ const counts=[...document.querySelectorAll('[data-count]')].map(e=>{const raw=e.dataset.count;const dec=(raw.split(',')[1]||'').length;return {e,v:parseFloat(raw.replace(/\\./g,'').replace(',','.')),dec,ano:!!e.dataset.ano}});
  window.setT=function(t){document.querySelector('.prog i').style.width=(100*t/TOT)+'%';
   let ctaOn=0;
   C.forEach((c,i)=>{const d=c.fim-c.ini,lt=t-c.ini,last=i===C.length-1;
@@ -93,7 +93,7 @@ function page(p){
     f.querySelectorAll('.tip').forEach(g=>g.setAttribute('opacity',cl((lt-1.7)/0.3)));});
   });
   counts.forEach(o=>{const sc=o.e.closest('.sc');const i=+sc.id.slice(1);const q=eio((t-C[i].ini-0.2)/1.6);
-   o.e.textContent=(o.v*q).toLocaleString('pt-BR',{minimumFractionDigits:o.dec,maximumFractionDigits:o.dec})});
+   o.e.textContent=(o.v*q).toLocaleString('pt-BR',{minimumFractionDigits:o.dec,maximumFractionDigits:o.dec,useGrouping:!o.ano})});
   document.getElementById('paper').style.opacity=ctaOn;document.getElementById('shade').style.opacity=1-ctaOn;document.getElementById('cred').style.opacity=ctaOn;
   document.querySelectorAll('.logo').forEach(e=>e.style.filter=ctaOn>0.5?'none':'drop-shadow(0 2px 10px rgba(0,0,0,.45))');
   document.querySelector('.prog').style.background=ctaOn>0.5?'rgba(176,132,79,.25)':'rgba(255,255,255,.25)';
