@@ -14,7 +14,7 @@ const css=`@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ops
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:${W}px;height:${H}px;overflow:hidden;position:relative;background:#1b120c;font-family:'Nunito Sans',sans-serif;color:#fff}
 .ph{position:absolute;inset:0;overflow:hidden;opacity:0}.ph img{position:absolute;left:50%;top:50%;height:100%;min-width:100%;object-fit:cover;transform-origin:center}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,6,.55) 0%,rgba(20,12,6,.05) 22%,rgba(20,12,6,.05) 40%,rgba(20,12,6,.78) 72%,rgba(20,12,6,.9) 100%)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,6,.55) 0%,rgba(20,12,6,.08) 20%,rgba(20,12,6,.12) 32%,rgba(20,12,6,.72) 48%,rgba(20,12,6,.86) 70%,rgba(20,12,6,.92) 100%)}
 .paper{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at 50% 18%,#fffcf7 0,#fbf3e8 40%,transparent 75%),linear-gradient(180deg,#fbf4ea 0%,#f6e9d8 60%,#eedcc3 100%)}
 .frame{position:absolute;inset:26px;border-radius:44px;border:5px solid transparent;pointer-events:none;
  background:linear-gradient(135deg,#f6e6c8,#c39760 30%,#f3ddb4 55%,#b5844f 80%,#ecd3a6) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
@@ -24,7 +24,7 @@ body{width:${W}px;height:${H}px;overflow:hidden;position:relative;background:#1b
 .sc{position:absolute;left:96px;right:96px;bottom:640px;opacity:0}
 .tag{display:inline-block;padding:16px 46px;border-radius:60px;font-weight:800;letter-spacing:.14em;font-size:30px;text-transform:uppercase;color:#3b2314;
  background:linear-gradient(180deg,#f7e6cb,#ddbb8d);border:2.5px solid #c49a66;margin-bottom:30px}
-.kick{font-size:30px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#f1d9ad;margin-bottom:14px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.kick{font-size:30px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#f1d9ad;margin-bottom:14px;text-shadow:0 2px 6px rgba(0,0,0,.9),0 0 20px rgba(0,0,0,.6)}
 h1{font-family:'Playfair Display',serif;font-weight:700;font-size:108px;line-height:1.04;text-shadow:0 4px 24px rgba(0,0,0,.45);font-variant-numeric:lining-nums}
 .hi{font-style:italic;font-weight:600;color:#f1d9ad}
 .sw{display:block;width:430px;height:34px;margin-top:12px}
@@ -35,7 +35,7 @@ h1{font-family:'Playfair Display',serif;font-weight:700;font-size:108px;line-hei
 .its{display:flex;flex-direction:column;gap:26px;margin-top:34px}
 .it{display:flex;align-items:center;gap:28px;padding:22px 30px;border-radius:34px;background:rgba(251,243,232,.92);color:#3b2314;border:2px solid #d6b07c;box-shadow:0 12px 30px rgba(0,0,0,.3)}
 .it .ic{flex:none;width:100px;height:100px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#fbeedb 0,#e8cda6 55%,#d3ad7c 100%);color:#3b2314}
-.it .ic svg{width:58px;height:58px}.it span{font-size:44px;font-weight:800;line-height:1.15}
+.it .ic svg{width:58px;height:58px}.it .ic.no{background:radial-gradient(circle at 35% 30%,#f6d6cc 0,#e0a594 60%,#c9806d 100%);color:#5a1d10}.it span{font-size:44px;font-weight:800;line-height:1.15}
 .ctaw{position:absolute;left:96px;right:96px;top:380px;text-align:center;opacity:0;color:#3b2314}
 .ctaw h1{color:#3b2314;text-shadow:none;font-size:96px}.ctaw .hi{background:linear-gradient(180deg,#c39456,#8a5b2e);-webkit-background-clip:text;background-clip:text;color:transparent}
 .pol{display:flex;justify-content:center;gap:0;margin-top:60px;height:420px}
@@ -48,13 +48,16 @@ h1{font-family:'Playfair Display',serif;font-weight:700;font-size:108px;line-hei
 .wa .sep{width:2px;height:66px;background:rgba(255,255,255,.45)}.wa .l{font-size:27px;font-weight:600}.wa .num2{font-size:50px;font-weight:800;line-height:1.1}
 .dot{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(246,227,191,.9),rgba(246,227,191,0) 70%)}`;
 const SW=`<svg class=sw viewBox="0 0 430 34"><path d="M4 26 C120 6 310 4 426 20" fill="none" stroke="#f1d9ad" stroke-width="4" stroke-linecap="round"/></svg>`;
+const ICX={...ICONES,
+ nao:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 8.5 7 7M15.5 8.5l-7 7"/></svg>`,
+ bateria:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10.5v3"/><path d="m11.5 9-2 3.2h3l-2 3.3" stroke-linecap="round"/></svg>`};
 const FIG={
  profundidade:`<svg class="fig f-prof" style="right:40px;top:380px;width:110px;height:860px" viewBox="0 0 130 860"><line x1="65" y1="20" x2="65" y2="840" stroke="#f1d9ad" stroke-width="5" stroke-dasharray="820" stroke-dashoffset="820" class=draw /><line x1="25" y1="20" x2="105" y2="20" stroke="#f1d9ad" stroke-width="5"/><path d="M35 800 L65 845 L95 800" fill="none" stroke="#f1d9ad" stroke-width="5" class=tip opacity="0"/></svg>`,
  distancia:`<svg class="fig f-dist" style="left:96px;right:96px;top:560px;height:140px;width:888px" viewBox="0 0 888 140"><path d="M20 100 C220 20 520 140 868 60" fill="none" stroke="#f1d9ad" stroke-width="5" stroke-dasharray="1000" stroke-dashoffset="1000" class=draw /><circle cx="20" cy="100" r="14" fill="#f1d9ad"/><g class=tip opacity="0"><path d="M868 18 a22 22 0 0 1 22 22 c0 18 -22 44 -22 44 s-22 -26 -22 -44 a22 22 0 0 1 22 -22z" fill="#c39456" stroke="#f6e3bf" stroke-width="3"/><circle cx="868" cy="40" r="8" fill="#f6e3bf"/></g></svg>`};
 function sceneHTML(c,i){
  if(c.tipo==='capa')return `<div class=sc id=s${i}><div class=tag>${esc(c.tag||'Você sabia?')}</div>${c.chapeu?`<div class=kick>${esc(c.chapeu)}</div>`:''}<h1>${hl(c.titulo)}</h1>${SW}</div>`;
  if(c.tipo==='numero')return `${c.figura?FIG[c.figura].replace('class="fig','data-s="'+i+'" class="fig'):''}<div class=sc id=s${i}>${c.chapeu?`<div class=kick>${esc(c.chapeu)}</div>`:''}<div class=num><span data-count="${esc(c.numero)}">${esc(c.numero)}</span><small>${esc(c.unidade||'')}</small></div><div class=ntx>${hl(c.texto)}</div></div>`;
- if(c.tipo==='itens')return `<div class=sc id=s${i}>${c.chapeu?`<div class=kick>${esc(c.chapeu)}</div>`:''}<h1 style="font-size:84px">${hl(c.titulo)}</h1><div class=its>${c.itens.map(x=>`<div class=it><div class=ic>${ICONES[x.icone]||''}</div><span>${esc(x.t)}</span></div>`).join('')}</div></div>`;
+ if(c.tipo==='itens')return `<div class=sc id=s${i}>${c.chapeu?`<div class=kick>${esc(c.chapeu)}</div>`:''}<h1 style="font-size:84px">${hl(c.titulo)}</h1><div class=its>${c.itens.map(x=>`<div class=it><div class="ic${x.icone==='nao'?' no':''}">${ICX[x.icone]||''}</div><span>${esc(x.t)}</span></div>`).join('')}</div></div>`;
  if(c.tipo==='cta')return `<div class=ctaw id=s${i}><h1>${hl(c.titulo)}</h1><div class=pol>${(c.fotos||[]).map((f,k)=>`<div style="transform:rotate(${[-7,3,8][k%3]}deg)"><img src="${img(f)}"></div>`).join('')}</div><div class=ctat>${esc(c.cta||'').replace(/ PARA /,'<br>PARA ')}</div></div>`;
  throw new Error('tipo desconhecido '+c.tipo);}
 function page(p){
@@ -97,15 +100,15 @@ function page(p){
   document.querySelectorAll('.dot').forEach(e=>{const k=+e.dataset.k;e.style.opacity=(0.25+0.35*Math.sin(t*1.3+k))*(1-ctaOn*0.6);e.style.transform='translateY('+(-((t*22+k*40)%260))+'px)'});
  };</script></body></html>`;}
 (async()=>{const f=path.resolve(process.argv[2]);const p=JSON.parse(fs.readFileSync(f,'utf8'));
- const audio=path.resolve(path.dirname(f),p.audio);
- p.total=parseFloat(execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',audio]).toString());
+ const audio=p.audio?path.resolve(path.dirname(f),p.audio):null;
+ p.total=audio?parseFloat(execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',audio]).toString()):p.cenas[p.cenas.length-1].fim;
  const frames=Math.round(p.total*FPS);
  const b=await chromium.launch();const pg=await b.newPage({viewport:{width:W,height:H}});
  await pg.setContent(page(p),{waitUntil:'networkidle'});await pg.evaluate(()=>document.fonts.ready);
  const av=await pg.evaluate(()=>{const o=[];document.querySelectorAll('.num').forEach(e=>{e.closest('.sc').style.opacity=1;let fs=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&fs>100){fs-=6;e.style.fontSize=fs+'px'}});return o});
  const out=f.replace(/\.json$/,'.mp4');
- const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate',String(FPS),'-c:v','mjpeg','-i','-','-i',audio,
-  '-map','0:v','-map','1:a','-c:v','libx264','-pix_fmt','yuv420p','-preset','medium','-crf','19','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',out]);
+ const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate',String(FPS),'-c:v','mjpeg','-i','-',...(audio?['-i',audio,'-map','0:v','-map','1:a','-c:a','aac','-b:a','192k','-shortest']:[]),
+  '-c:v','libx264','-pix_fmt','yuv420p','-preset','medium','-crf','19','-movflags','+faststart',out]);
  let er='';ff.stderr.on('data',d=>er+=d);
  for(let k=0;k<frames;k++){await pg.evaluate(t=>window.setT(t),k/FPS);const buf=await pg.screenshot({type:'jpeg',quality:90});
   if(!ff.stdin.write(buf))await new Promise(r=>ff.stdin.once('drain',r));}
