@@ -43,3 +43,4 @@
 2026-12-01 12h54 | curiosidade | Grande Barreira de Corais, ~2.300 km, quase 3 mil recifes, UNESCO 1981 | posts/2026-12-01/12h54-grande-barreira.json
 2026-12-01 14h53 | dica | peso da mala (franquia varia por tarifa, pesar em casa, espaço para compras; mão 10 kg ANAC) | posts/2026-12-01/14h53-peso-da-mala.json
 2026-12-01 16h53 | curiosidade | Grande Muralha da China, 21.196 km (levantamento oficial 2012) | posts/2026-12-01/16h53-muralha-da-china.json
+2026-12-01 18h53 | dica | viajar nas festas de fim de ano (antecedência, horários em 25/12 e 1/1, chegar cedo ao aeroporto) | posts/2026-12-01/18h53-viagem-fim-de-ano.json
