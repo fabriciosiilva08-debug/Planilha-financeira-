@@ -61,7 +61,7 @@ O paraíso em números. 🏝️
 
 Salve e mande para quem sonha com as Maldivas. A J&B planeja o seu paraíso: WhatsApp (54) 98105-1995 ou direct. ✈️
 
-#maldivas #maldives #viagem #luadmel #viageminternacional #praia #roteirodeviagem
+#maldivas #maldives #viagem #luademel #viageminternacional #praia #roteirodeviagem
 
 ## 07-paris-quadrado
 
