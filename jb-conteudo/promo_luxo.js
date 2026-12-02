@@ -7,6 +7,7 @@
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const {ICONES,WA,LOGO,MARCA,esc}=require('./render.js');
 // Logo em marrom (pedido da agência para o estilo luxo): mesma forma do logo original, só a cor muda. "logo":"original" no JSON volta ao dourado.
+const LOGO_MO='data:image/png;base64,'+fs.readFileSync(path.join(__dirname,'assets','logo-marrom-ouro.png')).toString('base64');
 const LOGO_MARROM='data:image/png;base64,'+fs.readFileSync(path.join(__dirname,'assets','logo-marrom.png')).toString('base64');
 const S=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const IC={...ICONES,
@@ -67,8 +68,37 @@ const ONDAS=`<svg class=wv style="left:0;top:0;width:560px;height:330px" viewBox
 <svg class=wv style="right:0;bottom:0;width:1080px;height:190px" viewBox="0 0 1080 300" preserveAspectRatio="none"><defs><linearGradient id=g2 x1=0 x2=1><stop offset=0 stop-color="#c39456" stop-opacity="0"/><stop offset=.45 stop-color="#c8975a"/><stop offset=1 stop-color="#f3dcb2"/></linearGradient></defs>
  <path d="M0 300C300 300 700 260 1080 140V300Z" fill="rgba(222,188,138,.45)"/><path d="M0 300C320 296 720 255 1080 120" fill="none" stroke="url(#g2)" stroke-width="6"/><path d="M160 300C440 290 800 260 1080 175" fill="none" stroke="url(#g2)" stroke-width="3" opacity=".7"/></svg>
 <svg class=wv style="left:0;bottom:0;width:230px;height:200px" viewBox="0 0 300 260"><path d="M0 60C90 120 170 200 220 260H0Z" fill="rgba(222,188,138,.4)"/><path d="M0 40C100 110 180 190 235 260" fill="none" stroke="#c8975a" stroke-width="4" opacity=".8"/></svg>`;
-function html(p){const sel=(p.selo||'').split(' ');return `<!doctype html><html><head><meta charset=utf-8><style>${css}</style></head><body>${ONDAS}
-<img class=logo src="${p.logo==='original'?LOGO:LOGO_MARROM}">
+
+// Tema "dourado" ("tema":"dourado" no JSON): fundo branco perolado com seda dourada, selo e quadro de preços dourados,
+// cartões de preço claros e WhatsApp dourado com texto marrom. Logo com anel dourado e letras marrons.
+const OURO='linear-gradient(180deg,#f7dc9a 0%,#e2b65e 35%,#c48a2c 70%,#e9c57a 100%)';
+const CSS_DOURADO=`body{background:radial-gradient(ellipse at 50% 35%,#ffffff 0,#fbf8f3 50%,#f2ebe0 100%)}
+.ln{background:linear-gradient(90deg,rgba(176,124,48,0),#b07c30 30%,#b07c30 70%,rgba(176,124,48,0))}
+.ph{border-color:#d9a94e;box-shadow:0 18px 40px rgba(120,80,20,.28),0 0 0 3px #f6e0a8}
+.selo{background:${OURO}}
+.selo>div{background:radial-gradient(circle at 35% 25%,#f0c977 0,#c98f33 55%,#9a6420 100%);border:3px solid rgba(255,244,214,.85);color:#fffaf0}
+.selo small{color:#fffaf0;text-shadow:0 2px 4px rgba(90,50,10,.4)}.selo b{color:#fffdf7;text-shadow:0 2px 6px rgba(90,50,10,.45)}.selo .st{color:#fffaf0}
+.kick{color:#4a2a16}.t1{color:#3d200f}
+.t2{background:linear-gradient(180deg,#e9bd5a 0%,#c58a2a 55%,#9b6418 100%);-webkit-background-clip:text;background-clip:text}
+.reg{background:${OURO};border-color:#c79438;color:#3d200f}
+.d{border-bottom-color:rgba(190,140,60,.45)}.d .ic{background:${OURO};color:#3d200f}
+.preco{background:linear-gradient(180deg,#cf9a3e 0%,#c48a2c 40%,#dcae58 100%);border:4px solid #f3d790;color:#3d200f;box-shadow:0 0 0 2px rgba(255,248,225,.7) inset,0 20px 40px rgba(120,80,20,.3)}
+.preco .apd{color:#fffaf0;text-shadow:0 1px 3px rgba(90,50,10,.4)}
+.pc{background:linear-gradient(180deg,#fffdf8,#f7efe0);border:2px solid #f6e2b0;box-shadow:0 6px 14px rgba(120,80,20,.18)}
+.pc .n,.pc .o{color:#3d200f}.pc .v{color:#3d200f}
+.base{color:#fffaf0;text-shadow:0 1px 3px rgba(90,50,10,.45)}
+.tot{background:linear-gradient(180deg,#fff9ec,#f3dfb2);border:2px solid #f6e2b0;box-shadow:0 6px 14px rgba(120,80,20,.2)}
+.legal{color:#3d2a1c}
+.wa{background:${OURO};border:4px solid #f3d790;color:#3d200f;box-shadow:0 0 0 2px rgba(255,248,225,.7) inset,0 16px 34px rgba(120,80,20,.32)}
+.wa .sep{background:rgba(61,32,15,.45)}.wa .l{font-weight:800}
+.cta{color:#3d200f}`;
+const ONDAS_DOURADO=`<svg class=wv style="left:0;top:0;width:620px;height:330px" viewBox="0 0 620 330"><defs><linearGradient id=d1 x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#fff3cf"/><stop offset=.35 stop-color="#e2b65e"/><stop offset=.7 stop-color="#b9802a"/><stop offset=1 stop-color="#f7e3b0" stop-opacity="0"/></linearGradient></defs>
+ <path d="M0 0H360C250 50 120 140 0 190Z" fill="url(#d1)" opacity=".85"/><path d="M0 230C140 120 290 40 480 0" fill="none" stroke="url(#d1)" stroke-width="5"/><path d="M0 270C160 150 320 60 560 0" fill="none" stroke="#e8c57c" stroke-width="2" opacity=".7"/></svg>
+<svg class=wv style="right:0;bottom:0;width:400px;height:230px" viewBox="0 0 520 330"><defs><linearGradient id=d2 x1=0 y1=1 x2=1 y2=0><stop offset=0 stop-color="#f7e3b0" stop-opacity="0"/><stop offset=.3 stop-color="#b9802a"/><stop offset=.65 stop-color="#e2b65e"/><stop offset=1 stop-color="#fff3cf"/></linearGradient></defs>
+ <path d="M520 330H150C290 290 420 200 520 110Z" fill="url(#d2)" opacity=".9"/><path d="M60 330C230 290 400 190 520 70" fill="none" stroke="url(#d2)" stroke-width="5"/><path d="M0 330C200 300 380 220 520 30" fill="none" stroke="#e8c57c" stroke-width="2" opacity=".7"/></svg>
+<svg class=wv style="left:0;bottom:0;width:260px;height:180px" viewBox="0 0 260 180"><path d="M0 40C80 90 150 140 200 180H0Z" fill="#e9c57a" opacity=".55"/><path d="M0 20C90 80 160 130 215 180" fill="none" stroke="#c48a2c" stroke-width="3" opacity=".8"/></svg>`;
+function html(p){const D=p.tema==='dourado';const sel=(p.selo||'').split(' ');return `<!doctype html><html><head><meta charset=utf-8><style>${css}${D?CSS_DOURADO:''}</style></head><body>${D?ONDAS_DOURADO:ONDAS}
+<img class=logo src="${p.logo==='original'?LOGO:(D?LOGO_MO:LOGO_MARROM)}">
 <div class=ph><img src="${img(p.foto)}" style="object-position:${p.fotoPos||'50% 50%'}">${p.credito?`<div class=cred>${esc(p.credito)}</div>`:''}</div>
 ${p.selo?`<div class=selo><div><small>${esc(sel[0].toUpperCase())}</small><b>${esc(sel.slice(1).join(' ').replace(/^./,c=>c.toUpperCase()))}</b><div class=st>★★★</div></div></div>`:''}
 ${p.chapeu?`<div class=kick><span>${esc(p.chapeu.toUpperCase())}</span></div>`:''}
