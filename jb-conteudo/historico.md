@@ -49,3 +49,4 @@
 2026-12-02 13h53 | curiosidade | Mar Morto, ~430 m abaixo do nível do mar (ponto mais baixo em terra), salinidade ~34% | posts/2026-12-02/13h53-mar-morto.json
 2026-12-02 15h54 | dica | internet no exterior (chip/eSIM x roaming, celular compatível e desbloqueado, desligar roaming) | posts/2026-12-02/15h54-internet-exterior.json
 2026-12-02 17h54 | curiosidade | Angkor Wat (Camboja), 162,6 ha, maior estrutura religiosa (Guinness), UNESCO 1992 | posts/2026-12-02/17h54-angkor-wat.json
+2026-12-02 19h53 | dica | check-in online (abertura varia por companhia, escolher assento cedo, cartão de embarque no celular + documentos) | posts/2026-12-02/19h53-check-in-online.json
