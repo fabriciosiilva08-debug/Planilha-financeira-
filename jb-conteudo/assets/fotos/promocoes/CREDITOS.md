@@ -2,3 +2,4 @@
 
 - porto-de-galinhas.jpg: Bruno Muniz — https://unsplash.com/photos/XxMyfUIlcLg (praia de Porto de Galinhas; imagem ilustrativa, não é o hotel)
 - westin-piscina.jpg: foto enviada pela agência (material da promoção The Westin Porto de Galinhas)
+- westin-piscina-2.jpg: segunda foto enviada pela agência (versão usada na arte: westin-piscina-2-hd.jpg)
