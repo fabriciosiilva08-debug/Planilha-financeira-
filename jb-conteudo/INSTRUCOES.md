@@ -73,3 +73,9 @@ Elegante, acolhedor e consultivo, em português do Brasil. Frases curtas, sem ex
 - Preços, datas, condições e texto legal vêm SEMPRE do material enviado pelo usuário, copiados sem alterar. Foto: use uma licenciada (Unsplash) do destino e marque "imagem ilustrativa"; não use logos de hotéis, bancos ou operadoras.
 - Estilo "luxo" (preferido pela agência desde 02/12/2026): `node promo_luxo.js posts/promocoes/AAAA-MM-DD-slug-luxo.json` (mesmo JSON do promo.js, com "titulo" na 1ª linha e "subtitulo" dourado na 2ª). Fundo creme com ondas douradas, foto larga, ícones em ladrilhos dourados, quadro de preços com borda dourada.
   Tema "dourado" ("tema":"dourado" no JSON, referência da agência de 02/12/2026): fundo branco perolado com seda dourada, selo/preço/WhatsApp dourados e logo com anel dourado e letras marrons (assets/logo-marrom-ouro.png).
+
+### PADRÃO OBRIGATÓRIO PARA PROMOÇÕES (definido pela agência em 02/12/2026)
+- Toda arte de promoção/pacote usa SEMPRE o layout de `posts/promocoes/2026-12-02-westin-porto-de-galinhas-dourado-luxo.png`: IDÊNTICO, mudando apenas as informações (foto, destino, hotel, detalhes, preços, datas, texto legal).
+- Gerador: `node promo_luxo.js posts/promocoes/AAAA-MM-DD-slug-luxo.json` (tema dourado é o padrão). Comece copiando `posts/promocoes/modelo/MODELO-promocao-luxo.json`.
+- Não mudar cores, fontes, posições, selo, ondas, logo (anel dourado + letras marrons), quadro de preços nem botão do WhatsApp sem pedido expresso da agência.
+- Se a quantidade de texto não couber (o gerador avisa), encurte os textos dos detalhes mantendo as informações; nunca altere valores, datas ou o texto legal.

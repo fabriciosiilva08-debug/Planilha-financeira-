@@ -3,6 +3,7 @@
 // detalhes com ícones em ladrilhos dourados, quadro de preços marrom com borda dourada, WhatsApp grande).
 // Usa o mesmo JSON do promo.js, mais: "subtitulo":"Porto de Galinhas" (2ª linha dourada do título; sem ele,
 // o título inteiro fica numa linha escura).
+// Padrão oficial das promoções: tema dourado (usado quando o JSON não tem "tema").
 // Valores, datas e texto legal vêm SEMPRE do material enviado pelo usuário (não invente nem altere preços).
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const {ICONES,WA,LOGO,MARCA,esc}=require('./render.js');
@@ -97,7 +98,7 @@ const ONDAS_DOURADO=`<svg class=wv style="left:0;top:0;width:620px;height:330px"
 <svg class=wv style="right:0;bottom:0;width:400px;height:230px" viewBox="0 0 520 330"><defs><linearGradient id=d2 x1=0 y1=1 x2=1 y2=0><stop offset=0 stop-color="#f7e3b0" stop-opacity="0"/><stop offset=.3 stop-color="#b9802a"/><stop offset=.65 stop-color="#e2b65e"/><stop offset=1 stop-color="#fff3cf"/></linearGradient></defs>
  <path d="M520 330H150C290 290 420 200 520 110Z" fill="url(#d2)" opacity=".9"/><path d="M60 330C230 290 400 190 520 70" fill="none" stroke="url(#d2)" stroke-width="5"/><path d="M0 330C200 300 380 220 520 30" fill="none" stroke="#e8c57c" stroke-width="2" opacity=".7"/></svg>
 <svg class=wv style="left:0;bottom:0;width:260px;height:180px" viewBox="0 0 260 180"><path d="M0 40C80 90 150 140 200 180H0Z" fill="#e9c57a" opacity=".55"/><path d="M0 20C90 80 160 130 215 180" fill="none" stroke="#c48a2c" stroke-width="3" opacity=".8"/></svg>`;
-function html(p){const D=p.tema==='dourado';const sel=(p.selo||'').split(' ');return `<!doctype html><html><head><meta charset=utf-8><style>${css}${D?CSS_DOURADO:''}</style></head><body>${D?ONDAS_DOURADO:ONDAS}
+function html(p){const D=(p.tema||'dourado')==='dourado';const sel=(p.selo||'').split(' ');return `<!doctype html><html><head><meta charset=utf-8><style>${css}${D?CSS_DOURADO:''}</style></head><body>${D?ONDAS_DOURADO:ONDAS}
 <img class=logo src="${p.logo==='original'?LOGO:(D?LOGO_MO:LOGO_MARROM)}">
 <div class=ph><img src="${img(p.foto)}" style="object-position:${p.fotoPos||'50% 50%'}">${p.credito?`<div class=cred>${esc(p.credito)}</div>`:''}</div>
 ${p.selo?`<div class=selo><div><small>${esc(sel[0].toUpperCase())}</small><b>${esc(sel.slice(1).join(' ').replace(/^./,c=>c.toUpperCase()))}</b><div class=st>★★★</div></div></div>`:''}
