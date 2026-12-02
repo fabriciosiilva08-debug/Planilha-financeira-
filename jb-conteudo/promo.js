@@ -3,6 +3,7 @@
 // promo.json: {"selo":"Super promoção","foto":"assets/...jpg","chapeu":"Porto de Galinhas • PE",
 //   "titulo":"The Westin *Porto de Galinhas*","regime":"All Inclusive",
 //   "detalhes":[{"icone":"aviao","t":"Aéreo","d":"..."}],   (ícones: aviao, calendario, cama, talheres, van + os do render.js)
+//   "fotoPos":"50% 40%" (opcional: enquadramento da foto),
 //   "aPartirDe":true,"parcelas":[{"n":"12x de","v":"R$ 832,91","obs":"no cartão"}],
 //   "base":"Preço por pessoa em apto duplo","total":"R$ 9.995,00","totalObs":"por pessoa",
 //   "legal":"Cotação realizada em ...","credito":"Foto ilustrativa: ... / Unsplash"}
@@ -60,7 +61,7 @@ h1{font-family:'Playfair Display',serif;font-weight:800;font-size:70px;line-heig
 .cta{position:absolute;left:0;right:0;bottom:84px;text-align:center;font-size:26px;font-weight:800;letter-spacing:.2em;color:var(--ink)}`;
 function html(p){return `<!doctype html><html><head><meta charset=utf-8><style>${css}</style></head><body>
 <div class=frame><div class=paper></div></div><img class=logo src="${LOGO}">
-<div class=ph><img src="${img(p.foto)}"><div class=fade></div>${p.credito?`<div class=cred>${esc(p.credito)}</div>`:''}</div>
+<div class=ph><img src="${img(p.foto)}" style="object-position:${p.fotoPos||'50% 50%'}"><div class=fade></div>${p.credito?`<div class=cred>${esc(p.credito)}</div>`:''}</div>
 ${p.selo?`<div class=selo><small>${esc(p.selo.split(' ')[0].toUpperCase())}</small><b>${esc(p.selo.split(' ').slice(1).join(' '))}</b><div class=st>★★★</div></div>`:''}
 <div class=head>${p.chapeu?`<div class=kick>${esc(p.chapeu)}</div>`:''}<h1>${hl(p.titulo)}</h1>${p.regime?`<div class=reg>${esc(p.regime)}</div>`:''}</div>
 <div class=cols><div class=det>${p.detalhes.map(d=>`<div class=d><div class=ic>${IC[d.icone]||''}</div><div><small>${esc(d.t)}</small><span>${esc(d.d)}</span></div></div>`).join('')}</div>
