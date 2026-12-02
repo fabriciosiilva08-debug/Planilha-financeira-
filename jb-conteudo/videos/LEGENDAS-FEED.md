@@ -97,6 +97,6 @@ Pause o vídeo na hora que quiser e veja qual cartão de embarque saiu pra você
 
 Quer transformar esse print em viagem de verdade? A J&B monta o roteiro completo: WhatsApp (54) 98105-1995 ou direct.
 
-Fotos (Unsplash): Davi Costa, Jaime Spaniol, Gonzalo Kenny, Angel Ceballos, Svetlana Gumerova, Alberto Lora, Marco D'Abramo, Alex Azabache e Ishan @seefromthesky.
+Fotos (Unsplash): Davi Costa, Celso Hashimoto, Angel Ceballos, Triston Dunn, Allan Rodrigues, Spencer Davis, Paulo Freitas, Roméo A., Natalia Malaia, Cynthia Winward, Svetlana Gumerova, Ian Talmacs, Alberto Lora, André Luís Rocha, Andrew Svk, Alex Azabache, Carolina Munemasa, Spenser Sembrat, Gonzalo Kenny, Anna Sullivan, Marco D'Abramo e Ishan @seefromthesky.
 
 #viagem #proximodestino #tireumprint #roteirodeviagem #viageminternacional #turismo #jbconsultoriadeviagens
