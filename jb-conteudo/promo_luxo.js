@@ -6,6 +6,8 @@
 // Valores, datas e texto legal vêm SEMPRE do material enviado pelo usuário (não invente nem altere preços).
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const {ICONES,WA,LOGO,MARCA,esc}=require('./render.js');
+// Logo em marrom (pedido da agência para o estilo luxo): mesma forma do logo original, só a cor muda. "logo":"original" no JSON volta ao dourado.
+const LOGO_MARROM='data:image/png;base64,'+fs.readFileSync(path.join(__dirname,'assets','logo-marrom.png')).toString('base64');
 const S=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const IC={...ICONES,
  calendario:S('<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13h2M11 13h2M14.5 13h2M7.5 16.5h2M11 16.5h2"/>'),
@@ -66,7 +68,7 @@ const ONDAS=`<svg class=wv style="left:0;top:0;width:560px;height:330px" viewBox
  <path d="M0 300C300 300 700 260 1080 140V300Z" fill="rgba(222,188,138,.45)"/><path d="M0 300C320 296 720 255 1080 120" fill="none" stroke="url(#g2)" stroke-width="6"/><path d="M160 300C440 290 800 260 1080 175" fill="none" stroke="url(#g2)" stroke-width="3" opacity=".7"/></svg>
 <svg class=wv style="left:0;bottom:0;width:230px;height:200px" viewBox="0 0 300 260"><path d="M0 60C90 120 170 200 220 260H0Z" fill="rgba(222,188,138,.4)"/><path d="M0 40C100 110 180 190 235 260" fill="none" stroke="#c8975a" stroke-width="4" opacity=".8"/></svg>`;
 function html(p){const sel=(p.selo||'').split(' ');return `<!doctype html><html><head><meta charset=utf-8><style>${css}</style></head><body>${ONDAS}
-<img class=logo src="${LOGO}">
+<img class=logo src="${p.logo==='original'?LOGO:LOGO_MARROM}">
 <div class=ph><img src="${img(p.foto)}" style="object-position:${p.fotoPos||'50% 50%'}">${p.credito?`<div class=cred>${esc(p.credito)}</div>`:''}</div>
 ${p.selo?`<div class=selo><div><small>${esc(sel[0].toUpperCase())}</small><b>${esc(sel.slice(1).join(' ').replace(/^./,c=>c.toUpperCase()))}</b><div class=st>★★★</div></div></div>`:''}
 ${p.chapeu?`<div class=kick><span>${esc(p.chapeu.toUpperCase())}</span></div>`:''}
