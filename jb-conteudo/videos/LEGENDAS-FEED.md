@@ -113,3 +113,25 @@ Antes de embarcar, confira se a cobertura vale no destino e em todos os dias da 
 Quer ajuda para escolher o seguro certo? Fale com a J&B no WhatsApp (54) 98105-1995 ou no direct. 🌿
 
 #seguroviagem #telemedicina #dicasdeviagem #viagem #europa #schengen #viajarcomseguranca
+
+## 11-destinos-cada-mes (vertical e quadrado)
+Um destino no Brasil para cada mês de 2027! 🇧🇷✈️
+
+Janeiro: Florianópolis, SC
+Fevereiro: Salvador, BA
+Março: Bento Gonçalves, RS
+Abril: Chapada dos Veadeiros, GO
+Maio: Jalapão, TO
+Junho: Gramado, RS
+Julho: Lençóis Maranhenses, MA
+Agosto: Jericoacoara, CE
+Setembro: Fernando de Noronha, PE
+Outubro: Porto de Galinhas, PE
+Novembro: Foz do Iguaçu, PR
+Dezembro: Rio de Janeiro, RJ
+
+Qual mês é o seu? Conta aqui nos comentários e salve para planejar o seu ano de viagens. 💛
+
+Monte o seu roteiro com a J&B: WhatsApp (54) 98105-1995 ou direct. 🌿
+
+#viagem #turismonobrasil #destinosbrasileiros #viajarpelobrasil #dicasdeviagem #ferias2027

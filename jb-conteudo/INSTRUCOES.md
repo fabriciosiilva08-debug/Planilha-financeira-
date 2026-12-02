@@ -68,6 +68,9 @@ Elegante, acolhedor e consultivo, em português do Brasil. Frases curtas, sem ex
 - `node video_print.js videos/projeto.json [--quadrado]`: cartões de embarque da J&B trocando rápido (≈0,34 s cada) sobre fotos reais, com a chamada "Tire um print e descubra seu próximo destino". Sem áudio (música entra no app).
 - O QR code e o código de barras são decorativos. Não use logos de órgãos ou companhias aéreas.
 
+### Vídeo "um destino para cada mês" (video_meses.js)
+- `node video_meses.js videos/projeto.json [--quadrado]`: foto em tela cheia com zoom suave, título de abertura, mês em itálico dourado + destino trocando rápido (≈1,25 s cada) e fechamento com chamada. Sem áudio (música entra no app). Logo e WhatsApp em todas as cenas.
+
 ### Arte de promoção/pacote (promo.js)
 - `node promo.js posts/promocoes/AAAA-MM-DD-slug.json`: story 1080x1920 no layout champanhe, com foto, selo, detalhes do pacote, quadro de preços, texto legal e WhatsApp.
 - Preços, datas, condições e texto legal vêm SEMPRE do material enviado pelo usuário, copiados sem alterar. Foto: use uma licenciada (Unsplash) do destino e marque "imagem ilustrativa"; não use logos de hotéis, bancos ou operadoras.

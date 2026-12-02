@@ -1,0 +1,23 @@
+{
+ "titulo": "Um destino no Brasil para cada mês de 2027",
+ "tag": "J&B INDICA",
+ "chamada": "Destinos no *Brasil* para viajar em cada mês de 2027",
+ "fotoAbertura": "assets/fotos/meses/09-noronha.jpg",
+ "porMes": 1.25, "abertura": 3.2, "final": 4,
+ "fim": {"titulo": "Qual mês é o *seu*?", "cta": "SALVE E PLANEJE COM A J&B"},
+ "creditos": "Fotos: Thayran Melo, Celso Hashimoto, Mauro Lima, Caio Arbulu, Charles Betito Filho, Nathan Mateus, Seiji Seiji, André Luís Rocha, Allan Rodrigues, Mayumi Maciel, Victor Rutka e Peter Burdon / Unsplash",
+ "meses": [
+  {"mes":"Janeiro","local":"Florianópolis, SC","foto":"assets/fotos/meses/01-florianopolis.jpg"},
+  {"mes":"Fevereiro","local":"Salvador, BA","foto":"assets/fotos/meses/02-salvador.jpg"},
+  {"mes":"Março","local":"Bento Gonçalves, RS","foto":"assets/fotos/meses/03-bento-goncalves.jpg"},
+  {"mes":"Abril","local":"Chapada dos Veadeiros, GO","foto":"assets/fotos/meses/04-chapada-veadeiros.jpg"},
+  {"mes":"Maio","local":"Jalapão, TO","foto":"assets/fotos/meses/05-jalapao.jpg"},
+  {"mes":"Junho","local":"Gramado, RS","foto":"assets/fotos/meses/06-gramado.jpg"},
+  {"mes":"Julho","local":"Lençóis Maranhenses, MA","foto":"assets/fotos/meses/07-lencois.jpg"},
+  {"mes":"Agosto","local":"Jericoacoara, CE","foto":"assets/fotos/meses/08-jericoacoara.jpg"},
+  {"mes":"Setembro","local":"Fernando de Noronha, PE","foto":"assets/fotos/meses/09-noronha.jpg"},
+  {"mes":"Outubro","local":"Porto de Galinhas, PE","foto":"assets/fotos/meses/10-porto-de-galinhas.jpg"},
+  {"mes":"Novembro","local":"Foz do Iguaçu, PR","foto":"assets/fotos/meses/11-foz-do-iguacu.jpg"},
+  {"mes":"Dezembro","local":"Rio de Janeiro, RJ","foto":"assets/fotos/meses/12-rio.jpg"}
+ ]
+}
