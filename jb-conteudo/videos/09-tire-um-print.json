@@ -2,8 +2,8 @@
  "titulo": "Tire um print e descubra seu próximo destino",
  "chamada": "Tire um *print* e descubra seu próximo destino!",
  "rodape": "Comente qual destino saiu pra você ✈️",
- "porCartao": 0.24,
- "voltas": 3,
+ "porCartao": 0.18,
+ "voltas": 4,
  "creditos": "Fotos: Unsplash (créditos na legenda)",
  "destinos": [
   {
