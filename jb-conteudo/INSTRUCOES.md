@@ -71,3 +71,4 @@ Elegante, acolhedor e consultivo, em português do Brasil. Frases curtas, sem ex
 ### Arte de promoção/pacote (promo.js)
 - `node promo.js posts/promocoes/AAAA-MM-DD-slug.json`: story 1080x1920 no layout champanhe, com foto, selo, detalhes do pacote, quadro de preços, texto legal e WhatsApp.
 - Preços, datas, condições e texto legal vêm SEMPRE do material enviado pelo usuário, copiados sem alterar. Foto: use uma licenciada (Unsplash) do destino e marque "imagem ilustrativa"; não use logos de hotéis, bancos ou operadoras.
+- Estilo "luxo" (preferido pela agência desde 02/12/2026): `node promo_luxo.js posts/promocoes/AAAA-MM-DD-slug-luxo.json` (mesmo JSON do promo.js, com "titulo" na 1ª linha e "subtitulo" dourado na 2ª). Fundo creme com ondas douradas, foto larga, ícones em ladrilhos dourados, quadro de preços com borda dourada.
