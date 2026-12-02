@@ -50,3 +50,41 @@ Antes de ir, confira as regras de visitação e a previsão do tempo.
 Bora conhecer os cânions do Sul? Salve e mande para quem ama a serra. A J&B organiza a sua viagem: WhatsApp (54) 98105-1995 ou direct. ✈️
 
 #itaimbezinho #cambaradosul #aparadosdaserra #canions #riograndedosul #viagem #turismonacional
+
+## 06-maldivas-quadrado
+
+O paraíso em números. 🏝️
+
+🪸 Cerca de 1.190 ilhas de coral, em 26 atolos no Oceano Índico.
+🛂 Visto de turista grátis na chegada, válido por 30 dias.
+📋 Na imigração, tenha em mãos: passaporte válido, passagem de saída do país e reserva de hospedagem.
+
+Salve e mande para quem sonha com as Maldivas. A J&B planeja o seu paraíso: WhatsApp (54) 98105-1995 ou direct. ✈️
+
+#maldivas #maldives #viagem #luadmel #viageminternacional #praia #roteirodeviagem
+
+## 07-paris-quadrado
+
+Paris: 3 curiosidades para a sua viagem. 🇫🇷
+
+🗼 A Torre Eiffel tem 330 m com a antena e foi inaugurada em 1889.
+🌊 Desde 1991, as margens do Sena são Patrimônio Mundial da UNESCO.
+📍 Ao longo do rio: Catedral de Notre-Dame, Sainte-Chapelle e Museu do Louvre.
+
+Qual dessas você quer conhecer primeiro? Conta aqui nos comentários!
+
+Salve e mande para quem sonha com Paris. A J&B monta o seu roteiro: WhatsApp (54) 98105-1995 ou direct. ✈️
+
+#paris #franca #torreeiffel #louvre #europa #viagem #roteirodeviagem
+
+## 08-egito-quadrado
+
+A última maravilha do mundo antigo ainda de pé fica no Egito. 🏛️
+
+📏 A Grande Pirâmide de Gizé tinha cerca de 146 m de altura. Hoje, tem cerca de 138 m.
+🏺 Em 2025, abriu o Grande Museu Egípcio, ao lado das pirâmides, com o tesouro de Tutancâmon.
+🛂 Antes de embarcar: brasileiros precisam de visto (e-Visa ou visto na chegada). Confira também se o CIVP é exigido.
+
+Salve e mande para quem sonha com o Egito. A J&B cuida de tudo: WhatsApp (54) 98105-1995 ou direct. ✈️
+
+#egito #egypt #piramides #giza #cairo #viagem #viageminternacional #roteirodeviagem
