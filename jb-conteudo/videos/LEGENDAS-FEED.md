@@ -49,4 +49,4 @@ Antes de ir, confira as regras de visitação e a previsão do tempo.
 
 Bora conhecer os cânions do Sul? Salve e mande para quem ama a serra. A J&B organiza a sua viagem: WhatsApp (54) 98105-1995 ou direct. ✈️
 
-#itaimbezinho #cambaradosul #aparadosdaserra #canions #riograndedosul #serragaucha #viagem #turismonacional
+#itaimbezinho #cambaradosul #aparadosdaserra #canions #riograndedosul #viagem #turismonacional
