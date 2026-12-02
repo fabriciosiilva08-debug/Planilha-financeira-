@@ -50,3 +50,4 @@
 2026-12-02 15h54 | dica | internet no exterior (chip/eSIM x roaming, celular compatível e desbloqueado, desligar roaming) | posts/2026-12-02/15h54-internet-exterior.json
 2026-12-02 17h54 | curiosidade | Angkor Wat (Camboja), 162,6 ha, maior estrutura religiosa (Guinness), UNESCO 1992 | posts/2026-12-02/17h54-angkor-wat.json
 2026-12-02 19h53 | dica | check-in online (abertura varia por companhia, escolher assento cedo, cartão de embarque no celular + documentos) | posts/2026-12-02/19h53-check-in-online.json
+2026-12-02 21h54 | curiosidade | Taj Mahal (Índia), +20 mil trabalhadores (estimativa), 1631-1648, UNESCO 1983 | posts/2026-12-02/21h54-taj-mahal.json
