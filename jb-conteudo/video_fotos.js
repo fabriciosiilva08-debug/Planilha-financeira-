@@ -1,4 +1,4 @@
-// Uso: node video_fotos.js caminho/projeto.json  -> MP4 1080x1920 30fps COM a narração do usuário, fotos em tela cheia
+// Uso: node video_fotos.js caminho/projeto.json [--quadrado]  -> MP4 1080x1920 (ou 1080x1080 para o feed, com sufixo -quadrado) 30fps COM a narração do usuário, fotos em tela cheia
 // (movimento "Ken Burns"), figuras animadas e o visual dourado da J&B (logo original + WhatsApp).
 // projeto.json: {"titulo","audio":"caminho do mp3/m4a","creditos":"texto curto opcional","cenas":[
 //   {"ini":0,"fim":4.3,"foto":"assets/...jpg","mov":"in|out|esq|dir","tipo":"capa","tag":"Você sabia?","chapeu":"...","titulo":"*destaque*"},
@@ -8,7 +8,8 @@
 // Os tempos (ini/fim) devem seguir as pausas da narração (use ffmpeg silencedetect para achá-las).
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const {spawn,execFileSync}=require('child_process');
 const {ICONES,WA,LOGO,MARCA,esc,hl}=require('./render.js');
-const FPS=30,W=1080,H=1920,ROOT=__dirname;
+const Q=process.argv.includes('--quadrado'); // formato 1:1 para o feed
+const FPS=30,W=1080,H=Q?1080:1920,ROOT=__dirname;
 const img=p=>'data:image/jpeg;base64,'+fs.readFileSync(path.resolve(ROOT,p)).toString('base64');
 const css=`@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
@@ -46,7 +47,22 @@ h1{font-family:'Playfair Display',serif;font-weight:700;font-size:108px;line-hei
 .foot{position:absolute;left:0;right:0;bottom:430px;display:flex;justify-content:center}
 .wa{display:flex;align-items:center;gap:24px;color:#fff;border-radius:80px;padding:22px 52px 22px 38px;background:linear-gradient(180deg,#7a4c2c,#4b2b18);border:3px solid #d6b07c;box-shadow:0 12px 30px rgba(0,0,0,.4)}
 .wa .sep{width:2px;height:66px;background:rgba(255,255,255,.45)}.wa .l{font-size:27px;font-weight:600}.wa .num2{font-size:50px;font-weight:800;line-height:1.1}
-.dot{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(246,227,191,.9),rgba(246,227,191,0) 70%)}`;
+.dot{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(246,227,191,.9),rgba(246,227,191,0) 70%)}`+(Q?`
+.shade{background:linear-gradient(180deg,rgba(20,12,6,.72) 0%,rgba(20,12,6,.45) 14%,rgba(20,12,6,.18) 25%,rgba(20,12,6,.38) 38%,rgba(20,12,6,.8) 56%,rgba(20,12,6,.92) 100%)}
+.frame{inset:22px;border-radius:36px}
+.logo{top:40px;width:130px}.prog{top:200px;left:90px;right:90px}
+.sc{left:84px;right:84px;bottom:205px}
+.tag{font-size:22px;padding:10px 30px;margin-bottom:16px}.kick{font-size:22px;margin-bottom:10px}
+h1{font-size:74px}.sw{width:320px;height:26px;margin-top:6px}
+.num{font-size:170px}.num small{font-size:80px;margin-left:12px}.ntx{font-size:36px;margin-top:12px;max-width:760px}
+.sc h1[style]{font-size:60px!important}.its{gap:14px;margin-top:20px}
+.it{gap:20px;padding:12px 22px;border-radius:26px}.it .ic{width:70px;height:70px}.it .ic svg{width:40px;height:40px}.it span{font-size:32px}
+.ctaw{top:228px;left:84px;right:84px}.ctaw h1{font-size:68px}
+.pol{margin-top:28px;height:310px}.pol div{width:210px;height:270px;padding:10px 10px 34px;margin:0 -16px}
+.ctat{font-size:24px;margin-top:10px}.cred{bottom:34px;font-size:16px}
+.foot{bottom:44px;transform:scale(.78)}
+.f-prof{top:230px!important;height:600px!important;width:80px!important;right:34px!important}
+.f-dist{top:300px!important;height:110px!important;left:84px!important;width:912px!important}`:'');
 const SW=`<svg class=sw viewBox="0 0 430 34"><path d="M4 26 C120 6 310 4 426 20" fill="none" stroke="#f1d9ad" stroke-width="4" stroke-linecap="round"/></svg>`;
 const ICX={...ICONES,
  nao:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 8.5 7 7M15.5 8.5l-7 7"/></svg>`,
@@ -105,13 +121,13 @@ function page(p){
  const frames=Math.round(p.total*FPS);
  const b=await chromium.launch();const pg=await b.newPage({viewport:{width:W,height:H}});
  await pg.setContent(page(p),{waitUntil:'networkidle'});await pg.evaluate(()=>document.fonts.ready);
- const av=await pg.evaluate(()=>{const o=[];document.querySelectorAll('.num').forEach(e=>{e.closest('.sc').style.opacity=1;let fs=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&fs>100){fs-=6;e.style.fontSize=fs+'px'}});return o});
- const out=f.replace(/\.json$/,'.mp4');
+ const av=await pg.evaluate(()=>{const o=[];document.querySelectorAll('.num').forEach(e=>{e.closest('.sc').style.opacity=1;let fs=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&fs>100){fs-=6;e.style.fontSize=fs+'px'}});document.querySelectorAll('.sc,.ctaw').forEach(e=>{const pv=e.style.opacity;e.style.opacity=1;const r=e.getBoundingClientRect(),pr=document.querySelector('.prog').getBoundingClientRect(),w=document.querySelector('.foot .wa').getBoundingClientRect();if(r.top<pr.bottom+10)o.push('AVISO: '+e.id+' invade o topo');if(e.classList.contains('ctaw')&&r.bottom>w.top-10)o.push('AVISO: '+e.id+' invade o WhatsApp');e.style.opacity=pv});return o});
+ const SUF=Q?'-quadrado':'';const out=f.replace(/\.json$/,SUF+'.mp4');
  const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate',String(FPS),'-c:v','mjpeg','-i','-',...(audio?['-i',audio,'-map','0:v','-map','1:a','-c:a','aac','-b:a','192k','-shortest']:[]),
   '-c:v','libx264','-pix_fmt','yuv420p','-preset','medium','-crf','19','-movflags','+faststart',out]);
  let er='';ff.stderr.on('data',d=>er+=d);
  for(let k=0;k<frames;k++){await pg.evaluate(t=>window.setT(t),k/FPS);const buf=await pg.screenshot({type:'jpeg',quality:90});
   if(!ff.stdin.write(buf))await new Promise(r=>ff.stdin.once('drain',r));}
  ff.stdin.end();await new Promise((r,j)=>ff.on('close',c=>c===0?r():j(new Error(er))));
- await pg.evaluate(t=>window.setT(t),2.2);await pg.screenshot({path:f.replace(/\.json$/,'-capa.png')});await b.close();
+ await pg.evaluate(t=>window.setT(t),2.2);await pg.screenshot({path:f.replace(/\.json$/,SUF+'-capa.png')});await b.close();
  console.log(out,p.total.toFixed(1)+'s',frames+' quadros',av.join(' | ')||'ok');})();
