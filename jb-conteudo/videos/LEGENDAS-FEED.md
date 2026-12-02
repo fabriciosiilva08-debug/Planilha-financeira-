@@ -100,3 +100,16 @@ Quer transformar esse print em viagem de verdade? A J&B monta o roteiro completo
 Fotos (Unsplash): Davi Costa, Celso Hashimoto, Angel Ceballos, Triston Dunn, Allan Rodrigues, Spencer Davis, Paulo Freitas, Roméo A., Natalia Malaia, Cynthia Winward, Svetlana Gumerova, Ian Talmacs, Alberto Lora, André Luís Rocha, Andrew Svk, Alex Azabache, Carolina Munemasa, Spenser Sembrat, Gonzalo Kenny, Anna Sullivan, Marco D'Abramo e Ishan @seefromthesky.
 
 #viagem #proximodestino #tireumprint #roteirodeviagem #viageminternacional #turismo #jbconsultoriadeviagens
+
+## 10-seguro-telemedicina (vertical e quadrado)
+Passou mal na viagem? Seu seguro pode ter um médico no seu celular. 📱🩺
+
+✅ Muitos planos de seguro viagem oferecem telemedicina: consulta por vídeo pelo app, ideal para casos simples, sem sair do hotel.
+⚠️ Mas ela não substitui a emergência: em urgência, ligue para a central 24h do seguro e tenha o número da apólice à mão.
+🇪🇺 Vai para a Europa? No Espaço Schengen, o seguro com cobertura médica mínima de 30 mil euros é exigido na entrada.
+
+Antes de embarcar, confira se a cobertura vale no destino e em todos os dias da viagem, e se a telemedicina está inclusa no seu plano.
+
+Quer ajuda para escolher o seguro certo? Fale com a J&B no WhatsApp (54) 98105-1995 ou no direct. 🌿
+
+#seguroviagem #telemedicina #dicasdeviagem #viagem #europa #schengen #viajarcomseguranca
