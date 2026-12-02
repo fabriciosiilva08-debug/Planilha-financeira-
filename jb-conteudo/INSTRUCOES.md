@@ -63,3 +63,7 @@ Elegante, acolhedor e consultivo, em português do Brasil. Frases curtas, sem ex
   (`ffmpeg -i audio -af silencedetect=noise=-30dB:d=0.18 -f null -`).
 - Fotos: só com licença de uso (ex.: Unsplash, registrando o download pela ferramenta) e conferindo que mostram o lugar certo.
   Guarde em `assets/fotos/<lugar>/` com um CREDITOS.md.
+
+### Vídeo "Tire um print" (video_print.js)
+- `node video_print.js videos/projeto.json [--quadrado]`: cartões de embarque da J&B trocando rápido (≈0,34 s cada) sobre fotos reais, com a chamada "Tire um print e descubra seu próximo destino". Sem áudio (música entra no app).
+- O QR code e o código de barras são decorativos. Não use logos de órgãos ou companhias aéreas.

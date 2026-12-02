@@ -1,0 +1,64 @@
+{
+ "titulo": "Tire um print e descubra seu próximo destino",
+ "chamada": "Tire um *print* e descubra seu próximo destino!",
+ "rodape": "Comente qual destino saiu pra você ✈️",
+ "porCartao": 0.34,
+ "voltas": 4,
+ "creditos": "Fotos: Unsplash (créditos na legenda)",
+ "destinos": [
+  {
+   "nome": "Rio de Janeiro",
+   "local": "Rio de Janeiro, Brasil",
+   "regiao": "Brasil • Sudeste",
+   "foto": "assets/fotos/sorteio/rio.jpg"
+  },
+  {
+   "nome": "Cambará do Sul",
+   "local": "Cânion Itaimbezinho, RS",
+   "regiao": "Brasil • Sul",
+   "foto": "assets/fotos/itaimbezinho/01-borda-araucarias.jpg"
+  },
+  {
+   "nome": "Bariloche",
+   "local": "Patagônia, Argentina",
+   "regiao": "América do Sul",
+   "foto": "assets/fotos/sorteio/bariloche.jpg"
+  },
+  {
+   "nome": "Lisboa",
+   "local": "Portugal",
+   "regiao": "Europa",
+   "foto": "assets/fotos/portugal/01-torre-de-belem.jpg"
+  },
+  {
+   "nome": "Paris",
+   "local": "França",
+   "regiao": "Europa",
+   "foto": "assets/fotos/paris/01-torre-sena.jpg"
+  },
+  {
+   "nome": "Santorini",
+   "local": "Ilhas Cíclades, Grécia",
+   "regiao": "Europa",
+   "foto": "assets/fotos/sorteio/santorini.jpg"
+  },
+  {
+   "nome": "Porto",
+   "local": "Portugal",
+   "regiao": "Europa",
+   "foto": "assets/fotos/portugal/04-porto.jpg"
+  },
+  {
+   "nome": "Cairo e Gizé",
+   "local": "Egito",
+   "regiao": "África",
+   "foto": "assets/fotos/egito/01-esfinge-piramide.jpg"
+  },
+  {
+   "nome": "Maldivas",
+   "local": "Oceano Índico",
+   "regiao": "Ásia",
+   "foto": "assets/fotos/maldivas/01-bangalos.jpg"
+  }
+ ]
+}

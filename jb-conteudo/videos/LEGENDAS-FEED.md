@@ -88,3 +88,15 @@ A última maravilha do mundo antigo ainda de pé fica no Egito. 🏛️
 Salve e mande para quem sonha com o Egito. A J&B cuida de tudo: WhatsApp (54) 98105-1995 ou direct. ✈️
 
 #egito #egypt #piramides #giza #cairo #viagem #viageminternacional #roteirodeviagem
+
+## 09-tire-um-print (story e -quadrado)
+
+Tire um print e descubra seu próximo destino! 📸✈️
+
+Pause o vídeo na hora que quiser e veja qual cartão de embarque saiu pra você. Depois conta aqui nos comentários: qual foi o seu destino?
+
+Quer transformar esse print em viagem de verdade? A J&B monta o roteiro completo: WhatsApp (54) 98105-1995 ou direct.
+
+Fotos (Unsplash): Davi Costa, Jaime Spaniol, Gonzalo Kenny, Angel Ceballos, Svetlana Gumerova, Alberto Lora, Marco D'Abramo, Alex Azabache e Ishan @seefromthesky.
+
+#viagem #proximodestino #tireumprint #roteirodeviagem #viageminternacional #turismo #jbconsultoriadeviagens
