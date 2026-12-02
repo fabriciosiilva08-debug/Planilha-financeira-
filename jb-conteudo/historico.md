@@ -46,3 +46,4 @@
 2026-12-01 18h53 | dica | viajar nas festas de fim de ano (antecedência, horários em 25/12 e 1/1, chegar cedo ao aeroporto) | posts/2026-12-01/18h53-viagem-fim-de-ano.json
 2026-12-02 09h53 | curiosidade | Salto Ángel (Venezuela), 979 m total, 807 m de queda livre, Canaima UNESCO 1994 | posts/2026-12-02/09h53-salto-angel.json
 2026-12-02 11h53 | dica | voo atrasado (ANAC Res. 400: alimentação a partir de 2 h, hospedagem/transporte a partir de 4 h, guardar comprovantes) | posts/2026-12-02/11h53-voo-atrasado.json
+2026-12-02 13h53 | curiosidade | Mar Morto, ~430 m abaixo do nível do mar (ponto mais baixo em terra), salinidade ~34% | posts/2026-12-02/13h53-mar-morto.json
