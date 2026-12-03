@@ -3,7 +3,9 @@
 //   "titulo":"texto com *destaque*",
 //   dica: "itens":[{"t":"...","d":"...","icone":"opcional"}] (3 itens)
 //   curiosidade: "numero":"opcional", "texto":"..."
-//   "cta":"SALVE PARA LEMBRAR", "formato":"feed" (opcional: 1080x1350 para o feed; sem ele, story 1080x1920)}
+//   "cta":"SALVE PARA LEMBRAR", "formato":"feed" (opcional: 1080x1350 para o feed; sem ele, story 1080x1920)
+//   "foto":"assets/fotos/stories/x.jpg" (opcional, só story: foto com moldura dourada no topo), "fotoPos":"50% 50%",
+//   "fotoCredito":"Foto: Nome / Unsplash"}
 // Ícones disponíveis: mala, moedas, alerta, aviao, passaporte, relogio, cartao, remedio, tomada,
 //   mapa, documento, check, lua, camera, globo. Sem ícone, o círculo mostra o número do item.
 // Layout champanhe/dourado com moldura, logo ORIGINAL da J&B (assets/logo.png, sem alteração)
@@ -89,8 +91,24 @@ body.feed{height:1350px}
 .feed .foot{bottom:128px}
 .feed .wa{gap:20px;padding:14px 44px 14px 30px;border-width:2.5px}.feed .wa svg{width:44px;height:44px}
 .feed .wa .sep{height:54px}.feed .wa .l{font-size:22px}.feed .wa .num{font-size:40px}
-.feed .cta{bottom:58px;font-size:25px;gap:14px}.feed .cta svg{width:27px;height:27px}`;
-function html(p){let body;const F=p.formato==='feed';const fs1=F?(p.titulo.length>40?64:74):(p.titulo.length>40?80:92);
+.feed .cta{bottom:58px;font-size:25px;gap:14px}.feed .cta svg{width:27px;height:27px}
+/* variante com foto (story 1080x1920): "foto" no JSON */
+.ph{position:absolute;left:86px;right:86px;top:222px;height:440px;border-radius:34px;overflow:hidden;padding:5px;
+ background:linear-gradient(135deg,#f6e6c8,#c39760 30%,#f3ddb4 55%,#b5844f 80%,#ecd3a6);box-shadow:0 14px 34px rgba(110,70,35,.28)}
+.ph img{width:100%;height:100%;object-fit:cover;border-radius:30px;display:block}
+.comfoto .logo{top:34px;width:178px}
+.comfoto .wrap{top:624px}
+.comfoto .tag{padding:14px 52px;font-size:28px}
+.comfoto .kick{margin:30px 0 -22px;font-size:25px}
+.comfoto h1{margin:34px 0 4px}
+.comfoto .swoosh{width:360px;height:28px;margin:0 0 18px 140px}
+.comfoto .item{gap:26px;padding:18px 0}
+.comfoto .ic{width:104px;height:104px}.comfoto .ic svg{width:56px;height:56px}.comfoto .ic b{font-size:48px}
+.comfoto .t{font-size:37px}.comfoto .d{font-size:28px;margin-top:4px}
+.comfoto .cur{padding:22px 10px 28px}.comfoto .big{font-size:170px}.comfoto .txt{font-size:39px;line-height:1.38}
+.ph .cred{position:absolute;right:24px;top:18px;font-size:16px;color:rgba(255,255,255,.85);text-shadow:0 1px 4px rgba(0,0,0,.6)}`;
+function html(p){let body;const F=p.formato==='feed';const FO=!!p.foto&&!F;const fs1=F?(p.titulo.length>40?64:74):FO?(p.titulo.length>40?70:80):(p.titulo.length>40?80:92);
+ const ph=FO?`<div class=ph><img src="data:image/jpeg;base64,${fs.readFileSync(path.resolve(__dirname,p.foto)).toString('base64')}" style="object-position:${p.fotoPos||'50% 50%'}">${p.fotoCredito?`<div class=cred>${esc(p.fotoCredito)}</div>`:''}</div>`:'';
  const kick=p.chapeu?`<div class=kick>${esc(p.chapeu)}</div>`:'';
  const sw=`<svg class=swoosh viewBox="0 0 420 34"><path d="M4 26 C120 6 300 4 416 20" fill="none" stroke="#5a3620" stroke-width="4" stroke-linecap="round"/></svg>`;
  if(p.tipo==='dica'){body=`${kick}<h1 style="font-size:${fs1}px">${hl(p.titulo)}</h1>${sw}<div class=items>`+
@@ -100,8 +118,8 @@ function html(p){let body;const F=p.formato==='feed';const fs1=F?(p.titulo.lengt
  const num=(MARCA.whatsapp||'').trim();
  const wa=`<div class=wa>${WA}<div class=sep></div><div>`+(num?`<div class=l>Dúvidas? Chame no WhatsApp</div><div class=num>${esc(num)}</div>`
   :`<div class=num style="font-size:40px">${esc(MARCA.whatsapp_rotulo||'Fale com a J&B no WhatsApp')}</div>`)+`</div></div>`;
- return `<!doctype html><html><head><meta charset=utf-8><style>${css}</style></head><body class="${F?'feed':''}"><div class=frame><div class=paper><div class=glow></div>
- <img class=logo src="${LOGO}">
+ return `<!doctype html><html><head><meta charset=utf-8><style>${css}</style></head><body class="${F?'feed':FO?'comfoto':''}"><div class=frame><div class=paper><div class=glow></div>
+ <img class=logo src="${LOGO}">${ph}
  <div class=wrap><div class=tag>${esc(p.tag||(p.tipo==='dica'?'Dica da consultora':'Você sabia?'))}</div>${body}</div>
  <svg class=wave viewBox="0 0 1000 300" preserveAspectRatio="none"><defs><linearGradient id=g x1=0 x2=1><stop offset=0 stop-color="#c3955c"/><stop offset=.5 stop-color="#f1d9ad"/><stop offset=1 stop-color="#b9864f"/></linearGradient></defs>
  <path d="M0 60 C250 120 520 0 1000 50 L1000 300 L0 300z" fill="rgba(226,196,156,.38)"/><path d="M0 60 C250 120 520 0 1000 50" fill="none" stroke="url(#g)" stroke-width="5"/></svg>
