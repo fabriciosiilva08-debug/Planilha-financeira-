@@ -2,3 +2,4 @@
 - sagrada-familia.jpg: Logan Armstrong — https://unsplash.com/photos/hVhfqhDYciU
 - restaurante.jpg: Hitesh Dewasi — https://unsplash.com/photos/5JwBbnyZzfc
 - dolar-euro.jpg: Eric Prouzet — https://unsplash.com/photos/4Ah6xLAQqaU
+- titicaca.jpg: Jeison Higuita — https://unsplash.com/photos/xq0MW-DM6Cc

@@ -54,3 +54,4 @@
 2026-12-03 09h54 | dica | gorjeta no exterior (EUA esperada em restaurantes, a partir de ~15%; França service compris; Japão não é costume) | posts/2026-12-03/09h54-gorjeta.json
 2026-12-03 11h54 | curiosidade | Sagrada Família (Barcelona), 172,5 m com a Torre de Jesus (2026), igreja mais alta do mundo, obra desde 1882 | posts/2026-12-03/11h54-sagrada-familia.json
 2026-12-03 13h54 | dica | dinheiro em espécie (levar um pouco para a chegada, acima de US$ 10 mil declarar na e-DBV, dividir o dinheiro/cofre) | posts/2026-12-03/13h54-dinheiro-especie.json
+2026-12-03 15h54 | curiosidade | Lago Titicaca (Peru/Bolívia), ~3.810 m, lago navegável por grandes embarcações mais alto do mundo | posts/2026-12-03/15h54-lago-titicaca.json
