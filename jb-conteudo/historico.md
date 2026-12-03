@@ -52,3 +52,4 @@
 2026-12-02 19h53 | dica | check-in online (abertura varia por companhia, escolher assento cedo, cartão de embarque no celular + documentos) | posts/2026-12-02/19h53-check-in-online.json
 2026-12-02 21h54 | curiosidade | Taj Mahal (Índia), +20 mil trabalhadores (estimativa), 1631-1648, UNESCO 1983 | posts/2026-12-02/21h54-taj-mahal.json
 2026-12-03 09h54 | dica | gorjeta no exterior (EUA esperada em restaurantes, a partir de ~15%; França service compris; Japão não é costume) | posts/2026-12-03/09h54-gorjeta.json
+2026-12-03 11h54 | curiosidade | Sagrada Família (Barcelona), 172,5 m com a Torre de Jesus (2026), igreja mais alta do mundo, obra desde 1882 | posts/2026-12-03/11h54-sagrada-familia.json
