@@ -70,6 +70,7 @@ Elegante, acolhedor e consultivo, em português do Brasil. Frases curtas, sem ex
 
 ### Vídeo "um destino para cada mês" (video_meses.js)
 - `node video_meses.js videos/projeto.json [--quadrado]`: foto em tela cheia com zoom suave, título de abertura, mês em itálico dourado + destino trocando rápido (≈1,25 s cada) e fechamento com chamada. Sem áudio (música entra no app). Logo e WhatsApp em todas as cenas.
+  Com narração: no JSON, "audio" (arquivo em videos/), "inicios" (segundo em que cada mês começa, pelas pausas do silencedetect), "fimEm" e "duracao".
 
 ### Arte de promoção/pacote (promo.js)
 - `node promo.js posts/promocoes/AAAA-MM-DD-slug.json`: story 1080x1920 no layout champanhe, com foto, selo, detalhes do pacote, quadro de preços, texto legal e WhatsApp.

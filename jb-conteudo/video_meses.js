@@ -45,11 +45,11 @@ function page(p){const fotos=[p.fotoAbertura,...p.meses.map(m=>m.foto)];const po
  <div class=fim id=fim><h2>${hl(p.fim.titulo)}</h2><div class=c>${esc(p.fim.cta)}</div></div>
  <div class=foot><div class=wa>${WA}<div class=sep></div><div><div class=l>Dúvidas? Chame no WhatsApp</div><div class=num2>${esc((MARCA.whatsapp||'').trim())}</div></div></div></div>
  ${p.creditos?`<div class=cred id=cred>${esc(p.creditos)}</div>`:''}<div class=frame></div>
- <script>const N=${p.meses.length},A=${p.abertura},PM=${p.porMes},F=${p.final};
+ <script>const N=${p.meses.length},A=${p.abertura},PM=${p.porMes},F=${p.final},S=${JSON.stringify(p.S)},TOT=${p.total};
  const ease=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
  function show(id,on){const e=document.getElementById(id);if(e)e.style.display=on?'block':'none';return e}
  window.setT=function(t){let foto,lt,dur,k=-1,fase;
-  if(t<A){fase='intro';foto=0;lt=t;dur=A}else if(t<A+N*PM){fase='mes';k=Math.floor((t-A)/PM);foto=k+1;lt=t-A-k*PM;dur=PM}else{fase='fim';foto=0;lt=t-A-N*PM;dur=F}
+  if(t<S[0]){fase='intro';foto=0;lt=t;dur=S[0]}else if(t<S[N]){fase='mes';k=0;while(k<N-1&&t>=S[k+1])k++;foto=k+1;lt=t-S[k];dur=S[k+1]-S[k]}else{fase='fim';foto=0;lt=t-S[N];dur=TOT-S[N]}
   for(let j=0;j<=N;j++)document.getElementById('p'+j).style.display=j===foto?'block':'none';
   const im=document.querySelector('#p'+foto+' img');const z=fase==='fim'?1.16+0.04*lt/dur:(fase==='intro'?1.02+0.10*lt/dur:1.04+0.06*lt/dur);
   im.style.transform='scale('+z+')';im.style.filter=fase==='fim'?'brightness(.62)':'none';
@@ -59,11 +59,14 @@ function page(p){const fotos=[p.fotoAbertura,...p.meses.map(m=>m.foto)];const po
   show('cred',fase==='fim');};</script></body></html>`;}
 (async()=>{const f=path.resolve(process.argv[2]);const p=JSON.parse(fs.readFileSync(f,'utf8'));
  p.porMes=p.porMes||1.25;p.abertura=p.abertura||3.2;p.final=p.final||4;
- const total=p.abertura+p.meses.length*p.porMes+p.final,frames=Math.round(total*FPS);
+ // tempos: "inicios" (início de cada mês, s) + "fimEm" (início do fechamento) + "duracao"; senão, ritmo fixo porMes
+ p.S=p.inicios?[...p.inicios,p.fimEm]:[...Array(p.meses.length+1).keys()].map(i=>p.abertura+i*p.porMes);
+ const total=p.duracao||(p.S[p.meses.length]+p.final),frames=Math.round(total*FPS);p.total=total;
+ const AUD=p.audio?path.resolve(path.dirname(f),p.audio):null;
  const b=await chromium.launch();const pg=await b.newPage({viewport:{width:W,height:H}});
  await pg.setContent(page(p),{waitUntil:'networkidle'});await pg.evaluate(()=>document.fonts.ready);
  const SUF=Q?'-quadrado':'';const out=f.replace(/\.json$/,SUF+'.mp4');
- const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate',String(FPS),'-c:v','mjpeg','-i','-','-c:v','libx264','-pix_fmt','yuv420p','-preset','medium','-crf','19','-movflags','+faststart',out]);
+ const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate',String(FPS),'-c:v','mjpeg','-i','-',...(AUD?['-i',AUD,'-c:a','aac','-b:a','192k','-shortest']:[]),'-c:v','libx264','-pix_fmt','yuv420p','-preset','medium','-crf','19','-movflags','+faststart',out]);
  let er='';ff.stderr.on('data',d=>er+=d);
  for(let k=0;k<frames;k++){await pg.evaluate(t=>window.setT(t),k/FPS);const buf=await pg.screenshot({type:'jpeg',quality:90});if(!ff.stdin.write(buf))await new Promise(r=>ff.stdin.once('drain',r));}
  ff.stdin.end();await new Promise((r,j)=>ff.on('close',c=>c===0?r():j(new Error(er))));
