@@ -57,3 +57,4 @@
 2026-12-03 15h54 | curiosidade | Lago Titicaca (Peru/Bolívia), ~3.810 m, lago navegável por grandes embarcações mais alto do mundo | posts/2026-12-03/15h54-lago-titicaca.json
 2026-12-03 17h53 | dica | cota de compras na volta (US$ 1.000 por pessoa via aérea, individual, excedente paga 50%) | posts/2026-12-03/17h53-cota-compras.json
 2026-12-03 19h53 | curiosidade | Monte Everest, 8.848,86 m (altura oficial anunciada por Nepal e China em dez/2020) | posts/2026-12-03/19h53-everest.json
+2026-12-03 21h53 | dica | antecedência no aeroporto (nacional ~2 h, internacional ~3 h, confirmar com a companhia) | posts/2026-12-03/21h53-antecedencia-aeroporto.json
