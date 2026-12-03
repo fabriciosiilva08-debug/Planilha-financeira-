@@ -10,17 +10,19 @@
   "titulo": "Qual mês é o *seu*?",
   "cta": "SALVE E PLANEJE COM A J&B"
  },
- "creditos": "Fotos: Thayran Melo, Celso Hashimoto, Mauro Lima, Caio Arbulu, Charles Betito Filho, Nathan Mateus, Seiji Seiji, André Luís Rocha, Allan Rodrigues, Mayumi Maciel, Victor Rutka e Peter Burdon / Unsplash",
+ "creditos": "Fotos: Mauro Lima, Caio Arbulu, Charles Betito Filho, Nathan Mateus, Seiji Seiji, André Luís Rocha, Allan Rodrigues e Mayumi Maciel / Unsplash · Vídeos: 6922255, alexandergomes2309, STEVENOLETO e Kililla / Pixabay",
  "meses": [
   {
    "mes": "Janeiro",
    "local": "Florianópolis, SC",
-   "foto": "assets/fotos/meses/01-florianopolis.jpg"
+   "foto": "assets/fotos/meses/01-florianopolis.jpg",
+   "video": "assets/videos/meses/01-florianopolis.webm"
   },
   {
    "mes": "Fevereiro",
    "local": "Salvador, BA",
-   "foto": "assets/fotos/meses/02-salvador.jpg"
+   "foto": "assets/fotos/meses/02-salvador.jpg",
+   "video": "assets/videos/meses/02-salvador.webm"
   },
   {
    "mes": "Março",
@@ -65,12 +67,14 @@
   {
    "mes": "Novembro",
    "local": "Foz do Iguaçu, PR",
-   "foto": "assets/fotos/meses/11-foz-do-iguacu.jpg"
+   "foto": "assets/fotos/meses/11-foz-do-iguacu.jpg",
+   "video": "assets/videos/meses/11-foz-do-iguacu.webm"
   },
   {
    "mes": "Dezembro",
    "local": "Rio de Janeiro, RJ",
-   "foto": "assets/fotos/meses/12-rio.jpg"
+   "foto": "assets/fotos/meses/12-rio.jpg",
+   "video": "assets/videos/meses/12-rio.webm"
   }
  ],
  "inicios": [
