@@ -59,3 +59,4 @@
 2026-12-03 19h53 | curiosidade | Monte Everest, 8.848,86 m (altura oficial anunciada por Nepal e China em dez/2020) | posts/2026-12-03/19h53-everest.json
 2026-12-03 21h53 | dica | antecedência no aeroporto (nacional ~2 h, internacional ~3 h, confirmar com a companhia) | posts/2026-12-03/21h53-antecedencia-aeroporto.json
 2026-12-04 09h53 | curiosidade | Golden Gate (São Francisco), inaugurada em 1937, cor International Orange | posts/2026-12-04/09h53-golden-gate.json
+2026-12-04 11h53 | dica | viajar só com RG/CIN no Mercosul (emitido há menos de 10 anos, bom estado, CNH não vale) | posts/2026-12-04/11h53-rg-mercosul.json
