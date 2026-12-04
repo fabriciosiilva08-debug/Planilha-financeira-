@@ -1,0 +1,92 @@
+{
+ "titulo": "Power bank no avião (regras da ANAC) — fotos",
+ "creditos": "Fotos: I'M ZION, Joshua Woroniecki e Karsten Winegeart / Unsplash",
+ "cenas": [
+  {
+   "ini": 0,
+   "fim": 5.8,
+   "foto": "assets/fotos/power-bank/01-powerbank-celular.jpg",
+   "mov": "in",
+   "tipo": "capa",
+   "tag": "Dica da consultora",
+   "chapeu": "Regras da ANAC",
+   "titulo": "Power bank no *avião*: o que mudou"
+  },
+  {
+   "ini": 5.8,
+   "fim": 12.4,
+   "foto": "assets/fotos/power-bank/02-mala-de-bordo.jpg",
+   "mov": "out",
+   "tipo": "itens",
+   "chapeu": "Regra 1 de 3",
+   "titulo": "Só na *bagagem de mão*",
+   "itens": [
+    {
+     "icone": "check",
+     "t": "Mala de mão ou junto ao corpo",
+     "em": 6.8
+    },
+    {
+     "icone": "nao",
+     "t": "Despachar é proibido",
+     "em": 10.6
+    }
+   ]
+  },
+  {
+   "ini": 12.4,
+   "fim": 17.15,
+   "foto": "assets/fotos/power-bank/03-cabine.jpg",
+   "mov": "in",
+   "tipo": "itens",
+   "chapeu": "Regra 2 de 3",
+   "titulo": "Durante o *voo*",
+   "itens": [
+    {
+     "icone": "nao",
+     "t": "Proibido recarregar o power bank a bordo",
+     "em": 13.6
+    }
+   ]
+  },
+  {
+   "ini": 17.15,
+   "fim": 24.4,
+   "foto": "assets/fotos/power-bank/04-dois-powerbanks.jpg",
+   "mov": "dir",
+   "tipo": "itens",
+   "chapeu": "Regra 3 de 3",
+   "titulo": "Confira os *limites*",
+   "itens": [
+    {
+     "icone": "bateria",
+     "t": "Capacidade (Wh)",
+     "em": 18.3
+    },
+    {
+     "icone": "moedas",
+     "t": "Quantidade por passageiro",
+     "em": 19.9
+    },
+    {
+     "icone": "aviao",
+     "t": "Regras da sua companhia aérea",
+     "em": 21.6
+    }
+   ]
+  },
+  {
+   "ini": 24.4,
+   "fim": 30.6,
+   "tipo": "cta",
+   "titulo": "Viaje *sem susto* com a J&B",
+   "cta": "SALVE E MANDE PARA QUEM VAI VIAJAR",
+   "fotos": [
+    "assets/fotos/power-bank/01-powerbank-celular.jpg",
+    "assets/fotos/power-bank/02-mala-de-bordo.jpg",
+    "assets/fotos/power-bank/03-cabine.jpg"
+   ]
+  }
+ ],
+ "audio": "01-power-bank-narracao.mp3"
+}

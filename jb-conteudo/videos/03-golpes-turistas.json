@@ -1,0 +1,41 @@
+{
+ "titulo": "Golpes contra turistas",
+ "cenas": [
+  {
+   "tipo": "capa",
+   "chapeu": "Segurança",
+   "titulo": "3 golpes que pegam *turista* distraído",
+   "fala": "Tem golpista que adora turista distraído. Olha esses três cuidados pra sua próxima viagem."
+  },
+  {
+   "tipo": "item",
+   "icone": "mapa",
+   "n": "1 / 3",
+   "t": "Táxi só oficial ou por app",
+   "d": "Fuja de quem oferece corrida fora do ponto ou da plataforma.",
+   "fala": "Um: use táxi oficial ou aplicativo, e desconfie de quem oferece corrida fora do ponto ou da plataforma."
+  },
+  {
+   "tipo": "item",
+   "icone": "alerta",
+   "n": "2 / 3",
+   "t": "Cuidado com distrações",
+   "d": "Esbarrão, pergunta ou confusão podem ser a deixa para levar sua carteira.",
+   "fala": "Dois: cuidado com distrações. Um esbarrão ou uma pergunta podem ser a deixa pra alguém levar a sua carteira."
+  },
+  {
+   "tipo": "item",
+   "icone": "camera",
+   "n": "3 / 3",
+   "t": "Discrição com objetos de valor",
+   "d": "Evite exibir celular, câmera e joias em lugares cheios.",
+   "fala": "Três: em lugares muito cheios, evite exibir celular, câmera e joias."
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Viaje *tranquilo* com a J&B",
+   "cta": "SALVE E MANDE PARA QUEM VAI VIAJAR",
+   "fala": "Salva esse vídeo e manda pra quem vai viajar. E pra planejar a sua viagem com segurança, fala com a J&B no WhatsApp."
+  }
+ ]
+}
