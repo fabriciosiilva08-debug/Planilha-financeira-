@@ -61,3 +61,4 @@
 2026-12-04 09h53 | curiosidade | Golden Gate (São Francisco), inaugurada em 1937, cor International Orange | posts/2026-12-04/09h53-golden-gate.json
 2026-12-04 11h53 | dica | viajar só com RG/CIN no Mercosul (emitido há menos de 10 anos, bom estado, CNH não vale) | posts/2026-12-04/11h53-rg-mercosul.json
 2026-12-04 13h53 | curiosidade | Coliseu (Roma), inaugurado em 80 d.C. com 100 dias de jogos, ~50 mil espectadores | posts/2026-12-04/13h53-coliseu.json
+2026-12-04 15h53 | dica | identificar a mala (etiqueta com nome/telefone dentro e fora, foto da mala, tirar etiquetas antigas) | posts/2026-12-04/15h53-identificar-mala.json
