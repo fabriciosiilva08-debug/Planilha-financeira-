@@ -64,3 +64,4 @@
 2026-12-04 15h53 | dica | identificar a mala (etiqueta com nome/telefone dentro e fora, foto da mala, tirar etiquetas antigas) | posts/2026-12-04/15h53-identificar-mala.json
 2026-12-04 17h53 | curiosidade | Chichén Itzá (México), pirâmide de Kukulcán com 365 degraus (4x91+1), serpente de sombra nos equinócios | posts/2026-12-04/17h53-chichen-itza.json
 2026-12-04 19h53 | dica | o que nunca despachar (documentos/dinheiro, remédios de uso contínuo, muda de roupa e carregador na bagagem de mão) | posts/2026-12-04/19h53-bagagem-mao-essencial.json
+2026-12-04 21h53 | curiosidade | Stonehenge (Inglaterra), construção a partir de ~3000 a.C., pedras centrais ~2500 a.C., alinhado com os solstícios | posts/2026-12-04/21h53-stonehenge.json

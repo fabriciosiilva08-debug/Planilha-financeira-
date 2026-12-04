@@ -12,3 +12,4 @@
 - mala-etiqueta.jpg: Marija Zaric — https://unsplash.com/photos/huz5p0pNnMI
 - chichen-itza.jpg: Christina Abken — https://unsplash.com/photos/JELUPXqdKDw
 - aeroporto-viajantes.jpg: Dimitris Asproloupos — https://unsplash.com/photos/LpgbuWdT5mk
+- stonehenge.jpg: Priyank V — https://unsplash.com/photos/yP8HHiF2okM
