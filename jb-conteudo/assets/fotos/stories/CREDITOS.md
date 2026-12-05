@@ -16,3 +16,4 @@
 - celular-cafe.jpg: Patrick Tomasso — https://unsplash.com/photos/IDN8NVELy0E
 - bondinho-pao-de-acucar.jpg: F Cary Snyder — https://unsplash.com/photos/76L0Hup2Zyo
 - hotel-recepcao.jpg: Helena Lopes — https://unsplash.com/photos/QpjyqYy5R-U
+- estatua-liberdade.jpg: Pierre Blaché — https://unsplash.com/photos/VMNG8BYFQfs
