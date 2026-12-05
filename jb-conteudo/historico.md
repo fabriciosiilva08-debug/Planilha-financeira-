@@ -69,3 +69,4 @@
 2026-12-05 11h53 | curiosidade | Bondinho do Pão de Açúcar (RJ), 1º trecho 27/10/1912, topo em jan/1913, primeiro teleférico do Brasil | posts/2026-12-05/11h53-bondinho-pao-de-acucar.json
 2026-12-05 13h53 | dica | o que conferir na reserva de hotel (cancelamento, taxa de turismo local, horários de check-in/out) | posts/2026-12-05/13h53-reserva-hotel.json
 2026-12-05 15h53 | curiosidade | Estátua da Liberdade (NY), inaugurada em 28/10/1886, presente da França, cobre ficou verde pela oxidação | posts/2026-12-05/15h53-estatua-liberdade.json
+2026-12-05 17h53 | dica | qual assento escolher (janela para descansar, corredor para se movimentar, saída de emergência tem regras da companhia) | posts/2026-12-05/17h53-escolher-assento.json

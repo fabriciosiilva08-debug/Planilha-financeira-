@@ -17,3 +17,4 @@
 - bondinho-pao-de-acucar.jpg: F Cary Snyder — https://unsplash.com/photos/76L0Hup2Zyo
 - hotel-recepcao.jpg: Helena Lopes — https://unsplash.com/photos/QpjyqYy5R-U
 - estatua-liberdade.jpg: Pierre Blaché — https://unsplash.com/photos/VMNG8BYFQfs
+- aviao-janelas.jpg: Fabio Sasso — https://unsplash.com/photos/q6wJ3pFWN3Y
