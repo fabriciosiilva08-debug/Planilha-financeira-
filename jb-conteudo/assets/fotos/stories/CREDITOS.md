@@ -15,3 +15,4 @@
 - stonehenge.jpg: Priyank V — https://unsplash.com/photos/yP8HHiF2okM
 - celular-cafe.jpg: Patrick Tomasso — https://unsplash.com/photos/IDN8NVELy0E
 - bondinho-pao-de-acucar.jpg: F Cary Snyder — https://unsplash.com/photos/76L0Hup2Zyo
+- hotel-recepcao.jpg: Helena Lopes — https://unsplash.com/photos/QpjyqYy5R-U
