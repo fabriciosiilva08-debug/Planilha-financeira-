@@ -65,3 +65,4 @@
 2026-12-04 17h53 | curiosidade | Chichén Itzá (México), pirâmide de Kukulcán com 365 degraus (4x91+1), serpente de sombra nos equinócios | posts/2026-12-04/17h53-chichen-itza.json
 2026-12-04 19h53 | dica | o que nunca despachar (documentos/dinheiro, remédios de uso contínuo, muda de roupa e carregador na bagagem de mão) | posts/2026-12-04/19h53-bagagem-mao-essencial.json
 2026-12-04 21h53 | curiosidade | Stonehenge (Inglaterra), construção a partir de ~3000 a.C., pedras centrais ~2500 a.C., alinhado com os solstícios | posts/2026-12-04/21h53-stonehenge.json
+2026-12-05 09h53 | dica | Wi-Fi público com cuidado (evitar banco/compras, confirmar rede oficial, desligar conexão automática) | posts/2026-12-05/09h53-wifi-publico.json
