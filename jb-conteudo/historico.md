@@ -66,3 +66,4 @@
 2026-12-04 19h53 | dica | o que nunca despachar (documentos/dinheiro, remédios de uso contínuo, muda de roupa e carregador na bagagem de mão) | posts/2026-12-04/19h53-bagagem-mao-essencial.json
 2026-12-04 21h53 | curiosidade | Stonehenge (Inglaterra), construção a partir de ~3000 a.C., pedras centrais ~2500 a.C., alinhado com os solstícios | posts/2026-12-04/21h53-stonehenge.json
 2026-12-05 09h53 | dica | Wi-Fi público com cuidado (evitar banco/compras, confirmar rede oficial, desligar conexão automática) | posts/2026-12-05/09h53-wifi-publico.json
+2026-12-05 11h53 | curiosidade | Bondinho do Pão de Açúcar (RJ), 1º trecho 27/10/1912, topo em jan/1913, primeiro teleférico do Brasil | posts/2026-12-05/11h53-bondinho-pao-de-acucar.json
