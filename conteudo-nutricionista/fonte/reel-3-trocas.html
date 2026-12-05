@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reel – 3 trocas</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:"Inter",sans-serif;background:#F6F1E7;color:#24352A}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 90px;opacity:0}
+.h{font-family:"Inter Display","Inter",sans-serif;font-weight:800;letter-spacing:-.035em;line-height:1}
+.bg{position:absolute;inset:0;transition:none}
+.num{font-size:44px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:#24352A;color:#F6F1E7;padding:18px 36px;border-radius:999px}
+.card{width:880px;border-radius:48px;padding:56px 50px;margin-top:40px}
+.card .emoji{font-size:170px;line-height:1.1}
+.card .nome{font-size:76px;margin-top:16px}
+.antes{background:#fff;position:relative}
+.antes .x{position:absolute;top:-34px;right:-34px;width:130px;height:130px;border-radius:50%;background:#D9714E;color:#fff;display:grid;place-items:center;font-size:72px;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.antes .nome{text-decoration-color:#D9714E;text-decoration-thickness:8px}
+.depois{background:#4F6F52;color:#F6F1E7}
+.seta{font-size:110px;margin-top:30px;color:#D9714E;font-weight:800}
+.dica{font-size:42px;font-weight:600;margin-top:44px;max-width:860px;line-height:1.3}
+.perfil{position:absolute;bottom:120px;left:0;right:0;text-align:center;font-size:36px;font-weight:700;opacity:.6}
+.bar{position:absolute;top:90px;left:90px;right:90px;height:12px;border-radius:6px;background:rgba(36,53,42,.12)}
+.bar i{display:block;height:100%;width:0;border-radius:6px;background:#D9714E}
+</style></head>
+<body>
+<div class="bg" id="bg"></div>
+<div class="bar"><i id="prog"></i></div>
+
+<div class="scene" id="s0">
+  <div class="h" style="font-size:150px">3 trocas</div>
+  <div class="h" style="font-size:96px;margin-top:20px;color:#4F6F52">que toda nutri<br>faria no seu dia</div>
+  <div style="font-size:140px;margin-top:60px" class="pulse">👇</div>
+</div>
+
+<div class="scene troca" id="s1" data-a="🥤" data-an="Refrigerante" data-d="🍋" data-dn="Água com gás + limão" data-dica="Mesma sensação de &quot;gelado e borbulhante&quot;, sem as ~9 colheres de açúcar."></div>
+<div class="scene troca" id="s2" data-a="🍪" data-an="Biscoito recheado" data-d="🥣" data-dn="Iogurte natural + fruta" data-dica="Doce na medida, com proteína e fibra pra segurar a fome até o almoço."></div>
+<div class="scene troca" id="s3" data-a="🍞" data-an="Pão &quot;tipo integral&quot;" data-d="🌾" data-dn="Pão 100% integral" data-dica="Dica: a farinha integral precisa ser o 1º ingrediente do rótulo."></div>
+
+<div class="scene" id="s4">
+  <div class="h" style="font-size:120px">Qual você<br>começa <span style="color:#D9714E">hoje?</span></div>
+  <div style="font-size:52px;font-weight:600;margin-top:60px;line-height:1.4">Comenta o número 👇<br>e salva pra lembrar 🔖</div>
+</div>
+<div class="perfil">@suanutri</div>
+
+<script>
+// monta as cenas de troca
+document.querySelectorAll('.troca').forEach((s,i)=>{
+  s.innerHTML=`<div class="num">Troca ${i+1}</div>
+  <div class="card antes"><div class="emoji">${s.dataset.a}</div><div class="h nome">${s.dataset.an}</div><div class="x">✕</div></div>
+  <div class="seta">↓</div>
+  <div class="card depois"><div class="emoji">${s.dataset.d}</div><div class="h nome">${s.dataset.dn}</div></div>
+  <div class="dica">${s.dataset.dica}</div>`;
+});
+const TOTAL=17;
+const cenas=[[0,2.6],[2.6,7],[7,11.4],[11.4,15],[15,17]];
+const cores=['#F6F1E7','#F6F1E7','#DCE7D3','#F3D9CC','#F6F1E7'];
+const clamp=v=>Math.max(0,Math.min(1,v));
+const ease=v=>1-Math.pow(1-clamp(v),3);
+const back=v=>{v=clamp(v);const c=1.70158;return 1+(c+1)*Math.pow(v-1,3)+c*Math.pow(v-1,2);};
+window.render=function(t){
+  document.getElementById('prog').style.width=(100*t/TOTAL)+'%';
+  cenas.forEach(([a,b],i)=>{
+    const el=document.getElementById('s'+i);
+    const fadeIn=ease((t-a)/0.35), fadeOut=i===cenas.length-1?1:1-ease((t-(b-0.3))/0.3);
+    const on=t>=a&&t<b+0.01;
+    el.style.opacity=on?Math.min(fadeIn,fadeOut):0;
+    if(!on) return;
+    document.getElementById('bg').style.background=cores[i];
+    const lt=t-a;
+    if(i===0){
+      [...el.children].forEach((c,k)=>{const p=back((lt-k*0.25)/0.5);c.style.transform=`translateY(${(1-p)*120}px) scale(${0.8+0.2*p})`;c.style.opacity=clamp((lt-k*0.25)/0.3);});
+      el.querySelector('.pulse').style.transform+=` translateY(${Math.sin(lt*7)*18}px)`;
+    } else if(el.classList.contains('troca')){
+      const [num,antes,seta,depois,dica]=el.children;
+      const pop=(node,d)=>{const p=back((lt-d)/0.45);node.style.transform=`scale(${0.6+0.4*p})`;node.style.opacity=clamp((lt-d)/0.25);};
+      pop(num,0.05); pop(antes,0.25);
+      const x=antes.querySelector('.x'); const px=back((lt-1.1)/0.35); x.style.opacity=clamp((lt-1.1)/0.15); x.style.transform=`scale(${1.6-0.6*px}) rotate(${(1-px)*-30}deg)`;
+      const g=clamp((lt-1.1)/0.3);antes.querySelector('.emoji').style.filter=`grayscale(${g})`;antes.querySelector('.emoji').style.opacity=1-0.5*g;antes.querySelector('.nome').style.textDecorationLine=g>0.5?'line-through':'none';
+      pop(seta,1.5); pop(depois,1.75);
+      dica.style.opacity=clamp((lt-2.4)/0.4); dica.style.transform=`translateY(${(1-ease((lt-2.4)/0.5))*40}px)`;
+    } else {
+      [...el.children].forEach((c,k)=>{const p=back((lt-k*0.35)/0.5);c.style.transform=`scale(${0.7+0.3*p})`;c.style.opacity=clamp((lt-k*0.35)/0.3);});
+    }
+  });
+};
+window.TOTAL=TOTAL; render(0);
+</script>
+</body></html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Artes – Nutrição</title>
+<style>
+  :root{
+    --verde:#4F6F52; --verde-esc:#24352A; --creme:#F6F1E7; --terracota:#D9714E;
+    --amarelo:#F2C46D; --rosa:#F3D9CC; --menta:#DCE7D3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#ccc;font-family:"Inter",sans-serif;color:var(--verde-esc)}
+  .slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin:0 auto 40px;padding:96px 88px;display:flex;flex-direction:column}
+  .h{font-family:"Inter Display","Inter",sans-serif;font-weight:800;letter-spacing:-.035em;line-height:.98}
+  .tag{display:inline-block;font-weight:700;font-size:26px;letter-spacing:.14em;text-transform:uppercase;padding:14px 26px;border-radius:999px;align-self:flex-start}
+  .perfil{position:absolute;bottom:60px;left:88px;font-size:26px;font-weight:600;opacity:.75}
+  .salve{position:absolute;bottom:56px;right:88px;font-size:26px;font-weight:700;display:flex;gap:12px;align-items:center}
+  .blob{position:absolute;border-radius:50%}
+  p.txt{font-size:38px;line-height:1.35;font-weight:500}
+
+  /* 1 – Mito */
+  .s1{background:var(--creme)}
+  .s1 .tag{background:var(--verde-esc);color:var(--creme)}
+  .s1 .q{font-size:118px;margin-top:70px}
+  .s1 .q em{font-style:normal;color:var(--terracota)}
+  .s1 .carimbo{margin-top:60px;align-self:flex-start;transform:rotate(-6deg);border:10px solid var(--terracota);color:var(--terracota);font-size:150px;padding:6px 44px;border-radius:24px}
+  .s1 p.txt{margin-top:70px;max-width:860px}
+  .s1 .blob{width:520px;height:520px;background:var(--amarelo);right:-160px;bottom:-200px;opacity:.6}
+
+  /* 2 – Água */
+  .s2{background:var(--verde);color:var(--creme)}
+  .s2 .tag{background:var(--creme);color:var(--verde)}
+  .s2 .h1{font-size:104px;margin-top:64px}
+  .s2 .formula{margin-top:70px;background:var(--creme);color:var(--verde-esc);border-radius:40px;padding:54px 60px}
+  .s2 .formula .big{font-size:96px;font-weight:800;letter-spacing:-.03em}
+  .s2 .formula .big span{color:var(--terracota)}
+  .s2 .formula .ex{font-size:36px;margin-top:18px;font-weight:500}
+  .s2 ul{margin-top:56px;list-style:none;font-size:36px;line-height:1.5}
+  .s2 li::before{content:"💧 "}
+  .s2 .nota{font-size:24px;opacity:.7;margin-top:28px}
+
+  /* 3 – Prato */
+  .s3{background:var(--menta);align-items:center;text-align:center}
+  .s3 .tag{background:var(--verde);color:#fff;align-self:center}
+  .s3 .h1{font-size:96px;margin-top:40px}
+  .s3 svg{margin-top:44px}
+  .s3 .leg{display:flex;gap:28px;margin-top:40px;font-size:30px;font-weight:600}
+  .s3 .leg div{display:flex;align-items:center;gap:12px}
+  .s3 .dot{width:28px;height:28px;border-radius:50%}
+
+  /* 4 – Açúcar */
+  .s4{background:var(--terracota);color:#fff}
+  .s4 .tag{background:#fff;color:var(--terracota)}
+  .s4 .h1{font-size:110px;margin-top:60px}
+  .s4 .colheres{display:flex;flex-wrap:wrap;gap:18px;margin-top:64px;max-width:900px}
+  .s4 .colher{width:84px;height:84px;border-radius:50%;background:#fff;color:var(--terracota);display:grid;place-items:center;font-size:44px;font-weight:800}
+  .s4 .colher.meia{background:linear-gradient(90deg,#fff 75%,rgba(255,255,255,.3) 75%)}
+  .s4 p.txt{margin-top:60px;max-width:880px}
+  .s4 .box{margin-top:44px;background:var(--verde-esc);border-radius:30px;padding:34px 44px;font-size:32px;line-height:1.4;font-weight:500}
+  .s4 .box b{color:var(--amarelo)}
+
+  /* 5 – Rótulo */
+  .s5{background:var(--creme)}
+  .s5 .tag{background:var(--terracota);color:#fff}
+  .s5 .h1{font-size:100px;margin-top:56px}
+  .s5 .h1 em{font-style:normal;color:var(--verde)}
+  .s5 .item{display:flex;gap:36px;margin-top:52px;align-items:flex-start}
+  .s5 .num{flex:none;width:96px;height:96px;border-radius:28px;background:var(--verde);color:var(--creme);font-size:52px;font-weight:800;display:grid;place-items:center}
+  .s5 .item h3{font-size:42px;font-weight:800;letter-spacing:-.02em}
+  .s5 .item p{font-size:32px;line-height:1.4;margin-top:8px;font-weight:500}
+  .s5 .lupa{display:inline-flex;gap:10px;margin-top:14px}
+  .s5 .lupa span{background:#111;color:#fff;font-size:22px;font-weight:800;padding:8px 14px;border-radius:6px}
+
+  /* 6 – Fibras */
+  .s6{background:var(--rosa)}
+  .s6 .tag{background:var(--verde-esc);color:var(--rosa)}
+  .s6 .meta{font-size:230px;margin-top:40px;color:var(--terracota)}
+  .s6 .meta small{font-size:80px;color:var(--verde-esc)}
+  .s6 .sub{font-size:48px;font-weight:700;margin-top:10px}
+  .s6 .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:64px}
+  .s6 .card{background:#fff;border-radius:30px;padding:30px 34px;font-size:32px;font-weight:600;display:flex;gap:20px;align-items:center}
+  .s6 .card span{font-size:58px}
+  .s6 p.txt{margin-top:48px;font-size:34px}
+</style>
+</head>
+<body>
+
+<!-- 1 · MITO -->
+<section class="slide s1" id="arte-01-mito-fruta-a-noite">
+  <div class="blob"></div>
+  <span class="tag">Mito ou verdade?</span>
+  <h1 class="h q">Comer fruta <em>à noite</em> engorda?</h1>
+  <div class="h carimbo">MITO</div>
+  <p class="txt">O que pesa na balança é o <b>total do dia</b> — não o horário. Uma fruta à noite pode até ajudar a evitar aquele lanche ultraprocessado antes de dormir. 🍎</p>
+  <div class="perfil">@suanutri</div>
+  <div class="salve">Salve 🔖</div>
+</section>
+
+<!-- 2 · ÁGUA -->
+<section class="slide s2" id="arte-02-quanta-agua">
+  <span class="tag">Hidratação</span>
+  <h1 class="h h1">Quanta água<br>você precisa por dia?</h1>
+  <div class="formula">
+    <div class="big">35 ml <span>×</span> seu peso</div>
+    <div class="ex">Ex.: 60 kg × 35 ml = <b>≈ 2,1 litros/dia</b></div>
+  </div>
+  <ul>
+    <li>Urina clarinha = bom sinal</li>
+    <li>Deixe a garrafinha sempre à vista</li>
+    <li>Calor e treino? Aumente a conta</li>
+  </ul>
+  <p class="nota">*Referência geral. Algumas condições de saúde pedem ajuste — converse com sua nutri.</p>
+  <div class="perfil" style="opacity:.8">@suanutri</div>
+  <div class="salve">Salve 🔖</div>
+</section>
+
+<!-- 3 · PRATO -->
+<section class="slide s3" id="arte-03-metodo-do-prato">
+  <span class="tag">Monte seu prato</span>
+  <h1 class="h h1">O prato que<br>funciona</h1>
+  <svg width="640" height="640" viewBox="-110 -110 220 220">
+    <circle r="108" fill="#fff"/>
+    <circle r="100" fill="#fff" stroke="#E6E0D2" stroke-width="2"/>
+    <!-- metade: vegetais (esquerda) -->
+    <path d="M0,-92 A92,92 0 0,0 0,92 Z" fill="#6E9A5E"/>
+    <!-- 1/4 proteína (direita cima) -->
+    <path d="M0,0 L0,-92 A92,92 0 0,1 92,0 Z" fill="#D9714E"/>
+    <!-- 1/4 carboidrato (direita baixo) -->
+    <path d="M0,0 L92,0 A92,92 0 0,1 0,92 Z" fill="#F2C46D"/>
+    <line x1="0" y1="-92" x2="0" y2="92" stroke="#fff" stroke-width="3"/>
+    <line x1="0" y1="0" x2="92" y2="0" stroke="#fff" stroke-width="3"/>
+    <g font-family="Inter Display, Inter" font-weight="800" text-anchor="middle" fill="#fff">
+      <text x="-46" y="-4" font-size="20">½</text>
+      <text x="-46" y="16" font-size="10" font-weight="700">VEGETAIS</text>
+      <text x="44" y="-38" font-size="16">¼</text>
+      <text x="44" y="-24" font-size="8.5" font-weight="700">PROTEÍNA</text>
+      <text x="44" y="42" font-size="16" fill="#24352A">¼</text>
+      <text x="44" y="56" font-size="8.5" font-weight="700" fill="#24352A">CARBOIDRATO</text>
+    </g>
+  </svg>
+  <div class="leg">
+    <div><i class="dot" style="background:#6E9A5E"></i>folhas, legumes</div>
+    <div><i class="dot" style="background:#D9714E"></i>ovo, frango, feijão</div>
+    <div><i class="dot" style="background:#F2C46D"></i>arroz, batata</div>
+  </div>
+  <div class="perfil">@suanutri</div>
+  <div class="salve">Salve 🔖</div>
+</section>
+
+<!-- 4 · AÇÚCAR -->
+<section class="slide s4" id="arte-04-acucar-escondido">
+  <span class="tag">Açúcar escondido</span>
+  <h1 class="h h1">1 lata de<br>refrigerante =</h1>
+  <div class="colheres">
+    <div class="colher">1</div><div class="colher">2</div><div class="colher">3</div>
+    <div class="colher">4</div><div class="colher">5</div><div class="colher">6</div>
+    <div class="colher">7</div><div class="colher">8</div><div class="colher meia"></div>
+  </div>
+  <p class="txt"><b>quase 9 colheres de chá de açúcar</b> (cerca de 35 g em 350 ml).</p>
+  <div class="box">A OMS recomenda ficar <b>abaixo de 50 g de açúcar livre por dia</b> — e o ideal é menos de 25 g. Uma lata já passa do ideal.</div>
+  <div class="perfil" style="opacity:.85">@suanutri</div>
+  <div class="salve">Envie pra alguém 📤</div>
+</section>
+
+<!-- 5 · RÓTULO -->
+<section class="slide s5" id="arte-05-ler-rotulo">
+  <span class="tag">Guia rápido</span>
+  <h1 class="h h1">Leia o rótulo<br>em <em>3 passos</em></h1>
+  <div class="item"><div class="num">1</div><div>
+    <h3>Olhe a lupa na frente</h3>
+    <p>Ela avisa quando o produto é alto em açúcar, gordura saturada ou sódio.</p>
+    <div class="lupa"><span>🔍 ALTO EM AÇÚCAR ADICIONADO</span></div>
+  </div></div>
+  <div class="item"><div class="num">2</div><div>
+    <h3>Leia os ingredientes</h3>
+    <p>Eles vêm em ordem decrescente: o primeiro é o que tem em maior quantidade.</p>
+  </div></div>
+  <div class="item"><div class="num">3</div><div>
+    <h3>Reconheça os "apelidos"</h3>
+    <p>Xarope de glicose, maltodextrina, açúcar invertido e dextrose também são açúcar.</p>
+  </div></div>
+  <div class="perfil">@suanutri</div>
+  <div class="salve">Salve 🔖</div>
+</section>
+
+<!-- 6 · FIBRAS -->
+<section class="slide s6" id="arte-06-fibras">
+  <span class="tag">Intestino feliz</span>
+  <div class="h meta">25 g<small> /dia</small></div>
+  <div class="sub">é a meta mínima de fibras para adultos</div>
+  <div class="grid">
+    <div class="card"><span>🥣</span>Aveia</div>
+    <div class="card"><span>🫘</span>Feijão e lentilha</div>
+    <div class="card"><span>🍐</span>Frutas com casca</div>
+    <div class="card"><span>🥦</span>Legumes e verduras</div>
+    <div class="card"><span>🌱</span>Chia e linhaça</div>
+    <div class="card"><span>🍞</span>Grãos integrais</div>
+  </div>
+  <p class="txt">Aumentou as fibras? <b>Aumente a água também</b> — elas trabalham juntas.</p>
+  <div class="perfil">@suanutri</div>
+  <div class="salve">Salve 🔖</div>
+</section>
+
+</body>
+</html>
