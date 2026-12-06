@@ -1,6 +1,12 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Procurou, achou!</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html><html lang="pt-BR"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Procurou, achou! · Serviços em Caxias do Sul e região</title>
+<meta name="description" content="Encontre profissionais de Caxias do Sul e da Serra Gaúcha: eventos, casa e reforma, beleza, saúde, aulas, pets, automotivo e mais. Peça orçamentos grátis.">
+<meta property="og:title" content="Procurou, achou! · Serviços em Caxias do Sul e região">
+<meta property="og:description" content="Todos os serviços da Serra num lugar só. Peça orçamentos grátis ou cadastre o seu serviço.">
+<meta property="og:image" content="img/festa-casamento.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232350FF'/%3E%3Ccircle cx='28' cy='28' r='13' fill='none' stroke='%23FFD23F' stroke-width='7'/%3E%3Cpath d='M38 38l12 12' stroke='%23FFD23F' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -288,6 +294,9 @@ footer{border-top:1px solid var(--line);background:var(--surface)}
 footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:.88rem;color:var(--muted)}
 .success{background:var(--ok-soft);color:var(--ok);border-radius:var(--r);padding:18px}
 .success h3{color:var(--ok)}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.err{color:#B42318;font-size:.88rem}
+.cover-note{font-size:.75rem;color:var(--muted);text-align:right;padding:4px 16px 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -298,12 +307,9 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px;justify-con
       <a href="#buscar" data-nav="buscar">Buscar</a>
       <a href="#pedido" data-nav="pedido">Pedir orçamentos</a>
       <a href="#planos" data-nav="planos">Planos</a>
-      <a href="#painel" data-nav="painel">Painel admin</a>
-      <a href="#projeto" data-nav="projeto">Plano do negócio</a>
     </nav>
     <a class="btn primary sm" href="#cadastro">Cadastrar meu serviço</a>
   </div>
-  <div class="proto">Protótipo para visualização · todos os profissionais, avaliações e números são exemplos</div>
 </header>
 
 <main>
@@ -314,7 +320,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px;justify-con
       <div class="hero-copy">
         <div class="eyebrow">Caxias do Sul e região · Serra Gaúcha</div>
         <h1>Precisou de alguém? <span class="hl">Procurou, achou!</span></h1>
-        <p class="lead">Do eletricista de amanhã cedo à professora de inglês, do banho e tosa ao contador. Todos os serviços da Serra num lugar só, avaliados por quem já contratou.</p>
+        <p class="lead">Do eletricista de amanhã cedo à professora de inglês, do banho e tosa ao contador. Todos os serviços da Serra num lugar só.</p>
         <form class="searchbox" id="heroSearch" role="search">
           <input class="input" id="heroQ" placeholder="O que você procura? Ex.: fotógrafo de casamento" aria-label="O que você procura">
           <select class="input" id="heroCity" aria-label="Cidade"></select>
@@ -327,8 +333,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px;justify-con
         <img class="c1" src="img/festa-casamento.jpg" alt="">
         <img class="c2" src="img/obra-escada.jpg" alt="">
         <img class="c3" src="img/pets.jpg" alt="">
-        <div class="pop p1"><span class="av eventos">AB</span><div>Ana Bortolini Fotografia<small>★ 4,9 · 87 avaliações</small></div></div>
-        <div class="pop p2"><span class="tag">achou!</span><div>Eletricista em Caxias<small>3 livres hoje</small></div></div>
+        <div class="pop p2"><span class="tag">achou!</span><div>Peça orçamento grátis<small>Descreva uma vez, receba propostas</small></div></div>
       </div>
     </div>
   </div>
@@ -339,8 +344,8 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px;justify-con
     <div class="cat-groups" id="catGroups"></div>
   </div>
 
-  <div class="wrap section" style="padding-top:0">
-    <div class="section-head"><div><div class="eyebrow">Em destaque</div><h2>Bem avaliados na região</h2></div><span class="muted" style="font-size:.85rem">Perfis "Destaque" são do plano pago de destaque</span></div>
+  <div class="wrap section" style="padding-top:0" id="featuredWrap" hidden>
+    <div class="section-head"><div><div class="eyebrow">Em destaque</div><h2>Profissionais em destaque</h2></div><span class="muted" style="font-size:.85rem">Perfis do plano Destaque</span></div>
     <div class="pro-grid" id="featured"></div>
   </div>
 
@@ -360,8 +365,8 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px;justify-con
       <div class="card"><h3>Para quem procura</h3><p class="muted">Sempre grátis.</p>
         <ol class="steps">
           <li><span class="n">1</span><div><b>Busque</b><br><span class="muted">Escolha a categoria e a cidade, ou descreva o que precisa.</span></div></li>
-          <li><span class="n">2</span><div><b>Compare</b><br><span class="muted">Veja portfólio, preço inicial, agenda livre e avaliações de clientes reais.</span></div></li>
-          <li><span class="n">3</span><div><b>Contrate e avalie</b><br><span class="muted">Peça orçamento, feche o serviço e deixe sua avaliação.</span></div></li>
+          <li><span class="n">2</span><div><b>Compare</b><br><span class="muted">Veja o perfil, as cidades atendidas e o preço inicial de cada profissional.</span></div></li>
+          <li><span class="n">3</span><div><b>Peça orçamento</b><br><span class="muted">Mande seu pedido e receba o contato dos profissionais no WhatsApp.</span></div></li>
         </ol></div>
       <div class="card"><h3>Para profissionais</h3><p class="muted">Comece grátis, evolua quando quiser.</p>
         <ol class="steps">
@@ -375,9 +380,9 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px;justify-con
   <div class="wrap section" style="padding-top:0">
     <div class="section-head"><div><div class="eyebrow">Por que contratar por aqui</div><h2>Confiança antes do primeiro contato</h2></div></div>
     <div class="trust">
-      <div class="card"><h3>Avaliações verificadas</h3><p class="muted">Só avalia quem contratou pela plataforma. Nada de nota comprada.</p></div>
+      <div class="card"><h3>Perfis analisados</h3><p class="muted">Cada cadastro é revisado pela equipe antes de aparecer na busca.</p></div>
       <div class="card"><h3>Selo de verificado</h3><p class="muted">Documento e CNPJ conferidos pela equipe antes do selo aparecer.</p></div>
-      <div class="card"><h3>Agenda à vista</h3><p class="muted">Veja quem está livre no dia que você precisa.</p></div>
+      <div class="card"><h3>Orçamento sem compromisso</h3><p class="muted">Pedir orçamento é grátis. Você compara e decide se quer contratar.</p></div>
       <div class="card"><h3>Pagamento protegido <span class="badge b-new">Em breve</span></h3><p class="muted">Pague por Pix na plataforma. O valor só é liberado depois do serviço feito.</p></div>
     </div>
   </div>
@@ -424,7 +429,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px;justify-con
   <div class="wrap" style="max-width:760px;padding-block:40px 64px">
     <div class="eyebrow">Pedido de orçamento</div>
     <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);margin-top:6px">Descreva uma vez, receba várias propostas</h1>
-    <p class="muted" style="margin-top:10px">Seu pedido vai para até 5 profissionais da categoria na sua cidade. Você compara e escolhe. Grátis.</p>
+    <p class="muted" style="margin-top:10px">A gente leva seu pedido aos profissionais da categoria na sua cidade, e eles chamam você no WhatsApp. Você compara e escolhe. Grátis.</p>
     <form class="card stack" id="pedidoForm" style="margin-top:24px;gap:16px">
       <div class="grid2">
         <label class="f">Do que você precisa?<select class="input" id="pCat" required></select></label>
@@ -439,6 +444,8 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px;justify-con
         <label class="f">Seu nome<input class="input" id="pName" required></label>
         <label class="f">WhatsApp<input class="input" id="pPhone" inputmode="tel" placeholder="(54) 9 0000-0000" required></label>
       </div>
+      <label class="hp" aria-hidden="true">Não preencha<input name="site" tabindex="-1" autocomplete="off" id="pHp"></label>
+      <p class="err" id="pErr" hidden></p>
       <button class="btn primary" type="submit">Enviar pedido</button>
     </form>
     <div id="pedidoOk" hidden></div>
@@ -458,27 +465,27 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px;justify-con
         <div><span class="badge b-free">Grátis</span></div>
         <div class="price">R$ 0<small> /sempre</small></div>
         <p class="muted">Para começar e ser encontrado.</p>
-        <ul><li>Perfil com categoria e cidade</li><li>Até 3 fotos no portfólio</li><li>Aparece na busca</li><li>Recebe pedidos de orçamento pela plataforma</li><li class="no">Botão de WhatsApp no perfil</li><li class="no">Selo de verificado</li><li class="no">Estatísticas de visitas</li></ul>
-        <a class="btn ghost block" href="#cadastro">Começar grátis</a>
+        <ul><li>Perfil com categoria e cidade</li><li>Até 3 fotos no portfólio</li><li>Aparece na busca</li><li>Recebe pedidos de orçamento pela plataforma</li><li class="no">Botão de WhatsApp no perfil</li><li class="no">Selo de verificado</li></ul>
+        <a class="btn ghost block" href="#cadastro" data-plano="gratis">Começar grátis</a>
       </div>
       <div class="plan hot">
         <div class="row"><span class="badge b-pro">Pro</span><span class="badge b-dest">Mais escolhido</span></div>
         <div class="price" data-price="39">R$ 39<small> /mês</small></div>
         <p class="muted">Para quem quer fechar mais serviços.</p>
-        <ul><li>Tudo do Grátis</li><li>Portfólio completo (fotos ilimitadas)</li><li>Selo de verificado</li><li>Botão de WhatsApp no perfil</li><li>Agenda de disponibilidade</li><li>Estatísticas de visitas e contatos</li><li>Atende várias cidades da região</li></ul>
-        <a class="btn primary block" href="#cadastro">Assinar o Pro</a>
+        <ul><li>Tudo do Grátis</li><li>Portfólio completo (fotos ilimitadas)</li><li>Selo de verificado</li><li>Botão de WhatsApp no perfil</li><li>Agenda de disponibilidade <span class="badge b-new">Em breve</span></li><li>Estatísticas de visitas e contatos <span class="badge b-new">Em breve</span></li><li>Atende várias cidades da região</li></ul>
+        <a class="btn primary block" href="#cadastro" data-plano="pro">Assinar o Pro</a>
       </div>
       <div class="plan">
         <div><span class="badge b-dest">Destaque</span></div>
         <div class="price" data-price="89">R$ 89<small> /mês</small></div>
         <p class="muted">Para ser o primeiro que o cliente vê.</p>
         <ul><li>Tudo do Pro</li><li>Topo da busca na sua categoria e cidade</li><li>Aparece em "Em destaque" na página inicial</li><li>Prioridade nos pedidos de orçamento</li><li>Moldura de destaque no perfil</li></ul>
-        <a class="btn ghost block" href="#cadastro">Quero destaque</a>
+        <a class="btn ghost block" href="#cadastro" data-plano="destaque">Quero destaque</a>
       </div>
     </div>
     <div class="founder">
       <div class="stack" style="gap:4px"><h3>Oferta de fundador: 100 primeiros profissionais</h3><p>6 meses de Pro grátis e depois 30% de desconto para sempre (R$ 27,30/mês no Pro).</p></div>
-      <a class="btn primary" href="#cadastro">Garantir minha vaga</a>
+      <a class="btn primary" href="#cadastro" data-plano="pro">Garantir minha vaga</a>
     </div>
     <div class="card calc">
       <div class="stack">
@@ -529,134 +536,27 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px;justify-con
           <label class="check"><input type="radio" name="cPlan" value="gratis" checked> Grátis</label>
           <label class="check"><input type="radio" name="cPlan" value="pro"> Pro · R$ 39/mês</label>
           <label class="check"><input type="radio" name="cPlan" value="destaque"> Destaque · R$ 89/mês</label>
+        </div>
+        <div class="row" id="cBillRow" style="margin-top:8px" hidden>
+          <label class="check"><input type="radio" name="cBill" value="mensal" checked> Pagar por mês</label>
+          <label class="check"><input type="radio" name="cBill" value="anual"> Pagar por ano (2 meses grátis)</label>
         </div></fieldset>
-      <label class="check"><input type="checkbox" required id="cTerms"> Li e aceito os termos de uso e a política de privacidade</label>
+      <label class="check"><input type="checkbox" required id="cTerms"> <span>Li e aceito os <a href="termos.html" target="_blank" rel="noopener">termos de uso e a política de privacidade</a></span></label>
+      <label class="hp" aria-hidden="true">Não preencha<input name="site" tabindex="-1" autocomplete="off" id="cHp"></label>
+      <p class="err" id="cErr" hidden></p>
       <button class="btn primary" type="submit">Enviar cadastro</button>
     </form>
     <div id="cadOk" hidden></div>
   </div>
 </section>
 
-<!-- PAINEL -->
-<section data-view="painel" hidden>
-  <div class="wrap section stack" style="gap:28px">
-    <div class="section-head" style="margin:0"><div><div class="eyebrow">Painel administrativo</div><h1 style="font-size:clamp(1.8rem,4vw,2.5rem)">Visão do dono da plataforma</h1></div><span class="badge b-warn">Números de exemplo</span></div>
-    <div class="kpis" id="kpis"></div>
-    <div>
-      <h2 style="margin-bottom:12px">Cadastros aguardando aprovação</h2>
-      <div class="tbl-wrap"><table><thead><tr><th>Profissional</th><th>Categoria</th><th>Cidade</th><th>Plano</th><th>Documento</th><th>Recebido</th><th></th></tr></thead><tbody id="pending"></tbody></table></div>
-    </div>
-    <div class="two">
-      <div class="card"><h3 style="margin-bottom:4px">Profissionais por categoria</h3><p class="muted" style="font-size:.88rem;margin-bottom:14px">Categorias com menos de 2 profissionais precisam de captação.</p><div class="bars" id="catBars"></div></div>
-      <div class="card"><h3 style="margin-bottom:4px">Assinaturas</h3><p class="muted" style="font-size:.88rem;margin-bottom:14px">Receita mensal recorrente calculada pelos planos ativos.</p><div id="subs"></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJETO -->
-<section data-view="projeto" hidden>
-  <div class="wrap"><div class="doc">
-    <section>
-      <div class="eyebrow">Plano do negócio</div>
-      <h1 style="font-size:clamp(2rem,4.6vw,3rem)">Procurou, <span class="hl">achou!</span></h1>
-      <p style="font-size:1.1rem">Marketplace de serviços de Caxias do Sul e região. Reúne todos os tipos de prestação de serviço em 10 grupos: festas e eventos, casa e reforma, beleza e bem-estar, saúde e cuidados, aulas e cursos, pets, automotivo, tecnologia, mudanças e fretes, negócios e escritório. Quem procura usa grátis. O profissional paga uma assinatura para ter mais visibilidade.</p>
-      <div class="callout"><b>Diferencial:</b> o GetNinjas já faz isso no Brasil inteiro, de forma genérica. O Procurou, achou! ganha por ser local: profissionais da Serra, avaliações de vizinhos e uma marca que a região reconhece.</div>
-    </section>
-
-    <section>
-      <h2>Por que começar só pela região</h2>
-      <p>Num marketplace, o maior risco é ficar vazio. Cliente não volta se não acha profissional, e profissional não paga se não aparece cliente. Concentrando tudo em Caxias e nas cidades vizinhas, cada busca tem resultado. É melhor ter 50 profissionais bons em Caxias do que 5 espalhados pelo estado.</p>
-      <p>Mesmo com todos os nichos abertos, vale escolher 4 ou 5 categorias pra puxar o lançamento, como fotografia, buffet, pedreiro, eletricista e pintor. São as mais buscadas, e o resto vem junto.</p>
-    </section>
-
-    <section>
-      <h2>Como cobrar</h2>
-      <div class="tbl-wrap"><table>
-        <thead><tr><th>Modelo</th><th>Como funciona</th><th>Prós</th><th>Contras</th></tr></thead>
-        <tbody>
-          <tr><td><b>Assinatura (freemium)</b></td><td>Perfil grátis limitado; planos pagos com mais recursos</td><td>Receita previsível e simples</td><td>Precisa gerar clientes pra renovarem</td></tr>
-          <tr><td><b>Pagamento por contato</b></td><td>Profissional paga pra ver o pedido do cliente</td><td>Fácil de vender</td><td>Profissional paga por contato que não fecha. É a maior reclamação do GetNinjas</td></tr>
-          <tr><td><b>Comissão (10–15%)</b></td><td>Percentual de cada serviço fechado pela plataforma</td><td>Cresce junto com o volume</td><td>As pessoas acabam fechando por fora, no WhatsApp</td></tr>
-          <tr><td><b>Destaque/anúncio</b></td><td>Pagar pra aparecer no topo</td><td>Bom complemento</td><td>Sozinho não sustenta</td></tr>
-        </tbody></table></div>
-      <div class="callout"><b>Recomendação:</b> o cliente nunca paga. O profissional paga assinatura: Grátis, Pro a R$ 39/mês (R$ 390/ano) e Destaque a R$ 89/mês. Nos primeiros 3 a 6 meses ninguém paga, pra formar a base. Quem entrar cedo ganha desconto vitalício.</div>
-      <p><b>Argumento de venda:</b> um fotógrafo cobra cerca de R$ 1.500 por evento. Se a plataforma trouxer um cliente por ano, a assinatura já se pagou várias vezes.</p>
-    </section>
-
-    <section>
-      <h2>Simulador de receita</h2>
-      <div class="card stack" style="gap:16px">
-        <div class="grid2">
-          <label class="f">Profissionais cadastrados<input class="input tnum" type="number" id="simN" value="400" min="0" step="50"></label>
-          <label class="f">% que assina o Pro<input class="input tnum" type="number" id="simPro" value="12" min="0" max="100"></label>
-          <label class="f">% que assina o Destaque<input class="input tnum" type="number" id="simDest" value="4" min="0" max="100"></label>
-          <label class="f">Custo mensal estimado (R$)<small>Hospedagem, banco, domínio, ferramentas</small><input class="input tnum" type="number" id="simCost" value="250" min="0" step="50"></label>
-        </div>
-        <div class="kpis" id="simOut" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))"></div>
-        <p class="muted" style="font-size:.85rem">Simulação simples. Não considera taxas de pagamento (cerca de 3 a 5% por cobrança), impostos nem cancelamentos.</p>
-      </div>
-    </section>
-
-    <section>
-      <h2>Como manter as pessoas dentro da plataforma</h2>
-      <ul>
-        <li><b>Avaliações verificadas:</b> só quem contratou pela plataforma avalia. A reputação vira patrimônio do profissional, e ele não quer perder isso.</li>
-        <li><b>Orçamento organizado:</b> o cliente descreve o pedido uma vez e recebe várias propostas pra comparar.</li>
-        <li><b>Agenda e disponibilidade:</b> o cliente vê quem está livre na data dele.</li>
-        <li><b>Pagamento protegido (fase 2):</b> o cliente paga via Pix pela plataforma, o dinheiro fica retido e só é liberado depois do serviço. Justifica uma comissão pequena e reduz o acerto por fora.</li>
-        <li><b>Selo de verificado:</b> documento e CNPJ conferidos passam confiança.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Lançamento</h2>
-      <div>
-        <div class="phase"><b>Mês 1–2</b><div>Cadastrar à mão os primeiros 100 a 150 profissionais, todos grátis. Ir atrás no Instagram, em grupos de Facebook de Caxias, em lojas de material de construção, casas de festa e feiras de noivas.</div></div>
-        <div class="phase"><b>Mês 2–3</b><div>Abrir para os clientes. Divulgação local: Instagram, grupos da cidade, parcerias com lojas de material de construção e salões de festa.</div></div>
-        <div class="phase"><b>Mês 4–6</b><div>Ligar a cobrança dos planos. Os fundadores mantêm o desconto vitalício.</div></div>
-        <div class="phase"><b>Depois</b><div>Expandir para as cidades vizinhas que mais pedirem e lançar o pagamento protegido.</div></div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Implementação</h2>
-      <div>
-        <div class="phase"><b>Fase 1<br><span class="muted" style="font-weight:400">4–8 semanas</span></b><div><ul><li>Cadastro do profissional: perfil, categoria, cidade, fotos, preço inicial</li><li>Busca por categoria e cidade, com filtros</li><li>Página do profissional com "pedir orçamento" (no começo pode abrir no WhatsApp)</li><li>Avaliações</li><li>Painel admin pra aprovar cadastros</li></ul></div></div>
-        <div class="phase"><b>Fase 2</b><div><ul><li>Assinaturas e destaque pago</li><li>Pedidos de orçamento dentro da plataforma</li><li>Chat entre cliente e profissional</li></ul></div></div>
-        <div class="phase"><b>Fase 3</b><div><ul><li>Pagamento protegido com retenção (Pix)</li><li>Agenda integrada</li><li>Aplicativo para celular</li></ul></div></div>
-      </div>
-      <div class="card stack" style="gap:8px">
-        <h3>Tecnologia sugerida</h3>
-        <ul>
-          <li><b>Next.js:</b> o site em si (rápido e bom para aparecer no Google)</li>
-          <li><b>Supabase:</b> banco de dados, login e armazenamento das fotos</li>
-          <li><b>Asaas ou Mercado Pago:</b> assinaturas, cartão e Pix</li>
-          <li><b>Vercel:</b> hospedagem</li>
-          <li><b>Domínio .com.br</b> no Registro.br</li>
-        </ul>
-        <p class="muted">No começo os planos gratuitos dessas ferramentas dão conta, e o custo fica perto de zero. Sem programar, dá pra montar o MVP em ferramentas no-code como Bubble ou Lovable.</p>
-      </div>
-    </section>
-
-    <section>
-      <h2>Antes de lançar</h2>
-      <ul>
-        <li>Termos de uso e política de privacidade (LGPD)</li>
-        <li>CNPJ quando começar a faturar. O MEI pode servir no início, mas confirme com um contador se a atividade se enquadra.</li>
-        <li>Registrar a marca "Procurou, achou!" no INPI e garantir o domínio e o @ no Instagram</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Próximos passos</h2>
-      <div class="todo" id="todo"></div>
-    </section>
-  </div></div>
-</section>
 </main>
 
-<footer><div class="wrap"><span><b style="color:var(--fg)">Procurou, achou!</b> · Caxias do Sul e região</span><span>Protótipo · dados fictícios · fotos ilustrativas do Unsplash</span></div></footer>
+<footer><div class="wrap"><span><b style="color:var(--fg)">Procurou, achou!</b> · Caxias do Sul e região</span><span><a href="termos.html">Termos e privacidade</a> · <a href="#cadastro">Cadastrar meu serviço</a><span id="footContact"></span> · Fotos ilustrativas: Unsplash</span></div></footer>
 <div class="toast" id="toast" hidden role="status"></div>
+<!-- Formulários do Netlify: cópia de segurança de cada envio (o Netlify lê estes campos no deploy) -->
+<form name="cadastro" data-netlify="true" netlify-honeypot="site" hidden><input name="site"><input name="nome"><input name="categoria"><input name="cidade"><input name="atende_tambem"><input name="whatsapp"><textarea name="sobre"></textarea><input name="preco"><input name="documento"><input name="plano"><input name="cobranca"></form>
+<form name="pedido" data-netlify="true" netlify-honeypot="site" hidden><input name="site"><input name="categoria"><input name="cidade"><input name="data"><input name="orcamento"><textarea name="detalhes"></textarea><input name="nome"><input name="whatsapp"><input name="profissional"></form>
 
 <script>
 const CITIES=["Caxias do Sul","Farroupilha","Bento Gonçalves","Flores da Cunha","São Marcos","Garibaldi","Carlos Barbosa","Nova Petrópolis","Antônio Prado"];
@@ -705,84 +605,18 @@ const GROUPS=Object.fromEntries(GROUP_LIST.map(g=>[g.id,g.name]));
 const G=id=>GROUP_LIST.find(g=>g.id===id);
 const gc=id=>`--gc:var(${G(id).c})`;
 const catById=id=>CATS.find(c=>c.id===id);
-// [nome, função, categoria, cidade, plano, nota, avaliações, preço, anos, bio, tags]
-const RAW=[
- ["Ana Bortolini Fotografia","Fotógrafa de casamentos","fotografia","Caxias do Sul","destaque",4.9,87,"a partir de R$ 1.800 por evento",9,"Fotografo casamentos e eventos na Serra há 9 anos, com olhar documental e luz natural. Entrega de galeria online em até 30 dias.","casamento, ensaio, 15 anos"],
- ["Elisa Rigon Fotografia","Fotógrafa de família e newborn","fotografia","Caxias do Sul","pro",4.9,34,"ensaios a partir de R$ 450",6,"Ensaios de gestante, newborn e família em estúdio ou ao ar livre. Atendo com hora marcada.","newborn, gestante, família"],
- ["Lucas Tessari Foto","Fotógrafo de eventos","fotografia","Bento Gonçalves","pro",4.8,41,"a partir de R$ 1.200 por evento",7,"Casamentos em vinícolas, formaturas e eventos corporativos no Vale dos Vinhedos.","vinícola, formatura, corporativo"],
- ["Juliana Menegotto","Fotógrafa","fotografia","Farroupilha","gratis",4.6,9,"a partir de R$ 600",2,"Fotografia de aniversários, batizados e ensaios externos.","aniversário, batizado"],
- ["Studio Ravanello Filmes","Filmagem de casamentos","filmagem","Caxias do Sul","pro",4.9,33,"a partir de R$ 2.200",8,"Filmes de casamento com drone, trailer para redes sociais e filme completo.","drone, casamento, trailer"],
- ["Marta Zanella Cerimonial","Cerimonialista","cerimonial","Caxias do Sul","destaque",5.0,52,"a partir de R$ 2.500",12,"Assessoria completa de casamentos: planejamento, fornecedores e coordenação no dia.","casamento, assessoria, coordenação"],
- ["Bianca Pasqual Eventos","Cerimonialista","cerimonial","Garibaldi","pro",4.7,18,"a partir de R$ 1.600",5,"Cerimonial de casamentos, bodas e 15 anos. Coordenação no dia a partir de R$ 1.600.","15 anos, bodas"],
- ["Banda Vale do Vinho","Banda para festas","musica","Flores da Cunha","pro",4.8,29,"a partir de R$ 3.000",10,"Banda com 6 integrantes: baile, música italiana, gaúcha e pop. Som e luz inclusos.","baile, italiana, gaúcha"],
- ["Gabriel Sartori","Voz e violão","musica","Caxias do Sul","gratis",4.9,12,"a partir de R$ 700",4,"Voz e violão para cerimônias, jantares e recepções. MPB, pop e clássicos.","cerimônia, voz e violão, MPB"],
- ["DJ Rafa Gasperin","DJ de casamentos e formaturas","dj","Caxias do Sul","destaque",4.8,64,"a partir de R$ 1.500",11,"DJ com estrutura completa de som, iluminação e pista de LED.","pista de LED, formatura, casamento"],
- ["Buffet Casa Colombo","Buffet completo","buffet","Farroupilha","pro",4.7,71,"a partir de R$ 85 por pessoa",15,"Galeto, massas e cardápios coloniais para 50 a 400 convidados. Equipe de garçons inclusa.","galeto, colonial, garçons"],
- ["Doces da Nona Lurdes","Bolos e doces finos","doces","São Marcos","gratis",4.9,22,"bolos a partir de R$ 160",20,"Bolos decorados, docinhos finos e cucas por encomenda.","bolo, docinhos, cuca"],
- ["Ateliê Florença Decor","Decoração de eventos","decoracao","Bento Gonçalves","pro",4.8,37,"a partir de R$ 1.900",8,"Decoração floral e cenografia para casamentos, aniversários e chás.","floral, chá de bebê, mini wedding"],
- ["Camila Dal Pai Beauty","Maquiadora e penteadista","beleza","Caxias do Sul","gratis",4.7,15,"maquiagem a partir de R$ 220",5,"Maquiagem e penteado para noivas, madrinhas e formandas. Atendo a domicílio.","noiva, madrinha, domicílio"],
- ["Espaço Vinhedos","Salão de festas","espacos","Garibaldi","pro",4.8,26,"locação a partir de R$ 3.500",6,"Salão para até 250 pessoas, com cozinha industrial, estacionamento e vista para os parreirais.","salão, 250 pessoas"],
- ["Carlos Mattana Construções","Pedreiro e pequenas obras","pedreiro","Caxias do Sul","destaque",4.8,58,"diária a partir de R$ 280",18,"Reformas, alvenaria, contrapiso e assentamento de porcelanato. Equipe própria.","reforma, porcelanato, alvenaria"],
- ["Jorge Pizzato","Pedreiro","pedreiro","Farroupilha","gratis",4.5,11,"diária a partir de R$ 230",22,"Pequenos reparos, muros, calçadas e reboco.","muro, calçada, reboco"],
- ["Eletro Sbardelotto","Eletricista residencial","eletricista","Caxias do Sul","pro",4.9,46,"visita técnica R$ 90",14,"Instalações, troca de quadro, padrão RGE e manutenção elétrica.","quadro de luz, padrão RGE, chuveiro"],
- ["Diego Fontana Elétrica","Eletricista","eletricista","Bento Gonçalves","gratis",4.6,8,"visita técnica R$ 80",3,"Instalação de tomadas, iluminação e ventiladores.","iluminação, tomadas"],
- ["Hidráulica Boff","Encanador","encanador","Caxias do Sul","pro",4.7,27,"visita técnica R$ 90",10,"Vazamentos, desentupimento, caixa d'água e aquecedor a gás.","vazamento, desentupimento, aquecedor"],
- ["Pinturas Tomasi","Pintura residencial","pintor","Flores da Cunha","pro",4.8,31,"a partir de R$ 22 por m²",13,"Pintura interna e externa, textura e grafiato. Orçamento sem compromisso.","textura, fachada, grafiato"],
- ["Paulo Giacomet","Pintor","pintor","Caxias do Sul","gratis",4.4,6,"a partir de R$ 18 por m²",4,"Pintura de apartamentos e retoques.","apartamento, retoque"],
- ["Marcenaria Bertuol","Móveis planejados","marcenaria","Caxias do Sul","destaque",4.9,40,"projeto 3D grátis",16,"Cozinhas, dormitórios e home office sob medida em MDF.","planejados, cozinha, MDF"],
- ["Gesso Fachinetto","Gesso e drywall","gesso","Caxias do Sul","gratis",4.6,14,"a partir de R$ 65 por m²",9,"Forro de gesso, sanca, divisórias em drywall.","forro, sanca, drywall"],
- ["Verde Serra Jardinagem","Jardinagem e paisagismo","jardinagem","Nova Petrópolis","pro",4.8,19,"manutenção a partir de R$ 180",7,"Projetos de jardim, poda e manutenção mensal.","poda, paisagismo"],
- ["Brilho Serrano Limpeza","Limpeza residencial e pós-obra","limpeza","Caxias do Sul","pro",4.7,53,"diária a partir de R$ 190",6,"Faxina residencial, limpeza pós-obra e de vidros.","pós-obra, faxina"],
- ["Serralheria Zatti","Serralheria","serralheria","São Marcos","gratis",4.5,7,"orçamento no local",11,"Portões, grades, corrimãos e estruturas metálicas.","portão, grade"],
- ["André Rech Montagens","Montador de móveis","montagem","Caxias do Sul","gratis",4.9,25,"a partir de R$ 80",5,"Montagem e desmontagem de móveis, instalação de prateleiras e cortinas.","montagem, prateleira"],
- ["Clima Frio Ar-Condicionado","Instalação de ar-condicionado","arcondicionado","Caxias do Sul","pro",4.8,48,"instalação a partir de R$ 450",9,"Instalação, limpeza e manutenção de ar-condicionado split.","split, limpeza, manutenção"],
- ["Chaveiro 24h Centro","Chaveiro","chaveiro","Caxias do Sul","gratis",4.7,35,"abertura a partir de R$ 90",16,"Abertura de portas e carros, cópias de chave e troca de fechaduras.","24 horas, fechadura"],
- ["Studio Bella Fontana","Salão de beleza","cabeleireiro","Caxias do Sul","destaque",4.9,112,"corte a partir de R$ 70",10,"Corte, coloração, mechas e escova. Atendimento com hora marcada no centro de Caxias.","corte, coloração, mechas"],
- ["Barbearia Dom Vittorio","Barbearia","barbeiro","Bento Gonçalves","pro",4.8,96,"corte a partir de R$ 45",6,"Corte masculino, barba na navalha e pigmentação.","barba, degradê"],
- ["Carla Pertile Nails","Manicure","manicure","Farroupilha","gratis",4.7,28,"mãos e pés R$ 65",4,"Manicure, pedicure, alongamento e esmaltação em gel.","gel, alongamento"],
- ["Rafael Bonatto Personal","Personal trainer","personal","Caxias do Sul","pro",5.0,21,"aula a partir de R$ 90",8,"Treino personalizado na academia, no condomínio ou ao ar livre.","emagrecimento, hipertrofia"],
- ["Cuidar Bem Serra","Cuidadores de idosos","cuidador","Caxias do Sul","destaque",4.9,44,"plantão de 12h a partir de R$ 180",9,"Cuidadoras com curso técnico para acompanhamento em casa, de dia, à noite ou no hospital.","plantão, acompanhante hospitalar"],
- ["Lívia Scopel Fisioterapia","Fisioterapeuta","fisio","Caxias do Sul","pro",4.9,38,"sessão em casa R$ 140",7,"Fisioterapia ortopédica e respiratória com atendimento em casa.","domicílio, ortopedia"],
- ["Patrícia Dalla Rosa","Babá","baba","Garibaldi","gratis",4.8,13,"diária a partir de R$ 150",5,"Babá com curso de primeiros socorros, de dia e à noite.","noturno, recém-nascido"],
- ["Teacher Júlia Caon","Professora de inglês","idiomas","Caxias do Sul","pro",4.9,57,"aula a partir de R$ 80",9,"Aulas de inglês online e presenciais para crianças, adolescentes e adultos.","inglês, conversação, online"],
- ["Reforço Nota 10","Reforço escolar","reforco","Farroupilha","gratis",4.7,19,"pacote mensal R$ 320",5,"Reforço de matemática e português e preparação para provas e ENEM.","matemática, ENEM"],
- ["Escola de Música Allegro","Aulas de música","aulamusica","Bento Gonçalves","pro",4.8,33,"mensalidade a partir de R$ 220",12,"Violão, teclado, canto e bateria para todas as idades.","violão, canto, bateria"],
- ["Pet Spa Totó Feliz","Banho e tosa","banhotosa","Caxias do Sul","destaque",4.8,138,"banho a partir de R$ 55",8,"Banho, tosa higiênica e na tesoura, com busca e entrega do pet.","tosa, leva e traz"],
- ["Matheus Cavalli Adestrador","Adestrador","adestrador","Caxias do Sul","pro",4.9,24,"pacote de 8 aulas R$ 720",6,"Adestramento positivo, obediência básica e correção de comportamento.","obediência, filhotes"],
- ["Amanda Pozza","Pet sitter e passeadora","petsitter","Flores da Cunha","gratis",5.0,11,"visita R$ 45",3,"Cuido do seu pet em casa enquanto você viaja. Passeios diários.","visita, passeio"],
- ["Auto Center Andreazza","Mecânica geral","mecanico","Caxias do Sul","destaque",4.8,89,"revisão a partir de R$ 180",20,"Mecânica geral, suspensão, freios e injeção eletrônica.","freio, suspensão, revisão"],
- ["Lava Car Brilho Total","Estética automotiva","lavagem","Bento Gonçalves","gratis",4.6,42,"lavagem completa R$ 60",5,"Lavagem, polimento, higienização interna e vitrificação.","polimento, higienização"],
- ["Guincho Serra 24h","Guincho","guincho","Farroupilha","pro",4.7,31,"a partir de R$ 150",10,"Guincho e reboque 24 horas em toda a Serra.","24 horas, reboque"],
- ["Cell Fix Caxias","Conserto de celular","celular","Caxias do Sul","pro",4.8,77,"troca de tela a partir de R$ 180",7,"Troca de tela, bateria e conector de iPhone e Android, com garantia.","tela, bateria, iPhone"],
- ["TecInfo Rossi","Técnico de informática","computador","Caxias do Sul","gratis",4.7,26,"visita técnica R$ 80",11,"Formatação, limpeza, upgrade e redes. Atendo em casas e empresas.","formatação, notebook"],
- ["Vigia Segurança Eletrônica","Câmeras e alarmes","cameras","Flores da Cunha","pro",4.9,18,"4 câmeras instaladas a partir de R$ 1.290",9,"Instalação de câmeras, alarmes e cerca elétrica com acesso pelo celular.","câmeras, alarme"],
- ["Mudanças Serra Gaúcha","Mudanças residenciais","mudanca","Caxias do Sul","destaque",4.8,64,"orçamento grátis",15,"Mudanças locais e para outros estados, com embalagem, montagem e seguro.","embalagem, seguro"],
- ["Frete do Alemão","Fretes e carretos","frete","São Marcos","gratis",4.6,17,"carreto a partir de R$ 120",8,"Fretes pequenos e médios, entregas de lojas e carretos.","carreto, entrega"],
- ["Contábil Serrana","Contabilidade","contador","Caxias do Sul","pro",4.9,29,"MEI a partir de R$ 99/mês",14,"Abertura de empresa, MEI, imposto de renda e folha de pagamento.","MEI, imposto de renda"],
- ["Giovana Fedrizzi Design","Designer gráfica","designer","Caxias do Sul","gratis",4.8,15,"logo a partir de R$ 450",4,"Identidade visual, logo, cardápios e artes para redes sociais.","logo, identidade visual"],
- ["Conecta Social Media","Social media","socialmedia","Bento Gonçalves","pro",4.7,22,"gestão a partir de R$ 690/mês",5,"Gestão de Instagram, conteúdo e anúncios para negócios locais.","Instagram, anúncios"],
- ["Drinks & Cia Bartenders","Bartender para eventos","bartender","Caxias do Sul","pro",4.9,46,"open bar a partir de R$ 28 por pessoa",7,"Bar de drinks completo com bartenders, carta personalizada, gelo e taças.","drinks, open bar, casamento"],
- ["Café Coado Barista Móvel","Barista para eventos","barista","Bento Gonçalves","gratis",4.8,14,"estação de café a partir de R$ 900",4,"Estação de cafés especiais com espresso, cappuccino e chocolate quente para festas e empresas.","café especial, coffee break"],
- ["Equipe Serviço Nobre","Garçons e copeiras","garcom","Caxias do Sul","pro",4.7,58,"garçom a partir de R$ 180 por evento",11,"Equipe de garçons, copeiras e maître para festas e eventos corporativos.","garçom, copeira, maître"]
-];
-let PROS=RAW.map((r,i)=>{const rnd=rng(i+3);const serves=CITIES.filter(c=>c!==r[3]&&rnd()<.3).slice(0,3);
- return {id:i+1,name:r[0],role:r[1],cat:r[2],city:r[3],plan:r[4],rating:r[5],reviews:r[6],price:r[7],years:r[8],bio:r[9],tags:r[10].split(", "),serves,verified:r[4]!=="gratis"}});
+const CFG=Object.assign({planilhaUrl:"",mercadoPago:{},whatsappContato:"",emailContato:"",ofertaFundador:true},window.PA_CONFIG||{});
+// Profissionais aprovados: vêm da planilha (aba "Cadastros", Status = Aprovado)
+let PROS=[];
 
-let PENDING=[
- {name:"Rodrigo Valduga",cat:"eletricista",city:"Caxias do Sul",plan:"gratis",doc:"CPF enviado",date:"05/12"},
- {name:"Studio Lume Fotografia",cat:"fotografia",city:"Farroupilha",plan:"pro",doc:"CNPJ enviado",date:"04/12"},
- {name:"Tia Neusa Salgados",cat:"buffet",city:"Flores da Cunha",plan:"gratis",doc:"Sem documento",date:"03/12"},
- {name:"Nutri Bruna Zanotto",cat:"nutri",city:"Caxias do Sul",plan:"pro",doc:"CPF enviado",date:"03/12"}
-];
-
-function rng(seed){let s=(seed*9301+49297)%233280;return()=>{s=(s*9301+49297)%233280;return s/233280}}
 const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
-const initials=n=>n.split(" ").filter(w=>w.length>2||/^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join("").toUpperCase();
-const money=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const initials=n=>n.split(" ").filter(w=>w.length>2||/^[A-ZÀ-Ú]/.test(w)).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"?";
 const planBadge=p=>p==="destaque"?'<span class="badge b-dest">Destaque</span>':p==="pro"?'<span class="badge b-pro">Pro</span>':'<span class="badge b-free">Grátis</span>';
-let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3200)}
+const digits=s=>String(s||"").replace(/\D/g,"");
+const waLink=(phone,text)=>{let d=digits(phone);if(!d)return"";if(d.length<=11)d="55"+d;return `https://wa.me/${d}${text?"?text="+encodeURIComponent(text):""}`};
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3600)}
 
 function fillSelect(el,opts,first){el.innerHTML=(first?`<option value="">${first}</option>`:"")+opts.map(o=>`<option value="${esc(o.v)}">${esc(o.t)}</option>`).join("")}
 const cityOpts=CITIES.map(c=>({v:c,t:c}));
@@ -791,30 +625,43 @@ const catOpts=CATS.map(c=>({v:c.id,t:c.name}));
 const PHOTOS={eventos:["festa-casamento","festa-brinde","festa-pista","fotografo"],casa:["obra-serra","obra-escada","pintura","eletricista","quadro-luz"],
  beleza:["beleza"],saude:["saude"],aulas:["aulas"],pets:["pets"],auto:["auto"],tec:["tecnologia"],mudancas:["mudancas"],negocios:["negocios"]};
 const CAT_PHOTO={bartender:"festa-brinde",barista:"festa-brinde",garcom:"festa-brinde",fotografia:"fotografo",filmagem:"fotografo",musica:"festa-pista",dj:"festa-pista",buffet:"festa-brinde",espacos:"festa-brinde",cerimonial:"festa-casamento",decoracao:"festa-casamento",eletricista:"eletricista",pintor:"pintura",marcenaria:"obra-serra",montagem:"obra-serra",pedreiro:"obra-escada",gesso:"obra-escada"};
-const photoFor=(p,i=0)=>{const g=catById(p.cat).g,set=PHOTOS[g];const first=CAT_PHOTO[p.cat]||set[p.id%set.length];const k=i===0?first:set[(set.indexOf(first)+i)%set.length];return `img/${k}.jpg`};
-function ratingHtml(p){return p.reviews?`<span class="stars">★ ${p.rating.toFixed(1).replace(".",",")}</span> <span class="muted">(${p.reviews})</span>`:'<span class="badge b-new">Novo</span>'}
-function card(p){const c=catById(p.cat);return `<a class="pro ${p.plan==="destaque"?"is-dest":""}" href="#p-${p.id}">
+const hash=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const photoFor=p=>{const set=PHOTOS[catById(p.cat).g];return `img/${CAT_PHOTO[p.cat]||set[hash(p.id)%set.length]}.jpg`};
+function card(p){const c=catById(p.cat);return `<a class="pro ${p.plan==="destaque"?"is-dest":""}" href="#p-${encodeURIComponent(p.id)}">
  <img class="cover" src="${photoFor(p)}" alt="" loading="lazy">
- <div class="who"><div class="av" style="${gc(c.g)}" aria-hidden="true">${initials(p.name)}</div><div><h4>${esc(p.name)}</h4><div class="muted" style="font-size:.88rem">${esc(p.role)}</div></div></div>
+ <div class="who"><div class="av" style="${gc(c.g)}" aria-hidden="true">${esc(initials(p.name))}</div><div><h4>${esc(p.name)}</h4><div class="muted" style="font-size:.88rem">${esc(c.name)}</div></div></div>
  <div class="row" style="gap:6px">${p.plan==="destaque"?'<span class="badge b-dest">Destaque</span>':""}${p.verified?'<span class="badge b-ver">✓ Verificado</span>':""}<span class="badge b-free">${esc(p.city)}</span></div>
- <div class="muted" style="font-size:.88rem">${esc(p.price)}</div>
- <div class="meta"><span>${ratingHtml(p)}</span><span class="muted">${p.years} anos</span></div></a>`}
+ <div class="muted" style="font-size:.88rem">${esc(p.price||"Preço sob consulta")}</div></a>`}
+
+/* Envio para a planilha (Apps Script) + cópia nos formulários do Netlify */
+async function enviar(tipo,dados){
+ const jobs=[];
+ if(CFG.planilhaUrl)jobs.push(fetch(CFG.planilhaUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({tipo,...dados})}));
+ const nf=new URLSearchParams({"form-name":tipo});Object.entries(dados).forEach(([k,v])=>nf.append(k,Array.isArray(v)?v.join(", "):v??""));
+ jobs.push(fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:nf.toString()}).then(r=>{if(!r.ok)throw new Error(r.status);return r}));
+ const res=await Promise.allSettled(jobs);
+ if(!res.some(r=>r.status==="fulfilled"))throw new Error("envio");
+}
+const failMsg=()=>`Não conseguimos enviar agora. Confira sua internet e tente de novo${CFG.whatsappContato?", ou fale com a gente no WhatsApp":""}.`;
 
 /* Home */
 function renderHome(){
  fillSelect($("#heroCity"),cityOpts,"Toda a região");
- $("#popular").innerHTML='<span class="muted" style="font-size:.88rem;align-self:center">Mais buscados:</span>'+["eletricista","fotografia","banhotosa","mecanico","cabeleireiro","idiomas","limpeza"].filter(catById).map(id=>`<button class="chip" type="button" data-cat="${id}">${catById(id).name}</button>`).join("");
- $("#facts").innerHTML=`<span><b class="tnum">${PROS.length}</b> profissionais</span><span><b class="tnum">${CATS.length}</b> categorias</span><span><b class="tnum">${CITIES.length}</b> cidades</span><span><b class="tnum">${PROS.reduce((a,p)=>a+p.reviews,0)}</b> avaliações verificadas</span>`;
- $("#catGroups").innerHTML=Object.entries(GROUPS).map(([g,label])=>`<div class="cat-group"><h3><span class="dot" style="${gc(g)}"></span>${label}</h3><div class="cat-grid">${CATS.filter(c=>c.g===g).map(c=>`<button class="cat" type="button" data-cat="${c.id}"><span>${c.name}</span><small>${PROS.filter(p=>p.cat===c.id).length}</small></button>`).join("")}</div></div>`).join("");
- $("#featured").innerHTML=PROS.filter(p=>p.plan==="destaque").map(card).join("");
+ $("#popular").innerHTML='<span style="font-size:.88rem;align-self:center;opacity:.85">Mais buscados:</span>'+["eletricista","fotografia","banhotosa","mecanico","cabeleireiro","idiomas","limpeza"].filter(catById).map(id=>`<button class="chip" type="button" data-cat="${id}">${catById(id).name}</button>`).join("");
+ $("#facts").innerHTML=(PROS.length?`<span><b class="tnum">${PROS.length}</b> ${PROS.length===1?"profissional":"profissionais"}</span>`:"")+`<span><b class="tnum">${CATS.length}</b> categorias</span><span><b class="tnum">${CITIES.length}</b> cidades</span><span><b>Grátis</b> para quem procura</span>`;
+ const nCat=id=>PROS.filter(p=>p.cat===id).length;
+ $("#catGroups").innerHTML=Object.entries(GROUPS).map(([g,label])=>`<div class="cat-group"><h3><span class="dot" style="${gc(g)}"></span>${label}</h3><div class="cat-grid">${CATS.filter(c=>c.g===g).map(c=>`<button class="cat" type="button" data-cat="${c.id}"><span>${c.name}</span>${nCat(c.id)?`<small>${nCat(c.id)}</small>`:""}</button>`).join("")}</div></div>`).join("");
+ const dest=PROS.filter(p=>p.plan==="destaque");$("#featuredWrap").hidden=!dest.length;$("#featured").innerHTML=dest.slice(0,8).map(card).join("");
  const cnt=g=>PROS.filter(p=>catById(p.cat).g===g).length;
- $("#groupCards").innerHTML=GROUP_LIST.map(g=>`<button class="gcard" type="button" data-group="${g.id}" style="${gc(g.id)}"><img src="img/${g.photo}.jpg" alt="" loading="lazy"><div><h3>${g.name}</h3><span class="pill">${cnt(g.id)} profissionais</span></div></button>`).join("");
+ $("#groupCards").innerHTML=GROUP_LIST.map(g=>`<button class="gcard" type="button" data-group="${g.id}" style="${gc(g.id)}"><img src="img/${g.photo}.jpg" alt="" loading="lazy"><div><h3>${g.name}</h3><span class="pill">${cnt(g.id)?`${cnt(g.id)} ${cnt(g.id)===1?"profissional":"profissionais"}`:"Ver serviços"}</span></div></button>`).join("");
 }
-document.addEventListener("click",e=>{const g=e.target.closest("[data-group]");if(g){S={...EMPTY,group:g.dataset.group};location.hash="buscar";if(location.hash==="#buscar")syncSearch();return}
+document.addEventListener("click",e=>{
+ const pl=e.target.closest("[data-plano]");if(pl){setPlan(pl.dataset.plano)}
+ const g=e.target.closest("[data-group]");if(g){S={...EMPTY,group:g.dataset.group};location.hash="buscar";if(location.hash==="#buscar")syncSearch();return}
  const b=e.target.closest("[data-cat]");if(!b)return;S={...EMPTY,cat:b.dataset.cat};location.hash="buscar";if(location.hash==="#buscar")syncSearch()});
 $("#heroSearch").addEventListener("submit",e=>{e.preventDefault();S={...EMPTY,q:$("#heroQ").value.trim(),city:$("#heroCity").value};location.hash="buscar";if(location.hash==="#buscar")syncSearch()});
 
-/* Search */
+/* Busca */
 const EMPTY={q:"",city:"",group:"",cat:"",ver:false,sort:"rel"};let S={...EMPTY};
 function syncSearch(){$("#sQ").value=S.q;$("#sCity").value=S.city;$("#sCat").value=S.cat;$("#sVer").checked=S.ver;$("#sSort").value=S.sort;renderSearch()}
 function renderSearch(){
@@ -823,16 +670,16 @@ function renderSearch(){
  let list=PROS.filter(p=>{const c=catById(p.cat);
   if(S.city&&p.city!==S.city&&!p.serves.includes(S.city))return false;
   if(S.group&&c.g!==S.group)return false;if(S.cat&&p.cat!==S.cat)return false;if(S.ver&&!p.verified)return false;
-  if(q&&!norm([p.name,p.role,c.name,p.tags.join(" "),p.bio].join(" ")).includes(q))return false;return true});
- if(S.sort==="rel")list.sort((a,b)=>rank[a.plan]-rank[b.plan]||b.rating-a.rating);
- if(S.sort==="nota")list.sort((a,b)=>b.rating-a.rating||b.reviews-a.reviews);
- if(S.sort==="aval")list.sort((a,b)=>b.reviews-a.reviews);
+  if(q&&!norm([p.name,c.name,p.bio,p.city].join(" ")).includes(q))return false;return true});
+ if(S.sort==="rel")list.sort((a,b)=>rank[a.plan]-rank[b.plan]||a.name.localeCompare(b.name));
+ if(S.sort==="az")list.sort((a,b)=>a.name.localeCompare(b.name));
  const c=S.cat&&catById(S.cat);
  $("#sTitle").textContent=(c?c.name:"Profissionais")+(S.city?" em "+S.city:" na região");
  $("#sCount").textContent=list.length?`${list.length} ${list.length===1?"profissional encontrado":"profissionais encontrados"}`:"";
- $("#sResults").innerHTML=list.length?list.map(card).join(""):`<div class="empty" style="grid-column:1/-1"><h3>Ninguém encontrado com esses filtros</h3><p class="muted" style="margin:8px 0 16px">Tente outra cidade ou mande um pedido de orçamento: avisamos os profissionais da região.</p><a class="btn primary" href="#pedido">Pedir orçamentos</a></div>`;
+ $("#sResults").innerHTML=list.length?list.map(card).join(""):`<div class="empty" style="grid-column:1/-1"><h3>${PROS.length?"Ninguém encontrado com esses filtros":"Estamos cadastrando os primeiros profissionais da região"}</h3><p class="muted" style="margin:8px 0 16px">Mande um pedido de orçamento: a gente encontra quem faz e passa seu contato. É grátis.</p><div class="row" style="justify-content:center"><a class="btn primary" href="#pedido">Pedir orçamento</a><a class="btn ghost" href="#cadastro">Sou profissional</a></div></div>`;
 }
 fillSelect($("#sCity"),cityOpts,"Toda a região");fillSelect($("#sCat"),catOpts,"Todas as categorias");
+$("#sSort").innerHTML='<option value="rel">Relevância</option><option value="az">Nome (A a Z)</option>';
 $("#sQ").addEventListener("input",e=>{S.q=e.target.value;renderSearch()});
 $("#sCity").addEventListener("change",e=>{S.city=e.target.value;renderSearch()});
 $("#sCat").addEventListener("change",e=>{S.cat=e.target.value;if(S.cat)S.group="";renderSearch()});
@@ -841,74 +688,53 @@ $("#sSort").addEventListener("change",e=>{S.sort=e.target.value;renderSearch()})
 $("#sGroup").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;S.group=b.dataset.g;S.cat="";$("#sCat").value="";renderSearch()});
 $("#sClear").addEventListener("click",()=>{S={...EMPTY};syncSearch()});
 
-/* Profile */
-const REV={eventos:["Profissional impecável do início ao fim. Os convidados elogiaram muito.","Pontual, atencioso e entregou antes do prazo combinado.","Superou o que a gente esperava. Contrataria de novo.","Ótima comunicação pelo WhatsApp, tirou todas as dúvidas.","Preço justo pela qualidade. Recomendo."],
- casa:["Serviço caprichado e deixou tudo limpo no final.","Chegou no horário e cumpriu o orçamento passado.","Resolveu um problema que outros dois não conseguiram.","Educado, organizado e cuidadoso com a casa.","Bom preço e trabalho bem feito. Vou chamar de novo."],
- geral:["Atendimento excelente, explicou tudo com calma.","Pontual e muito profissional. Recomendo de olhos fechados.","Resolveu rápido e cobrou o que tinha combinado.","Já é a terceira vez que contrato. Sempre impecável.","Preço justo e ótima comunicação pelo WhatsApp."]};
-const REVCTX={eventos:["Casamento","Aniversário de 15 anos","Formatura","Batizado","Bodas de ouro"],casa:["Reforma de banheiro","Manutenção","Obra em apartamento","Reparo urgente","Casa nova"],
- beleza:["Corte e coloração","Dia da noiva","Atendimento mensal","Pacote de sessões","Primeira visita"],saude:["Acompanhamento em casa","Pós-operatório","Plantão noturno","Tratamento de 2 meses","Primeira consulta"],
- aulas:["Aulas semanais","Preparação para prova","Curso de 3 meses","Aulas online","Aula experimental"],pets:["Banho mensal","Viagem de férias","Adestramento de filhote","Passeios diários","Primeiro atendimento"],
- auto:["Revisão","Troca de freios","Socorro na estrada","Polimento","Conserto elétrico"],tec:["Troca de tela","Formatação","Instalação em casa","Atendimento na empresa","Reparo urgente"],
- mudancas:["Mudança de apartamento","Frete de móveis","Entrega de loja","Mudança para outra cidade","Carreto"],negocios:["Abertura de MEI","Identidade visual","Gestão de Instagram","Imposto de renda","Contrato mensal"]};
-const PEOPLE=["Fernanda S.","Ricardo M.","Patrícia L.","Eduardo B.","Luana T.","Marcos P.","Aline R.","Thiago C."];
-const MONTHS=["jan.","fev.","mar.","abr.","mai.","jun.","jul.","ago.","set.","out.","nov.","dez."];
-const MONTHS_FULL=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
-const TODAY=new Date(2026,11,6);
-let calOffset=0,curPro=null;
-function renderCal(){const p=curPro;const d=new Date(TODAY.getFullYear(),TODAY.getMonth()+calOffset,1);const y=d.getFullYear(),m=d.getMonth();
- const rnd=rng(p.id*31+m+y);const days=new Date(y,m+1,0).getDate();const start=d.getDay();
- let h=["D","S","T","Q","Q","S","S"].map(x=>`<div class="h">${x}</div>`).join("")+"<div></div>".repeat(start);
- for(let i=1;i<=days;i++){const dt=new Date(y,m,i);const past=dt<TODAY;const wk=dt.getDay();const busy=!past&&rnd()<(catById(p.cat).g==="eventos"?(wk===6||wk===5?.6:.15):.35);
-  h+=`<div class="d ${past?"past":busy?"busy":""}" title="${past?"":busy?"Ocupado":"Livre"}">${i}</div>`}
- $("#calTitle").textContent=`${MONTHS_FULL[m]} ${y}`;$("#cal").innerHTML=h;$("#calPrev").disabled=calOffset<=0}
+/* Perfil */
+const PH={eventos:"Ex.: casamento para 120 pessoas",casa:"Ex.: trocar o piso da cozinha, 12 m²",beleza:"Ex.: corte e escova no sábado",saude:"Ex.: acompanhamento de idoso à noite",aulas:"Ex.: aulas de inglês 2x por semana",pets:"Ex.: banho e tosa de um golden",auto:"Ex.: barulho no freio dianteiro",tec:"Ex.: tela do celular quebrada",mudancas:"Ex.: mudança de apartamento de 2 quartos",negocios:"Ex.: abrir um MEI"};
 function renderProfile(id){const p=PROS.find(x=>x.id===id);const box=$("#profile");
- if(!p){box.innerHTML=`<div class="wrap section"><h2>Perfil não encontrado</h2><p><a href="#buscar">Voltar para a busca</a></p></div>`;return}
- curPro=p;calOffset=0;const c=catById(p.cat);const rnd=rng(p.id*7);
- const nPhotos=p.plan==="gratis"?3:6;
- const one=PHOTOS[c.g].length===1,POS=["center/cover","15% 25%/230%","85% 30%/210%","50% 85%/240%","10% 80%/220%","90% 75%/250%"];
- const tiles=Array.from({length:6},(_,i)=>i<nPhotos?`<div class="tile" style="background:linear-gradient(180deg,rgb(0 0 0 / 0) 50%,rgb(0 0 0 / .55)),url('${photoFor(p,i)}') ${one?POS[i]:"center/cover"}">${esc(p.tags[i%p.tags.length])}</div>`:`<div class="locked">Plano Grátis mostra até 3 fotos</div>`).join("");
- const nr=Math.min(4,p.reviews);const reviews=Array.from({length:nr},(_,i)=>{const s=rnd()<.8?5:4;return `<div class="review"><div class="row" style="justify-content:space-between"><b>${PEOPLE[Math.floor(rnd()*PEOPLE.length)]}</b><span class="stars">${"★".repeat(s)}<span class="muted">${"★".repeat(5-s)}</span></span></div><p>${(REV[c.g]||REV.geral)[(p.id+i)%5]}</p><div class="row" style="gap:6px;font-size:.8rem"><span class="badge b-ver">✓ Contratou pela plataforma</span><span class="muted">${REVCTX[c.g][(p.id+i)%5]} · ${MONTHS[(10-i*2+12)%12]} 2026</span></div></div>`}).join("");
- const contact=p.plan==="gratis"?`<p class="muted" style="font-size:.88rem">Este profissional está no plano Grátis: o contato é feito pelo pedido de orçamento.</p>`:`<button class="btn ghost block" type="button" id="waBtn">Chamar no WhatsApp</button><p class="muted tnum" style="font-size:.82rem;text-align:center">(54) 9 ••••-••${String(p.id).padStart(2,"0")}</p>`;
- box.innerHTML=`<img class="profile-cover" src="${photoFor(p)}" alt=""><div class="hero"><div class="wrap" style="padding-block:28px">
+ if(!p){box.innerHTML=`<div class="wrap section"><h2>${loaded?"Perfil não encontrado":"Carregando…"}</h2><p><a href="#buscar">Voltar para a busca</a></p></div>`;return}
+ const c=catById(p.cat);
+ const wa=(p.plan!=="gratis"&&p.whatsapp)?waLink(p.whatsapp,`Olá, ${p.name}! Vi seu perfil no Procurou, achou! e queria um orçamento.`):"";
+ const contact=wa?`<a class="btn ghost block" href="${wa}" target="_blank" rel="noopener">Chamar no WhatsApp</a>`:`<p class="muted" style="font-size:.88rem">O contato com este profissional é feito pelo pedido de orçamento acima.</p>`;
+ box.innerHTML=`<img class="profile-cover" src="${photoFor(p)}" alt=""><div class="cover-note">Foto ilustrativa da categoria</div><div class="hero"><div class="wrap" style="padding-block:28px">
   <a href="#buscar" class="muted" style="font-size:.9rem">← Voltar para a busca</a>
-  <div class="profile-head" style="margin-top:14px"><div class="av lg" style="${gc(c.g)}" aria-hidden="true">${initials(p.name)}</div>
-   <div class="info"><div class="row" style="gap:6px">${planBadge(p.plan)}${p.verified?'<span class="badge b-ver">✓ Verificado</span>':'<span class="badge b-free">Não verificado</span>'}</div>
+  <div class="profile-head" style="margin-top:14px"><div class="av lg" style="${gc(c.g)}" aria-hidden="true">${esc(initials(p.name))}</div>
+   <div class="info"><div class="row" style="gap:6px">${p.plan==="destaque"?planBadge(p.plan):""}${p.verified?'<span class="badge b-ver">✓ Verificado</span>':""}<span class="badge b-new">Novo na plataforma</span></div>
    <h1 style="font-size:clamp(1.7rem,4vw,2.5rem)">${esc(p.name)}</h1>
-   <div class="muted">${esc(p.role)} · ${esc(c.name)} · ${esc(p.city)}${p.serves.length?` <span>(atende também ${p.serves.map(esc).join(", ")})</span>`:""}</div>
-   <div class="row" style="gap:16px;font-size:.95rem"><span>${ratingHtml(p)}</span><span>${p.years} anos de experiência</span><span><b>${esc(p.price)}</b></span></div></div></div></div></div>
+   <div class="muted">${esc(c.name)} · ${esc(p.city)}${p.serves.length?` <span>(atende também ${p.serves.map(esc).join(", ")})</span>`:""}</div>
+   ${p.price?`<div class="row" style="gap:16px;font-size:.95rem"><span><b>${esc(p.price)}</b></span></div>`:""}</div></div></div></div>
  <div class="wrap profile-layout">
   <div class="stack" style="gap:20px">
-   <div class="card"><h3 style="margin-bottom:8px">Sobre</h3><p>${esc(p.bio)}</p><div class="chips" style="margin-top:12px">${p.tags.map(t=>`<span class="chip" style="cursor:default">${esc(t)}</span>`).join("")}</div></div>
-   <div class="card"><h3 style="margin-bottom:12px">Portfólio</h3><div class="gallery">${tiles}</div><p class="muted" style="font-size:.8rem;margin-top:8px">No site real, aqui ficam as fotos de trabalhos do profissional.</p></div>
-   <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:4px"><h3>Avaliações</h3><span>${ratingHtml(p)}</span></div>${reviews||'<p class="muted">Ainda sem avaliações. Seja o primeiro a contratar.</p>'}</div>
+   <div class="card"><h3 style="margin-bottom:8px">Sobre</h3><p style="white-space:pre-line">${esc(p.bio)}</p></div>
   </div>
   <aside class="side">
    <form class="card stack" id="quoteForm" style="gap:12px"><h3>Pedir orçamento</h3>
     <label class="f">Data<input class="input" type="date" id="qDate"></label>
-    <label class="f">O que você precisa?<textarea class="input" id="qMsg" required placeholder="${{eventos:"Ex.: casamento para 120 pessoas",casa:"Ex.: trocar o piso da cozinha, 12 m²",beleza:"Ex.: corte e escova no sábado",saude:"Ex.: acompanhamento de idoso à noite",aulas:"Ex.: aulas de inglês 2x por semana",pets:"Ex.: banho e tosa de um golden",auto:"Ex.: barulho no freio dianteiro",tec:"Ex.: tela do celular quebrada",mudancas:"Ex.: mudança de apartamento de 2 quartos",negocios:"Ex.: abrir um MEI"}[c.g]}"></textarea></label>
-    <label class="f">Seu WhatsApp<input class="input" id="qPhone" inputmode="tel" required placeholder="(54) 9 0000-0000"></label>
+    <label class="f">O que você precisa?<textarea class="input" id="qMsg" required placeholder="${PH[c.g]}"></textarea></label>
+    <div class="grid2" style="gap:12px"><label class="f">Seu nome<input class="input" id="qName" required></label>
+    <label class="f">Seu WhatsApp<input class="input" id="qPhone" inputmode="tel" required placeholder="(54) 9 0000-0000"></label></div>
+    <label class="hp" aria-hidden="true">Não preencha<input tabindex="-1" autocomplete="off" id="qHp"></label>
+    <p class="err" id="qErr" hidden></p>
     <button class="btn primary block" type="submit">Enviar pedido</button>${contact}</form>
-   <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 id="calTitle"></h3><div class="row" style="gap:4px"><button class="btn sm ghost" type="button" id="calPrev" aria-label="Mês anterior">‹</button><button class="btn sm ghost" type="button" id="calNext" aria-label="Próximo mês">›</button></div></div>
-    <div class="cal" id="cal"></div><div class="legend"><span><i style="background:var(--ok-soft)"></i>Livre</span><span><i style="background:var(--surface-2)"></i>Ocupado</span></div></div>
   </aside></div>`;
- renderCal();
- $("#calPrev").onclick=()=>{if(calOffset>0){calOffset--;renderCal()}};
- $("#calNext").onclick=()=>{if(calOffset<5){calOffset++;renderCal()}};
- $("#quoteForm").addEventListener("submit",e=>{e.preventDefault();e.target.innerHTML=`<div class="success stack" style="gap:6px"><h3>Pedido enviado</h3><p>${esc(p.name)} recebeu seu pedido e responde pelo WhatsApp. (Simulação do protótipo.)</p></div>`});
- const wa=$("#waBtn");if(wa)wa.onclick=()=>toast("No site real, isso abre a conversa no WhatsApp.");
+ $("#quoteForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.target;if($("#qHp").value)return;
+  const btn=f.querySelector("[type=submit]");btn.disabled=true;btn.textContent="Enviando…";$("#qErr").hidden=true;
+  try{await enviar("pedido",{categoria:c.name,cidade:p.city,data:$("#qDate").value,orcamento:"",detalhes:$("#qMsg").value.trim(),nome:$("#qName").value.trim(),whatsapp:$("#qPhone").value.trim(),profissional:`${p.name} (${p.id})`});
+   f.innerHTML=`<div class="success stack" style="gap:6px"><h3>Pedido enviado</h3><p>A gente passa seu pedido para ${esc(p.name)}, que responde no WhatsApp ${esc($("#qPhone")?.value||"")}.</p></div>`}
+  catch(err){$("#qErr").textContent=failMsg();$("#qErr").hidden=false;btn.disabled=false;btn.textContent="Enviar pedido"}});
 }
 
-/* Pedido */
+/* Pedido geral */
 fillSelect($("#pCat"),catOpts,"Escolha a categoria");fillSelect($("#pCity"),cityOpts,"Escolha a cidade");
-$("#pedidoForm").addEventListener("submit",e=>{e.preventDefault();const cat=$("#pCat").value,city=$("#pCity").value;
- const rank={destaque:0,pro:1,gratis:2};
- let m=PROS.filter(p=>p.cat===cat&&(p.city===city||p.serves.includes(city)));if(!m.length)m=PROS.filter(p=>p.cat===cat);
- m=m.sort((a,b)=>rank[a.plan]-rank[b.plan]||b.rating-a.rating).slice(0,5);
- $("#pedidoForm").hidden=true;const ok=$("#pedidoOk");ok.hidden=false;
- ok.innerHTML=`<div class="success stack" style="margin-top:24px;gap:6px"><h3>Pedido enviado para ${m.length} ${m.length===1?"profissional":"profissionais"}</h3><p>Você vai receber as propostas no WhatsApp ${esc($("#pPhone").value)}. (Simulação do protótipo.)</p></div>
- <div class="pro-grid" style="margin-top:16px">${m.map(card).join("")}</div>
- <button class="btn ghost" style="margin-top:16px" type="button" id="pedidoNovo">Fazer outro pedido</button>`;
- $("#pedidoNovo").onclick=()=>{$("#pedidoForm").reset();$("#pedidoForm").hidden=false;ok.hidden=true}});
+$("#pedidoForm").addEventListener("submit",async e=>{e.preventDefault();if($("#pHp").value)return;
+ const btn=e.target.querySelector("[type=submit]");btn.disabled=true;btn.textContent="Enviando…";$("#pErr").hidden=true;
+ const cat=catById($("#pCat").value);
+ try{await enviar("pedido",{categoria:cat?cat.name:"",cidade:$("#pCity").value,data:$("#pDate").value,orcamento:$("#pBudget").value,detalhes:$("#pDesc").value.trim(),nome:$("#pName").value.trim(),whatsapp:$("#pPhone").value.trim(),profissional:""});
+  $("#pedidoForm").hidden=true;const ok=$("#pedidoOk");ok.hidden=false;
+  ok.innerHTML=`<div class="success stack" style="margin-top:24px;gap:6px"><h3>Pedido recebido!</h3><p>Vamos levar seu pedido aos profissionais de ${esc(cat?cat.name.toLowerCase():"serviço")} da região. Eles vão chamar você no WhatsApp ${esc($("#pPhone").value)}.</p></div>
+  <button class="btn ghost" style="margin-top:16px" type="button" id="pedidoNovo">Fazer outro pedido</button>`;
+  $("#pedidoNovo").onclick=()=>{$("#pedidoForm").reset();$("#pedidoForm").hidden=false;ok.hidden=true}}
+ catch(err){$("#pErr").textContent=failMsg();$("#pErr").hidden=false}
+ finally{btn.disabled=false;btn.textContent="Enviar pedido"}});
 
 /* Planos */
 let bill="m";
@@ -919,54 +745,54 @@ document.querySelectorAll("[data-bill]").forEach(b=>b.onclick=()=>{bill=b.datase
 $("#ticket").addEventListener("input",renderPlans);
 
 /* Cadastro */
+function setPlan(v){const r=document.querySelector(`[name=cPlan][value="${v}"]`);if(r){r.checked=true;syncBill()}const b=document.querySelector(`[name=cBill][value="${bill==="a"?"anual":"mensal"}"]`);if(b)b.checked=true}
+function syncBill(){$("#cBillRow").hidden=document.querySelector("[name=cPlan]:checked").value==="gratis"}
+document.querySelectorAll("[name=cPlan]").forEach(r=>r.addEventListener("change",syncBill));
 fillSelect($("#cCat"),catOpts,"Escolha");fillSelect($("#cCity"),cityOpts,"Escolha");
 $("#cServes").innerHTML=CITIES.map((c,i)=>`<label class="check"><input type="checkbox" value="${esc(c)}" id="sv${i}"> ${esc(c)}</label>`).join("");
-$("#cadForm").addEventListener("submit",e=>{e.preventDefault();const plan=document.querySelector('[name=cPlan]:checked').value;
- const item={name:$("#cName").value.trim(),cat:$("#cCat").value,city:$("#cCity").value,plan,doc:$("#cDoc").value.trim()?"Documento enviado":"Sem documento",date:"06/12",
-  bio:$("#cBio").value.trim(),price:$("#cPrice").value.trim()||"sob consulta",serves:[...document.querySelectorAll("#cServes input:checked")].map(i=>i.value).filter(c=>c!==$("#cCity").value)};
- PENDING.unshift(item);$("#cadForm").hidden=true;const ok=$("#cadOk");ok.hidden=false;
- ok.innerHTML=`<div class="success stack" style="margin-top:24px;gap:8px"><h3>Cadastro recebido</h3><p>${esc(item.name)} está em análise. Normalmente aprovamos em até 24 horas.</p><p>No protótipo, você pode aprovar agora mesmo no painel admin e ver o perfil aparecer na busca.</p><div class="row"><a class="btn primary sm" href="#painel">Abrir painel admin</a><button class="btn ghost sm" type="button" id="cadNovo">Cadastrar outro</button></div></div>`;
- $("#cadNovo").onclick=()=>{$("#cadForm").reset();$("#cadForm").hidden=false;ok.hidden=true}});
+const PRICE={pro:{mensal:"R$ 39/mês",anual:"R$ 390/ano"},destaque:{mensal:"R$ 89/mês",anual:"R$ 890/ano"}};
+$("#cadForm").addEventListener("submit",async e=>{e.preventDefault();if($("#cHp").value)return;
+ const plan=document.querySelector("[name=cPlan]:checked").value;const cob=plan==="gratis"?"":document.querySelector("[name=cBill]:checked").value;
+ const btn=e.target.querySelector("[type=submit]");btn.disabled=true;btn.textContent="Enviando…";$("#cErr").hidden=true;
+ const city=$("#cCity").value;
+ const item={nome:$("#cName").value.trim(),categoria:$("#cCat").value,cidade:city,atende_tambem:[...document.querySelectorAll("#cServes input:checked")].map(i=>i.value).filter(c=>c!==city),
+  whatsapp:$("#cPhone").value.trim(),sobre:$("#cBio").value.trim(),preco:$("#cPrice").value.trim(),documento:$("#cDoc").value.trim(),plano:plan,cobranca:cob};
+ try{await enviar("cadastro",item)}
+ catch(err){$("#cErr").textContent=failMsg();$("#cErr").hidden=false;btn.disabled=false;btn.textContent="Enviar cadastro";return}
+ btn.disabled=false;btn.textContent="Enviar cadastro";
+ const link=plan!=="gratis"&&(CFG.mercadoPago||{})[`${plan}_${cob}`];
+ let pay="";
+ if(plan==="pro"&&CFG.ofertaFundador)pay=`<p><b>Oferta de fundador:</b> seu plano Pro fica grátis por 6 meses. A gente avisa antes da primeira cobrança, e você continua com 30% de desconto.</p>`;
+ else if(plan!=="gratis"&&link)pay=`<p>Para ativar o plano ${plan==="pro"?"Pro":"Destaque"} (${PRICE[plan][cob]}), finalize a assinatura no Mercado Pago. Aceita Pix e cartão.</p><div class="row"><a class="btn primary" href="${esc(link)}" target="_blank" rel="noopener">Pagar no Mercado Pago</a></div>`;
+ else if(plan!=="gratis")pay=`<p>Vamos chamar você no WhatsApp para ativar o plano ${plan==="pro"?"Pro":"Destaque"} (${PRICE[plan][cob]}).</p>`;
+ $("#cadForm").hidden=true;const ok=$("#cadOk");ok.hidden=false;
+ ok.innerHTML=`<div class="success stack" style="margin-top:24px;gap:8px"><h3>Cadastro recebido!</h3><p>${esc(item.nome)} está em análise. Normalmente aprovamos em até 24 horas e avisamos pelo WhatsApp.</p>${pay}<div class="row"><button class="btn ghost sm" type="button" id="cadNovo">Cadastrar outro serviço</button></div></div>`;
+ $("#cadNovo").onclick=()=>{$("#cadForm").reset();syncBill();$("#cadForm").hidden=false;ok.hidden=true}});
 
-/* Painel */
-function renderAdmin(){
- const pro=PROS.filter(p=>p.plan==="pro").length,dest=PROS.filter(p=>p.plan==="destaque").length;const mrr=pro*39+dest*89;
- $("#kpis").innerHTML=[[PROS.length,"Profissionais ativos"],[PENDING.length,"Aguardando aprovação"],[pro+dest,"Assinantes pagos"],[money(mrr),"Receita mensal (MRR)"]].map(([v,l])=>`<div class="card kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
- $("#pending").innerHTML=PENDING.length?PENDING.map((p,i)=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(catById(p.cat).name)}</td><td>${esc(p.city)}</td><td>${planBadge(p.plan)}</td><td>${p.doc==="Sem documento"?'<span class="badge b-warn">Sem documento</span>':`<span class="badge b-ver">${esc(p.doc)}</span>`}</td><td class="tnum">${p.date}</td><td><div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn sm primary" type="button" data-ap="${i}">Aprovar</button><button class="btn sm ghost" type="button" data-rj="${i}">Recusar</button></div></td></tr>`).join(""):`<tr><td colspan="7" class="muted" style="text-align:center;padding:24px">Nenhum cadastro pendente.</td></tr>`;
- const counts=CATS.map(c=>({c,n:PROS.filter(p=>p.cat===c.id).length})).sort((a,b)=>a.n-b.n);const max=Math.max(...counts.map(x=>x.n),1);
- $("#catBars").innerHTML=counts.slice(0,8).map(({c,n})=>`<div class="barrow"><span>${c.name}</span><div class="track"><div class="fill" style="width:${n/max*100}%;background:${n<2?"var(--warn)":`var(${G(c.g).c})`}"></div></div><span class="tnum">${n}</span></div>`).join("")+`<p class="muted" style="font-size:.8rem">Mostrando as 8 categorias com menos profissionais.</p>`;
- $("#subs").innerHTML=`<div class="tbl-wrap" style="border:none"><table style="min-width:0"><thead><tr><th>Plano</th><th>Ativos</th><th>Preço</th><th>Receita/mês</th></tr></thead><tbody>
-  <tr><td>${planBadge("destaque")}</td><td class="tnum">${dest}</td><td class="tnum">R$ 89</td><td class="tnum">${money(dest*89)}</td></tr>
-  <tr><td>${planBadge("pro")}</td><td class="tnum">${pro}</td><td class="tnum">R$ 39</td><td class="tnum">${money(pro*39)}</td></tr>
-  <tr><td>${planBadge("gratis")}</td><td class="tnum">${PROS.length-pro-dest}</td><td class="tnum">R$ 0</td><td class="tnum">R$ 0</td></tr>
-  <tr><td><b>Total</b></td><td class="tnum"><b>${PROS.length}</b></td><td></td><td class="tnum"><b>${money(mrr)}</b></td></tr></tbody></table></div>`;
+/* Contato no rodapé */
+if(CFG.whatsappContato)$("#footContact").innerHTML=` · <a href="${waLink(CFG.whatsappContato)}" target="_blank" rel="noopener">WhatsApp</a>`;
+else if(CFG.emailContato)$("#footContact").innerHTML=` · <a href="mailto:${esc(CFG.emailContato)}">${esc(CFG.emailContato)}</a>`;
+
+/* Carrega os profissionais aprovados da planilha */
+let loaded=false;
+async function loadPros(){
+ if(!CFG.planilhaUrl){loaded=true;return}
+ try{const r=await fetch(CFG.planilhaUrl+(CFG.planilhaUrl.includes("?")?"&":"?")+"acao=profissionais");const j=await r.json();
+  PROS=(j.profissionais||[]).filter(p=>p&&p.id&&p.name&&catById(p.cat)).map(p=>({...p,id:String(p.id),city:CITIES.includes(p.city)?p.city:(p.city||""),serves:Array.isArray(p.serves)?p.serves:[],plan:["pro","destaque"].includes(p.plan)?p.plan:"gratis",verified:!!p.verified,bio:p.bio||"",price:p.price||""}));
+ }catch(e){console.warn("Não foi possível carregar os profissionais",e)}
+ loaded=true;renderHome();route(true);
 }
-$("#pending").addEventListener("click",e=>{const a=e.target.closest("[data-ap]"),r=e.target.closest("[data-rj]");
- if(a){const p=PENDING.splice(+a.dataset.ap,1)[0];const id=Math.max(...PROS.map(x=>x.id))+1;
-  PROS.push({id,name:p.name,role:catById(p.cat).name,cat:p.cat,city:p.city,plan:p.plan,rating:0,reviews:0,price:p.price||"sob consulta",years:1,bio:p.bio||"Profissional recém-cadastrado na plataforma.",tags:[catById(p.cat).name.toLowerCase()],serves:p.serves||[],verified:p.doc!=="Sem documento"});
-  renderAdmin();renderHome();toast(`${p.name} aprovado e já aparece na busca.`)}
- if(r){const p=PENDING.splice(+r.dataset.rj,1)[0];renderAdmin();toast(`Cadastro de ${p.name} recusado.`)}});
 
-/* Projeto */
-function renderSim(){const n=+$("#simN").value||0,pp=(+$("#simPro").value||0)/100,pd=(+$("#simDest").value||0)/100,cost=+$("#simCost").value||0;
- const pro=Math.round(n*pp),dest=Math.round(n*pd),mrr=pro*39+dest*89;
- $("#simOut").innerHTML=[[`${pro} + ${dest}`,"assinantes Pro + Destaque"],[money(mrr),"receita por mês"],[money(mrr-cost),"sobra por mês"],[money(mrr*12),"receita por ano"]].map(([v,l])=>`<div class="kpi"><div class="v" style="font-size:1.5rem">${v}</div><div class="l">${l}</div></div>`).join("")}
-["#simN","#simPro","#simDest","#simCost"].forEach(s=>$(s).addEventListener("input",renderSim));
-const TODO=["Garantir o domínio e o @ do Instagram","Registrar a marca no INPI","Conversar com 20 profissionais e validar o preço de R$ 39","Montar a lista dos primeiros 100 profissionais","Decidir: programar o site ou usar no-code","Redigir termos de uso e política de privacidade","Falar com um contador sobre CNPJ"];
-$("#todo").innerHTML=TODO.map((t,i)=>`<label class="check"><input type="checkbox" id="td${i}"> ${t}</label>`).join("");
-try{const saved=JSON.parse(localStorage.getItem("pa-todo")||"[]");saved.forEach(i=>{const el=$("#td"+i);if(el)el.checked=true})}catch(e){}
-$("#todo").addEventListener("change",()=>{try{localStorage.setItem("pa-todo",JSON.stringify(TODO.map((_,i)=>i).filter(i=>$("#td"+i).checked)))}catch(e){}});
-
-/* Router */
-function route(){const h=location.hash.slice(1)||"inicio";let view=h;
- if(/^p-\d+$/.test(h)){view="perfil";renderProfile(+h.slice(2))}
+/* Rotas */
+function route(keepScroll){const h=decodeURIComponent(location.hash.slice(1))||"inicio";let view=h;
+ if(/^p-.+$/.test(h)){view="perfil";renderProfile(h.slice(2))}
  if(!document.querySelector(`[data-view="${view}"]`))view="inicio";
  document.querySelectorAll("[data-view]").forEach(v=>v.hidden=v.dataset.view!==view);
  document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===view));
- if(view==="buscar")syncSearch();if(view==="painel")renderAdmin();if(view==="planos")renderPlans();
- window.scrollTo(0,0)}
-window.addEventListener("hashchange",route);
-renderHome();renderPlans();renderSim();route();
+ if(view==="buscar")syncSearch();if(view==="planos")renderPlans();
+ if(keepScroll!==true)window.scrollTo(0,0)}
+window.addEventListener("hashchange",()=>route());
+renderHome();renderPlans();syncBill();route();loadPros();
 </script>
 
 </body></html>

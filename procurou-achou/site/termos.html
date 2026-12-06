@@ -1,0 +1,42 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Termos de uso e privacidade · Procurou, achou!</title>
+<script src="config.js"></script>
+<style>body{margin:0;font:16px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#F4F5FB;color:#121433}
+main{max-width:760px;margin:0 auto;padding:32px 20px 64px}h1{font-size:1.9rem;line-height:1.2}h2{font-size:1.15rem;margin-top:28px}a{color:#2350FF}.muted{color:#5B5F80;font-size:.9rem}</style></head>
+<body><main>
+<p><a href="./">← Voltar para o site</a></p>
+<h1>Termos de uso e política de privacidade</h1>
+<p class="muted">Última atualização: dezembro de 2026</p>
+
+<h2>1. O que é o Procurou, achou!</h2>
+<p>É uma vitrine que aproxima quem procura um serviço em Caxias do Sul e região de profissionais que prestam esse serviço. A plataforma não presta os serviços anunciados, não é parte do contrato entre cliente e profissional e não garante preço, prazo ou resultado. Preço, forma de pagamento e condições são combinados diretamente entre as partes.</p>
+
+<h2>2. Para quem procura</h2>
+<p>Buscar profissionais e pedir orçamentos é grátis. Ao enviar um pedido, você autoriza que seu nome, seu WhatsApp e a descrição do pedido sejam repassados aos profissionais da categoria e da cidade escolhidas, para que eles entrem em contato.</p>
+
+<h2>3. Para profissionais</h2>
+<ul>
+<li>Você se responsabiliza pela veracidade das informações do cadastro e por ter as habilitações exigidas para o seu serviço.</li>
+<li>Todo cadastro passa por análise e pode ser recusado ou removido em caso de informação falsa, conduta abusiva ou reclamações recorrentes.</li>
+<li>Os planos pagos são cobrados por assinatura pelo Mercado Pago. No plano mensal você cancela quando quiser e volta ao plano Grátis sem perder o perfil. Valores pagos por períodos já iniciados não são devolvidos, salvo nos casos previstos no Código de Defesa do Consumidor (arrependimento em até 7 dias da contratação).</li>
+<li>O selo de verificado indica que a equipe conferiu o CPF ou CNPJ informado. Não é uma garantia sobre a qualidade do serviço.</li>
+</ul>
+
+<h2>4. Dados que coletamos e por quê (LGPD)</h2>
+<ul>
+<li><b>Pedidos de orçamento:</b> nome, WhatsApp, cidade, categoria e descrição. Usados para repassar o pedido aos profissionais.</li>
+<li><b>Cadastro de profissional:</b> nome ou nome do negócio, categoria, cidades atendidas, WhatsApp, descrição, preço inicial, plano e, se informado, CPF ou CNPJ. Os dados do perfil ficam públicos depois de aprovados. O WhatsApp só aparece publicamente nos planos Pro e Destaque. O CPF ou CNPJ <b>nunca</b> é publicado: serve só para a verificação.</li>
+<li>Os dados ficam guardados em planilha Google de uso restrito da equipe e em cópia de segurança no provedor de hospedagem do site (Netlify). Pagamentos são processados pelo Mercado Pago, que segue a própria política de privacidade. Não vendemos dados a ninguém.</li>
+<li>Você pode pedir a qualquer momento para ver, corrigir ou apagar seus dados<span id="ct">, pelo nosso contato</span>.</li>
+</ul>
+
+<h2>5. Fotos</h2>
+<p>As fotos do site são ilustrativas (Unsplash) e não mostram trabalhos dos profissionais cadastrados.</p>
+
+<h2>6. Mudanças</h2>
+<p>Estes termos podem mudar. A versão em vigor é sempre a publicada nesta página.</p>
+</main>
+<script>const c=window.PA_CONFIG||{};const el=document.getElementById("ct");
+if(c.whatsappContato){const d=c.whatsappContato.replace(/\D/g,"");el.innerHTML=`, pelo <a href="https://wa.me/${d.length<=11?"55"+d:d}">WhatsApp</a>`}
+else if(c.emailContato){el.innerHTML=`, pelo e-mail <a href="mailto:${c.emailContato}">${c.emailContato}</a>`}</script>
+</body></html>
