@@ -10,6 +10,7 @@ Planilha no **Google Sheets** que atualiza sozinha, todos os dias, as cotações
 | Criptomoedas | CoinGecko | Não |
 | Negociações da bolsa | Extrato da Área do Investidor da B3 (importação com 1 clique) | Conta gov.br na B3 |
 | **Saldos direto dos bancos/corretoras** | **Open Finance via Pluggy** (opcional) | Sim, veja abaixo |
+| **Gastos e receitas do dia a dia** | **API do Organizze** (opcional) | Conta no Organizze |
 
 ---
 
@@ -85,7 +86,36 @@ Os bancos brasileiros não liberam API direto para pessoa física. O caminho é 
 > Confira os planos e condições da Pluggy antes de usar. Para uso pessoal costuma existir opção gratuita ou de teste, mas isso pode mudar.
 > As credenciais ficam nas *propriedades do script* e não aparecem em nenhuma célula da planilha.
 
-## 6. As abas
+## 6. Gastos do dia a dia com o Organizze (opcional)
+
+Se você controla seus gastos no [Organizze](https://www.organizze.com.br), a planilha puxa tudo sozinha e monta um orçamento mensal ao lado dos seus investimentos.
+
+1. Entre no Organizze pelo site e gere seu token em [app.organizze.com.br/configuracoes/api-keys](https://app.organizze.com.br/configuracoes/api-keys).
+2. **📈 Investimentos → Configurar Organizze** e informe:
+   - o **e-mail** da sua conta do Organizze;
+   - o **token** gerado;
+   - quantos **meses para trás** buscar (padrão: 12);
+   - as **palavras que indicam investimento** (deixe em branco para usar o padrão).
+3. Pronto. As abas `Gastos` e `Orçamento Mensal` são criadas e preenchidas, e passam a se atualizar junto com o resto da planilha.
+
+**Como cada lançamento é contado:**
+
+| Tipo | Quando | Entra no orçamento? |
+|---|---|---|
+| Receita | Valor positivo | Sim, em *Receitas* |
+| Despesa | Valor negativo, inclusive compras no cartão (na data da compra) | Sim, em *Despesas* |
+| Investimento | Categoria com nome de investimento (ex.: "Investimentos", "Reserva") **ou** transferência para/de uma conta com nome de investimento (ex.: "Corretora XP", "Poupança") | Sim, em *Investido no mês* (aportes menos resgates) |
+| Transferência | Transferência entre suas contas comuns | Não |
+| Pagamento de fatura | Pagamento do cartão de crédito | Não (as compras do cartão já contaram como despesa) |
+
+As palavras padrão para investimento são: *invest, aplicação, poupança, reserva, corretora, tesouro, previdência*. Se o resultado não bater, ajuste-as em **Configurar Organizze**, ou renomeie a categoria ou a conta no Organizze.
+
+A aba `Orçamento Mensal` mostra, mês a mês: **Receitas, Despesas, Sobra, Investido no mês, Livre após investir e % da renda poupada**, além da média do período, das despesas por categoria do mês atual e dos gráficos.
+
+> As abas `Gastos` e `Orçamento Mensal` são refeitas a cada sincronização: edite seus lançamentos no Organizze, não na planilha.
+> O e-mail e o token ficam nas *propriedades do script*, fora das células. Para desconectar, abra **Configurar Organizze** e deixe o e-mail em branco.
+
+## 7. As abas
 
 | Aba | Para que serve |
 |---|---|
@@ -97,12 +127,16 @@ Os bancos brasileiros não liberam API direto para pessoa física. O caminho é 
 | **Histórico** | Uma linha por dia com o patrimônio total e o gráfico de evolução |
 | **Open Finance** | Investimentos vindos dos bancos via Pluggy |
 | **Importar B3** | Área para colar o extrato da B3 |
+| **Orçamento Mensal** | Receitas, despesas, sobra e quanto foi investido em cada mês (Organizze) |
+| **Gastos** | Todos os lançamentos do Organizze no período |
 
-As abas **Carteira**, **Resumo** e **Cotações** são refeitas a cada atualização. Não escreva nada nelas, exceto o preço manual de ativos da classe "Outro" em `Cotações`.
+As abas **Carteira**, **Resumo**, **Cotações**, **Gastos** e **Orçamento Mensal** são refeitas a cada atualização. Não escreva nada nelas, exceto o preço manual de ativos da classe "Outro" em `Cotações`.
 
 ## Problemas comuns
 
 - **Menu não aparece:** recarregue a planilha (F5).
 - **"Título não encontrado" no Tesouro:** confira o nome do título (seção 2).
 - **Cotação igual ao preço médio:** a fonte não retornou preço. Veja os avisos no fim da aba `Resumo`.
+- **Organizze "e-mail ou token inválido":** gere um novo token no Organizze e rode **Configurar Organizze** de novo.
+- **Um gasto apareceu como investimento (ou o contrário):** ajuste as palavras de investimento em **Configurar Organizze**.
 - **Ver erros detalhados:** Apps Script → *Execuções*.

@@ -8,6 +8,7 @@
  *  - Renda fixa (CDB, LCI, LCA...): CDI e IPCA da API do Banco Central (SGS)
  *  - Criptomoedas: CoinGecko
  *  - Bancos/corretoras (opcional): Open Finance via Pluggy
+ *  - Gastos e receitas do dia a dia (opcional): API do Organizze
  */
 
 const ABAS = {
@@ -19,6 +20,8 @@ const ABAS = {
   HISTORICO: 'Histórico',
   OPEN_FINANCE: 'Open Finance',
   IMPORTAR_B3: 'Importar B3',
+  GASTOS: 'Gastos',
+  ORCAMENTO: 'Orçamento Mensal',
 };
 
 const CABECALHOS = {
@@ -27,6 +30,7 @@ const CABECALHOS = {
   [ABAS.RENDA_FIXA]: ['Nome', 'Instituição', 'Data aplicação', 'Valor aplicado', 'Indexador', 'Taxa (%)', 'Vencimento', 'Valor bruto atual', 'Rendimento R$', 'Rendimento %', 'Atualizado em'],
   [ABAS.COTACOES]: ['Ativo', 'Classe', 'Preço', 'Variação dia', 'Fonte', 'Atualizado em'],
   [ABAS.HISTORICO]: ['Data', 'Investido', 'Valor atual', 'Resultado R$'],
+  [ABAS.GASTOS]: ['Data', 'Descrição', 'Categoria', 'Categoria pai', 'Conta / Cartão', 'Tipo', 'Valor', 'Pago', 'Parcela', 'Observação', 'ID Organizze'],
   [ABAS.OPEN_FINANCE]: ['Instituição', 'Nome', 'Tipo', 'Subtipo', 'Código', 'Quantidade', 'Valor investido', 'Saldo atual', 'Data do saldo', 'Atualizado em'],
 };
 
@@ -37,6 +41,10 @@ const HORARIOS_ATUALIZACAO = [11, 14, 18];
 
 const URL_TESOURO = 'https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/resource/796d2059-14e9-44e3-80c9-2d9e30b405c1/download/PrecoTaxaTesouroDireto.csv';
 const URL_PLUGGY = 'https://api.pluggy.ai';
+const URL_ORGANIZZE = 'https://api.organizze.com.br/rest/v2';
+const ORGANIZZE_MESES_PADRAO = 12;
+/** Categorias ou contas cujo nome bate com isto contam como "Investimento", não como despesa. */
+const REGEX_INVESTIMENTO = /invest|aplica[cç][aã]o|poupan[cç]a|reserva|corretora|tesouro|previd[eê]ncia/i;
 
 const ETFS_CONHECIDOS = ['BOVA11', 'IVVB11', 'SMAL11', 'HASH11', 'BOVV11', 'DIVO11', 'NASD11', 'SPXI11', 'XINA11', 'GOLD11', 'ECOO11', 'BRAX11', 'FIND11', 'MATB11', 'PIBB11', 'ACWI11', 'EURP11', 'QBTC11', 'QETH11', 'ETHE11', 'BITH11', 'IMAB11', 'FIXA11', 'B5P211', 'IRFM11', 'LFTS11', 'NTNS11'];
 
@@ -67,18 +75,20 @@ function onOpen() {
     .addSeparator()
     .addItem('Importar negociações da B3', 'importarB3')
     .addItem('Sincronizar Open Finance (Pluggy)', 'sincronizarOpenFinance')
+    .addItem('Sincronizar gastos do Organizze', 'sincronizarOrganizze')
     .addSeparator()
     .addItem('Ativar atualização automática', 'ativarAtualizacaoAutomatica')
     .addItem('Desativar atualização automática', 'desativarAtualizacaoAutomatica')
     .addSeparator()
     .addItem('Configurar token da brapi', 'configurarTokenBrapi')
     .addItem('Configurar credenciais Pluggy', 'configurarPluggy')
+    .addItem('Configurar Organizze', 'configurarOrganizze')
     .addToUi();
 }
 
 function configurarPlanilha() {
   const ss = SpreadsheetApp.getActive();
-  const ordem = [ABAS.RESUMO, ABAS.CARTEIRA, ABAS.LANCAMENTOS, ABAS.RENDA_FIXA, ABAS.COTACOES, ABAS.HISTORICO, ABAS.OPEN_FINANCE, ABAS.IMPORTAR_B3];
+  const ordem = [ABAS.RESUMO, ABAS.CARTEIRA, ABAS.LANCAMENTOS, ABAS.RENDA_FIXA, ABAS.COTACOES, ABAS.HISTORICO, ABAS.OPEN_FINANCE, ABAS.IMPORTAR_B3, ABAS.ORCAMENTO, ABAS.GASTOS];
 
   ordem.forEach((nome, i) => {
     let sh = ss.getSheetByName(nome);
@@ -146,6 +156,7 @@ function atualizarTudo() {
     SpreadsheetApp.flush();
     etapa('Resumo', () => montarResumo_(erros));
     etapa('Histórico', () => registrarHistorico_());
+    etapa('Organizze', () => sincronizarOrganizze_());
   } finally {
     lock.releaseLock();
   }
@@ -681,6 +692,221 @@ function sincronizarOpenFinance_() {
 }
 
 /* ======================================================================
+ * Gastos do dia a dia via API do Organizze (opcional)
+ * Documentação da API: https://github.com/organizze/api-doc
+ * ==================================================================== */
+
+function sincronizarOrganizze() {
+  try {
+    const r = sincronizarOrganizze_();
+    if (!r) {
+      notificar_('Configure o Organizze primeiro (menu > Configurar Organizze).');
+      return;
+    }
+    notificar_(`Organizze sincronizado: ${r} lançamentos.`);
+  } catch (e) {
+    notificar_(`Erro no Organizze: ${e.message}`);
+  }
+}
+
+/** Baixa as transações dos últimos meses e refaz as abas "Gastos" e "Orçamento Mensal". Retorna false se não configurado. */
+function sincronizarOrganizze_() {
+  const props = PropertiesService.getScriptProperties();
+  const email = props.getProperty('ORGANIZZE_EMAIL');
+  const token = props.getProperty('ORGANIZZE_TOKEN');
+  if (!email || !token) return false;
+  const meses = Math.max(1, parseInt(props.getProperty('ORGANIZZE_MESES'), 10) || ORGANIZZE_MESES_PADRAO);
+  const regexInvest = regexInvestimento_(props.getProperty('ORGANIZZE_PALAVRAS_INVEST'));
+
+  const api = caminho => organizzeGet_(caminho, email, token);
+
+  const categorias = {};
+  api('/categories').forEach(c => { categorias[c.id] = c; });
+  const contas = {};
+  api('/accounts').forEach(a => { contas[a.id] = a.name; });
+  const cartoes = {};
+  api('/credit_cards').forEach(c => { cartoes[c.id] = c.name; });
+
+  // Um pedido por mês, do mês mais antigo até hoje
+  const fuso = fuso_();
+  const hoje = new Date();
+  const transacoes = [];
+  for (let i = meses - 1; i >= 0; i--) {
+    const inicio = new Date(hoje.getFullYear(), hoje.getMonth() - i, 1);
+    const fimMes = new Date(hoje.getFullYear(), hoje.getMonth() - i + 1, 0);
+    const fim = fimMes > hoje ? hoje : fimMes;
+    const de = Utilities.formatDate(inicio, fuso, 'yyyy-MM-dd');
+    const ate = Utilities.formatDate(fim, fuso, 'yyyy-MM-dd');
+    api(`/transactions?start_date=${de}&end_date=${ate}`).forEach(t => transacoes.push(t));
+  }
+
+  const linhas = transacoes
+    .map(t => linhaOrganizze_(t, categorias, contas, cartoes, regexInvest))
+    .sort((a, b) => b[0] - a[0]);
+
+  const sh = aba_(ABAS.GASTOS);
+  const cab = CABECALHOS[ABAS.GASTOS];
+  if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, cab.length).clearContent();
+  if (linhas.length) {
+    sh.getRange(2, 1, linhas.length, cab.length).setValues(linhas);
+    sh.getRange(2, 1, linhas.length, 1).setNumberFormat(FMT_DATA);
+    sh.getRange(2, 7, linhas.length, 1).setNumberFormat(FMT_REAIS);
+    sh.getRange(2, 11, linhas.length, 1).setNumberFormat('0');
+  }
+
+  montarOrcamento_(linhas);
+  return linhas.length;
+}
+
+function organizzeGet_(caminho, email, token) {
+  const r = UrlFetchApp.fetch(URL_ORGANIZZE + caminho, {
+    headers: {
+      Authorization: 'Basic ' + Utilities.base64Encode(`${email}:${token}`),
+      // A API do Organizze exige um User-Agent com nome da aplicação e e-mail de contato
+      'User-Agent': `Planilha Financeira (${email})`,
+    },
+    muteHttpExceptions: true,
+  });
+  const codigo = r.getResponseCode();
+  if (codigo === 401) throw new Error('e-mail ou token do Organizze inválido (menu > Configurar Organizze)');
+  if (codigo !== 200) throw new Error(`HTTP ${codigo} em ${caminho.split('?')[0]}`);
+  return JSON.parse(r.getContentText());
+}
+
+function regexInvestimento_(palavras) {
+  const lista = String(palavras || '').split(',').map(p => p.trim()).filter(String);
+  if (!lista.length) return REGEX_INVESTIMENTO;
+  return new RegExp(lista.map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'i');
+}
+
+/**
+ * Classifica uma transação do Organizze:
+ *  - Pagamento de fatura: não conta (as compras do cartão já entram como despesa)
+ *  - Transferência: não conta, a não ser que vá para (ou venha de) uma conta de investimento
+ *  - Investimento: categoria de investimento, ou transferência de/para conta de investimento
+ *  - Receita / Despesa: pelo sinal do valor
+ */
+function tipoOrganizze_(t, nomeCategoria, nomeContaOposta, regexInvest) {
+  if (t.paid_credit_card_id) return 'Pagamento de fatura';
+  if (t.oposite_transaction_id || t.oposite_account_id) {
+    return nomeContaOposta && regexInvest.test(nomeContaOposta) ? 'Investimento' : 'Transferência';
+  }
+  if (nomeCategoria && regexInvest.test(nomeCategoria)) return 'Investimento';
+  return t.amount_cents > 0 ? 'Receita' : 'Despesa';
+}
+
+function linhaOrganizze_(t, categorias, contas, cartoes, regexInvest) {
+  const cat = categorias[t.category_id];
+  const pai = cat && cat.parent_id ? categorias[cat.parent_id] : null;
+  const nomeCategoria = cat ? cat.name : '';
+  const conta = t.credit_card_id ? `💳 ${cartoes[t.credit_card_id] || 'Cartão'}` : (contas[t.account_id] || '');
+  const tipo = tipoOrganizze_(t, nomeCategoria, contas[t.oposite_account_id], regexInvest);
+  const [a, m, d] = String(t.date).split('-').map(Number);
+  const parcela = t.total_installments > 1 ? `${t.installment}/${t.total_installments}` : '';
+  return [
+    new Date(a, m - 1, d), t.description || '', nomeCategoria, pai ? pai.name : '', conta, tipo,
+    (t.amount_cents || 0) / 100, t.paid ? 'Sim' : 'Não', parcela, t.notes || '', t.id,
+  ];
+}
+
+/**
+ * Agrupa as linhas da aba Gastos por mês.
+ * "Investido" é o aporte líquido: saídas para investimentos menos resgates.
+ */
+function resumirMeses_(linhas) {
+  const meses = {};
+  linhas.forEach(l => {
+    const data = l[0];
+    const chave = data.getFullYear() * 100 + data.getMonth() + 1;
+    const m = meses[chave] || (meses[chave] = { chave, receitas: 0, despesas: 0, investido: 0 });
+    const valor = l[6];
+    if (l[5] === 'Receita') m.receitas += valor;
+    else if (l[5] === 'Despesa') m.despesas -= valor;
+    else if (l[5] === 'Investimento') m.investido -= valor;
+  });
+  return Object.values(meses).sort((a, b) => a.chave - b.chave);
+}
+
+/** Despesas por categoria (pai, quando houver) em um mês aaaamm, da maior para a menor. */
+function despesasPorCategoria_(linhas, chaveMes) {
+  const total = {};
+  linhas
+    .filter(l => l[5] === 'Despesa' && l[0].getFullYear() * 100 + l[0].getMonth() + 1 === chaveMes)
+    .forEach(l => {
+      const cat = l[3] || l[2] || 'Sem categoria';
+      total[cat] = (total[cat] || 0) - l[6];
+    });
+  return Object.entries(total).filter(([, v]) => v > 0.004).sort((a, b) => b[1] - a[1]);
+}
+
+function montarOrcamento_(linhas) {
+  const sh = aba_(ABAS.ORCAMENTO);
+  sh.clear();
+  sh.getCharts().forEach(c => sh.removeChart(c));
+
+  sh.getRange('A1').setValue('Orçamento mensal (Organizze)').setFontSize(16).setFontWeight('bold');
+  sh.getRange('A2:B2').setValues([['Atualizado em', new Date()]]);
+  sh.getRange('B2').setNumberFormat(FMT_DATA_HORA);
+
+  const cab = ['Mês', 'Receitas', 'Despesas', 'Sobra (receitas − despesas)', 'Investido no mês', 'Livre após investir', '% da renda poupada'];
+  sh.getRange(4, 1, 1, cab.length).setValues([cab])
+    .setFontWeight('bold').setBackground('#1f4e78').setFontColor('#ffffff');
+
+  const meses = resumirMeses_(linhas);
+  if (!meses.length) {
+    sh.getRange('A5').setValue('Nenhum lançamento no período.');
+    return;
+  }
+  const dados = meses.map((m, i) => {
+    const r = i + 5;
+    return [new Date(Math.floor(m.chave / 100), m.chave % 100 - 1, 1), m.receitas, m.despesas,
+      `=B${r}-C${r}`, m.investido, `=D${r}-E${r}`, `=IF(B${r}<=0,"",D${r}/B${r})`];
+  });
+  const rFim = dados.length + 4;
+  const rMedia = rFim + 1;
+  dados.push(['Média', `=AVERAGE(B5:B${rFim})`, `=AVERAGE(C5:C${rFim})`, `=AVERAGE(D5:D${rFim})`,
+    `=AVERAGE(E5:E${rFim})`, `=AVERAGE(F5:F${rFim})`, `=IF(B${rMedia}<=0,"",D${rMedia}/B${rMedia})`]);
+
+  sh.getRange(5, 1, dados.length, cab.length).setValues(dados);
+  sh.getRange(5, 1, dados.length - 1, 1).setNumberFormat('mmm/yyyy');
+  sh.getRange(5, 2, dados.length, 5).setNumberFormat(FMT_REAIS);
+  sh.getRange(5, 7, dados.length, 1).setNumberFormat(FMT_PCT);
+  sh.getRange(rMedia, 1, 1, cab.length).setFontWeight('bold').setBorder(true, null, null, null, null, null);
+  sh.getRange(5, 4, dados.length, 1).setFontWeight('bold');
+
+  // Despesas do mês atual por categoria
+  const atual = meses[meses.length - 1].chave;
+  const porCat = despesasPorCategoria_(linhas, atual);
+  const rCat = rMedia + 3;
+  sh.getRange(rCat - 1, 1).setValue(`Despesas por categoria — ${String(atual % 100).padStart(2, '0')}/${Math.floor(atual / 100)}`).setFontWeight('bold');
+  sh.getRange(rCat, 1, 1, 3).setValues([['Categoria', 'Valor', '% das despesas']])
+    .setFontWeight('bold').setBackground('#1f4e78').setFontColor('#ffffff');
+  if (porCat.length) {
+    const total = porCat.reduce((s, [, v]) => s + v, 0);
+    sh.getRange(rCat + 1, 1, porCat.length, 3).setValues(porCat.map(([c, v]) => [c, v, v / total]));
+    sh.getRange(rCat + 1, 2, porCat.length, 1).setNumberFormat(FMT_REAIS);
+    sh.getRange(rCat + 1, 3, porCat.length, 1).setNumberFormat(FMT_PCT);
+
+    sh.insertChart(sh.newChart().asPieChart()
+      .addRange(sh.getRange(rCat, 1, porCat.length + 1, 2))
+      .setOption('title', 'Para onde foi o dinheiro neste mês')
+      .setOption('pieHole', 0.4)
+      .setPosition(rCat, 5, 0, 0)
+      .build());
+  }
+
+  sh.insertChart(sh.newChart().asColumnChart()
+    .addRange(sh.getRange(4, 1, meses.length + 1, 3))
+    .addRange(sh.getRange(4, 5, meses.length + 1, 1))
+    .setOption('title', 'Receitas × Despesas × Investido')
+    .setOption('colors', ['#2e7d32', '#c62828', '#1f4e78'])
+    .setPosition(4, 9, 0, 0)
+    .build());
+
+  sh.autoResizeColumns(1, cab.length);
+}
+
+/* ======================================================================
  * Configurações (guardadas nas propriedades do script, fora da planilha)
  * ==================================================================== */
 
@@ -702,6 +928,33 @@ function configurarPluggy() {
   const props = PropertiesService.getScriptProperties();
   props.setProperties({ PLUGGY_CLIENT_ID: id, PLUGGY_CLIENT_SECRET: secret, PLUGGY_ITEM_IDS: itens });
   notificar_('Credenciais da Pluggy salvas.');
+}
+
+function configurarOrganizze() {
+  const email = perguntar_('Organizze — e-mail', 'E-mail que você usa para entrar no Organizze.\n(Deixe em branco para desconectar.)');
+  if (email === null) return;
+  const props = PropertiesService.getScriptProperties();
+  if (!email) {
+    ['ORGANIZZE_EMAIL', 'ORGANIZZE_TOKEN', 'ORGANIZZE_MESES', 'ORGANIZZE_PALAVRAS_INVEST'].forEach(k => props.deleteProperty(k));
+    notificar_('Organizze desconectado.');
+    return;
+  }
+  const token = perguntar_('Organizze — token da API', 'Gere o token em https://app.organizze.com.br/configuracoes/api-keys e cole aqui.');
+  if (token === null) return;
+  const meses = perguntar_('Organizze — período', `Quantos meses para trás buscar? (padrão: ${ORGANIZZE_MESES_PADRAO})`);
+  if (meses === null) return;
+  const palavras = perguntar_('Organizze — investimentos',
+    'Palavras, separadas por vírgula, que identificam categorias ou contas de investimento.\n' +
+    'Lançamentos nelas contam como "Investido", não como despesa.\n(Deixe em branco para o padrão: invest, aplicação, poupança, reserva, corretora, tesouro, previdência.)');
+  if (palavras === null) return;
+
+  props.setProperties({ ORGANIZZE_EMAIL: email, ORGANIZZE_TOKEN: token });
+  if (parseInt(meses, 10) > 0) props.setProperty('ORGANIZZE_MESES', String(parseInt(meses, 10))); else props.deleteProperty('ORGANIZZE_MESES');
+  if (palavras) props.setProperty('ORGANIZZE_PALAVRAS_INVEST', palavras); else props.deleteProperty('ORGANIZZE_PALAVRAS_INVEST');
+
+  const ss = SpreadsheetApp.getActive();
+  if (!ss.getSheetByName(ABAS.GASTOS) || !ss.getSheetByName(ABAS.ORCAMENTO)) configurarPlanilha();
+  sincronizarOrganizze();
 }
 
 /* ======================================================================
