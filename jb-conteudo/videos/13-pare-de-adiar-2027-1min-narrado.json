@@ -1,0 +1,224 @@
+{
+ "saida": "videos/13-pare-de-adiar-2027-1min-narrado",
+ "capaEm": 1.0,
+ "clipes": [
+  {
+   "src": "assets/videos/reels-2027/01-janela-nuvens.mp4",
+   "ini": 0,
+   "dur": 2.4,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/02-asa-por-do-sol.mp4",
+   "ini": 0,
+   "dur": 2.4,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/12-asa-nuvens.mp4",
+   "ini": 0,
+   "dur": 2.4,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/15-transito-noite.mp4",
+   "ini": 0,
+   "dur": 1.9,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/16-pessoas-rua.mp4",
+   "ini": 0,
+   "dur": 1.85,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/03-pier-ilha.mp4",
+   "ini": 0,
+   "dur": 1.7,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/04-bangalos-agua.mp4",
+   "ini": 0,
+   "dur": 1.7,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/05-torre-eiffel.mp4",
+   "ini": 0,
+   "dur": 1.6,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/06-casal-silhueta.mp4",
+   "ini": 0,
+   "dur": 1.65,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/17-cidade-anoitecer.mp4",
+   "ini": 0,
+   "dur": 2.3,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/26-casal-lago.mp4",
+   "ini": 0,
+   "dur": 2.35,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/28-por-do-sol-praia.mp4",
+   "ini": 0,
+   "dur": 2.2,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/18-comida-rua.mp4",
+   "ini": 0,
+   "dur": 1.6,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/19-baloes-capadocia.mp4",
+   "ini": 0,
+   "dur": 1.5,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/20-cachoeira.mp4",
+   "ini": 0,
+   "dur": 1.35,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/07-costa-amalfitana.mp4",
+   "ini": 0,
+   "dur": 1.85,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/08-santorini.mp4",
+   "ini": 0,
+   "dur": 1.85,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/23-planejamento-notebook.mp4",
+   "ini": 0,
+   "dur": 2.1,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/13-aeroporto-silhueta.mp4",
+   "ini": 0,
+   "dur": 2.1,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/24-aviao-decolando.mp4",
+   "ini": 0,
+   "dur": 2.1,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/25-mar-turquesa.mp4",
+   "ini": 0,
+   "dur": 1.4,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/27-canoa.mp4",
+   "ini": 0,
+   "dur": 1.45,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/21-amigos-praia.mp4",
+   "ini": 0,
+   "dur": 1.4,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/09-casal-praia.mp4",
+   "ini": 0,
+   "dur": 2.45,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/10-por-do-sol-mar.mp4",
+   "ini": 0,
+   "dur": 2.45,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/11-areia-ondas.mp4",
+   "ini": 0,
+   "dur": 2.45,
+   "x": 0.5
+  }
+ ],
+ "frases": [
+  {
+   "de": 0,
+   "ate": 7.2,
+   "texto": "Você tem *365* novas oportunidades em 2027.",
+   "sub": "Quantas delas vai aproveitar?",
+   "subDe": 5.1
+  },
+  {
+   "de": 7.2,
+   "ate": 10.95,
+   "texto": "Quantas vezes você já disse *“ano que vem eu vou”*?"
+  },
+  {
+   "de": 10.95,
+   "ate": 14.35,
+   "texto": "Aquele destino que você sempre salva no *Instagram*..."
+  },
+  {
+   "de": 14.35,
+   "ate": 17.6,
+   "texto": "Aquela viagem que você sempre deixa *para depois*..."
+  },
+  {
+   "de": 17.6,
+   "ate": 22.25,
+   "texto": "O tempo passa *rápido*.",
+   "sub": "E as melhores lembranças não vêm da rotina.",
+   "subDe": 19.55
+  },
+  {
+   "de": 22.25,
+   "ate": 28.9,
+   "texto": "Elas vêm de um pôr do sol a dois, de um sabor novo, de um lugar que te deixa *sem palavras*."
+  },
+  {
+   "de": 28.9,
+   "ate": 32.6,
+   "texto": "Talvez esteja na hora de transformar planos em *memórias*."
+  },
+  {
+   "de": 32.6,
+   "ate": 38.9,
+   "texto": "Você não precisa planejar tudo *sozinho*.",
+   "sub": "A J&B cuida dos detalhes para você só aproveitar.",
+   "subDe": 34.9
+  },
+  {
+   "de": 38.9,
+   "ate": 43.15,
+   "texto": "Deixe 2027 ser o ano em que você finalmente *embarca*."
+  }
+ ],
+ "fim": {
+  "de": 43.15,
+  "textoDe": 45.9,
+  "titulo": "2027 merece ser *vivido*.",
+  "texto": "Envie este vídeo para quem precisa viajar com você."
+ },
+ "creditos": "Vídeos: Pixabay",
+ "audio": "videos/13-pare-de-adiar-1min-narracao.mp3",
+ "audioEm": 0
+}
