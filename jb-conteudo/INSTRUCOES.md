@@ -73,6 +73,9 @@ Elegante, acolhedor e consultivo, em português do Brasil. Frases curtas, sem ex
 - `node video_meses.js videos/projeto.json [--quadrado]`: foto em tela cheia com zoom suave, título de abertura, mês em itálico dourado + destino trocando rápido (≈1,25 s cada) e fechamento com chamada. Sem áudio (música entra no app). Logo e WhatsApp em todas as cenas.
   Com narração: no JSON, "audio" (arquivo em videos/), "inicios" (segundo em que cada mês começa, pelas pausas do silencedetect), "fimEm" e "duracao".
 
+### Reels emocional de cortes rápidos (reels_frases.js)
+- `node reels_frases.js videos/NN-slug.json`: clipes reais 9:16 (Pixabay, nunca marcados como IA) trocando a cada 1,5–2 s, frases centralizadas em branco com destaque dourado (*palavra*), logo e WhatsApp só no encerramento, sem preço. Sem áudio (música entra no app). Exemplo: videos/12-pare-de-adiar-2027.json, clipes em assets/videos/reels-2027/ (CREDITOS.md).
+
 ### Arte de promoção/pacote (promo.js)
 - `node promo.js posts/promocoes/AAAA-MM-DD-slug.json`: story 1080x1920 no layout champanhe, com foto, selo, detalhes do pacote, quadro de preços, texto legal e WhatsApp.
 - Preços, datas, condições e texto legal vêm SEMPRE do material enviado pelo usuário, copiados sem alterar. Foto: use uma licenciada (Unsplash) do destino e marque "imagem ilustrativa"; não use logos de hotéis, bancos ou operadoras.

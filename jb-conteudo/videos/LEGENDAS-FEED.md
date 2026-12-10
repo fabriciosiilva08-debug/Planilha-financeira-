@@ -135,3 +135,15 @@ Qual mês é o seu? Conta aqui nos comentários e salve para planejar o seu ano 
 Monte o seu roteiro com a J&B: WhatsApp (54) 98105-1995 ou direct. 🌿
 
 #viagem #turismonobrasil #destinosbrasileiros #viajarpelobrasil #dicasdeviagem #ferias2027
+
+## 12-pare-de-adiar-2027 (Reels 20 s, sem áudio: escolher música instrumental emocionante no app)
+Que em 2027 você colecione mais destinos, histórias e momentos inesquecíveis. ✈️🌎
+
+Chega de deixar aquela viagem dos sonhos para depois.
+
+Marque ou envie este vídeo para a pessoa que vai embarcar nessa aventura com você!
+
+A J&B transforma seus planos em destinos. 🤎
+WhatsApp (54) 98105-1995
+
+#Viagem #Viajar #Turismo #ViagemDosSonhos #Ferias2027 #PartiuViajar
