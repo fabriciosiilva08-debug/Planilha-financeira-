@@ -1,0 +1,37 @@
+{
+ "titulo": "Cânion Itaimbezinho (RS)",
+ "cenas": [
+  {
+   "tipo": "capa",
+   "tag": "Você sabia?",
+   "chapeu": "Rio Grande do Sul",
+   "titulo": "Um *abismo* aqui pertinho",
+   "fala": "Você não precisa ir pra longe pra ver uma paisagem de tirar o fôlego."
+  },
+  {
+   "tipo": "numero",
+   "numero": "720 m",
+   "texto": "de profundidade nos paredões do *Cânion Itaimbezinho*",
+   "fala": "O Cânion Itaimbezinho, em Cambará do Sul, tem paredões de até setecentos e vinte metros de profundidade."
+  },
+  {
+   "tipo": "numero",
+   "numero": "5,8 km",
+   "texto": "de extensão, no Parque Nacional de *Aparados da Serra*",
+   "fala": "São quase seis quilômetros de extensão, dentro do Parque Nacional de Aparados da Serra."
+  },
+  {
+   "tipo": "item",
+   "icone": "mapa",
+   "t": "Trilhas na borda e no fundo",
+   "d": "Confira as regras de visitação e a previsão do tempo antes de ir.",
+   "fala": "Dá pra fazer trilhas pela borda e pelo fundo do cânion. Só confira as regras de visitação e a previsão do tempo antes de ir."
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Bora conhecer os *cânions do Sul*?",
+   "cta": "MANDE PARA QUEM AMA A SERRA",
+   "fala": "Quer conhecer os cânions do Sul? Chama a J&B no WhatsApp que a gente monta o seu roteiro."
+  }
+ ]
+}

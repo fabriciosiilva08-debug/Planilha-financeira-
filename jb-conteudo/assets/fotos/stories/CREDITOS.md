@@ -1,0 +1,20 @@
+# Créditos (Unsplash, licença Unsplash) — fotos dos stories diários
+- sagrada-familia.jpg: Logan Armstrong — https://unsplash.com/photos/hVhfqhDYciU
+- restaurante.jpg: Hitesh Dewasi — https://unsplash.com/photos/5JwBbnyZzfc
+- dolar-euro.jpg: Eric Prouzet — https://unsplash.com/photos/4Ah6xLAQqaU
+- titicaca.jpg: Jeison Higuita — https://unsplash.com/photos/xq0MW-DM6Cc
+- compras.jpg: freestocks — https://unsplash.com/photos/_3Q3tsJ01nc
+- everest.jpg: Luo Lei — https://unsplash.com/photos/iMpTquk3Hhs
+- aeroporto-painel.jpg: Joseph Bobadilla — https://unsplash.com/photos/EmqjMxS7IsY
+- golden-gate.jpg: Joshua Sortino — https://unsplash.com/photos/71vAb1FXB6g
+- buenos-aires-obelisco.jpg: Santiago Alonso — https://unsplash.com/photos/aI8N8OyuZkg
+- coliseu.jpg: David Köhler — https://unsplash.com/photos/VFRTXGw1VjU
+- mala-etiqueta.jpg: Marija Zaric — https://unsplash.com/photos/huz5p0pNnMI
+- chichen-itza.jpg: Christina Abken — https://unsplash.com/photos/JELUPXqdKDw
+- aeroporto-viajantes.jpg: Dimitris Asproloupos — https://unsplash.com/photos/LpgbuWdT5mk
+- stonehenge.jpg: Priyank V — https://unsplash.com/photos/yP8HHiF2okM
+- celular-cafe.jpg: Patrick Tomasso — https://unsplash.com/photos/IDN8NVELy0E
+- bondinho-pao-de-acucar.jpg: F Cary Snyder — https://unsplash.com/photos/76L0Hup2Zyo
+- hotel-recepcao.jpg: Helena Lopes — https://unsplash.com/photos/QpjyqYy5R-U
+- estatua-liberdade.jpg: Pierre Blaché — https://unsplash.com/photos/VMNG8BYFQfs
+- aviao-janelas.jpg: Fabio Sasso — https://unsplash.com/photos/q6wJ3pFWN3Y

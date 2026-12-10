@@ -1,0 +1,27 @@
+{
+ "formato": "feed",
+ "chapeu": "Depoimentos",
+ "titulo": "Quem viaja com a J&B *recomenda*",
+ "subtitulo": "Histórias reais de quem confiou o planejamento da viagem à nossa consultoria.",
+ "depoimentos": [
+  {
+   "nome": "[Nome do cliente]",
+   "info": "[Destino · mês/ano]",
+   "texto": "[Cole aqui o depoimento real enviado pelo cliente, do jeito que ele escreveu.]",
+   "estrelas": 5
+  },
+  {
+   "nome": "[Nome do cliente]",
+   "info": "[Destino · mês/ano]",
+   "texto": "[Cole aqui o depoimento real enviado pelo cliente, do jeito que ele escreveu.]",
+   "estrelas": 5
+  },
+  {
+   "nome": "[Nome do cliente]",
+   "info": "[Destino · mês/ano]",
+   "texto": "[Cole aqui o depoimento real enviado pelo cliente, do jeito que ele escreveu.]",
+   "estrelas": 5
+  }
+ ],
+ "cta": "SALVE PARA LEMBRAR"
+}

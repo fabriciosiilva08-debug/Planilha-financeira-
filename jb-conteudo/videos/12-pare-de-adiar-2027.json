@@ -1,0 +1,101 @@
+{
+ "saida": "videos/12-pare-de-adiar-2027",
+ "capaEm": 1.0,
+ "clipes": [
+  {
+   "src": "assets/videos/reels-2027/01-janela-nuvens.mp4",
+   "ini": 0,
+   "dur": 1.5,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/02-asa-por-do-sol.mp4",
+   "ini": 0,
+   "dur": 1.5,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/03-pier-ilha.mp4",
+   "ini": 0,
+   "dur": 2,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/04-bangalos-agua.mp4",
+   "ini": 0,
+   "dur": 2,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/05-torre-eiffel.mp4",
+   "ini": 0,
+   "dur": 2,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/06-casal-silhueta.mp4",
+   "ini": 0,
+   "dur": 2,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/07-costa-amalfitana.mp4",
+   "ini": 0,
+   "dur": 2,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/08-santorini.mp4",
+   "ini": 0,
+   "dur": 2,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/09-casal-praia.mp4",
+   "ini": 0,
+   "dur": 1.5,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/10-por-do-sol-mar.mp4",
+   "ini": 0,
+   "dur": 1.5,
+   "x": 0.5
+  },
+  {
+   "src": "assets/videos/reels-2027/11-areia-ondas.mp4",
+   "ini": 0,
+   "dur": 2,
+   "x": 0.5
+  }
+ ],
+ "frases": [
+  {
+   "de": 0,
+   "ate": 3,
+   "texto": "Você tem *365* novas oportunidades em 2027.",
+   "sub": "Quantas delas vai aproveitar?"
+  },
+  {
+   "de": 3,
+   "ate": 7,
+   "texto": "Aquele destino que você sempre salva no *Instagram*..."
+  },
+  {
+   "de": 7,
+   "ate": 11,
+   "texto": "Aquela viagem que você sempre deixa *para depois*..."
+  },
+  {
+   "de": 11,
+   "ate": 15,
+   "texto": "Talvez esteja na hora de transformar planos em *memórias*."
+  }
+ ],
+ "fim": {
+  "de": 15,
+  "titulo": "2027 merece ser *vivido*.",
+  "texto": "Envie este vídeo para quem precisa viajar com você."
+ },
+ "creditos": "Vídeos: Pixabay"
+}
