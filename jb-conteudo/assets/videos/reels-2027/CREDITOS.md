@@ -12,3 +12,17 @@ Trechos de 3 s já recortados em 1080x1920. Nenhum clipe marcado como gerado por
 - 10-por-do-sol-mar: TonyDias7 — https://pixabay.com/videos/id-206272/
 - 11-areia-ondas: Mario_Krimer — https://pixabay.com/videos/id-388064/
 - 12-asa-nuvens: Coverr-Free-Footage — https://pixabay.com/videos/id-10782/
+- 13-aeroporto-silhueta: Expatsiam — https://pixabay.com/videos/id-30870/
+- 15-transito-noite: MagicTV — https://pixabay.com/videos/id-88921/
+- 16-pessoas-rua: AlexKopeykin — https://pixabay.com/videos/id-42696/
+- 17-cidade-anoitecer: jeremy888 — https://pixabay.com/videos/id-58580/
+- 18-comida-rua: RafterJr72 — https://pixabay.com/videos/id-24602/
+- 19-baloes-capadocia: 40791502 — https://pixabay.com/videos/id-235241/
+- 20-cachoeira: McPix22 — https://pixabay.com/videos/id-246856/
+- 21-amigos-praia: ninosouza — https://pixabay.com/videos/id-33582/
+- 23-planejamento-notebook: conolan — https://pixabay.com/videos/id-29879/
+- 24-aviao-decolando: GreenCardShow — https://pixabay.com/videos/id-166059/
+- 25-mar-turquesa: Kanenori — https://pixabay.com/videos/id-210804/
+- 26-casal-lago: NickyPe — https://pixabay.com/videos/id-127943/
+- 27-canoa: Marsel_beijing — https://pixabay.com/videos/id-159066/
+- 28-por-do-sol-praia: Matthias_Groeneveld — https://pixabay.com/videos/id-197541/
