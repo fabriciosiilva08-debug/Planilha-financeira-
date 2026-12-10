@@ -83,4 +83,5 @@ Elegante, acolhedor e consultivo, em português do Brasil. Frases curtas, sem ex
 - Toda arte de promoção/pacote usa SEMPRE o layout de `posts/promocoes/2026-12-02-westin-porto-de-galinhas-dourado-luxo.png`: IDÊNTICO, mudando apenas as informações (foto, destino, hotel, detalhes, preços, datas, texto legal).
 - Gerador: `node promo_luxo.js posts/promocoes/AAAA-MM-DD-slug-luxo.json` (tema dourado é o padrão). Comece copiando `posts/promocoes/modelo/MODELO-promocao-luxo.json`.
 - Não mudar cores, fontes, posições, selo, ondas, logo (anel dourado + letras marrons), quadro de preços nem botão do WhatsApp sem pedido expresso da agência.
+- Foto maior só a pedido da agência: "fotoExtra": 110 no JSON aumenta a foto e desce o restante (usado na promoção de Salvador, 10/12/2026).
 - Se a quantidade de texto não couber (o gerador avisa), encurte os textos dos detalhes mantendo as informações; nunca altere valores, datas ou o texto legal.
