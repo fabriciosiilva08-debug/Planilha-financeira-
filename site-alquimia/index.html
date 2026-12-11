@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ALQUIMIA Eventos Corporativos — Criando momentos memoráveis</title>
 <meta name="description" content="Assessoria estratégica e operacional para eventos corporativos. Gestão 360, curadoria, produção e gestão de fornecedores para projetos de alto padrão.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><clipPath id='c'><rect x='21.2' width='80' height='100'/></clipPath><circle cx='50' cy='50' r='48'/><path d='M12 27.1 L58 49.6 C67 54 75.5 56.5 75.5 60.6 C75.5 64 71 64.6 66 64.6 L21.6 64.6' fill='none' clip-path='url(%23c)' stroke='%23F26B1D' stroke-width='9.4' stroke-linejoin='round'/><path d='M14.2 81.2 L42.7 26 L56.5 25.8 Q64.6 25.8 64.6 34.5 L64.6 81.2 L53.1 81.2 L53.1 37.6 L51.6 37.6 L27.1 81.2 Z' fill='%23fff'/><path d='M70 64.6 L21.6 64.6' fill='none' stroke='%23F26B1D' stroke-width='9.4'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,700;1,800;1,900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -59,8 +60,10 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .preloader{position:fixed;inset:0;z-index:999;background:#000;display:grid;place-items:center;transition:clip-path 1.1s var(--ease)}
 .preloader.done{clip-path:inset(0 0 100% 0)}
 .preloader .mark{width:110px;height:110px}
-.preloader .mark .a-stroke{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1.2s var(--ease) forwards}
-.preloader .mark .swoosh{stroke-dasharray:200;stroke-dashoffset:200;animation:draw 1s .6s var(--ease) forwards}
+.preloader .mark .a-fill{opacity:0;transform:translateY(14px);animation:rise .8s var(--ease) forwards}
+.preloader .mark .swoosh{stroke-dasharray:170;stroke-dashoffset:170;animation:draw 1s .5s var(--ease) forwards}
+.preloader .mark .swoosh-top{opacity:0;animation:fade .2s 1.25s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
 .preloader p{margin-top:1.4rem;font-size:.7rem;letter-spacing:.5em;color:var(--muted);text-align:center;opacity:0;animation:fade .8s .9s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes fade{to{opacity:1}}
@@ -345,9 +348,11 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
 <svg width="0" height="0" style="position:absolute">
   <defs>
     <symbol id="mark" viewBox="0 0 100 100">
+      <clipPath id="mk-clip"><rect x="21.2" y="0" width="80" height="100"/></clipPath>
       <circle cx="50" cy="50" r="48" fill="#000"/>
-      <path d="M26 74 L50 24 L74 74" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="miter"/>
-      <path d="M22 58 C42 50 62 50 80 58 C70 64 58 66 48 64" fill="none" stroke="#F26B1D" stroke-width="7" stroke-linecap="round"/>
+      <path d="M12 27.1 L58 49.6 C67 54 75.5 56.5 75.5 60.6 C75.5 64 71 64.6 66 64.6 L21.6 64.6" clip-path="url(#mk-clip)" fill="none" stroke="#F26B1D" stroke-width="9.4" stroke-linejoin="round"/>
+      <path d="M14.2 81.2 L42.7 26 L56.5 25.8 Q64.6 25.8 64.6 34.5 L64.6 81.2 L53.1 81.2 L53.1 37.6 L51.6 37.6 L27.1 81.2 Z" fill="#fff"/>
+      <path d="M70 64.6 L21.6 64.6" fill="none" stroke="#F26B1D" stroke-width="9.4"/>
     </symbol>
   </defs>
 </svg>
@@ -355,8 +360,10 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
 <div class="preloader" id="preloader">
   <div>
     <svg class="mark" viewBox="0 0 100 100">
-      <path class="a-stroke" d="M26 74 L50 24 L74 74" fill="none" stroke="#fff" stroke-width="8"/>
-      <path class="swoosh" d="M22 58 C42 50 62 50 80 58 C70 64 58 66 48 64" fill="none" stroke="#F26B1D" stroke-width="7" stroke-linecap="round"/>
+      <clipPath id="pre-clip"><rect x="21.2" y="0" width="80" height="100"/></clipPath>
+      <path class="swoosh" clip-path="url(#pre-clip)" d="M12 27.1 L58 49.6 C67 54 75.5 56.5 75.5 60.6 C75.5 64 71 64.6 66 64.6 L21.6 64.6" fill="none" stroke="#F26B1D" stroke-width="9.4" stroke-linejoin="round"/>
+      <path class="a-fill" d="M14.2 81.2 L42.7 26 L56.5 25.8 Q64.6 25.8 64.6 34.5 L64.6 81.2 L53.1 81.2 L53.1 37.6 L51.6 37.6 L27.1 81.2 Z" fill="#fff"/>
+      <path class="swoosh-top" d="M70 64.6 L21.6 64.6" fill="none" stroke="#F26B1D" stroke-width="9.4"/>
     </svg>
     <p>ALQUIMIA</p>
   </div>
