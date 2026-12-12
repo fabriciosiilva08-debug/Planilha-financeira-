@@ -519,8 +519,8 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
     <h2 class="display">Marcas que confiam na <span class="orange">Alquimia.</span></h2>
     <p>Relações construídas projeto a projeto, com responsabilidade sobre cada entrega.</p>
   </div>
-  <div class="marquee"><div class="marquee-track" id="mq1"></div></div>
-  <div class="marquee rev"><div class="marquee-track" id="mq2"></div></div>
+  <div class="marquee"><div class="marquee-track" id="mq1"><div class="brand" title="Randon"><img src="assets/logos/randon.png" alt="Randon"></div><div class="brand" title="Randoncorp"><img src="assets/logos/randoncorp.png" alt="Randoncorp"></div><div class="brand" title="Suspensys"><img src="assets/logos/suspensys.png" alt="Suspensys"></div><div class="brand" title="Castertech"><img src="assets/logos/castertech.png" alt="Castertech"></div><div class="brand" title="Master Freios"><img src="assets/logos/master-freios.png" alt="Master Freios"></div><div class="brand" title="Frasle Mobility"><img src="assets/logos/frasle.png" alt="Frasle Mobility"></div><div class="brand" title="JOST"><img src="assets/logos/jost.png" alt="JOST"></div><div class="brand" title="Sankhya"><img src="assets/logos/sankhya.png" alt="Sankhya"></div><div class="brand" title="Randon"><img src="assets/logos/randon.png" aria-hidden="true" alt="Randon"></div><div class="brand" title="Randoncorp"><img src="assets/logos/randoncorp.png" aria-hidden="true" alt="Randoncorp"></div><div class="brand" title="Suspensys"><img src="assets/logos/suspensys.png" aria-hidden="true" alt="Suspensys"></div><div class="brand" title="Castertech"><img src="assets/logos/castertech.png" aria-hidden="true" alt="Castertech"></div><div class="brand" title="Master Freios"><img src="assets/logos/master-freios.png" aria-hidden="true" alt="Master Freios"></div><div class="brand" title="Frasle Mobility"><img src="assets/logos/frasle.png" aria-hidden="true" alt="Frasle Mobility"></div><div class="brand" title="JOST"><img src="assets/logos/jost.png" aria-hidden="true" alt="JOST"></div><div class="brand" title="Sankhya"><img src="assets/logos/sankhya.png" aria-hidden="true" alt="Sankhya"></div></div></div>
+  <div class="marquee rev"><div class="marquee-track" id="mq2"><div class="brand" title="Randon Compasi"><img src="assets/logos/randon-compasi.png" alt="Randon Compasi"></div><div class="brand" title="Randon Redemil"><img src="assets/logos/randon-redemil.png" alt="Randon Redemil"></div><div class="brand" title="Randon Venice"><img src="assets/logos/randon-venice.png" alt="Randon Venice"></div><div class="brand" title="RAR Agro &amp; Indústria"><img src="assets/logos/rar.png" alt="RAR Agro &amp; Indústria"></div><div class="brand" title="Rasip Agro"><img src="assets/logos/rasip-agro.png" alt="Rasip Agro"></div><div class="brand" title="Steffenon Alimentos"><img src="assets/logos/steffenon.png" alt="Steffenon Alimentos"></div><div class="brand" title="Racon Consórcios"><img src="assets/logos/racon.png" alt="Racon Consórcios"></div><div class="brand" title="Rands Soluções Financeiras"><img src="assets/logos/rands.png" alt="Rands Soluções Financeiras"></div><div class="brand" title="Randon Compasi"><img src="assets/logos/randon-compasi.png" aria-hidden="true" alt="Randon Compasi"></div><div class="brand" title="Randon Redemil"><img src="assets/logos/randon-redemil.png" aria-hidden="true" alt="Randon Redemil"></div><div class="brand" title="Randon Venice"><img src="assets/logos/randon-venice.png" aria-hidden="true" alt="Randon Venice"></div><div class="brand" title="RAR Agro &amp; Indústria"><img src="assets/logos/rar.png" aria-hidden="true" alt="RAR Agro &amp; Indústria"></div><div class="brand" title="Rasip Agro"><img src="assets/logos/rasip-agro.png" aria-hidden="true" alt="Rasip Agro"></div><div class="brand" title="Steffenon Alimentos"><img src="assets/logos/steffenon.png" aria-hidden="true" alt="Steffenon Alimentos"></div><div class="brand" title="Racon Consórcios"><img src="assets/logos/racon.png" aria-hidden="true" alt="Racon Consórcios"></div><div class="brand" title="Rands Soluções Financeiras"><img src="assets/logos/rands.png" aria-hidden="true" alt="Rands Soluções Financeiras"></div></div></div>
 </section>
 
 <!-- ANTES DO PRIMEIRO CONVIDADO -->
@@ -823,13 +823,6 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
   const F = n => `assets/fotos/${n}.jpg`;
 
   /* ---------- dados ---------- */
-  const BRANDS = [
-    ['randon','Randon'],['randoncorp','Randoncorp'],['suspensys','Suspensys'],['castertech','Castertech'],
-    ['master-freios','Master Freios'],['frasle','Frasle Mobility'],['jost','JOST'],['sankhya','Sankhya'],
-    ['randon-compasi','Randon Compasi'],['randon-redemil','Randon Redemil'],['randon-venice','Randon Venice'],['rar','RAR Agro & Indústria'],
-    ['rasip-agro','Rasip Agro'],['steffenon','Steffenon Alimentos'],['racon','Racon Consórcios'],['rands','Rands Soluções Financeiras']
-  ];
-
   const PROJECTS = [
     {cat:'feiras', size:'w-lg', title:'Randon | FENATRAN 2026', type:'Estande e Gestão 360°',
      cover:'randon-carreta', photos:['randon-carreta','randon-fenatran','randon-lounge'],
@@ -897,11 +890,6 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
   };
   setTimeout(start, reduce ? 0 : 1500);
   $('#year').textContent = new Date().getFullYear();
-
-  /* ---------- marcas (duas fileiras em sentidos opostos) ---------- */
-  const brandHTML = list => list.map(([f,n]) => `<div class="brand" title="${n}"><img src="assets/logos/${f}.png" alt="${n}"></div>`).join('');
-  $('#mq1').innerHTML = brandHTML(BRANDS.slice(0,8)).repeat(2);
-  $('#mq2').innerHTML = brandHTML(BRANDS.slice(8)).repeat(2);
 
   /* ---------- rotator ---------- */
   const words = $$('#rotator b'); let wi = 0;
