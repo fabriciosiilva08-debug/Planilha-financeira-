@@ -3,49 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ALQUIMIA Eventos Corporativos — Criando momentos memoráveis</title>
-<meta name="description" content="Assessoria estratégica e operacional para eventos corporativos. Gestão 360, curadoria, produção e gestão de fornecedores para projetos de alto padrão.">
+<title>ALQUIMIA Eventos Corporativos — Transformando presença em experiência</title>
+<meta name="description" content="Mais de 25 anos transformando presença em experiência. Estratégia, planejamento, produção e gestão 360° de eventos corporativos, feiras e estandes.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><clipPath id='c'><rect x='21.2' width='80' height='100'/></clipPath><circle cx='50' cy='50' r='48'/><path d='M12 27.1 L58 49.6 C67 54 75.5 56.5 75.5 60.6 C75.5 64 71 64.6 66 64.6 L21.6 64.6' fill='none' clip-path='url(%23c)' stroke='%23F26B1D' stroke-width='9.4' stroke-linejoin='round'/><path d='M14.2 81.2 L42.7 26 L56.5 25.8 Q64.6 25.8 64.6 34.5 L64.6 81.2 L53.1 81.2 L53.1 37.6 L51.6 37.6 L27.1 81.2 Z' fill='%23fff'/><path d='M70 64.6 L21.6 64.6' fill='none' stroke='%23F26B1D' stroke-width='9.4'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,700;1,800;1,900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800;1,900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#070707;
-  --bg-2:#0f0f10;
-  --card:#141416;
-  --line:rgba(255,255,255,.08);
-  --orange:#F26B1D;
-  --orange-2:#FF8A3D;
-  --blue:#2F8CFF;
-  --blue-glow:#5FB0FF;
-  --white:#F5F5F5;
-  --muted:#9a9aa0;
-  --display:'Barlow Condensed',Impact,sans-serif;
-  --body:'Montserrat',system-ui,sans-serif;
+  --bg:#070707;--bg-2:#0f0f10;--card:#141416;--line:rgba(255,255,255,.09);
+  --orange:#E8600C;--orange-2:#FF7A26;--blue:#2F8CFF;--blue-glow:#5FB0FF;
+  --white:#F5F5F5;--muted:#9a9aa0;
+  --display:'Barlow Condensed',Impact,sans-serif;--body:'Poppins',system-ui,sans-serif;
   --ease:cubic-bezier(.22,1,.36,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--white);font-family:var(--body);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--white);font-family:var(--body);font-weight:300;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body.loading{overflow:hidden}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+strong{font-weight:500;color:#fff}
 ::selection{background:var(--orange);color:#000}
 
-/* ---------- utilidades ---------- */
 .container{width:min(1240px,92vw);margin-inline:auto}
-.display{font-family:var(--display);font-style:italic;font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-.01em}
+.display{font-family:var(--display);font-style:italic;font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.005em}
 .orange{color:var(--orange)}
-.eyebrow{display:inline-flex;align-items:center;gap:.7rem;font-size:.75rem;letter-spacing:.32em;text-transform:uppercase;color:var(--orange);font-weight:600}
-.eyebrow::before{content:"";width:34px;height:2px;background:var(--orange)}
+.eyebrow{display:inline-flex;align-items:center;gap:.8rem;font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--orange)}
 .section{padding:clamp(5rem,11vw,9rem) 0;position:relative}
+.h2{font-size:clamp(2.8rem,6.4vw,5.8rem)}
+.lead{font-size:clamp(1.05rem,1.4vw,1.2rem);color:#d6d6d6}
 .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .reveal.in{opacity:1;transform:none}
-.reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.2s}.reveal-d3{transition-delay:.3s}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
 
-.btn{position:relative;display:inline-flex;align-items:center;gap:.8rem;padding:1.05rem 2rem;font-weight:600;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;border-radius:100px;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s}
+.btn{position:relative;display:inline-flex;align-items:center;gap:.8rem;padding:1.05rem 2rem;font-weight:500;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;border-radius:100px;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s,border-color .3s,color .3s}
 .btn span,.btn svg{position:relative;z-index:1}
 .btn-primary{background:var(--orange);color:#0a0a0a}
 .btn-primary::before{content:"";position:absolute;inset:0;background:var(--white);transform:translateY(101%);transition:transform .5s var(--ease)}
@@ -55,45 +49,43 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .btn-ghost:hover{border-color:var(--orange);color:var(--orange)}
 .btn svg{width:18px;height:18px;transition:transform .4s var(--ease)}
 .btn:hover svg{transform:translateX(4px)}
+.pill{display:inline-flex;align-items:center;gap:.6rem;padding:.55rem 1.1rem;border:1px solid var(--orange);border-radius:100px;font-size:.78rem;font-weight:500;transition:background .3s,color .3s}
+.pill::before{content:"▶";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--orange);color:#000;font-size:.5rem}
+.pill:hover{background:var(--orange);color:#000}
 
-/* ---------- preloader ---------- */
+/* preloader */
 .preloader{position:fixed;inset:0;z-index:999;background:#000;display:grid;place-items:center;transition:clip-path 1.1s var(--ease)}
 .preloader.done{clip-path:inset(0 0 100% 0)}
-.preloader .mark{width:110px;height:110px}
-.preloader .mark .a-fill{opacity:0;transform:translateY(14px);animation:rise .8s var(--ease) forwards}
-.preloader .mark .swoosh{stroke-dasharray:170;stroke-dashoffset:170;animation:draw 1s .5s var(--ease) forwards}
-.preloader .mark .swoosh-top{opacity:0;animation:fade .2s 1.25s forwards}
-@keyframes rise{to{opacity:1;transform:none}}
-.preloader p{margin-top:1.4rem;font-size:.7rem;letter-spacing:.5em;color:var(--muted);text-align:center;opacity:0;animation:fade .8s .9s forwards}
+.preloader .mark{width:110px;height:110px;margin:auto}
+.preloader .a-fill{opacity:0;transform:translateY(14px);animation:rise .8s var(--ease) forwards}
+.preloader .swoosh{stroke-dasharray:170;stroke-dashoffset:170;animation:draw 1s .5s var(--ease) forwards}
+.preloader .swoosh-top{opacity:0;animation:fade .2s 1.25s forwards}
+.preloader p{margin-top:1.4rem;font-size:.68rem;letter-spacing:.4em;color:var(--muted);text-align:center;opacity:0;animation:fade .8s .9s forwards;text-transform:uppercase}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes fade{to{opacity:1}}
+@keyframes rise{to{opacity:1;transform:none}}
 
-/* ---------- cursor ---------- */
-.cursor,.cursor-ring{opacity:0}
+/* cursor */
+.cursor,.cursor-ring{opacity:0;position:fixed;top:0;left:0;pointer-events:none;border-radius:50%}
 body.has-mouse .cursor,body.has-mouse .cursor-ring{opacity:1}
-.cursor{position:fixed;top:0;left:0;width:10px;height:10px;border-radius:50%;background:var(--orange);pointer-events:none;z-index:998;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:width .3s,height .3s,background .3s}
-.cursor-ring{position:fixed;top:0;left:0;width:42px;height:42px;border:1px solid rgba(242,107,29,.5);border-radius:50%;pointer-events:none;z-index:997;transform:translate(-50%,-50%);transition:width .35s var(--ease),height .35s var(--ease),border-color .3s}
+.cursor{width:8px;height:8px;background:var(--orange);z-index:998;mix-blend-mode:difference}
+.cursor-ring{width:42px;height:42px;border:1px solid rgba(232,96,12,.5);z-index:997;transition:width .35s var(--ease),height .35s var(--ease),border-color .3s,opacity .3s}
 body.hovering .cursor-ring{width:72px;height:72px;border-color:var(--orange)}
 @media (hover:none){.cursor,.cursor-ring{display:none}}
-
-/* ---------- progresso ---------- */
 .progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--orange),var(--blue));z-index:200}
 
-/* ---------- nav ---------- */
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 0;transition:padding .4s,background .4s,backdrop-filter .4s}
-.nav.scrolled{padding:.8rem 0;background:rgba(7,7,7,.75);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav .container{display:flex;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:.7rem}
-.logo svg{width:40px;height:40px}
-.logo-text{display:flex;flex-direction:column;line-height:1}
-.logo-text b{font-family:var(--body);font-weight:700;font-size:1.25rem;letter-spacing:.12em}
-.logo-text small{font-size:.55rem;letter-spacing:.2em;color:var(--orange);text-transform:uppercase;margin-top:3px}
-.nav ul{display:flex;gap:2.4rem;list-style:none}
-.nav ul a{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;position:relative;padding:.3rem 0;color:#d9d9d9;transition:color .3s}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 0;transition:padding .4s,background .4s}
+.nav.scrolled{padding:.75rem 0;background:rgba(7,7,7,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .container{display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.logo img{height:46px;width:auto;transition:height .4s}
+.nav.scrolled .logo img{height:38px}
+.nav ul{display:flex;gap:2.2rem;list-style:none}
+.nav ul a{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:400;position:relative;padding:.3rem 0;color:#d0d0d0;transition:color .3s}
 .nav ul a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
 .nav ul a:hover,.nav ul a.active{color:#fff}
 .nav ul a:hover::after,.nav ul a.active::after{transform:scaleX(1);transform-origin:left}
-.nav .btn{padding:.75rem 1.4rem;font-size:.72rem}
+.nav .btn{padding:.75rem 1.4rem;font-size:.7rem}
 .burger{display:none;width:44px;height:44px;position:relative;z-index:120}
 .burger span{position:absolute;left:10px;right:10px;height:2px;background:#fff;transition:transform .4s var(--ease),opacity .3s}
 .burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:27px}
@@ -102,239 +94,324 @@ body.hovering .cursor-ring{width:72px;height:72px;border-color:var(--orange)}
 .menu-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .mobile-menu{position:fixed;inset:0;background:#050505;z-index:110;display:flex;flex-direction:column;justify-content:center;padding:0 8vw;clip-path:circle(0 at calc(100% - 40px) 40px);transition:clip-path .8s var(--ease)}
 .menu-open .mobile-menu{clip-path:circle(150% at calc(100% - 40px) 40px)}
-.mobile-menu a{font-family:var(--display);font-style:italic;font-weight:900;font-size:clamp(2.8rem,12vw,4.5rem);text-transform:uppercase;line-height:1.05;display:block}
+.mobile-menu a{font-family:var(--display);font-style:italic;font-weight:900;font-size:clamp(2.6rem,11vw,4.2rem);text-transform:uppercase;line-height:1.05;display:block}
 .mobile-menu a:hover{color:var(--orange)}
 .mobile-menu .mm-foot{margin-top:2.5rem;color:var(--muted);font-size:.85rem}
 
-/* ---------- hero ---------- */
+/* hero */
 .hero{min-height:100svh;position:relative;display:flex;align-items:center;overflow:hidden;padding:8rem 0 5rem}
-.hero-bg{position:absolute;inset:-5%;background:url('https://images.unsplash.com/photo-1599739291060-4578e77dac5d?auto=format&fit=crop&w=2000&q=75') center/cover;filter:saturate(1.1) brightness(.4);transform:scale(1.05);will-change:transform}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,transparent 0%,rgba(7,7,7,.6) 55%,var(--bg) 100%),linear-gradient(180deg,rgba(7,7,7,.2),var(--bg) 96%)}
-.neon{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero-bg{position:absolute;inset:-6%;background:url('assets/fotos/randon-fenatran.jpg') center 40%/cover;filter:brightness(.38) saturate(1.15);transform:scale(1.06);will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,7,7,.92) 0%,rgba(7,7,7,.55) 50%,rgba(7,7,7,.25) 100%),linear-gradient(180deg,transparent 60%,var(--bg))}
+.neon{position:absolute;inset:0;z-index:1;pointer-events:none;transition:transform .3s ease-out}
 .neon line,.neon path{filter:drop-shadow(0 0 6px var(--blue-glow)) drop-shadow(0 0 18px var(--blue))}
 .neon .l{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.2s var(--ease) forwards}
 .neon .l2{animation-delay:.3s}.neon .l3{animation-delay:.6s}
 .neon .flick{animation:draw 2.2s .45s var(--ease) forwards,flicker 5s 3s infinite}
 @keyframes flicker{0%,19%,21%,23%,80%,100%{opacity:1}20%,22%{opacity:.25}}
 .hero-content{position:relative;z-index:2}
-.hero h1{font-size:clamp(3rem,10vw,9.6rem)}
+.hero h1{font-size:clamp(3rem,9.6vw,9.2rem);margin-top:1.4rem}
 .hero h1 .line{display:block;overflow:hidden;padding:0 .05em .04em}
-.hero h1 .line span{display:inline-block;transform:translateY(110%);transition:transform 1.2s var(--ease)}
-.loaded .hero h1 .line span{transform:none}
-.loaded .hero h1 .line:nth-child(2) span{transition-delay:.1s}
-.loaded .hero h1 .line:nth-child(3) span{transition-delay:.2s}
+.hero h1 .line>span{display:inline-block;transform:translateY(110%);transition:transform 1.2s var(--ease)}
+.loaded .hero h1 .line>span{transform:none}
+.loaded .hero h1 .line:nth-child(2)>span{transition-delay:.1s}
+.loaded .hero h1 .line:nth-child(3)>span{transition-delay:.2s}
 .hero h1 .outline{color:transparent;-webkit-text-stroke:2px var(--white)}
 .hero h1 .line .rotator{display:inline-grid;vertical-align:bottom;white-space:nowrap}
 .rotator b{grid-area:1/1;color:var(--orange);opacity:0;transform:translateY(40%) skewX(-6deg);transition:opacity .6s,transform .8s var(--ease)}
 .rotator b.on{opacity:1;transform:none}
 .hero-sub{display:flex;flex-wrap:wrap;gap:2rem 4rem;align-items:flex-end;justify-content:space-between;margin-top:2.6rem}
-.hero-sub p{max-width:460px;color:#cfcfcf;font-size:1.02rem}
+.hero-sub p{max-width:470px;color:#d2d2d2;font-size:1.02rem}
 .hero-sub .btns{display:flex;gap:1rem;flex-wrap:wrap}
-.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:2;font-size:.65rem;letter-spacing:.4em;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:.8rem}
-.scroll-hint i{width:1px;height:50px;background:linear-gradient(var(--orange),transparent);animation:drip 2s infinite}
-@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.hero-tag{position:absolute;right:4vw;top:40%;z-index:2;writing-mode:vertical-rl;font-size:.68rem;letter-spacing:.45em;color:var(--muted);text-transform:uppercase}
+.hero-badge{position:absolute;right:4vw;top:7.5rem;z-index:2;text-align:right}
+.hero-badge b{display:block;font-family:var(--display);font-style:italic;font-weight:900;font-size:4.2rem;line-height:1;color:var(--orange)}
+.hero-badge span{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:#cfcfcf}
+.hero-credit{position:absolute;right:4vw;bottom:1.6rem;z-index:2;font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:#777}
 
-/* ---------- marquee ---------- */
-.marquee{border-block:1px solid var(--line);background:var(--bg-2);overflow:hidden;padding:1.6rem 0;position:relative}
-.marquee-track{display:flex;width:max-content;animation:scroll 30s linear infinite}
+/* marcas */
+.brands{padding:4.5rem 0 4rem;border-block:1px solid var(--line);background:var(--bg-2);overflow:hidden}
+.brands-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:2.6rem}
+.brands-head h2{font-size:clamp(2rem,4vw,3.2rem)}
+.brands-head p{color:var(--muted);font-size:.9rem;max-width:420px}
+.marquee{overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee+.marquee{margin-top:1.2rem}
+.marquee-track{display:flex;width:max-content;animation:scroll 40s linear infinite}
+.marquee.rev .marquee-track{animation-direction:reverse;animation-duration:46s}
 .marquee:hover .marquee-track{animation-play-state:paused}
-.marquee-item{display:flex;align-items:center;gap:3rem;padding-right:3rem;font-family:var(--display);font-style:italic;font-weight:800;font-size:clamp(1.8rem,3.5vw,2.8rem);text-transform:uppercase;white-space:nowrap;color:#3a3a3e;transition:color .3s}
-.marquee-item:hover{color:var(--white)}
-.marquee-item svg{width:28px;height:28px;flex-shrink:0}
+.brand{flex-shrink:0;width:230px;height:96px;margin-right:1.2rem;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:#0b0b0c;transition:border-color .4s,background .4s}
+.brand img{max-width:150px;max-height:42px;width:auto;height:auto;opacity:.6;transition:opacity .4s,transform .4s var(--ease)}
+.brand:hover{border-color:rgba(232,96,12,.6);background:#121214}
+.brand:hover img{opacity:1;transform:scale(1.07)}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
-/* ---------- manifesto ---------- */
-.manifesto{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(2rem,6vw,6rem);align-items:center}
-.manifesto h2{font-size:clamp(2.8rem,6vw,5.4rem);margin:1.2rem 0 1.6rem}
-.manifesto .lead{font-size:1.15rem;color:#d6d6d6;margin-bottom:1.2rem}
-.manifesto .lead em{color:var(--orange);font-style:normal;font-weight:600}
-.manifesto p{color:var(--muted)}
-.manifesto-media{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden}
-.manifesto-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);will-change:transform}
-.manifesto-media::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 40%,rgba(242,107,29,.35))}
-.badge-spin{position:absolute;left:-55px;bottom:40px;width:130px;height:130px;z-index:2;animation:spin 16s linear infinite}
-.badge-spin text{font-size:10.5px;letter-spacing:3.2px;fill:#fff;font-weight:600;text-transform:uppercase}
-@keyframes spin{to{transform:rotate(360deg)}}
-.manifesto-wrap{position:relative}
-.stripe{position:absolute;right:-6vw;top:12%;width:46%;height:76%;background:var(--orange);clip-path:polygon(20% 0,100% 0,80% 100%,0 100%);opacity:.9;z-index:-1}
+/* antes do primeiro convidado */
+.before{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.before .lines p{font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(2.2rem,4.8vw,4.2rem);line-height:1;padding:.15em 0;opacity:.14;transition:opacity .6s,color .6s}
+.before .lines p.lit{opacity:1}
+.before .lines p.lit:last-child{color:var(--orange)}
+.before aside{position:sticky;top:7rem}
+.before aside h2{font-size:clamp(2.4rem,4.6vw,4rem);margin:1rem 0 1.4rem}
+.before aside p{color:var(--muted);margin-bottom:1rem}
+.before .final{grid-column:1/-1;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:500;margin-top:2rem}
 
-/* ---------- serviços ---------- */
-.services-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:3.5rem}
-.services-head h2{font-size:clamp(2.8rem,6.4vw,5.8rem)}
-.services-head p{max-width:380px;color:var(--muted)}
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
-.service{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:2.4rem 2rem 2.2rem;overflow:hidden;transform-style:preserve-3d;transition:border-color .4s,transform .25s ease-out;min-height:300px;display:flex;flex-direction:column}
-.service::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(242,107,29,.16),transparent 45%);opacity:0;transition:opacity .4s}
-.service:hover::before{opacity:1}
-.service:hover{border-color:rgba(242,107,29,.45)}
-.service .num{font-family:var(--display);font-style:italic;font-weight:800;font-size:1rem;color:var(--orange);letter-spacing:.1em}
-.service .ico{width:54px;height:54px;margin:1.6rem 0 1.4rem;color:var(--white)}
-.service h3{font-family:var(--display);font-style:italic;font-weight:800;font-size:2rem;text-transform:uppercase;line-height:1;margin-bottom:.8rem}
-.service p{color:var(--muted);font-size:.92rem;margin-top:auto}
-.service .arrow{position:absolute;top:2rem;right:2rem;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .4s,transform .4s var(--ease),border-color .4s}
-.service:hover .arrow{background:var(--orange);border-color:var(--orange);transform:rotate(-45deg);color:#000}
-.service .arrow svg{width:16px}
+/* por que alquimia */
+.why{background:var(--bg-2)}
+.why-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.why h2{font-size:clamp(3rem,6.6vw,6rem);margin:1rem 0 1.6rem}
+.why .copy p{color:var(--muted);margin-bottom:1rem;max-width:520px}
+.transform-list{list-style:none;border-top:1px solid var(--line)}
+.transform-list li{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;gap:1rem;padding:1.5rem .4rem;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.transform-list li::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(232,96,12,.14));transform:translateX(-100%);transition:transform .7s var(--ease)}
+.transform-list li.on::before{transform:none}
+.transform-list .from{font-size:clamp(1.2rem,2vw,1.6rem);color:#7d7d83;transition:color .5s;position:relative}
+.transform-list .arrow{height:2px;background:#444;position:relative;transition:background .5s}
+.transform-list .arrow::after{content:"";position:absolute;right:-1px;top:-4px;border-left:8px solid #444;border-top:5px solid transparent;border-bottom:5px solid transparent;transition:border-color .5s}
+.transform-list .to{font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1;opacity:.3;transform:translateX(-14px);transition:opacity .5s,transform .6s var(--ease),color .5s;position:relative}
+.transform-list li.on .from{color:#fff}
+.transform-list li.on .arrow{background:var(--orange)}
+.transform-list li.on .arrow::after{border-left-color:var(--orange)}
+.transform-list li.on .to{opacity:1;transform:none;color:var(--orange)}
+.why .tag{margin-top:2rem;font-size:1.1rem;font-weight:500}
 
-/* ---------- processo ---------- */
-.process{background:var(--bg-2);overflow:hidden}
-.process h2{font-size:clamp(2.8rem,7vw,6.4rem);margin:1rem 0 3.5rem}
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;counter-reset:s}
+/* fundadora */
+.founder{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.founder-photo{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/5;background:#2b241f}
+.founder-photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%;transform:scale(1.12);will-change:transform}
+.founder-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.6rem;background:linear-gradient(transparent,rgba(0,0,0,.8));font-size:.8rem}
+.founder-photo figcaption b{display:block;font-weight:500;font-size:1.05rem}
+.founder-photo figcaption span{color:var(--orange);letter-spacing:.2em;text-transform:uppercase;font-size:.65rem}
+.years{display:flex;align-items:flex-end;gap:1rem;margin:1rem 0 1.6rem}
+.years b{font-family:var(--display);font-style:italic;font-weight:900;font-size:clamp(6rem,14vw,11rem);line-height:.8;color:var(--orange)}
+.years>span{font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(1.6rem,3vw,2.6rem);line-height:.95;padding-bottom:.4rem}
+.founder p{color:var(--muted);margin-bottom:1rem}
+.founder .verbs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0}
+.founder .verbs span{padding:.5rem 1rem;border:1px solid var(--line);border-radius:100px;font-size:.82rem;transition:all .3s}
+.founder .verbs span:hover{border-color:var(--orange);color:var(--orange)}
+
+/* intenção */
+.intent{background:var(--orange);color:#0a0a0a;overflow:hidden}
+.intent .eyebrow{color:#0a0a0a}.intent .eyebrow::before{background:#0a0a0a}
+.intent-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.intent h2{font-size:clamp(2.8rem,6vw,5.4rem);margin:1rem 0 1.4rem}
+.intent h2 em{font-style:inherit;color:#fff}
+.intent p{font-weight:400;max-width:460px}
+.questions{list-style:none}
+.questions li{font-size:clamp(1.3rem,2.4vw,2rem);font-weight:400;padding:.55rem 0;border-bottom:1px solid rgba(0,0,0,.18);display:flex;align-items:center;gap:1rem;opacity:.35;transition:opacity .5s,padding .5s var(--ease)}
+.questions li::before{content:"";width:0;height:2px;background:#0a0a0a;transition:width .5s var(--ease)}
+.questions li.on{opacity:1;padding-left:.4rem;font-weight:500}
+.questions li.on::before{width:28px}
+.intent-foot{margin-top:4rem;padding-top:2.4rem;border-top:1px solid rgba(0,0,0,.2);display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end}
+.intent-foot h3{font-family:var(--display);font-style:italic;font-weight:900;text-transform:uppercase;font-size:clamp(2.2rem,4.6vw,4rem);line-height:.92}
+.intent-foot h3 em{font-style:inherit;color:#fff}
+
+/* processo */
+.process h2{font-size:clamp(2.8rem,6.6vw,6rem);margin:1rem 0 3.5rem}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);position:relative}
 .steps::before{content:"";position:absolute;top:27px;left:0;right:0;height:2px;background:var(--line)}
-.steps .bar{position:absolute;top:27px;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--orange),var(--blue));box-shadow:0 0 14px var(--blue);transition:width .9s var(--ease)}
-.step{position:relative;padding-right:1.6rem;cursor:pointer}
-.step .dot{width:56px;height:56px;border-radius:50%;background:var(--bg);border:2px solid #2a2a2e;display:grid;place-items:center;font-family:var(--display);font-style:italic;font-weight:800;font-size:1.2rem;position:relative;z-index:1;transition:all .5s var(--ease)}
-.step.active .dot,.step.done .dot{border-color:var(--orange);background:var(--orange);color:#000;box-shadow:0 0 0 8px rgba(242,107,29,.12)}
-.step h4{font-family:var(--display);font-style:italic;font-weight:800;font-size:1.6rem;text-transform:uppercase;margin:1.4rem 0 .5rem;transition:color .4s}
-.step p{color:var(--muted);font-size:.88rem;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--ease),opacity .5s}
-.step.active p{max-height:200px;opacity:1}
-.step.active h4{color:var(--orange)}
+.steps .bar{position:absolute;top:27px;left:0;height:2px;width:0;background:linear-gradient(90deg,#555,var(--orange));box-shadow:0 0 14px rgba(232,96,12,.6);transition:width .9s var(--ease)}
+.step{position:relative;padding-right:1.4rem;cursor:pointer}
+.step .dot{width:56px;height:56px;border-radius:50%;background:var(--bg);border:2px solid #2a2a2e;display:grid;place-items:center;font-family:var(--display);font-style:italic;font-weight:800;font-size:1.15rem;position:relative;z-index:1;transition:all .5s var(--ease)}
+.step.active .dot,.step.done .dot{border-color:var(--orange);background:var(--orange);color:#000}
+.step.active .dot{box-shadow:0 0 0 8px rgba(232,96,12,.14)}
+.step h4{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--orange);margin:1.4rem 0 .6rem}
+.step p{color:var(--muted);font-size:.86rem;transition:color .4s}
+.step.active p{color:#e8e8e8}
 
-/* ---------- números ---------- */
+/* competências */
+.skills{background:var(--bg-2)}
+.skills-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,6rem)}
+.skills h2{font-size:clamp(2.6rem,5.4vw,4.8rem);margin:1rem 0 1.4rem}
+.skills aside p{color:var(--muted)}
+.skills aside .note{margin-top:2.5rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+.skills aside .note b{color:var(--orange);font-weight:500;display:block;margin-bottom:.4rem;font-size:1.05rem}
+.skill-list{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem;list-style:none;counter-reset:sk}
+.skill-list li{counter-increment:sk;display:flex;align-items:center;gap:1rem;padding:1.15rem 0;border-top:1px solid var(--line);font-size:.98rem;position:relative;transition:padding .4s var(--ease),color .3s}
+.skill-list li::before{content:counter(sk,decimal-leading-zero);font-family:var(--display);font-style:italic;font-weight:800;color:#4a4a50;font-size:1rem;transition:color .3s}
+.skill-list li::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--orange);transition:width .5s var(--ease)}
+.skill-list li:hover{padding-left:.6rem;color:#fff}
+.skill-list li:hover::before{color:var(--orange)}
+.skill-list li:hover::after{width:100%}
+
+/* números */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stat{padding:3rem 1.5rem;border-right:1px solid var(--line);text-align:center}
+.stat{padding:3rem 1.4rem;border-right:1px solid var(--line);text-align:center}
 .stat:last-child{border-right:0}
-.stat b{display:block;font-family:var(--display);font-style:italic;font-weight:900;font-size:clamp(3.2rem,6vw,5.4rem);line-height:1;color:var(--white)}
+.stat b{display:block;font-family:var(--display);font-style:italic;font-weight:900;font-size:clamp(3rem,5.6vw,5rem);line-height:1}
 .stat b i{color:var(--orange);font-style:inherit}
-.stat > span{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.stat>span{display:block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#cfcfcf;margin-top:.4rem}
+.stat small{display:block;font-size:.7rem;color:#6d6d73;margin-top:.3rem}
 
-/* ---------- portfolio ---------- */
+/* promessa */
+.promise{text-align:center;overflow:hidden}
+.promise .pre{font-size:clamp(1.2rem,2.4vw,1.8rem);color:var(--muted);font-weight:300}
+.promise h2{font-size:clamp(3.4rem,10vw,9.4rem);margin:.6rem 0 2rem}
+.promise p{max-width:620px;margin:0 auto 1rem;color:var(--muted)}
+.promise-a{position:absolute;right:-8vw;top:50%;transform:translateY(-50%);width:46vw;max-width:640px;opacity:.06;pointer-events:none}
+
+/* projetos */
 .port-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2rem;margin-bottom:2.6rem}
-.port-head h2{font-size:clamp(2.8rem,6.4vw,5.8rem)}
+.port-head p{color:var(--muted);max-width:460px;margin-top:1rem}
 .filters{display:flex;gap:.5rem;flex-wrap:wrap}
-.filters button{padding:.7rem 1.3rem;border:1px solid var(--line);border-radius:100px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;transition:all .3s}
+.filters button{padding:.65rem 1.2rem;border:1px solid var(--line);border-radius:100px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;transition:all .3s}
 .filters button:hover{border-color:#555}
-.filters button.on{background:var(--orange);border-color:var(--orange);color:#000;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:260px;gap:1rem}
-.work{position:relative;overflow:hidden;border-radius:8px;cursor:pointer;grid-column:span 4;transition:opacity .5s,transform .5s var(--ease)}
+.filters button.on{background:var(--orange);border-color:var(--orange);color:#000;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:250px;grid-auto-flow:dense;gap:1rem}
+.work{position:relative;overflow:hidden;border-radius:10px;cursor:pointer;grid-column:span 4;background:#111;transition:opacity .45s,transform .45s var(--ease)}
 .work.w-lg{grid-column:span 8;grid-row:span 2}
-.work.w-md{grid-column:span 4;grid-row:span 2}
+.work.w-tall{grid-column:span 4;grid-row:span 2}
 .work.w-wide{grid-column:span 6}
+.work.w-full{grid-column:span 12;grid-row:span 2}
 .work img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .6s}
-.work:hover img{transform:scale(1.08);filter:brightness(.55)}
-.work .info{position:absolute;inset:auto 0 0 0;padding:1.6rem;background:linear-gradient(transparent,rgba(0,0,0,.85));padding-bottom:1.4rem;transform:translateY(8px);opacity:.95;transition:transform .6s var(--ease),opacity .4s}
-.work:hover .info{transform:none;opacity:1}
-.work .info small{font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:var(--orange);font-weight:600}
-.work .info h3{font-family:var(--display);font-style:italic;font-weight:800;font-size:clamp(1.6rem,2.6vw,2.4rem);text-transform:uppercase;line-height:1}
-.work .plus{position:absolute;top:1.2rem;right:1.2rem;width:44px;height:44px;border-radius:50%;background:var(--orange);color:#000;display:grid;place-items:center;font-size:1.5rem;transform:scale(0) rotate(-90deg);transition:transform .5s var(--ease)}
+.work:hover img{transform:scale(1.07);filter:brightness(.5)}
+.work .info{position:absolute;inset:auto 0 0 0;padding:1.5rem;background:linear-gradient(transparent,rgba(0,0,0,.9))}
+.work .info small{display:block;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--orange);font-weight:500}
+.work .info h3{font-family:var(--display);font-style:italic;font-weight:800;font-size:clamp(1.5rem,2.3vw,2.2rem);text-transform:uppercase;line-height:1;margin-top:.3rem}
+.work .info p{font-size:.82rem;color:#cfcfcf;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--ease),opacity .5s,margin .5s}
+.work:hover .info p{max-height:80px;opacity:1;margin-top:.5rem}
+.work .num{position:absolute;top:1.1rem;left:1.2rem;font-family:var(--display);font-style:italic;font-weight:800;font-size:1rem;background:rgba(0,0,0,.6);padding:.2rem .6rem;border-radius:4px}
+.work .plus{position:absolute;top:1.1rem;right:1.1rem;width:44px;height:44px;border-radius:50%;background:var(--orange);color:#000;display:grid;place-items:center;font-size:1.5rem;transform:scale(0) rotate(-90deg);transition:transform .5s var(--ease)}
 .work:hover .plus{transform:none}
 .work.hide{display:none}
 
-/* ---------- lightbox ---------- */
-.lightbox{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.92);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s}
-.lightbox.open{opacity:1;pointer-events:auto}
-.lightbox figure{width:min(1100px,90vw);transform:scale(.94);transition:transform .5s var(--ease)}
-.lightbox.open figure{transform:none}
-.lightbox img{width:100%;max-height:75vh;object-fit:contain;border-radius:6px}
-.lightbox figcaption{margin-top:1rem;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
-.lightbox figcaption h3{font-family:var(--display);font-style:italic;font-weight:800;font-size:2rem;text-transform:uppercase}
-.lightbox figcaption small{color:var(--orange);letter-spacing:.2em;text-transform:uppercase;font-size:.7rem}
-.lb-btn{position:absolute;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font-size:1.4rem;transition:background .3s,border-color .3s}
-.lb-btn:hover{background:var(--orange);border-color:var(--orange);color:#000}
-.lb-close{top:2rem;right:2rem}.lb-prev{left:2rem;top:50%}.lb-next{right:2rem;top:50%}
+/* modal projeto */
+.modal{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.9);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:2vw;opacity:0;pointer-events:none;transition:opacity .4s}
+.modal.open{opacity:1;pointer-events:auto}
+.modal-box{width:min(1180px,96vw);max-height:92vh;overflow:auto;background:#0d0d0e;border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:1.35fr 1fr;transform:translateY(30px) scale(.97);transition:transform .6s var(--ease)}
+.modal.open .modal-box{transform:none}
+.m-gallery{position:relative;background:#000;min-height:520px}
+.m-gallery>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.m-gallery>img.on{opacity:1}
+.m-thumbs{position:absolute;left:1rem;bottom:1rem;display:flex;gap:.5rem;z-index:2}
+.m-thumbs button{width:58px;height:42px;border-radius:6px;overflow:hidden;border:2px solid transparent;opacity:.7;transition:all .3s}
+.m-thumbs button.on{border-color:var(--orange);opacity:1}
+.m-thumbs img{width:100%;height:100%;object-fit:cover}
+.m-body{padding:clamp(1.6rem,3vw,2.8rem);display:flex;flex-direction:column}
+.m-body small{font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--orange);font-weight:500;padding-right:3rem}
+.m-body h3{font-family:var(--display);font-style:italic;font-weight:900;text-transform:uppercase;font-size:clamp(2.2rem,3.6vw,3.2rem);line-height:.92;margin:.5rem 0 1.2rem}
+.m-body .headline{font-size:1.2rem;font-weight:500;line-height:1.3;margin-bottom:1.1rem}
+.m-body .headline em{font-style:normal;color:var(--orange)}
+.m-body p.desc{color:#bdbdc2;font-size:.9rem;margin-bottom:.9rem}
+.m-stats{display:flex;gap:1.8rem;flex-wrap:wrap;margin:.6rem 0 1.6rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.m-stats div b{display:block;font-size:1.8rem;font-weight:500;color:var(--orange);line-height:1.1}
+.m-stats div span{font-size:.72rem;color:var(--muted)}
+.m-body .pill{align-self:flex-start;margin-top:auto}
+.m-close{position:absolute;top:1.4rem;right:1.4rem;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.5);display:grid;place-items:center;font-size:1.2rem;z-index:3;transition:all .3s}
+.m-close:hover{background:var(--orange);border-color:var(--orange);color:#000}
+.m-nav{display:flex;gap:.6rem;margin-top:1.4rem}
+.m-nav button{flex:1;padding:.8rem;border:1px solid var(--line);border-radius:8px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;transition:all .3s}
+.m-nav button:hover{border-color:var(--orange);color:var(--orange)}
 
-/* ---------- bastidores (antes/depois) ---------- */
-.backstage{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(2rem,5vw,5rem);align-items:center}
-.backstage h2{font-size:clamp(3rem,7vw,6.6rem);margin:1rem 0 1.6rem}
-.backstage p{color:var(--muted);margin-bottom:1rem}
-.compare{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;user-select:none;cursor:ew-resize;border:1px solid var(--line)}
-.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.compare .after{clip-path:inset(0 0 0 var(--pos,50%))}
-.compare .handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:var(--orange);box-shadow:0 0 18px var(--orange);transform:translateX(-50%)}
-.compare .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--orange);color:#000;display:grid;place-items:center;font-size:1.4rem;font-weight:700}
-.compare .tag{position:absolute;top:1.2rem;padding:.45rem .9rem;background:rgba(0,0,0,.7);font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.06em;border-radius:4px;font-size:1rem}
-.compare .tag.l{left:1.2rem}.compare .tag.r{right:1.2rem;background:var(--orange);color:#000}
+/* depoimentos */
+.reviews-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2rem;margin-bottom:3rem}
+.reviews-head .pre{font-size:clamp(1.1rem,2vw,1.5rem);color:var(--muted)}
+.reviews-head h2{font-size:clamp(2.6rem,5.6vw,5rem);margin-top:.6rem}
+.rating{text-align:right}
+.rating b{font-size:3.4rem;font-weight:500;color:var(--orange);line-height:1}
+.rating .stars{color:var(--orange);letter-spacing:.2em;font-size:1.2rem}
+.rating span{display:block;font-size:.66rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+.slider{position:relative;overflow:hidden}
+.slides{display:flex;transition:transform .8s var(--ease);touch-action:pan-y}
+.review{flex:0 0 100%;padding:clamp(2rem,5vw,4rem);background:var(--card);border:1px solid var(--line);border-radius:14px;position:relative;user-select:none}
+.review::before{content:"“";position:absolute;top:-.05em;left:.25em;font-family:var(--display);font-style:italic;font-weight:900;font-size:10rem;line-height:1;color:var(--orange)}
+.review blockquote{font-size:clamp(1.2rem,2.3vw,1.9rem);line-height:1.38;font-weight:300;max-width:920px;margin-left:clamp(0rem,4vw,4rem);position:relative}
+.review blockquote strong{font-weight:600}
+.review .who{margin:2rem 0 0 clamp(0rem,4vw,4rem);display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.review .who b{font-weight:500}
+.review .who span{color:var(--muted);font-size:.85rem}
+.review .who i{font-style:normal;font-size:.62rem;letter-spacing:.25em;color:#6a6a70;border:1px solid var(--line);padding:.25rem .6rem;border-radius:100px}
+.slider-ctrl{display:flex;justify-content:space-between;align-items:center;margin-top:1.6rem}
+.dots{display:flex;gap:.5rem}
+.dots button{width:30px;height:4px;border-radius:4px;background:#333;transition:all .4s}
+.dots button.on{width:60px;background:var(--orange)}
+.arrows{display:flex;gap:.6rem}
+.arrows button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);font-size:1.1rem;transition:all .3s}
+.arrows button:hover{background:var(--orange);border-color:var(--orange);color:#000}
 
-/* ---------- equipe / quote ---------- */
-.quote{text-align:center;position:relative;overflow:hidden}
-.quote blockquote{font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(2.4rem,6.2vw,5.6rem);line-height:.95;max-width:1100px;margin:1.6rem auto 2rem}
-.quote blockquote .w{display:inline-block;opacity:.15;transition:opacity .4s,color .4s}
-.quote blockquote .w.lit{opacity:1}
-.quote blockquote .w.hl.lit{color:var(--orange)}
-.quote p{color:var(--muted);max-width:560px;margin:0 auto}
-.values{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:4rem;text-align:left}
-.value{padding:1.8rem;border:1px solid var(--line);border-radius:10px;background:linear-gradient(160deg,#121214,#0a0a0b);transition:transform .4s var(--ease),border-color .4s}
-.value:hover{transform:translateY(-6px);border-color:rgba(47,140,255,.5);box-shadow:0 20px 50px -25px var(--blue)}
-.value h5{font-family:var(--display);font-style:italic;font-weight:800;font-size:1.5rem;text-transform:uppercase;margin-bottom:.4rem}
-.value p{font-size:.88rem;color:var(--muted);margin:0}
+/* fechamento */
+.closing{background:var(--bg-2)}
+.closing-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem)}
+.closing h2{font-size:clamp(3rem,6.4vw,6rem)}
+.closing p{color:var(--muted);margin-bottom:1rem}
+.closing .strong-lines{color:#fff;font-weight:400;margin:1.4rem 0}
+.closing .end{font-size:1.25rem;color:var(--orange);font-weight:500;margin-top:2rem}
 
-/* ---------- contato ---------- */
+/* contato */
 .contact{background:var(--orange);color:#0a0a0a;position:relative;overflow:hidden}
 .contact::before{content:"ALQUIMIA";position:absolute;bottom:-.18em;left:-.05em;font-family:var(--display);font-style:italic;font-weight:900;font-size:26vw;line-height:1;color:rgba(0,0,0,.07);white-space:nowrap;pointer-events:none}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);position:relative}
-.contact h2{font-size:clamp(3rem,7vw,6.6rem);margin:1rem 0 1.6rem}
+.contact h2{font-size:clamp(3rem,6.6vw,6.2rem);margin:1rem 0 1.6rem}
+.contact h2 em{font-style:inherit;color:#fff}
 .contact .eyebrow{color:#0a0a0a}.contact .eyebrow::before{background:#0a0a0a}
-.contact-info p{font-size:1.05rem;max-width:420px;margin-bottom:2rem;font-weight:500}
-.contact-links a{display:flex;align-items:center;gap:1rem;padding:1.1rem 0;border-bottom:1px solid rgba(0,0,0,.2);font-weight:600;transition:padding .4s var(--ease)}
+.contact-info>p{font-size:1.05rem;max-width:440px;margin-bottom:2rem;font-weight:400}
+.contact-person{font-weight:600;font-size:1.1rem;margin-bottom:.4rem}
+.contact-links a{display:flex;align-items:center;gap:1rem;padding:1.05rem 0;border-bottom:1px solid rgba(0,0,0,.2);font-weight:500;transition:padding .4s var(--ease)}
 .contact-links a:hover{padding-left:.8rem}
-.contact-links svg{width:22px;height:22px}
+.contact-links a small{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;opacity:.7;width:90px}
+.contact-links svg{width:22px;height:22px;flex-shrink:0}
 form{background:#0a0a0a;color:var(--white);padding:clamp(1.8rem,4vw,3rem);border-radius:14px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
-.field{position:relative;margin-bottom:1.5rem}
+form h3{font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:2rem;line-height:1;margin-bottom:1.6rem}
+.field{position:relative;margin-bottom:1.4rem}
 .field input,.field textarea{width:100%;background:transparent;border:0;border-bottom:1px solid #333;padding:1.3rem 0 .6rem;color:#fff;font:inherit;font-size:1rem;outline:none;transition:border-color .3s;resize:none}
 .field label{position:absolute;left:0;top:1.2rem;color:var(--muted);font-size:.95rem;pointer-events:none;transition:all .3s var(--ease)}
 .field input:focus,.field textarea:focus{border-color:var(--orange)}
-.field input:focus+label,.field input:not(:placeholder-shown)+label,.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label{top:0;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--orange)}
-.chips-label{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem;display:block}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.8rem}
-.chips button{padding:.55rem 1rem;border:1px solid #333;border-radius:100px;font-size:.8rem;transition:all .3s}
-.chips button.on{background:var(--orange);border-color:var(--orange);color:#000;font-weight:600}
+.field input:focus+label,.field input:not(:placeholder-shown)+label,.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label{top:0;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--orange)}
+.field.err input{border-color:#ff4d4d}
+.chips-label{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
+.chips button{padding:.5rem 1rem;border:1px solid #333;border-radius:100px;font-size:.8rem;transition:all .3s}
+.chips button.on{background:var(--orange);border-color:var(--orange);color:#000;font-weight:500}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
 form .btn{width:100%;justify-content:center;margin-top:.5rem}
-.form-ok{display:none;text-align:center;padding:3rem 1rem}
-.form-ok b{display:block;font-family:var(--display);font-style:italic;font-weight:900;font-size:3rem;text-transform:uppercase;color:var(--orange);line-height:1;margin-bottom:1rem}
-form.sent .form-body{display:none}
-form.sent .form-ok{display:block}
+form .hint{font-size:.72rem;color:#6d6d73;text-align:center;margin-top:.9rem}
 
-/* ---------- footer ---------- */
 footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2rem;align-items:flex-start}
+.foot img{height:56px;width:auto}
 .foot p{color:var(--muted);font-size:.85rem;max-width:320px;margin-top:1rem}
 .foot nav{display:flex;gap:3rem;flex-wrap:wrap}
-.foot nav div{display:flex;flex-direction:column;gap:.5rem;font-size:.88rem}
-.foot nav h6{font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:var(--orange);margin-bottom:.4rem}
+.foot nav div{display:flex;flex-direction:column;gap:.5rem;font-size:.86rem}
+.foot nav h6{font-size:.66rem;letter-spacing:.25em;text-transform:uppercase;color:var(--orange);margin-bottom:.4rem;font-weight:500}
 .foot nav a{color:#cfcfcf;transition:color .3s}.foot nav a:hover{color:var(--orange)}
-.copy{margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.75rem;color:#6a6a70}
+.copy{margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:.74rem;color:#6a6a70}
 .to-top{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:all .3s}
 .to-top:hover{background:var(--orange);color:#000;border-color:var(--orange)}
 
-/* ---------- whatsapp flutuante ---------- */
-.float-cta{position:fixed;right:1.5rem;bottom:1.5rem;z-index:90;width:60px;height:60px;border-radius:50%;background:var(--orange);color:#000;display:grid;place-items:center;box-shadow:0 10px 30px -8px var(--orange);transform:scale(0);transition:transform .5s var(--ease)}
+.float-cta{position:fixed;right:1.5rem;bottom:1.5rem;z-index:90;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(37,211,102,.7);transform:scale(0);transition:transform .5s var(--ease)}
 .float-cta.show{transform:scale(1)}
-.float-cta::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--orange);animation:pulse 2s infinite}
+.float-cta::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:pulse 2s infinite}
 @keyframes pulse{to{transform:scale(1.6);opacity:0}}
-.float-cta svg{width:26px;height:26px}
+.float-cta svg{width:30px;height:30px}
 
-/* ---------- responsivo ---------- */
 @media (max-width:1024px){
-  .services{grid-template-columns:repeat(2,1fr)}
-  .values{grid-template-columns:repeat(2,1fr)}
-  .work.w-lg{grid-column:span 12}
-  .work.w-md,.work,.work.w-wide{grid-column:span 6}
+  .work.w-lg,.work.w-full{grid-column:span 12}
+  .work,.work.w-tall,.work.w-wide{grid-column:span 6}
+.work.w-full{grid-column:span 12;grid-row:span 2}
+  .steps{grid-template-columns:repeat(3,1fr);row-gap:2.4rem}
+  .steps::before,.steps .bar{display:none}
+  .modal-box{grid-template-columns:1fr}
+  .m-gallery{min-height:0;aspect-ratio:16/10}
 }
-@media (max-width:860px),(max-height:760px){.scroll-hint{display:none}}
 @media (max-width:860px){
   .nav ul,.nav .btn-nav{display:none}
   .burger{display:block}
-  .manifesto,.backstage,.contact-grid{grid-template-columns:1fr}
-  .badge-spin{left:auto;right:10px;bottom:-40px;width:110px;height:110px}
-  .stripe{display:none}
-  .steps{grid-template-columns:1fr;gap:1.2rem}
-  .steps::before,.steps .bar{display:none}
-  .step{display:grid;grid-template-columns:56px 1fr;gap:0 1.2rem;align-items:center}
-  .step h4{margin:0}
-  .step p{grid-column:2}
+  .before,.why-grid,.founder,.intent-grid,.intent-foot,.skills-grid,.closing-grid,.contact-grid{grid-template-columns:1fr}
+  .before aside{position:static;order:-1}
   .stats{grid-template-columns:repeat(2,1fr)}
   .stat:nth-child(2){border-right:0}
   .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
-  .hero-tag{display:none}
+  .hero-badge{display:none}
+  .rating{text-align:left}
 }
 @media (max-width:600px){
-  .services,.values{grid-template-columns:1fr}
-  .grid{grid-auto-rows:220px}
-  .work,.work.w-md,.work.w-wide,.work.w-lg{grid-column:span 12;grid-row:span 1}
+  .steps{grid-template-columns:1fr}
+  .skill-list{grid-template-columns:1fr}
+  .grid{grid-auto-rows:230px}
+  .work,.work.w-tall,.work.w-wide,.work.w-lg,.work.w-full{grid-column:span 12;grid-row:span 1}
   .row2{grid-template-columns:1fr}
-  .lb-prev,.lb-next{top:auto;bottom:2rem}
+  .brand{width:170px;height:80px}
+  .brand img{max-width:115px;max-height:34px}
+  .transform-list li{grid-template-columns:1fr 40px 1fr}
   .hero h1 .outline{-webkit-text-stroke:1.5px var(--white)}
+  .logo img{height:38px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -344,15 +421,13 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
 </head>
 <body class="loading">
 
-<!-- símbolo reutilizável -->
-<svg width="0" height="0" style="position:absolute">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="mark" viewBox="0 0 100 100">
       <clipPath id="mk-clip"><rect x="21.2" y="0" width="80" height="100"/></clipPath>
-      <circle cx="50" cy="50" r="48" fill="#000"/>
-      <path d="M12 27.1 L58 49.6 C67 54 75.5 56.5 75.5 60.6 C75.5 64 71 64.6 66 64.6 L21.6 64.6" clip-path="url(#mk-clip)" fill="none" stroke="#F26B1D" stroke-width="9.4" stroke-linejoin="round"/>
+      <path d="M12 27.1 L58 49.6 C67 54 75.5 56.5 75.5 60.6 C75.5 64 71 64.6 66 64.6 L21.6 64.6" clip-path="url(#mk-clip)" fill="none" stroke="#E8600C" stroke-width="9.4" stroke-linejoin="round"/>
       <path d="M14.2 81.2 L42.7 26 L56.5 25.8 Q64.6 25.8 64.6 34.5 L64.6 81.2 L53.1 81.2 L53.1 37.6 L51.6 37.6 L27.1 81.2 Z" fill="#fff"/>
-      <path d="M70 64.6 L21.6 64.6" fill="none" stroke="#F26B1D" stroke-width="9.4"/>
+      <path d="M70 64.6 L21.6 64.6" fill="none" stroke="#E8600C" stroke-width="9.4"/>
     </symbol>
   </defs>
 </svg>
@@ -361,11 +436,11 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
   <div>
     <svg class="mark" viewBox="0 0 100 100">
       <clipPath id="pre-clip"><rect x="21.2" y="0" width="80" height="100"/></clipPath>
-      <path class="swoosh" clip-path="url(#pre-clip)" d="M12 27.1 L58 49.6 C67 54 75.5 56.5 75.5 60.6 C75.5 64 71 64.6 66 64.6 L21.6 64.6" fill="none" stroke="#F26B1D" stroke-width="9.4" stroke-linejoin="round"/>
+      <path class="swoosh" clip-path="url(#pre-clip)" d="M12 27.1 L58 49.6 C67 54 75.5 56.5 75.5 60.6 C75.5 64 71 64.6 66 64.6 L21.6 64.6" fill="none" stroke="#E8600C" stroke-width="9.4" stroke-linejoin="round"/>
       <path class="a-fill" d="M14.2 81.2 L42.7 26 L56.5 25.8 Q64.6 25.8 64.6 34.5 L64.6 81.2 L53.1 81.2 L53.1 37.6 L51.6 37.6 L27.1 81.2 Z" fill="#fff"/>
-      <path class="swoosh-top" d="M70 64.6 L21.6 64.6" fill="none" stroke="#F26B1D" stroke-width="9.4"/>
+      <path class="swoosh-top" d="M70 64.6 L21.6 64.6" fill="none" stroke="#E8600C" stroke-width="9.4"/>
     </svg>
-    <p>ALQUIMIA</p>
+    <p>Transformando presença em experiência</p>
   </div>
 </div>
 
@@ -373,34 +448,31 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
 <div class="cursor-ring" id="cursorRing"></div>
 <div class="progress" id="progress"></div>
 
-<!-- NAV -->
 <header class="nav" id="nav">
   <div class="container">
-    <a href="#top" class="logo" aria-label="Alquimia Eventos Corporativos">
-      <svg><use href="#mark"/></svg>
-      <span class="logo-text"><b>ALQUIMIA</b><small>Eventos Corporativos</small></span>
-    </a>
+    <a href="#top" class="logo" aria-label="Alquimia Eventos Corporativos"><img src="assets/alquimia-logo.png" alt="ALQUIMIA Eventos Corporativos"></a>
     <nav>
       <ul>
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#servicos">Serviços</a></li>
-        <li><a href="#processo">Processo</a></li>
-        <li><a href="#portfolio">Portfólio</a></li>
-        <li><a href="#contato">Contato</a></li>
+        <li><a href="#essencia">Essência</a></li>
+        <li><a href="#fundadora">Quem somos</a></li>
+        <li><a href="#processo">Como trabalhamos</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
       </ul>
     </nav>
-    <a href="#contato" class="btn btn-primary btn-nav"><span>Vamos criar</span></a>
+    <a href="#contato" class="btn btn-primary btn-nav"><span>Vamos conversar</span></a>
     <button class="burger" id="burger" aria-label="Abrir menu"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#sobre">Sobre</a>
-  <a href="#servicos">Serviços</a>
-  <a href="#processo">Processo</a>
-  <a href="#portfolio">Portfólio</a>
+  <a href="#essencia">Essência</a>
+  <a href="#fundadora">Quem somos</a>
+  <a href="#processo">Como trabalhamos</a>
+  <a href="#projetos">Projetos</a>
+  <a href="#depoimentos">Depoimentos</a>
   <a href="#contato" class="orange">Contato</a>
-  <div class="mm-foot">@alquimia_eventoscorp</div>
+  <div class="mm-foot">@alquimia_eventoscorp · (54) 99183-2301</div>
 </div>
 
 <main id="top">
@@ -408,119 +480,120 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
 <!-- HERO -->
 <section class="hero" id="hero">
   <div class="hero-bg" id="heroBg"></div>
-  <svg class="neon" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <svg class="neon" id="neon" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <line class="l" x1="980" y1="-20" x2="1460" y2="520" stroke="#5FB0FF" stroke-width="3"/>
     <line class="l l2 flick" x1="1120" y1="-20" x2="1460" y2="360" stroke="#5FB0FF" stroke-width="2"/>
-    <path class="l l3" d="M-20 760 L420 600 L760 640" fill="none" stroke="#F26B1D" stroke-width="3" style="filter:drop-shadow(0 0 8px #F26B1D)"/>
+    <path class="l l3" d="M-20 780 L420 620 L760 660" fill="none" stroke="#E8600C" stroke-width="3" style="filter:drop-shadow(0 0 8px #E8600C)"/>
   </svg>
-
   <div class="container hero-content">
-    <span class="eyebrow reveal in">Assessoria estratégica e operacional</span>
-    <h1 class="display" style="margin-top:1.4rem">
-      <span class="line"><span>Criando</span></span>
-      <span class="line"><span class="outline">momentos</span></span>
-      <span class="line"><span class="rotator" id="rotator"><b class="on">memoráveis.</b><b>de impacto.</b><b>de alto padrão.</b><b>que conectam.</b></span></span>
+    <span class="eyebrow reveal in">Eventos corporativos · Feiras · Estandes</span>
+    <h1 class="display">
+      <span class="line"><span>Transformando</span></span>
+      <span class="line"><span class="outline">presença em</span></span>
+      <span class="line"><span class="rotator" id="rotator"><b class="on">experiência.</b><b>conexão.</b><b>negócios.</b><b>resultado.</b></span></span>
     </h1>
     <div class="hero-sub">
-      <p>Da montagem ao espetáculo: cuidamos de cada detalhe do seu evento corporativo, feira ou estande com gestão 360°, curadoria e produção de ponta a ponta.</p>
+      <p>Toda experiência começa muito antes do primeiro convidado chegar. Da estratégia à operação, assumimos a complexidade dos bastidores para entregar tranquilidade a quem investe e uma experiência memorável a quem participa.</p>
       <div class="btns">
-        <a href="#contato" class="btn btn-primary magnetic"><span>Solicitar proposta</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="#portfolio" class="btn btn-ghost magnetic"><span>Ver projetos</span></a>
+        <a href="#contato" class="btn btn-primary magnetic"><span>Fale com a gente</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#projetos" class="btn btn-ghost magnetic"><span>Ver projetos</span></a>
       </div>
     </div>
   </div>
-  <div class="hero-tag">Gestão 360 · Projetos de alto padrão</div>
-  <a href="#sobre" class="scroll-hint">SCROLL<i></i></a>
+  <div class="hero-badge"><b>+25</b><span>anos de experiência</span></div>
+  <div class="hero-credit">Randon · FENATRAN 2026</div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee" aria-label="Projetos e marcas">
-  <div class="marquee-track" id="marquee">
-    <div class="marquee-item">
-      <span>Fenatran</span><svg><use href="#mark"/></svg>
-      <span>Randon</span><svg><use href="#mark"/></svg>
-      <span>Randoncorp</span><svg><use href="#mark"/></svg>
-      <span>Sankhya</span><svg><use href="#mark"/></svg>
-      <span>Frasle SAE</span><svg><use href="#mark"/></svg>
-      <span>Prowin</span><svg><use href="#mark"/></svg>
-      <span>Autopeças</span><svg><use href="#mark"/></svg>
+<!-- MARCAS -->
+<section class="brands" aria-label="Marcas que confiam na Alquimia">
+  <div class="container brands-head">
+    <h2 class="display">Marcas que confiam na <span class="orange">Alquimia.</span></h2>
+    <p>Relações construídas projeto a projeto, com responsabilidade sobre cada entrega.</p>
+  </div>
+  <div class="marquee"><div class="marquee-track" id="mq1"></div></div>
+  <div class="marquee rev"><div class="marquee-track" id="mq2"></div></div>
+</section>
+
+<!-- ANTES DO PRIMEIRO CONVIDADO -->
+<section class="section" id="essencia">
+  <div class="container before">
+    <div class="lines" id="lines">
+      <p>Começa na escuta.</p>
+      <p>Na compreensão dos objetivos.</p>
+      <p>Na construção da estratégia.</p>
+      <p>No cuidado com cada detalhe.</p>
+    </div>
+    <aside>
+      <span class="eyebrow">Antes do primeiro convidado</span>
+      <h2 class="display">Toda experiência começa <span class="orange">muito antes.</span></h2>
+      <p>Ela nasce das ideias. Ganha forma no planejamento. Cresce através das pessoas. E se transforma em algo único quando tudo acontece em perfeita sintonia.</p>
+      <p>Nas conexões que acontecem antes mesmo do evento existir. Porque, quando as portas se abrem, a experiência já começou há muito tempo.</p>
+    </aside>
+    <p class="final reveal">É nessa transformação que a <span class="orange">Alquimia atua.</span></p>
+  </div>
+</section>
+
+<!-- POR QUE ALQUIMIA -->
+<section class="section why" id="porque">
+  <div class="container why-grid">
+    <div class="copy">
+      <span class="eyebrow reveal">Por que Alquimia?</span>
+      <h2 class="display reveal d1">Alquimia é <span class="orange">transformação.</span></h2>
+      <p class="reveal d2">Ao longo da história, a alquimia representou a busca por unir diferentes elementos para criar algo novo, valioso e significativo. É desse conceito que nasce a nossa essência.</p>
+      <p class="reveal d2">Em cada projeto, estratégia, criatividade, planejamento, pessoas, fornecedores, tecnologia e expectativas precisam trabalhar em sintonia. Nosso papel é transformar a complexidade dos bastidores em uma experiência que faça sentido para quem participa e gere valor para quem investe.</p>
+    </div>
+    <div class="reveal d1">
+      <ul class="transform-list" id="tlist">
+        <li><span class="from">Ideias</span><span class="arrow"></span><span class="to">experiências.</span></li>
+        <li><span class="from">Desafios</span><span class="arrow"></span><span class="to">soluções.</span></li>
+        <li><span class="from">Complexidade</span><span class="arrow"></span><span class="to">fluidez.</span></li>
+        <li><span class="from">Planejamento</span><span class="arrow"></span><span class="to">resultado.</span></li>
+      </ul>
+      <p class="tag">A arte de transformar complexidade em experiência. <span class="orange">Isso é Alquimia.</span></p>
     </div>
   </div>
-</div>
+</section>
 
-<!-- SOBRE / MANIFESTO -->
-<section class="section" id="sobre">
-  <div class="container manifesto">
+<!-- FUNDADORA -->
+<section class="section" id="fundadora">
+  <div class="container founder">
+    <figure class="founder-photo reveal">
+      <img id="founderImg" src="assets/fotos/fundadora.jpg" alt="Andréia Marcon, fundadora da Alquimia Eventos Corporativos" loading="lazy">
+      <figcaption><span>Fundadora</span><b>Andréia Marcon</b></figcaption>
+    </figure>
     <div>
-      <span class="eyebrow reveal">Quem somos</span>
-      <h2 class="display reveal reveal-d1">Nenhuma escolha de projeto é <span class="orange">só uma escolha.</span></h2>
-      <p class="lead reveal reveal-d2">Estar presente coloca a marca diante do público. <em>Ser relevante exige mais do que presença.</em></p>
-      <p class="reveal reveal-d2">A ALQUIMIA é uma assessoria de eventos corporativos que transforma estratégia em experiência. Atuamos lado a lado com marcas que precisam de entregas impecáveis — de estandes em grandes feiras a convenções, lançamentos e encontros de relacionamento.</p>
-      <p class="reveal reveal-d3" style="margin-top:1rem">Atrair o público é importante. <strong style="color:#fff">Criar oportunidades a partir dessa presença também.</strong></p>
-      <a href="#servicos" class="btn btn-ghost reveal reveal-d3 magnetic" style="margin-top:2rem"><span>O que fazemos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-    <div class="manifesto-wrap reveal reveal-d1">
-      <div class="stripe"></div>
-      <div class="manifesto-media">
-        <img id="parallaxImg" src="https://images.unsplash.com/photo-1761195689615-9469b65dac01?auto=format&fit=crop&w=1100&q=75" alt="Estande corporativo em feira de negócios" loading="lazy">
-      </div>
-      <svg class="badge-spin" viewBox="0 0 130 130" aria-hidden="true">
-        <defs><path id="circ" d="M65,65 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs>
-        <circle cx="65" cy="65" r="64" fill="#F26B1D"/>
-        <text><textPath href="#circ">Da montagem ao espetáculo • Alquimia • </textPath></text>
-        <use href="#mark" x="45" y="45" width="40" height="40"/>
-      </svg>
+      <span class="eyebrow reveal">A experiência que deu origem à Alquimia</span>
+      <div class="years reveal d1"><b><span class="count" data-to="25">0</span>+</b><span>anos de<br>experiência</span></div>
+      <p class="lead reveal d1" style="margin-bottom:1.2rem">Mais de 25 anos transformados em uma forma própria de fazer eventos.</p>
+      <p class="reveal d2">À frente da empresa está <strong>Andréia Marcon</strong>, profissional formada em Relações Públicas, que encontrou nos eventos uma das expressões mais completas daquilo em que acredita: relacionamento, estratégia, pessoas e experiência.</p>
+      <p class="reveal d2">Ao longo dessa trajetória, diferentes projetos, segmentos, desafios e contextos construíram um repertório que hoje orienta a forma de pensar e atuar da Alquimia: uma atuação próxima, consultiva e profundamente comprometida com cada entrega.</p>
+      <p class="reveal d3">Porque experiência, para nós, não significa apenas saber o que fazer. Significa saber:</p>
+      <div class="verbs reveal d3"><span>ouvir</span><span>antecipar</span><span>conectar</span><span>decidir</span><span>cuidar</span></div>
     </div>
   </div>
 </section>
 
-<!-- SERVIÇOS -->
-<section class="section" id="servicos" style="padding-top:0">
+<!-- INTENÇÃO -->
+<section class="section intent" id="intencao">
   <div class="container">
-    <div class="services-head">
+    <div class="intent-grid">
       <div>
-        <span class="eyebrow reveal">Serviços</span>
-        <h2 class="display reveal reveal-d1" style="margin-top:1rem">Gestão <span class="orange">360°</span></h2>
+        <span class="eyebrow">Como pensamos</span>
+        <h2 class="display">Todo evento começa com uma <em>intenção.</em></h2>
+        <p>Antes de pensar em formato, estrutura ou fornecedores, precisamos entender o que aquele encontro precisa gerar.</p>
       </div>
-      <p class="reveal reveal-d2">Um único parceiro para planejar, coordenar e executar. Você foca no seu público — nós cuidamos do resto.</p>
+      <ul class="questions" id="questions">
+        <li>Aproximar pessoas?</li>
+        <li>Fortalecer uma marca?</li>
+        <li>Gerar negócios?</li>
+        <li>Compartilhar conhecimento?</li>
+        <li>Celebrar uma trajetória?</li>
+        <li>Construir relacionamento?</li>
+      </ul>
     </div>
-    <div class="services">
-      <article class="service reveal">
-        <span class="num">01</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="24" r="18"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6"/><circle cx="24" cy="24" r="6" stroke="#F26B1D"/></svg>
-        <h3>Assessoria estratégica</h3>
-        <p>Diagnóstico, objetivos e conceito do evento alinhados às metas de negócio da sua marca.</p>
-      </article>
-      <article class="service reveal reveal-d1">
-        <span class="num">02</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 40V18l16-10 16 10v22"/><path d="M18 40V28h12v12" stroke="#F26B1D"/></svg>
-        <h3>Gestão operacional</h3>
-        <p>Cronogramas, logística, equipe em campo e coordenação da montagem à desmontagem.</p>
-      </article>
-      <article class="service reveal reveal-d2">
-        <span class="num">03</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 6l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/><circle cx="24" cy="24" r="3" fill="#F26B1D" stroke="none"/></svg>
-        <h3>Curadoria</h3>
-        <p>Seleção criteriosa de conteúdo, atrações, gastronomia e experiências que fazem sentido para o seu público.</p>
-      </article>
-      <article class="service reveal">
-        <span class="num">04</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="12" width="36" height="24" rx="2"/><path d="M6 20h36" stroke="#F26B1D"/><path d="M16 36v6M32 36v6"/></svg>
-        <h3>Produção</h3>
-        <p>Estandes, cenografia, iluminação, audiovisual e ativações executados com acabamento de alto padrão.</p>
-      </article>
-      <article class="service reveal reveal-d1">
-        <span class="num">05</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="14" cy="16" r="5"/><circle cx="34" cy="16" r="5"/><circle cx="24" cy="34" r="5" stroke="#F26B1D"/><path d="M17 20l5 10M31 20l-5 10M19 16h10"/></svg>
-        <h3>Gestão de fornecedores</h3>
-        <p>Cotação, contratação e controle de parceiros com transparência, qualidade e prazos garantidos.</p>
-      </article>
-      <article class="service reveal reveal-d2">
-        <span class="num">06</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 38l8-24 6 14 6-8 8 18z"/><path d="M6 42h36" stroke="#F26B1D"/></svg>
-        <h3>Projetos de alto padrão</h3>
-        <p>Feiras, convenções, lançamentos e eventos de relacionamento pensados para gerar resultado.</p>
-      </article>
+    <div class="intent-foot">
+      <h3>Escutamos antes de propor.<br><em>Questionamos antes de executar.</em></h3>
+      <p>Analisamos possibilidades, investimentos, riscos e oportunidades para construir a solução mais adequada a cada projeto. Porque não acreditamos em fórmulas prontas. <strong style="color:#000;font-weight:600">Toda decisão comunica uma estratégia.</strong></p>
     </div>
   </div>
 </section>
@@ -528,106 +601,122 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
 <!-- PROCESSO -->
 <section class="section process" id="processo">
   <div class="container">
-    <span class="eyebrow reveal">Como trabalhamos</span>
-    <h2 class="display reveal reveal-d1">Da montagem ao <span class="orange">espetáculo.</span></h2>
+    <span class="eyebrow reveal">Da intenção à entrega</span>
+    <h2 class="display reveal d1">Nosso trabalho conecta estratégia e <span class="orange">execução.</span></h2>
     <div class="steps" id="steps">
       <div class="bar" id="stepsBar"></div>
-      <div class="step active" data-i="0"><div class="dot">01</div><h4>Briefing</h4><p>Entendemos a marca, o público, os objetivos e o orçamento do projeto.</p></div>
-      <div class="step" data-i="1"><div class="dot">02</div><h4>Estratégia</h4><p>Conceito, planejamento, cronograma e definição de entregáveis e indicadores.</p></div>
-      <div class="step" data-i="2"><div class="dot">03</div><h4>Curadoria</h4><p>Escolha de fornecedores, conteúdo e experiências — nenhuma escolha é só uma escolha.</p></div>
-      <div class="step" data-i="3"><div class="dot">04</div><h4>Montagem</h4><p>Equipe em campo, ritmo de obra e controle de qualidade em cada etapa dos bastidores.</p></div>
-      <div class="step" data-i="4"><div class="dot">05</div><h4>Espetáculo</h4><p>Operação no dia, atendimento impecável e pós-evento com análise de resultados.</p></div>
+      <div class="step active"><div class="dot">01</div><h4>Imersão</h4><p>Escutamos, investigamos e compreendemos o contexto, os objetivos, o público e as expectativas.</p></div>
+      <div class="step"><div class="dot">02</div><h4>Estratégia</h4><p>Transformamos necessidades em direcionamento e fazemos escolhas coerentes com os objetivos do projeto.</p></div>
+      <div class="step"><div class="dot">03</div><h4>Planejamento</h4><p>Organizamos recursos, fornecedores, cronogramas, investimentos, responsabilidades e contingências.</p></div>
+      <div class="step"><div class="dot">04</div><h4>Produção</h4><p>Mobilizamos as diferentes frentes para transformar o planejamento em realidade.</p></div>
+      <div class="step"><div class="dot">05</div><h4>Operação</h4><p>Acompanhamos cada etapa de perto, antecipando necessidades e garantindo fluidez e segurança.</p></div>
+      <div class="step"><div class="dot">06</div><h4>Resultado</h4><p>Entregamos um projeto coerente com seus objetivos, com as pessoas e com o investimento realizado.</p></div>
     </div>
+  </div>
+</section>
+
+<!-- COMPETÊNCIAS -->
+<section class="section skills" id="competencias">
+  <div class="container skills-grid">
+    <aside>
+      <span class="eyebrow reveal">O que faz tudo acontecer</span>
+      <h2 class="display reveal d1">Estratégia na condução. <span class="orange">Consistência na execução.</span></h2>
+      <p class="reveal d2">Cada projeto exige uma combinação diferente de competências.</p>
+      <div class="note reveal d3"><b>Não trabalhamos com uma fórmula pronta.</b><p>Construímos a estrutura necessária para cada projeto, reunindo pessoas, parceiros e soluções em torno de um mesmo objetivo.</p></div>
+    </aside>
+    <ul class="skill-list reveal d1">
+      <li>Estratégia e planejamento</li>
+      <li>Criação e experiência de marca</li>
+      <li>Produção e gestão de fornecedores</li>
+      <li>Estandes e cenografia</li>
+      <li>Audiovisual e tecnologia</li>
+      <li>Hospitalidade e A&amp;B</li>
+      <li>Recepção e credenciamento</li>
+      <li>Equipes operacionais</li>
+      <li>Logística</li>
+      <li>Gestão técnica e regulatória</li>
+      <li>Acompanhamento financeiro</li>
+      <li>Operação e pós-evento</li>
+    </ul>
   </div>
 </section>
 
 <!-- NÚMEROS -->
-<section class="container">
+<section class="container" aria-label="Números">
   <div class="stats">
-    <div class="stat reveal"><b><span class="count" data-to="360">0</span><i>°</i></b><span>Gestão completa</span></div>
-    <div class="stat reveal reveal-d1"><b><i>+</i><span class="count" data-to="50">0</span></b><span>Projetos entregues</span></div>
-    <div class="stat reveal reveal-d2"><b><span class="count" data-to="100">0</span><i>%</i></b><span>Foco em detalhe</span></div>
-    <div class="stat reveal reveal-d3"><b><i>+</i><span class="count" data-to="30">0</span></b><span>Fornecedores parceiros</span></div>
+    <div class="stat reveal"><b><span class="count" data-to="25">0</span><i>+</i></b><span>anos de experiência</span><small>em eventos corporativos</small></div>
+    <div class="stat reveal d1"><b><i>+</i><span class="count" data-to="15">0</span> mil</b><span>pessoas recebidas</span><small>Randon · FENATRAN 2026</small></div>
+    <div class="stat reveal d2"><b><span class="count" data-to="1372" data-format="pt">0</span> m²</b><span>de estande</span><small>Randon · FENATRAN 2026</small></div>
+    <div class="stat reveal d3"><b><span class="count" data-to="700">0</span></b><span>convidados</span><small>Master 40 anos</small></div>
   </div>
 </section>
 
-<!-- PORTFÓLIO -->
-<section class="section" id="portfolio">
+<!-- PROMESSA -->
+<section class="section promise">
+  <svg class="promise-a" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg>
+  <div class="container">
+    <span class="eyebrow reveal">Nossa promessa</span>
+    <p class="pre reveal d1" style="margin-top:1.4rem">Você cuida do seu negócio.</p>
+    <h2 class="display reveal d2">Nós cuidamos<br><span class="orange">do seu evento.</span></h2>
+    <p class="reveal d3">Do primeiro briefing à última entrega. Dos grandes direcionamentos aos detalhes que quase ninguém percebe, mas que fazem toda a diferença.</p>
+  </div>
+</section>
+
+<!-- PROJETOS -->
+<section class="section" id="projetos" style="padding-top:2rem">
   <div class="container">
     <div class="port-head">
       <div>
-        <span class="eyebrow reveal">Portfólio</span>
-        <h2 class="display reveal reveal-d1" style="margin-top:1rem">Alquimia em <span class="orange">cada detalhe.</span></h2>
+        <span class="eyebrow reveal">Experiência que se comprova</span>
+        <h2 class="display h2 reveal d1" style="margin-top:1rem">Projetos que traduzem nossa <span class="orange">forma de trabalhar.</span></h2>
+        <p class="reveal d2">Diferentes formatos. Diferentes públicos. Diferentes objetivos. O que permanece é a forma como conduzimos cada projeto. Clique para conhecer cada um.</p>
       </div>
-      <div class="filters reveal reveal-d2" id="filters">
+      <div class="filters reveal d2" id="filters">
         <button class="on" data-f="all">Todos</button>
-        <button data-f="feiras">Feiras & Estandes</button>
-        <button data-f="eventos">Eventos</button>
-        <button data-f="bastidores">Bastidores</button>
+        <button data-f="feiras">Feiras &amp; Estandes</button>
+        <button data-f="celebracao">Celebrações &amp; Institucional</button>
+        <button data-f="relacionamento">Relacionamento &amp; Conteúdo</button>
       </div>
     </div>
-    <div class="grid" id="grid">
-      <figure class="work w-lg reveal" data-cat="feiras" data-title="Estande Fenatran" data-tag="Feiras & Estandes">
-        <img src="https://images.unsplash.com/photo-1789733558148-fc8e2fec019b?auto=format&fit=crop&w=1400&q=75" alt="Exposição de caminhões em feira" loading="lazy">
-        <figcaption class="info"><small>Feiras & Estandes</small><h3>Estande Fenatran</h3></figcaption><span class="plus">+</span>
-      </figure>
-      <figure class="work w-md reveal reveal-d1" data-cat="bastidores" data-title="Ritmos da montagem" data-tag="Bastidores">
-        <img src="https://images.unsplash.com/photo-1670420410658-ff066be8fb83?auto=format&fit=crop&w=900&q=75" alt="Bastidores de montagem de evento" loading="lazy">
-        <figcaption class="info"><small>Bastidores</small><h3>Ritmos da montagem</h3></figcaption><span class="plus">+</span>
-      </figure>
-      <figure class="work reveal" data-cat="eventos" data-title="Convenção de vendas" data-tag="Eventos">
-        <img src="https://images.unsplash.com/photo-1730134322176-862f1cf9bc9f?auto=format&fit=crop&w=900&q=75" alt="Plateia diante de palco em convenção" loading="lazy">
-        <figcaption class="info"><small>Eventos</small><h3>Convenção de vendas</h3></figcaption><span class="plus">+</span>
-      </figure>
-      <figure class="work reveal reveal-d1" data-cat="feiras" data-title="Espaço de negócios" data-tag="Feiras & Estandes">
-        <img src="https://images.unsplash.com/photo-1560439514-4e9645039924?auto=format&fit=crop&w=900&q=75" alt="Público em feira corporativa" loading="lazy">
-        <figcaption class="info"><small>Feiras & Estandes</small><h3>Espaço de negócios</h3></figcaption><span class="plus">+</span>
-      </figure>
-      <figure class="work reveal reveal-d2" data-cat="eventos" data-title="Jantar de relacionamento" data-tag="Eventos">
-        <img src="https://images.unsplash.com/photo-1700514077430-3659e38eb5e7?auto=format&fit=crop&w=900&q=75" alt="Salão com mesas preparado para evento" loading="lazy">
-        <figcaption class="info"><small>Eventos</small><h3>Jantar de relacionamento</h3></figcaption><span class="plus">+</span>
-      </figure>
-      <figure class="work w-wide reveal" data-cat="eventos" data-title="Lançamento de produto" data-tag="Eventos">
-        <img src="https://images.unsplash.com/photo-1727096857692-e9dadf2bc92e?auto=format&fit=crop&w=1200&q=75" alt="Palco iluminado em lançamento" loading="lazy">
-        <figcaption class="info"><small>Eventos</small><h3>Lançamento de produto</h3></figcaption><span class="plus">+</span>
-      </figure>
-      <figure class="work w-wide reveal reveal-d1" data-cat="bastidores" data-title="Equipe em campo" data-tag="Bastidores">
-        <img src="https://images.unsplash.com/photo-1612544409025-e1f6a56c1152?auto=format&fit=crop&w=1200&q=75" alt="Equipe técnica em produção" loading="lazy">
-        <figcaption class="info"><small>Bastidores</small><h3>Equipe em campo</h3></figcaption><span class="plus">+</span>
-      </figure>
-    </div>
+    <div class="grid" id="grid"></div>
   </div>
 </section>
 
-<!-- BASTIDORES -->
-<section class="section process" id="bastidores">
-  <div class="container backstage">
-    <div>
-      <span class="eyebrow reveal">Bastidores</span>
-      <h2 class="display reveal reveal-d1">Começou! <span class="orange">Arraste</span> e veja.</h2>
-      <p class="reveal reveal-d2">O que o público vê no dia do evento é resultado de semanas de planejamento e dias intensos de montagem. Nossa equipe está em campo do primeiro parafuso ao último refletor aceso.</p>
-      <p class="reveal reveal-d2">Arraste o controle para ver a transformação: <strong style="color:#fff">da montagem ao espetáculo.</strong></p>
-    </div>
-    <div class="compare reveal reveal-d1" id="compare">
-      <img src="https://images.unsplash.com/photo-1670420410658-ff066be8fb83?auto=format&fit=crop&w=1200&q=75" alt="Montagem do evento" draggable="false">
-      <img class="after" src="https://images.unsplash.com/photo-1670420421505-804c23232098?auto=format&fit=crop&w=1200&h=900&q=75" alt="Evento pronto" draggable="false">
-      <span class="tag l">Montagem</span><span class="tag r">Espetáculo</span>
-      <div class="handle"></div>
-    </div>
-  </div>
-</section>
-
-<!-- EQUIPE / QUOTE -->
-<section class="section quote">
+<!-- DEPOIMENTOS -->
+<section class="section" id="depoimentos" style="padding-top:2rem">
   <div class="container">
-    <span class="eyebrow reveal">Nosso time</span>
-    <blockquote id="quote">O melhor de uma entrega também está em quem faz parte dela.</blockquote>
-    <p class="reveal">Uma equipe que veste a camisa do seu projeto — literalmente. Pessoas experientes, comprometidas e apaixonadas por criar momentos memoráveis.</p>
-    <div class="values">
-      <div class="value reveal"><h5>Estratégia</h5><p>Cada decisão conectada aos objetivos da sua marca.</p></div>
-      <div class="value reveal reveal-d1"><h5>Excelência</h5><p>Acabamento de alto padrão, do conceito à entrega.</p></div>
-      <div class="value reveal reveal-d2"><h5>Presença</h5><p>Equipe em campo durante todo o projeto.</p></div>
-      <div class="value reveal reveal-d3"><h5>Parceria</h5><p>Relações de confiança com clientes e fornecedores.</p></div>
+    <div class="reviews-head">
+      <div>
+        <p class="pre reveal">A essência de uma marca não está apenas no que ela diz sobre si.</p>
+        <h2 class="display reveal d1">Está naquilo que as pessoas <span class="orange">sentem ao conhecê-la.</span></h2>
+      </div>
+      <div class="rating reveal d2"><b>5,0</b><div class="stars">★★★★★</div><span>Avaliação no Google</span></div>
+    </div>
+    <div class="slider reveal" id="slider">
+      <div class="slides" id="slides">
+        <article class="review"><blockquote><strong>Espetacular!! Entrega perfeita!!</strong> Leitura de todos os cenários/ideias, rápida resposta, equipe de ponta, além de tudo que já falamos pessoalmente!! Parabéns!! Parabéns e Parabéns!!</blockquote><div class="who"><b>Diego Andreis</b><span>Gerente Comercial e de Marketing · Randon</span><i>INSTAGRAM</i></div></article>
+        <article class="review"><blockquote>Excelente assessoria e execução de projeto para feiras. <strong>O diferencial está no serviço 360º</strong> que a Alquimia entrega. Recomendo.</blockquote><div class="who"><b>Elda Esteves Homem</b><span>Marketing · Racon Consórcios</span><i>GOOGLE</i></div></article>
+        <article class="review"><blockquote>Simplesmente um trabalho impecável realizado pela Alquimia Eventos Corporativos na pessoa da Andreia Marcon. Alquimia já fez nosso estande na Agrotins 2025 e agora em 2026, <strong>trabalho impecável, entrega no prazo e preço justo</strong> pela entrega.</blockquote><div class="who"><b>Luiz Pereira</b><span>Gerente Comercial · Randon Redemil</span><i>GOOGLE</i></div></article>
+        <article class="review"><blockquote>Já fiz vários eventos com a empresa, e sempre tivemos uma excelente experiência. Equipe bem atenciosa, a Andrea acompanha, <strong>orienta em todos os passos</strong> além de dar sugestões e opções coerentes com as solicitações.</blockquote><div class="who"><b>Luis Knapp</b><span>Gerente Comercial · Randon Venice RS</span><i>GOOGLE</i></div></article>
+        <article class="review"><blockquote>Evento sensacional, <strong>do planejamento à execução</strong>, superou as expectativas.</blockquote><div class="who"><b>Leonardo Zanotti</b><span>Gerente de Vendas · Randon Venice PR</span><i>GOOGLE</i></div></article>
+      </div>
+      <div class="slider-ctrl"><div class="dots" id="dots"></div><div class="arrows"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Próximo">→</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FECHAMENTO -->
+<section class="section closing">
+  <div class="container closing-grid">
+    <div>
+      <span class="eyebrow reveal">O que fica</span>
+      <h2 class="display reveal d1" style="margin-top:1rem">Grandes experiências não acontecem <span class="orange">por acaso.</span></h2>
+    </div>
+    <div class="reveal d2">
+      <p>Elas são resultado de planejamento, criatividade, decisões conscientes e pessoas comprometidas. São construídas nas escolhas que ninguém vê, nos detalhes que alguém precisa antecipar, nas relações que precisam ser cuidadas.</p>
+      <p class="strong-lines">Com responsabilidade pelo que entregamos.<br>Cuidado com quem confia em nós.<br>E paixão pelo que fazemos.</p>
+      <p>Porque presença não é ocupação de espaço. <strong>É construção de imagem.</strong></p>
+      <p class="end">Conduzimos projetos com visão, método e sensibilidade.</p>
     </div>
   </div>
 </section>
@@ -637,35 +726,41 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
   <div class="container contact-grid">
     <div class="contact-info">
       <span class="eyebrow">Contato</span>
-      <h2 class="display">Vamos criar o seu próximo evento?</h2>
-      <p>Conte para a gente sobre o seu projeto. Retornamos com uma proposta pensada para os objetivos da sua marca.</p>
+      <h2 class="display">Vamos falar sobre o seu <em>próximo projeto?</em></h2>
+      <p>Conte para a gente o que o seu evento precisa gerar. A partir dessa intenção, construímos a solução mais adequada para a sua marca.</p>
+      <div class="contact-person">Andréia Marcon</div>
       <div class="contact-links">
-        <a href="https://instagram.com/alquimia_eventoscorp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@alquimia_eventoscorp</a>
-        <a href="https://abrir.link/CMDeX" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>abrir.link/CMDeX</a>
+        <a href="https://wa.me/5554991832301" target="_blank" rel="noopener"><small>WhatsApp</small><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.6-1.3a.4.4 0 000-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 001.8-1.3 2.2 2.2 0 00.1-1.3c0-.1-.2-.2-.4-.3z"/></svg>(54) 99183-2301</a>
+        <a href="https://instagram.com/alquimia_eventoscorp" target="_blank" rel="noopener"><small>Instagram</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@alquimia_eventoscorp</a>
+        <a href="https://abrir.link/CMDeX" target="_blank" rel="noopener"><small>Links</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>abrir.link/CMDeX</a>
       </div>
     </div>
     <form id="form" novalidate>
-      <div class="form-body">
-        <div class="row2">
-          <div class="field"><input id="f-nome" placeholder=" " required><label for="f-nome">Seu nome</label></div>
-          <div class="field"><input id="f-empresa" placeholder=" "><label for="f-empresa">Empresa</label></div>
-        </div>
-        <div class="row2">
-          <div class="field"><input id="f-email" type="email" placeholder=" " required><label for="f-email">E-mail</label></div>
-          <div class="field"><input id="f-tel" type="tel" placeholder=" "><label for="f-tel">WhatsApp</label></div>
-        </div>
-        <span class="chips-label">Tipo de projeto</span>
-        <div class="chips" id="chips">
-          <button type="button" class="on">Feira / Estande</button>
-          <button type="button">Convenção</button>
-          <button type="button">Lançamento</button>
-          <button type="button">Relacionamento</button>
-          <button type="button">Outro</button>
-        </div>
-        <div class="field"><textarea id="f-msg" rows="3" placeholder=" "></textarea><label for="f-msg">Conte sobre o projeto</label></div>
-        <button class="btn btn-primary" type="submit"><span>Enviar briefing</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <h3>Conte sobre o seu evento</h3>
+      <div class="row2">
+        <div class="field"><input id="f-nome" placeholder=" " required><label for="f-nome">Seu nome</label></div>
+        <div class="field"><input id="f-empresa" placeholder=" "><label for="f-empresa">Empresa</label></div>
       </div>
-      <div class="form-ok"><b>Recebido!</b><p>Obrigado pelo contato. Em breve nossa equipe retorna com os próximos passos.</p></div>
+      <span class="chips-label">O que o seu evento precisa gerar?</span>
+      <div class="chips" id="chips">
+        <button type="button">Aproximar pessoas</button>
+        <button type="button">Fortalecer a marca</button>
+        <button type="button" class="on">Gerar negócios</button>
+        <button type="button">Compartilhar conhecimento</button>
+        <button type="button">Celebrar uma trajetória</button>
+        <button type="button">Construir relacionamento</button>
+      </div>
+      <span class="chips-label">Formato</span>
+      <div class="chips" id="chips2">
+        <button type="button" class="on">Feira / Estande</button>
+        <button type="button">Celebração corporativa</button>
+        <button type="button">Evento institucional</button>
+        <button type="button">Encontro com clientes</button>
+        <button type="button">Painel / Conteúdo</button>
+      </div>
+      <div class="field"><textarea id="f-msg" rows="3" placeholder=" "></textarea><label for="f-msg">Data, cidade, número de convidados…</label></div>
+      <button class="btn btn-primary" type="submit"><span>Enviar pelo WhatsApp</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="hint">Abriremos o WhatsApp com a sua mensagem pronta para envio.</p>
     </form>
   </div>
 </section>
@@ -675,13 +770,12 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
   <div class="container">
     <div class="foot">
       <div>
-        <a href="#top" class="logo"><svg><use href="#mark"/></svg><span class="logo-text"><b>ALQUIMIA</b><small>Eventos Corporativos</small></span></a>
-        <p>Assessoria estratégica e operacional · Gestão 360 · Projetos de alto padrão.</p>
+        <a href="#top"><img src="assets/alquimia-logo.png" alt="ALQUIMIA Eventos Corporativos"></a>
+        <p>Transformando presença em experiência. Estratégia, planejamento e gestão 360° de eventos corporativos.</p>
       </div>
       <nav>
-        <div><h6>Navegação</h6><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#contato">Contato</a></div>
-        <div><h6>Serviços</h6><a href="#servicos">Curadoria</a><a href="#servicos">Produção</a><a href="#servicos">Gestão de fornecedores</a></div>
-        <div><h6>Social</h6><a href="https://instagram.com/alquimia_eventoscorp" target="_blank" rel="noopener">Instagram</a></div>
+        <div><h6>Navegação</h6><a href="#essencia">Essência</a><a href="#fundadora">Quem somos</a><a href="#processo">Como trabalhamos</a><a href="#projetos">Projetos</a></div>
+        <div><h6>Contato</h6><a href="https://wa.me/5554991832301" target="_blank" rel="noopener">(54) 99183-2301</a><a href="https://instagram.com/alquimia_eventoscorp" target="_blank" rel="noopener">@alquimia_eventoscorp</a></div>
       </nav>
     </div>
     <div class="copy">
@@ -691,16 +785,25 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
   </div>
 </footer>
 
-<a href="#contato" class="float-cta" id="floatCta" aria-label="Fale conosco">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-5A8 8 0 1121 12z"/></svg>
+<a href="https://wa.me/5554991832301" target="_blank" rel="noopener" class="float-cta" id="floatCta" aria-label="Fale no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.6-1.3a.4.4 0 000-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 001.8-1.3 2.2 2.2 0 00.1-1.3c0-.1-.2-.2-.4-.3z"/></svg>
 </a>
 
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" aria-hidden="true">
-  <button class="lb-btn lb-close" id="lbClose" aria-label="Fechar">✕</button>
-  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Anterior">←</button>
-  <button class="lb-btn lb-next" id="lbNext" aria-label="Próximo">→</button>
-  <figure><img id="lbImg" alt=""><figcaption><h3 id="lbTitle"></h3><small id="lbTag"></small></figcaption></figure>
+<!-- MODAL DE PROJETO -->
+<div class="modal" id="modal" aria-hidden="true">
+  <button class="m-close" id="mClose" aria-label="Fechar">✕</button>
+  <div class="modal-box">
+    <div class="m-gallery" id="mGallery"><div class="m-thumbs" id="mThumbs"></div></div>
+    <div class="m-body">
+      <small id="mNum"></small>
+      <h3 id="mTitle"></h3>
+      <div class="headline" id="mHead"></div>
+      <div id="mDesc"></div>
+      <div class="m-stats" id="mStats"></div>
+      <a class="pill" href="https://instagram.com/alquimia_eventoscorp" target="_blank" rel="noopener">Assista no Instagram</a>
+      <div class="m-nav"><button id="mPrev">← Anterior</button><button id="mNext">Próximo →</button></div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -708,114 +811,162 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
   const $ = (s, c=document) => c.querySelector(s);
   const $$ = (s, c=document) => [...c.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const F = n => `assets/fotos/${n}.jpg`;
 
-  /* preloader */
-  window.addEventListener('load', () => {
-    setTimeout(() => {
-      $('#preloader').classList.add('done');
-      document.body.classList.remove('loading');
-      document.body.classList.add('loaded');
-    }, reduce ? 0 : 1500);
-  });
+  /* ---------- dados ---------- */
+  const BRANDS = [
+    ['randon','Randon'],['randoncorp','Randoncorp'],['suspensys','Suspensys'],['castertech','Castertech'],
+    ['master-freios','Master Freios'],['frasle','Frasle Mobility'],['jost','JOST'],['sankhya','Sankhya'],
+    ['randon-compasi','Randon Compasi'],['randon-redemil','Randon Redemil'],['randon-venice','Randon Venice'],['rar','RAR Agro & Indústria'],
+    ['rasip-agro','Rasip Agro'],['steffenon','Steffenon Alimentos'],['racon','Racon Consórcios'],['rands','Rands Soluções Financeiras']
+  ];
 
+  const PROJECTS = [
+    {cat:'feiras', size:'w-lg', title:'Randon | FENATRAN 2026', type:'Estande e Gestão 360°',
+     cover:'randon-carreta', photos:['randon-carreta','randon-fenatran','randon-lounge'],
+     head:'Uma marca do tamanho da sua história precisava de um espaço <em>à altura.</em>',
+     desc:['Na 25ª FENATRAN, a maior feira de transporte rodoviário de cargas da América Latina, a Randon precisava traduzir em um único espaço sua trajetória, sua força no mercado e sua visão para o futuro da mobilidade.',
+           'Conduzimos o projeto de ponta a ponta: do briefing para a montadora à operação dos cinco dias de feira. Arquitetura, comunicação, exposição dos implementos, hospitalidade, recepção, equipes, fornecedores e gestão técnica integrados em uma única entrega.'],
+     stats:[['+15 mil','pessoas recebidas'],['1.372 m²','de estande'],['5 dias','de operação']]},
+    {cat:'feiras', size:'w-tall', title:'Autopeças Randoncorp | FENATRAN 2026', type:'Arquitetura de Marca e Gestão 360°',
+     cover:'randoncorp-estande', photos:['randoncorp-estande','randoncorp-lounge','randoncorp-jost','randoncorp-master'],
+     head:'Cinco marcas. <em>Uma única narrativa.</em>',
+     desc:['O desafio era reunir Master Freios, Suspensys, JOST, Castertech e Frasle Mobility em um só ambiente, sem a leitura de estandes independentes, com a Randoncorp como a marca que une todas.',
+           'Arquitetura corporativa, iluminação cênica, produtos com destaque individual e um centro de negócios com salas de reunião e lounge transformaram o espaço em uma vitrine de tecnologia e relacionamento.'],
+     stats:[['5','marcas em um só espaço'],['360°','gestão completa']]},
+    {cat:'celebracao', size:'w-wide', title:'Master 40 anos', type:'Celebração Corporativa',
+     cover:'master40-grupo', photos:['master40-grupo','master40-palco','master40-discurso','master40-salao'],
+     head:'Uma história de 40 anos merecia mais do que uma <em>comemoração.</em>',
+     desc:['Um projeto construído para celebrar uma trajetória, valorizar pessoas e transformar diferentes momentos em uma única experiência.',
+           'A complexidade estava nos bastidores: múltiplos ambientes e frentes acontecendo simultaneamente, fornecedores, equipes, programação e convidados. Nosso trabalho foi orquestrar essa complexidade para que o convidado pudesse simplesmente viver a experiência.'],
+     stats:[['700','convidados']]},
+    {cat:'relacionamento', size:'w-wide', title:'Compasi | Painel Econômico', type:'Conteúdo, Conhecimento e Conexão',
+     cover:'compasi-painel', photos:['compasi-painel','compasi-palestra','compasi-palco'],
+     head:'Há encontros em que a experiência acontece <em>através das ideias.</em>',
+     desc:['Projetos em que conteúdo, convidados, ambiente e dinâmica precisam favorecer conhecimento, reflexão e troca.',
+           'Mais do que produzir uma programação, nosso papel é criar as condições para que boas conversas aconteçam e o conteúdo chegue às pessoas com relevância.'],
+     stats:[]},
+    {cat:'feiras', size:'w-tall', title:'APAS Show | RAR', type:'Feira de Negócios e Experiência de Marca',
+     cover:'rar-escada', photos:['rar-escada','rar-estande','rar-mesa','rar-produtos'],
+     head:'Em uma feira, presença não basta. <em>É preciso fazer sentido.</em>',
+     desc:['Na APAS Show, o espaço precisava traduzir a marca, receber pessoas, favorecer relacionamentos e funcionar como ambiente de negócios.',
+           'Da concepção à operação, cada escolha foi pensada para equilibrar identidade, funcionalidade, hospitalidade e experiência, criando um ambiente propício para relacionamento e negócios.'],
+     stats:[]},
+    {cat:'celebracao', size:'', title:'Compasi | Inauguração', type:'Evento Institucional',
+     cover:'compasi-inauguracao', photos:['compasi-inauguracao','compasi-gastro1','compasi-gastro2','compasi-gastro3'],
+     head:'Mais do que inaugurar um novo espaço, celebrar a dimensão de uma <em>trajetória.</em>',
+     desc:['A inauguração da Compasi foi concebida como um marco na história da empresa: um momento para apresentar sua estrutura, traduzir a dimensão do negócio e compartilhar essa conquista com clientes, parceiros e públicos estratégicos.'],
+     stats:[]},
+    {cat:'feiras', size:'', title:'Agrotins | Randon Redemil', type:'Feira e Agronegócio',
+     cover:'redemil-agrotins', photos:['redemil-agrotins'],
+     head:'Presença de marca em um dos principais encontros do <em>agronegócio.</em>',
+     desc:['Presença de marca em um dos principais encontros do agronegócio do Tocantins, reunindo operação, relacionamento e presença comercial em um ambiente de negócios.'],
+     stats:[]},
+    {cat:'relacionamento', size:'', title:'Expointer 2026 | Racon', type:'Relacionamento e Experiência de Marca',
+     cover:'racon-expointer', photos:['racon-expointer'],
+     head:'Aproximar a marca de seus públicos em um ambiente <em>relevante.</em>',
+     desc:['Uma operação pensada para aproximar a marca de seus públicos em um dos ambientes mais relevantes do agronegócio brasileiro.'],
+     stats:[]},
+    {cat:'feiras', size:'', title:'Transposul | Rands', type:'Feira Setorial',
+     cover:'rands-transposul', photos:['rands-transposul'],
+     head:'Relacionamento e aproximação com o mercado de <em>transporte e logística.</em>',
+     desc:['Presença corporativa voltada ao relacionamento com clientes e à aproximação com o mercado de transporte e logística.'],
+     stats:[]},
+    {cat:'relacionamento', size:'w-full', title:'Randon Venice | Encontro com clientes', type:'Relacionamento e Hospitalidade Corporativa',
+     cover:'venice-encontro', photos:['venice-encontro'],
+     head:'Hospitalidade e atenção aos detalhes como parte da <em>experiência.</em>',
+     desc:['Um encontro pensado para receber, aproximar e fortalecer relações com clientes em uma atmosfera mais intimista, onde hospitalidade e atenção aos detalhes fizeram parte da experiência.'],
+     stats:[]}
+  ];
+
+  /* ---------- preloader ---------- */
+  addEventListener('load', () => setTimeout(() => {
+    $('#preloader').classList.add('done');
+    document.body.classList.remove('loading');
+    document.body.classList.add('loaded');
+  }, reduce ? 0 : 1500));
   $('#year').textContent = new Date().getFullYear();
 
-  /* marquee: duplica conteúdo para loop contínuo */
-  const mq = $('#marquee'); mq.innerHTML += mq.innerHTML;
+  /* ---------- marcas (duas fileiras em sentidos opostos) ---------- */
+  const brandHTML = list => list.map(([f,n]) => `<div class="brand" title="${n}"><img src="assets/logos/${f}.png" alt="${n}"></div>`).join('');
+  $('#mq1').innerHTML = brandHTML(BRANDS.slice(0,8)).repeat(2);
+  $('#mq2').innerHTML = brandHTML(BRANDS.slice(8)).repeat(2);
 
-  /* rotator do hero */
+  /* ---------- rotator ---------- */
   const words = $$('#rotator b'); let wi = 0;
   setInterval(() => { words[wi].classList.remove('on'); wi = (wi+1)%words.length; words[wi].classList.add('on'); }, 2600);
 
-  /* cursor */
+  /* ---------- cursor ---------- */
   const cur = $('#cursor'), ring = $('#cursorRing');
-  let mx = innerWidth/2, my = innerHeight/2, rx = mx, ry = my;
+  let mx = -100, my = -100, rx = mx, ry = my;
   addEventListener('mousemove', e => { document.body.classList.add('has-mouse'); mx = e.clientX; my = e.clientY; cur.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`; });
   (function loop(){ rx += (mx-rx)*.15; ry += (my-ry)*.15; ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
-  $$('a,button,.work,.compare,.step').forEach(el => {
-    el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
-    el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
-  });
+  document.addEventListener('mouseover', e => document.body.classList.toggle('hovering', !!e.target.closest('a,button,.work,.step,.brand,.transform-list li')));
 
-  /* botões magnéticos */
+  /* ---------- botões magnéticos ---------- */
   $$('.magnetic').forEach(b => {
-    b.addEventListener('mousemove', e => {
-      const r = b.getBoundingClientRect();
-      b.style.transform = `translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`;
-    });
+    b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`; });
     b.addEventListener('mouseleave', () => b.style.transform = '');
   });
 
-  /* nav, progresso, parallax, cta flutuante */
-  const nav = $('#nav'), prog = $('#progress'), heroBg = $('#heroBg'), pImg = $('#parallaxImg'), fcta = $('#floatCta');
-  const onScroll = () => {
+  /* ---------- scroll ---------- */
+  const nav = $('#nav'), prog = $('#progress'), heroBg = $('#heroBg'), fImg = $('#founderImg'), fcta = $('#floatCta');
+  const lines = $$('#lines p');
+  function onScroll(){
     const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
     nav.classList.toggle('scrolled', y > 40);
     prog.style.width = (y / h * 100) + '%';
     fcta.classList.toggle('show', y > innerHeight * .8);
     if (!reduce) {
-      heroBg.style.transform = `scale(1.05) translateY(${y*.3}px)`;
-      const r = pImg.getBoundingClientRect();
-      const p = (r.top + r.height/2 - innerHeight/2) / innerHeight;
-      pImg.style.transform = `scale(1.15) translateY(${p*-40}px)`;
+      heroBg.style.transform = `scale(1.06) translateY(${y*.28}px)`;
+      const r = fImg.getBoundingClientRect(), p = (r.top + r.height/2 - innerHeight/2) / innerHeight;
+      fImg.style.transform = `scale(1.12) translateY(${p*-36}px)`;
     }
-    // link ativo
+    lines.forEach(l => l.classList.toggle('lit', l.getBoundingClientRect().top < innerHeight*.62));
     let current = '';
     $$('main section[id]').forEach(s => { if (s.getBoundingClientRect().top < innerHeight*.4) current = s.id; });
     $$('.nav ul a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#'+current));
-    quoteScroll();
-  };
+  }
   addEventListener('scroll', onScroll, {passive:true});
 
-  /* hero: mouse parallax no neon */
-  const neon = $('.neon');
   $('#hero').addEventListener('mousemove', e => {
     if (reduce) return;
-    const x = (e.clientX/innerWidth - .5) * 20, y = (e.clientY/innerHeight - .5) * 20;
-    neon.style.transform = `translate(${x}px,${y}px)`;
+    $('#neon').style.transform = `translate(${(e.clientX/innerWidth-.5)*22}px,${(e.clientY/innerHeight-.5)*22}px)`;
   });
 
-  /* menu mobile */
+  /* ---------- menu ---------- */
   $('#burger').addEventListener('click', () => document.body.classList.toggle('menu-open'));
   $$('#mobileMenu a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
 
-  /* reveal + contadores */
-  const io = new IntersectionObserver(entries => entries.forEach(en => {
-    if (!en.isIntersecting) return;
-    en.target.classList.add('in');
-    $$('.count', en.target).forEach(countUp);
-    io.unobserve(en.target);
-  }), {threshold:.15});
-  $$('.reveal').forEach(el => io.observe(el));
+  /* ---------- transformação (auto + hover) ---------- */
+  const tl = $$('#tlist li'); let ti = 0, tTimer;
+  const tSet = i => tl.forEach((l,k) => l.classList.toggle('on', k===i));
+  const tAuto = () => { clearInterval(tTimer); tTimer = setInterval(() => { ti = (ti+1)%tl.length; tSet(ti); }, 2000); };
+  tl.forEach((l,k) => { l.addEventListener('mouseenter', () => { clearInterval(tTimer); ti = k; tSet(k); }); l.addEventListener('mouseleave', tAuto); });
+  tSet(0); tAuto();
 
-  function countUp(el){
-    const to = +el.dataset.to, dur = 1800, t0 = performance.now();
-    const tick = t => { const p = Math.min((t-t0)/dur,1); el.textContent = Math.round(to*(1-Math.pow(1-p,3))); if (p<1) requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
-  }
+  /* ---------- perguntas de intenção ---------- */
+  const qs = $$('#questions li'); let qi = 0;
+  const qSet = i => qs.forEach((q,k) => q.classList.toggle('on', k===i));
+  qSet(0); setInterval(() => { qi = (qi+1)%qs.length; qSet(qi); }, 1700);
+  qs.forEach((q,k) => q.addEventListener('mouseenter', () => { qi = k; qSet(k); }));
 
-  /* cards de serviço: brilho + tilt */
-  $$('.service').forEach(c => {
-    c.addEventListener('mousemove', e => {
-      const r = c.getBoundingClientRect(), x = e.clientX-r.left, y = e.clientY-r.top;
-      c.style.setProperty('--mx', x+'px'); c.style.setProperty('--my', y+'px');
-      if (!reduce) c.style.transform = `perspective(900px) rotateX(${(y/r.height-.5)*-6}deg) rotateY(${(x/r.width-.5)*6}deg)`;
-    });
-    c.addEventListener('mouseleave', () => c.style.transform = '');
-  });
-
-  /* processo: autoplay + clique */
+  /* ---------- processo ---------- */
   const steps = $$('.step'), bar = $('#stepsBar'); let si = 0, sTimer;
-  const setStep = i => {
-    si = i;
-    steps.forEach((s,k) => { s.classList.toggle('active', k===i); s.classList.toggle('done', k<i); });
-    bar.style.width = (i/(steps.length-1)*100) + '%';
-  };
-  const autoplay = () => { clearInterval(sTimer); sTimer = setInterval(() => setStep((si+1)%steps.length), 3200); };
-  steps.forEach((s,k) => s.addEventListener('click', () => { setStep(k); autoplay(); }));
-  new IntersectionObserver(([en]) => en.isIntersecting ? autoplay() : clearInterval(sTimer), {threshold:.3}).observe($('#steps'));
+  const setStep = i => { si = i; steps.forEach((s,k) => { s.classList.toggle('active', k===i); s.classList.toggle('done', k<i); }); bar.style.width = (i/(steps.length-1)*100) + '%'; };
+  const sAuto = () => { clearInterval(sTimer); sTimer = setInterval(() => setStep((si+1)%steps.length), 3000); };
+  steps.forEach((s,k) => s.addEventListener('click', () => { setStep(k); sAuto(); }));
+  new IntersectionObserver(([en]) => en.isIntersecting ? sAuto() : clearInterval(sTimer), {threshold:.3}).observe($('#steps'));
 
-  /* portfólio: filtros */
+  /* ---------- projetos ---------- */
+  $('#grid').innerHTML = PROJECTS.map((p,i) => `
+    <figure class="work reveal ${p.size}" data-cat="${p.cat}" data-i="${i}">
+      <img src="${F(p.cover)}" alt="${p.title}" loading="lazy">
+      <span class="num">${String(i+1).padStart(2,'0')}</span>
+      <figcaption class="info"><small>${p.type}</small><h3>${p.title}</h3><p>${p.head.replace(/<[^>]+>/g,'')}</p></figcaption>
+      <span class="plus">+</span>
+    </figure>`).join('');
+
   $$('#filters button').forEach(b => b.addEventListener('click', () => {
     $$('#filters button').forEach(x => x.classList.remove('on')); b.classList.add('on');
     const f = b.dataset.f;
@@ -826,59 +977,86 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
     });
   }));
 
-  /* lightbox */
-  const lb = $('#lightbox'); let li = 0;
-  const visibleWorks = () => $$('.work:not(.hide)');
-  const openLb = i => {
-    const list = visibleWorks(); li = (i + list.length) % list.length; const w = list[li];
-    $('#lbImg').src = w.querySelector('img').src.replace(/w=\d+/, 'w=1800');
-    $('#lbImg').alt = w.querySelector('img').alt;
-    $('#lbTitle').textContent = w.dataset.title; $('#lbTag').textContent = w.dataset.tag;
-    lb.classList.add('open'); lb.setAttribute('aria-hidden','false');
-  };
-  const closeLb = () => { lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); };
-  $$('.work').forEach(w => w.addEventListener('click', () => openLb(visibleWorks().indexOf(w))));
-  $('#lbClose').onclick = closeLb; $('#lbPrev').onclick = () => openLb(li-1); $('#lbNext').onclick = () => openLb(li+1);
-  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  /* modal */
+  const modal = $('#modal'), gal = $('#mGallery'); let mi = 0, gi = 0, gTimer;
+  const visible = () => $$('.work:not(.hide)').map(w => +w.dataset.i);
+  function showPhoto(i){
+    const imgs = $$(':scope > img', gal), th = $$('#mThumbs button');
+    gi = (i + imgs.length) % imgs.length;
+    imgs.forEach((im,k) => im.classList.toggle('on', k===gi));
+    th.forEach((t,k) => t.classList.toggle('on', k===gi));
+  }
+  function openProject(i){
+    mi = i; const p = PROJECTS[i];
+    $('#mNum').textContent = String(i+1).padStart(2,'0') + ' · ' + p.type;
+    $('#mTitle').textContent = p.title;
+    $('#mHead').innerHTML = p.head;
+    $('#mDesc').innerHTML = p.desc.map(d => `<p class="desc">${d}</p>`).join('');
+    $('#mStats').innerHTML = p.stats.map(([b,s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+    $('#mStats').style.display = p.stats.length ? '' : 'none';
+    $$(':scope > img', gal).forEach(im => im.remove());
+    p.photos.forEach(ph => { const im = new Image(); im.src = F(ph); im.alt = p.title; gal.insertBefore(im, $('#mThumbs')); });
+    $('#mThumbs').innerHTML = p.photos.length > 1 ? p.photos.map((ph,k) => `<button aria-label="Foto ${k+1}"><img src="${F(ph)}" alt=""></button>`).join('') : '';
+    $$('#mThumbs button').forEach((b,k) => b.addEventListener('click', () => { showPhoto(k); clearInterval(gTimer); }));
+    showPhoto(0);
+    clearInterval(gTimer); if (p.photos.length > 1) gTimer = setInterval(() => showPhoto(gi+1), 3500);
+    modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  }
+  const closeModal = () => { modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); clearInterval(gTimer); document.body.style.overflow = ''; };
+  const go = d => { const v = visible(); const k = v.indexOf(mi); openProject(v[(k + d + v.length) % v.length]); };
+  $$('.work').forEach(w => w.addEventListener('click', () => openProject(+w.dataset.i)));
+  $('#mClose').onclick = closeModal; $('#mPrev').onclick = () => go(-1); $('#mNext').onclick = () => go(1);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
   addEventListener('keydown', e => {
-    if (!lb.classList.contains('open')) return;
-    if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowLeft') openLb(li-1); if (e.key === 'ArrowRight') openLb(li+1);
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'Escape') closeModal(); if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1);
   });
 
-  /* antes/depois */
-  const cmp = $('#compare'); let dragging = false;
-  const move = x => { const r = cmp.getBoundingClientRect(); cmp.style.setProperty('--pos', Math.max(0,Math.min(100,(x-r.left)/r.width*100)) + '%'); };
-  cmp.addEventListener('pointerdown', e => { dragging = true; cmp.setPointerCapture(e.pointerId); move(e.clientX); });
-  cmp.addEventListener('pointermove', e => { if (dragging) move(e.clientX); });
-  cmp.addEventListener('pointerup', () => dragging = false);
-  cmp.addEventListener('pointercancel', () => dragging = false);
+  /* ---------- depoimentos ---------- */
+  const slides = $('#slides'), n = slides.children.length; let ri = 0, rTimer;
+  $('#dots').innerHTML = Array.from({length:n}, (_,k) => `<button aria-label="Depoimento ${k+1}"></button>`).join('');
+  const rSet = i => { ri = (i+n)%n; slides.style.transform = `translateX(-${ri*100}%)`; $$('#dots button').forEach((d,k) => d.classList.toggle('on', k===ri)); };
+  const rAuto = () => { clearInterval(rTimer); rTimer = setInterval(() => rSet(ri+1), 6500); };
+  $$('#dots button').forEach((d,k) => d.addEventListener('click', () => { rSet(k); rAuto(); }));
+  $('#prev').onclick = () => { rSet(ri-1); rAuto(); }; $('#next').onclick = () => { rSet(ri+1); rAuto(); };
+  let sx = null;
+  slides.addEventListener('pointerdown', e => sx = e.clientX);
+  slides.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; if (Math.abs(dx) > 50) { rSet(ri + (dx < 0 ? 1 : -1)); rAuto(); } sx = null; });
+  rSet(0); rAuto();
 
-  /* citação: palavras acendem conforme o scroll */
-  const q = $('#quote');
-  const hl = ['melhor','entrega','quem','faz','parte'];
-  q.innerHTML = q.textContent.split(' ').map(w => `<span class="w${hl.some(h => w.toLowerCase().startsWith(h)) ? ' hl' : ''}">${w}</span>`).join(' ');
-  const qWords = $$('.w', q);
-  function quoteScroll(){
-    const r = q.getBoundingClientRect();
-    const p = Math.max(0, Math.min(1, (innerHeight*.85 - r.top) / (innerHeight*.5)));
-    const n = Math.round(p * qWords.length);
-    qWords.forEach((w,i) => w.classList.toggle('lit', i < n));
-  }
-
-  /* chips + formulário */
-  $$('#chips button').forEach(b => b.addEventListener('click', () => b.classList.toggle('on')));
+  /* ---------- formulário → WhatsApp ---------- */
+  ['#chips','#chips2'].forEach(id => $(id).addEventListener('click', e => { if (e.target.tagName === 'BUTTON') e.target.classList.toggle('on'); }));
   $('#form').addEventListener('submit', e => {
     e.preventDefault();
-    const nome = $('#f-nome'), email = $('#f-email');
-    let ok = true;
-    [nome, email].forEach(f => {
-      const valid = f.value.trim() && (f.type !== 'email' || /\S+@\S+\.\S+/.test(f.value));
-      f.style.borderColor = valid ? '' : '#ff4d4d'; if (!valid) ok = false;
-    });
-    if (!ok) return;
-    // TODO: integrar com e-mail / CRM / WhatsApp da empresa
-    e.target.classList.add('sent');
+    const nome = $('#f-nome'), ok = !!nome.value.trim();
+    nome.parentElement.classList.toggle('err', !ok);
+    if (!ok) { nome.focus(); return; }
+    const sel = id => $$(`#${id} .on`).map(b => b.textContent).join(', ');
+    const emp = $('#f-empresa').value.trim();
+    const msg = [
+      `Olá, Alquimia! Sou ${nome.value.trim()}${emp ? ', da ' + emp : ''}.`,
+      sel('chips') && `Nosso evento precisa: ${sel('chips')}.`,
+      sel('chips2') && `Formato: ${sel('chips2')}.`,
+      $('#f-msg').value.trim()
+    ].filter(Boolean).join('\n');
+    window.open('https://wa.me/5554991832301?text=' + encodeURIComponent(msg), '_blank', 'noopener');
   });
+
+  /* ---------- reveal + contadores (depois de montar o conteúdo) ---------- */
+  const fmt = (v, el) => el.dataset.format === 'pt' ? v.toLocaleString('pt-BR') : v;
+  function countUp(el){
+    const to = +el.dataset.to, dur = 1800, t0 = performance.now();
+    const tick = t => { const p = Math.min((t-t0)/dur,1); el.textContent = fmt(Math.round(to*(1-Math.pow(1-p,3))), el); if (p<1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('in');
+    $$('.count', en.target).forEach(countUp);
+    io.unobserve(en.target);
+  }), {threshold:.15});
+  $$('.reveal:not(.in)').forEach(el => io.observe(el));
 
   onScroll();
 })();
