@@ -149,6 +149,63 @@ body.hovering .cursor-ring{width:72px;height:72px;border-color:var(--orange)}
 .hero-badge b{display:block;font-family:var(--display);font-style:italic;font-weight:900;font-size:4.2rem;line-height:1;color:var(--orange)}
 .hero-badge span{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:#cfcfcf}
 
+/* filme de abertura (tipografia em movimento) */
+.reel{position:relative;height:min(90svh,820px);min-height:520px;background:#000;overflow:hidden;color:#fff;user-select:none}
+.scene{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;overflow:hidden}
+.scene.on{display:flex}
+html:not(.js) .reel .scene:last-of-type{display:flex}
+.scene .big{font-family:var(--display);font-style:italic;font-weight:900;text-transform:uppercase;line-height:.9;font-size:clamp(3.2rem,10vw,9.5rem);position:relative;z-index:2}
+.scene .mid{font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;line-height:.95;font-size:clamp(2rem,5vw,4.4rem);position:relative;z-index:2}
+.bg-light{background:#ececec;color:#0a0a0a}
+.bg-white{background:#fff;color:#0a0a0a}
+.bg-orange{background:var(--orange);color:#0a0a0a}
+.scene .full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.5) saturate(1.1);animation:kb var(--d) linear both}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
+.pop{animation:pop .55s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:scale(1.35)}}
+.rise{animation:rise2 .6s var(--ease) both}
+@keyframes rise2{from{opacity:0;transform:translateY(60%) skewX(-6deg)}}
+.wipe{animation:wipe .5s var(--ease) both}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.dl1{animation-delay:.15s}.dl2{animation-delay:.3s}.dl3{animation-delay:.45s}.dl4{animation-delay:.6s}.dl5{animation-delay:.75s}
+/* tela dividida: bloco de cor + foto com a palavra em eco */
+.scene.split{display:none;grid-template-columns:.8fr 1.2fr;grid-template-rows:1fr;align-items:stretch;justify-items:stretch}
+.scene.split.on{display:grid}
+.split .panel{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.split .panel.c{background:var(--orange);color:#0a0a0a}
+.split .panel.k{background:#000;color:var(--orange)}
+.split .panel.c .big,.split .panel.k .big{font-size:clamp(2.4rem,6.4vw,6.4rem)}
+.echo{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;animation:echo var(--d) linear both}
+.echo .big{font-size:clamp(2.6rem,7vw,6.8rem);white-space:nowrap}
+.echo .big.o{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.45)}
+@keyframes echo{from{transform:translateY(12%)}to{transform:translateY(-12%)}}
+/* mosaico */
+.mosaic{position:absolute;inset:4vmin;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:2vmin}
+.mosaic>*{border-radius:10px;overflow:hidden;position:relative}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic .tile{background:var(--orange);color:#0a0a0a;display:flex;align-items:center;justify-content:center}
+.mosaic .tile .big{font-size:clamp(2rem,5vw,4.6rem)}
+.boxed{border:5px solid currentColor;padding:.15em .35em}
+.caret::after{content:"";display:inline-block;width:.08em;height:.85em;background:var(--orange);margin-left:.06em;vertical-align:-.05em;animation:blink .7s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.reel-cta{margin-top:2rem;position:relative;z-index:2}
+/* barra estilo stories */
+.reel-ui{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:1rem;padding:1rem clamp(1rem,4vw,3rem);background:linear-gradient(transparent,rgba(0,0,0,.45))}
+.reel-bar{flex:1;display:flex;gap:4px}
+.reel-bar span{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}
+.reel-bar span i{display:block;height:100%;width:0;background:var(--orange)}
+.reel-bar span.done i{width:100%}
+.reel-bar span.cur i{animation:fill var(--d) linear forwards}
+@keyframes fill{to{width:100%}}
+.reel-btn{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center;font-size:.8rem;flex-shrink:0;transition:all .3s}
+.reel-btn:hover{background:var(--orange);border-color:var(--orange);color:#000}
+.reel-tag{position:absolute;top:1.2rem;left:clamp(1rem,4vw,3rem);z-index:5;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.7);mix-blend-mode:difference}
+.reel.paused *,.reel.paused *::after{animation-play-state:paused!important}
+@media (max-width:700px){
+  .scene.split{grid-template-columns:1fr;grid-template-rows:.6fr 1.4fr}
+  .mosaic{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr)}
+}
+
 /* marcas */
 .brands{padding:4.5rem 0 4rem;border-block:1px solid var(--line);background:var(--bg-2);overflow:hidden}
 .brands-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:2.6rem}
@@ -530,6 +587,29 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
   <div class="hero-badge"><b>+25</b><span>anos de experiência</span></div>
 </section>
 
+<!-- FILME DE ABERTURA -->
+<section class="reel" id="reel" aria-label="Alquimia em movimento">
+  <span class="reel-tag">Alquimia em movimento</span>
+    <div class="scene" data-d="1700"><svg class="pop" viewBox="0 0 100 100" style="width:min(30vmin,220px)"><use href="#mark"/></svg><img class="rise dl3" src="assets/alquimia-logo.png" alt="Alquimia" style="width:min(44vmin,320px);margin-top:2vmin;position:relative;z-index:2"></div>
+    <div class="scene" data-d="1500"><div class="mid caret" data-type="Uma agência que sabe">Uma agência que sabe</div></div>
+    <div class="scene bg-light" data-d="1000"><div class="big pop">Transformar</div></div>
+    <div class="scene split" data-d="1300"><div class="panel c"><div class="big wipe">Transformar</div></div><div class="panel"><img class="full" src="assets/fotos/rar-escada.jpg" alt=""><div class="echo"><div class="big o">Estandes</div><div class="big o">Estandes</div><div class="big">Estandes</div><div class="big o">Estandes</div><div class="big o">Estandes</div></div></div></div>
+    <div class="scene split" data-d="1300"><div class="panel k"><div class="big wipe">Transformar</div></div><div class="panel"><img class="full" src="assets/fotos/randon-carreta.jpg" alt=""><div class="echo"><div class="big o">Feiras</div><div class="big o">Feiras</div><div class="big">Feiras</div><div class="big o">Feiras</div><div class="big o">Feiras</div></div></div></div>
+    <div class="scene split" data-d="1300"><div class="panel c"><div class="big wipe">Transformar</div></div><div class="panel"><img class="full" src="assets/fotos/master40-grupo.jpg" alt=""><div class="echo"><div class="big o">Celebrações</div><div class="big o">Celebrações</div><div class="big">Celebrações</div><div class="big o">Celebrações</div><div class="big o">Celebrações</div></div></div></div>
+    <div class="scene split" data-d="1300"><div class="panel k"><div class="big wipe">Transformar</div></div><div class="panel"><img class="full" src="assets/fotos/venice-encontro.jpg" alt=""><div class="echo"><div class="big o">Encontros</div><div class="big o">Encontros</div><div class="big">Encontros</div><div class="big o">Encontros</div><div class="big o">Encontros</div></div></div></div>
+    <div class="scene bg-orange" data-d="450"></div>
+    <div class="scene bg-white" data-d="1500"><div class="mid rise">presença em</div><div class="big pop dl2">experiência.</div></div>
+    <div class="scene" data-d="1600"><img class="full" src="assets/fotos/compasi-painel.jpg" alt=""><div class="mid rise">Experiências que</div><div class="big rise dl2">aproximam pessoas</div></div>
+    <div class="scene bg-orange" data-d="1600"><div class="big rise">e marcas</div><div class="big rise dl2" style="color:#fff">e marcas</div><div class="big rise dl4">e marcas</div></div>
+    <div class="scene" data-d="1300"><img class="full" src="assets/fotos/randoncorp-estande.jpg" alt=""><div class="big pop">Visão.</div></div>
+    <div class="scene" data-d="1700"><div class="mosaic"><div class="pop dl0"><img src="assets/fotos/redemil-agrotins.jpg" alt=""></div><div class="pop dl1"><img src="assets/fotos/racon-expointer.jpg" alt=""></div><div class="pop dl2"><img src="assets/fotos/compasi-inauguracao.jpg" alt=""></div><div class="pop dl3"><img src="assets/fotos/rands-transposul.jpg" alt=""></div><div class="pop dl4"><img src="assets/fotos/randoncorp-estande.jpg" alt=""></div><div class="tile pop dl5"><div class="big">Método.</div></div></div></div>
+    <div class="scene" data-d="1400"><img class="full" src="assets/fotos/venice-encontro.jpg" alt=""><div class="big pop">Sensibilidade.</div></div>
+    <div class="scene bg-white" data-d="1700"><div class="mid boxed pop">Isso é</div><div class="big rise dl3" style="color:var(--orange);margin-top:.15em">Alquimia.</div></div>
+    <div class="scene" data-d="1200"><div class="mid caret" data-type="Então…" style="color:var(--orange)">Então…</div></div>
+    <div class="scene bg-light" data-d="4200"><div class="big rise" style="color:var(--orange)">Vamos<br>transformar<br>juntos?</div><a href="#contato" class="btn btn-primary reel-cta rise dl4"><span>Fale com a gente</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  <div class="reel-ui"><div class="reel-bar" id="reelBar"></div><button class="reel-btn" id="reelBtn" aria-label="Pausar">❚❚</button></div>
+</section>
+
 <!-- MARCAS -->
 <section class="brands" aria-label="Marcas que confiam na Alquimia">
   <div class="container brands-head">
@@ -907,6 +987,53 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
   };
   setTimeout(start, reduce ? 0 : 1500);
   $('#year').textContent = new Date().getFullYear();
+
+  /* ---------- filme de abertura: cenas em sequência, estilo stories ---------- */
+  const reel = $('#reel');
+  if (reel) {
+    const scenes = $$('.scene', reel), N = scenes.length, bar = $('#reelBar'), btn = $('#reelBtn');
+    bar.innerHTML = scenes.map(() => '<span><i></i></span>').join('');
+    const segs = $$('span', bar);
+    let cur = -1, timer = null, t0 = 0, remain = 0, userPaused = false, visible = false, typeT = null;
+    const dur = k => Number(scenes[k].dataset.d) || 1400;
+    scenes.forEach(sc => sc.style.setProperty('--d', (Number(sc.dataset.d) || 1400) + 'ms'));
+    const typeIn = el => {
+      const full = el.dataset.type; let n = 0; el.textContent = '';
+      clearInterval(typeT);
+      typeT = setInterval(() => { n++; el.textContent = full.slice(0, n); if (n >= full.length) clearInterval(typeT); }, Math.max(35, 650 / full.length));
+    };
+    const run = () => { t0 = performance.now(); clearTimeout(timer); timer = setTimeout(() => show(cur + 1), remain); };
+    const show = k => {
+      if (cur >= 0) scenes[cur].classList.remove('on');
+      cur = (k + N) % N;
+      const sc = scenes[cur];
+      sc.classList.add('on');
+      $$('[data-type]', sc).forEach(typeIn);
+      segs.forEach((s, j) => { s.classList.toggle('done', j < cur); s.classList.remove('cur'); s.style.setProperty('--d', dur(cur) + 'ms'); });
+      void segs[cur].offsetWidth; segs[cur].classList.add('cur');
+      remain = dur(cur);
+      if (visible && !userPaused) run(); else clearTimeout(timer);
+    };
+    const pause = () => { if (reel.classList.contains('paused')) return; clearTimeout(timer); remain -= performance.now() - t0; reel.classList.add('paused'); };
+    const resume = () => { if (!reel.classList.contains('paused')) return; reel.classList.remove('paused'); run(); };
+    btn.addEventListener('click', e => {
+      e.stopPropagation(); userPaused = !userPaused;
+      btn.textContent = userPaused ? '▶' : '❚❚'; btn.setAttribute('aria-label', userPaused ? 'Continuar' : 'Pausar');
+      userPaused ? pause() : resume();
+    });
+    reel.addEventListener('click', e => {
+      if (e.target.closest('a,button')) return;
+      const r = reel.getBoundingClientRect();
+      reel.classList.remove('paused');
+      show(e.clientX - r.left < r.width * 0.3 ? cur - 1 : cur + 1);
+      if (userPaused) pause();
+    });
+    new IntersectionObserver(([en]) => {
+      visible = en.isIntersecting;
+      if (cur < 0) { show(0); if (!visible) pause(); return; }
+      if (visible && !userPaused) resume(); else pause();
+    }, {threshold: .35}).observe(reel);
+  }
 
   /* ---------- rotator ---------- */
   const words = $$('#rotator b'); let wi = 0;
