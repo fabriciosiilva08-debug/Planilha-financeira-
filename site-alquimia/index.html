@@ -108,8 +108,21 @@ body.hovering .cursor-ring{width:72px;height:72px;border-color:var(--orange)}
 
 /* hero */
 .hero{min-height:100svh;position:relative;display:flex;align-items:center;overflow:hidden;padding:8rem 0 5rem}
-.hero-bg{position:absolute;inset:-6%;background:url('assets/fotos/randon-fenatran.jpg') center 40%/cover;filter:brightness(.38) saturate(1.15);transform:scale(1.06);will-change:transform}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,7,7,.92) 0%,rgba(7,7,7,.55) 50%,rgba(7,7,7,.25) 100%),linear-gradient(180deg,transparent 60%,var(--bg))}
+.hero-bg{position:absolute;inset:0;overflow:hidden;background:#050506;will-change:transform}
+.blob{position:absolute;border-radius:50%;opacity:.6}
+.blob.o{width:52vw;height:52vw;background:radial-gradient(circle,rgba(232,96,12,.85),rgba(232,96,12,.25) 40%,transparent 68%);right:-14vw;top:-10vw;animation:drift1 16s ease-in-out infinite alternate}
+.blob.b{width:44vw;height:44vw;background:radial-gradient(circle,rgba(31,111,255,.8),rgba(31,111,255,.2) 40%,transparent 68%);left:-16vw;bottom:-22vw;opacity:.35;animation:drift2 19s ease-in-out infinite alternate}
+.blob.o2{width:26vw;height:26vw;background:radial-gradient(circle,rgba(255,154,61,.8),transparent 65%);right:22vw;bottom:-8vw;opacity:.25;animation:drift2 13s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(-8vw,10vw) scale(1.15)}}
+@keyframes drift2{to{transform:translate(10vw,-8vw) scale(1.1)}}
+.floor{position:absolute;left:-50%;right:-50%;bottom:-10%;height:62%;transform:perspective(520px) rotateX(64deg);transform-origin:bottom;background-image:linear-gradient(rgba(95,176,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(95,176,255,.22) 1px,transparent 1px);background-size:64px 64px;animation:floor 4s linear infinite;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}
+@keyframes floor{to{background-position:0 64px}}
+.grain{position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero-mark{position:absolute;right:-4vw;top:50%;width:min(58vw,760px);transform:translateY(-52%);z-index:1;pointer-events:none;opacity:.9}
+.hero-mark .ma{fill:none;stroke:rgba(255,255,255,.22);stroke-width:.6;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 3s .4s var(--ease) forwards}
+.hero-mark .mr{fill:none;stroke:#E8600C;stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:200;stroke-dashoffset:200;filter:drop-shadow(0 0 4px #E8600C) drop-shadow(0 0 14px #E8600C);animation:draw 2.4s 1.2s var(--ease) forwards,glow 4s 4s ease-in-out infinite}
+@keyframes glow{50%{opacity:.55}}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(5,5,6,.85) 0%,rgba(5,5,6,.35) 55%,transparent 100%),linear-gradient(180deg,transparent 70%,var(--bg))}
 .neon{position:absolute;inset:0;z-index:1;pointer-events:none;transition:transform .3s ease-out}
 .neon line,.neon path{filter:drop-shadow(0 0 6px var(--blue-glow)) drop-shadow(0 0 18px var(--blue))}
 .neon .l{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.2s var(--ease) forwards}
@@ -135,7 +148,6 @@ body.hovering .cursor-ring{width:72px;height:72px;border-color:var(--orange)}
 .hero-badge{position:absolute;right:4vw;top:7.5rem;z-index:2;text-align:right}
 .hero-badge b{display:block;font-family:var(--display);font-style:italic;font-weight:900;font-size:4.2rem;line-height:1;color:var(--orange)}
 .hero-badge span{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:#cfcfcf}
-.hero-credit{position:absolute;right:4vw;bottom:1.6rem;z-index:2;font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:#777}
 
 /* marcas */
 .brands{padding:4.5rem 0 4rem;border-block:1px solid var(--line);background:var(--bg-2);overflow:hidden}
@@ -408,6 +420,7 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
   .stat:nth-child(2){border-right:0}
   .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
   .hero-badge{display:none}
+  .hero-mark{width:95vw;right:-30vw;top:58%;opacity:.55}
   .rating{text-align:left}
 }
 @media (max-width:600px){
@@ -488,7 +501,12 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
 
 <!-- HERO -->
 <section class="hero" id="hero">
-  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-bg" id="heroBg"><span class="blob o"></span><span class="blob b"></span><span class="blob o2"></span><div class="floor"></div><div class="grain"></div></div>
+  <svg class="hero-mark" viewBox="0 0 100 100" aria-hidden="true">
+    <clipPath id="hm-clip"><rect x="21.2" y="0" width="80" height="100"/></clipPath>
+    <path class="ma" d="M14.2 81.2 L42.7 26 L56.5 25.8 Q64.6 25.8 64.6 34.5 L64.6 81.2 L53.1 81.2 L53.1 37.6 L51.6 37.6 L27.1 81.2 Z"/>
+    <path class="mr" clip-path="url(#hm-clip)" d="M12 27.1 L58 49.6 C67 54 75.5 56.5 75.5 60.6 C75.5 64 71 64.6 66 64.6 L21.6 64.6"/>
+  </svg>
   <svg class="neon" id="neon" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <line class="l" x1="980" y1="-20" x2="1460" y2="520" stroke="#5FB0FF" stroke-width="3"/>
     <line class="l l2 flick" x1="1120" y1="-20" x2="1460" y2="360" stroke="#5FB0FF" stroke-width="2"/>
@@ -510,7 +528,6 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
     </div>
   </div>
   <div class="hero-badge"><b>+25</b><span>anos de experiência</span></div>
-  <div class="hero-credit">Randon · FENATRAN 2026</div>
 </section>
 
 <!-- MARCAS -->
@@ -917,7 +934,7 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
     prog.style.width = (y / h * 100) + '%';
     fcta.classList.toggle('show', y > innerHeight * .8);
     if (!reduce) {
-      heroBg.style.transform = `scale(1.06) translateY(${y*.28}px)`;
+      heroBg.style.transform = `translateY(${y*.28}px)`;
       const r = fImg.getBoundingClientRect(), p = (r.top + r.height/2 - innerHeight/2) / innerHeight;
       fImg.style.transform = `scale(1.12) translateY(${p*-36}px)`;
     }
