@@ -87,12 +87,13 @@ body.hovering .cursor-ring{width:72px;height:72px;border-color:var(--orange)}
 .nav .container{display:flex;align-items:center;justify-content:space-between;gap:2rem}
 .logo img{height:46px;width:auto;transition:height .4s}
 .nav.scrolled .logo img{height:38px}
-.nav ul{display:flex;gap:2.2rem;list-style:none}
+.nav ul{display:flex;gap:clamp(1rem,2vw,2.2rem);list-style:none}
 .nav ul a{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:400;position:relative;padding:.3rem 0;color:#d0d0d0;transition:color .3s}
 .nav ul a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
 .nav ul a:hover,.nav ul a.active{color:#fff}
 .nav ul a:hover::after,.nav ul a.active::after{transform:scaleX(1);transform-origin:left}
-.nav .btn{padding:.75rem 1.4rem;font-size:.7rem}
+.nav .btn{padding:.75rem 1.4rem;font-size:.7rem;white-space:nowrap}
+.nav ul a{white-space:nowrap}
 .burger{display:none;width:44px;height:44px;position:relative;z-index:120}
 .burger span{position:absolute;left:10px;right:10px;height:2px;background:#fff;transition:transform .4s var(--ease),opacity .3s}
 .burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:27px}
@@ -160,7 +161,7 @@ body.hovering .cursor-ring{width:72px;height:72px;border-color:var(--orange)}
 .before aside{position:sticky;top:7rem}
 .before aside h2{font-size:clamp(2.4rem,4.6vw,4rem);margin:1rem 0 1.4rem}
 .before aside p{color:var(--muted);margin-bottom:1rem}
-.before .final{grid-column:1/-1;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:500;margin-top:2rem}
+.before .final{grid-column:1;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:500;margin-top:2rem}
 
 /* por que alquimia */
 .why{background:var(--bg-2)}
@@ -399,9 +400,8 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
   .modal-box{grid-template-columns:1fr}
   .m-gallery{min-height:0;aspect-ratio:16/10}
 }
+@media (max-width:1100px){.nav ul,.nav .btn-nav{display:none}.burger{display:block}}
 @media (max-width:860px){
-  .nav ul,.nav .btn-nav{display:none}
-  .burger{display:block}
   .before,.why-grid,.founder,.intent-grid,.intent-foot,.skills-grid,.closing-grid,.contact-grid{grid-template-columns:1fr}
   .before aside{position:static;order:-1}
   .stats{grid-template-columns:repeat(2,1fr)}
