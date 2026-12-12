@@ -409,8 +409,8 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
 .work.w-full{grid-column:span 12;grid-row:span 2}
   .steps{grid-template-columns:repeat(3,1fr);row-gap:2.4rem}
   .steps::before,.steps .bar{display:none}
-  .modal-box{grid-template-columns:1fr}
-  .m-gallery{min-height:0;aspect-ratio:16/10}
+  .modal-box{display:block}
+  .m-gallery{min-height:0;width:100%;height:min(62vw,52vh);min-height:200px}
 }
 @media (max-width:1100px){.nav ul,.nav .btn-nav{display:none}.burger{display:block}}
 @media (max-width:860px){
