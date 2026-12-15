@@ -397,6 +397,7 @@ html:not(.js) .reel .scene:last-of-type{display:flex}
 .modal.open{opacity:1;pointer-events:auto}
 .modal-box{width:min(1180px,96vw);max-height:92vh;overflow:auto;background:#0d0d0e;border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:1.35fr 1fr;transform:translateY(30px) scale(.97);transition:transform .6s var(--ease)}
 .modal.open .modal-box{transform:none}
+@media (min-width:1025px){.m-gallery{position:sticky;top:0;align-self:start;height:calc(92vh - 2px);min-height:0}}
 .m-gallery{position:relative;background:#000;min-height:520px}
 .m-gallery>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
 .m-gallery>img.on{opacity:1}
@@ -405,6 +406,10 @@ html:not(.js) .reel .scene:last-of-type{display:flex}
 .m-gallery>video.on{opacity:1;pointer-events:auto}
 .m-gallery>.vbg{position:absolute;inset:0;background:center/cover no-repeat;filter:blur(26px) brightness(.4);transform:scale(1.2);opacity:0;transition:opacity .6s}
 .m-gallery.is-video>.vbg{opacity:1}
+.vplay{position:absolute;left:50%;top:calc(50% - 2.2rem);transform:translate(-50%,-50%);z-index:3;width:74px;height:74px;border-radius:50%;background:var(--orange);display:none;align-items:center;justify-content:center;box-shadow:0 10px 40px -8px rgba(0,0,0,.7);transition:transform .3s}
+.vplay svg{width:30px;height:30px;margin-left:4px}
+.vplay:hover{transform:translate(-50%,-50%) scale(1.08)}
+.m-gallery.is-video.v-paused .vplay{display:flex}
 .m-thumbs button.vid{position:relative}
 .m-thumbs button.vid::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.35) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%23fff'/%3E%3C/svg%3E") center/18px no-repeat}
 .lb video{display:none;max-width:94vw;max-height:84vh;border-radius:6px;background:#000}
@@ -963,7 +968,7 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
 <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <button class="m-close" id="mClose" aria-label="Fechar">✕</button>
   <div class="modal-box">
-    <div class="m-gallery" id="mGallery"><button class="m-zoom" id="mZoom" aria-label="Ampliar foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Ampliar</span></button><div class="m-thumbs" id="mThumbs"></div></div>
+    <div class="m-gallery" id="mGallery"><button class="m-zoom" id="mZoom" aria-label="Ampliar foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Ampliar</span></button><button class="vplay" id="vPlay" aria-label="Assistir vídeo"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#000"/></svg></button><div class="m-thumbs" id="mThumbs"></div></div>
     <div class="m-body">
       <small id="mNum"></small>
       <h3 id="mTitle"></h3>
@@ -1201,6 +1206,7 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
   /* modal */
   const modal = $('#modal'), gal = $('#mGallery'); let mi = 0, gi = 0, gTimer;
   const visible = () => $$('.work:not(.hide)').map(w => +w.dataset.i);
+  const playV = v => { gal.classList.add('v-paused'); if (!v.src) return; v.muted = true; const pr = v.play(); if (pr) pr.then(() => gal.classList.remove('v-paused')).catch(() => gal.classList.add('v-paused')); };
   const media = p => (p.video ? [{v:p.video}] : []).concat((p.photos.length ? p.photos : [p.cover]).map(n => ({i:n})));
   function showPhoto(i){
     const imgs = $$(':scope > img, :scope > video', gal), th = $$('#mThumbs button');
@@ -1209,7 +1215,7 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
     const cur = imgs[gi], isV = cur && cur.tagName === 'VIDEO';
     gal.classList.toggle('is-video', isV);
     $$(':scope > video', gal).forEach(v => { if (v !== cur) v.pause(); });
-    if (isV && !lbOpen) { const pr = cur.play(); if (pr) pr.catch(() => {}); }
+    if (isV && !lbOpen) playV(cur);
     th.forEach((t,k) => t.classList.toggle('on', k===gi));
     if (th[gi]) { const c = $('#mThumbs'); c.scrollTo({left: th[gi].offsetLeft - c.clientWidth/2 + th[gi].offsetWidth/2, behavior:'smooth'}); }
   }
@@ -1233,9 +1239,13 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
     const ms = media(p);
     if (p.video) {
       const bg = document.createElement('div'); bg.className = 'vbg'; bg.style.backgroundImage = `url(${F(p.video+'-poster')})`; gal.prepend(bg);
-      const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.controls = true; v.preload = 'metadata';
-      v.setAttribute('playsinline',''); v.poster = F(p.video+'-poster'); v.src = V(p.video); v.setAttribute('aria-label', 'Vídeo – ' + p.title);
+      const v = document.createElement('video'); v.muted = true; v.defaultMuted = true; v.playsInline = true; v.controls = true; v.autoplay = true; v.preload = 'auto';
+      v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('autoplay',''); v.poster = F(p.video+'-poster'); v.setAttribute('aria-label', 'Vídeo – ' + p.title);
+      const setSrc = (n = 0) => { const u = V(p.video); if (u) { v.src = u; if (v.classList.contains('on')) playV(v); } else if (n < 60) setTimeout(() => setSrc(n+1), 300); };
+      setSrc();
       v.addEventListener('ended', () => showPhoto(gi+1));
+      ['play','playing'].forEach(ev => v.addEventListener(ev, () => gal.classList.remove('v-paused')));
+      ['pause','ended','error'].forEach(ev => v.addEventListener(ev, () => gal.classList.add('v-paused')));
       gal.insertBefore(v, $('#mThumbs'));
     }
     ms.filter(m => m.i).forEach(m => { const im = new Image(); im.src = F(m.i); im.alt = p.title; gal.insertBefore(im, $('#mThumbs')); });
@@ -1265,6 +1275,7 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
   };
   const lbOpenAt = k => { clearInterval(gTimer); $$(':scope > video', gal).forEach(v => v.pause()); lbFrom = document.activeElement; lbShow(k); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); lbOpen = true; setTimeout(() => $('#lbClose').focus(), 50); };
   const lbClose = () => { lbVid.pause(); lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); lbOpen = false; showPhoto(li); if (lbFrom) lbFrom.focus(); };
+  $('#vPlay').addEventListener('click', e => { e.stopPropagation(); clearInterval(gTimer); const v = $(':scope > video', gal); if (v) { if (v.ended) v.currentTime = 0; playV(v); } });
   $('#mZoom').addEventListener('click', e => { e.stopPropagation(); lbOpenAt(gi); });
   gal.addEventListener('click', e => { if (e.target.tagName === 'IMG' && e.target.parentElement === gal) lbOpenAt(gi); });
   $('#lbClose').onclick = lbClose; $('#lbPrev').onclick = () => lbShow(li-1); $('#lbNext').onclick = () => lbShow(li+1);
