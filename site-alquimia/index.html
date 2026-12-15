@@ -398,8 +398,6 @@ html:not(.js) .reel .scene:last-of-type{display:flex}
 .modal-box{width:min(1180px,96vw);max-height:92vh;overflow:auto;background:#0d0d0e;border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:1.35fr 1fr;transform:translateY(30px) scale(.97);transition:transform .6s var(--ease)}
 .modal.open .modal-box{transform:none}
 @media (min-width:1025px){.m-gallery{position:sticky;top:0;align-self:start;height:calc(92vh - 2px);min-height:0}}
-.m-gallery{background:#000}@media (min-width:1025px){.m-gallery>img.tall{object-fit:contain}}
-@media (max-width:1024px){.m-gallery>img.tall{object-position:center 35%}}
 .m-gallery{position:relative;background:#000;min-height:520px}
 .m-gallery>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
 .m-gallery>img.on{opacity:1}
@@ -996,7 +994,7 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
      entrega:'Arquitetura corporativa, iluminação cênica, produtos com destaque individual e um centro de negócios com salas de reunião e lounge.',
      stats:[['5','marcas em um só espaço'],['360°','gestão completa']]},
     {cat:'celebracao', size:'w-wide', title:'Master 40 anos', type:'Celebração Corporativa',
-     cover:'master40-grupo', photos:['master40-grupo','master40-ambiente','master40-bastidor-planejamento','master40-bastidor-montagem','master40-bastidor-palco','master40-bastidor-registro','master40-bastidor-exposicao','master40-painel-historia','master40-exposicao','master40-identidade','master40-escultura','master40-assinaturas','master40-assinatura-homenageada','master40-assinatura-painel','master40-assinatura-2','master40-montagem','master40-palco-montado','master40-churrasco','master40-brigada','master40-equipe-servico','master40-equipe-alquimia','master40-equipe-alquimia-2','master40-discurso','master40-show','master40-cantor','master40-coral','master40-coral-close','master40-homenagem','master40-homenagem-grupo','master40-abraco','master40-salao','master40-palco'],
+     cover:'master40-grupo', photos:['master40-grupo','master40-ambiente','master40-painel-historia','master40-exposicao','master40-identidade','master40-escultura','master40-assinaturas','master40-assinatura-homenageada','master40-assinatura-painel','master40-assinatura-2','master40-montagem','master40-palco-montado','master40-churrasco','master40-brigada','master40-equipe-servico','master40-equipe-alquimia','master40-equipe-alquimia-2','master40-discurso','master40-show','master40-cantor','master40-coral','master40-coral-close','master40-homenagem','master40-homenagem-grupo','master40-abraco','master40-salao','master40-palco'],
      credit:'Fotos: Fotocine | Alex Batistel',
      head:'Uma história de 40 anos merecia mais do que uma <em>comemoração.</em>',
      ctx:'Celebração dos 40 anos da Master, com colaboradores, convidados e parceiros.',
@@ -1215,7 +1213,7 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
     $('#mStats').innerHTML = p.stats.length ? `<h4 style="width:100%;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--orange);font-weight:500">Indicadores</h4>` + p.stats.map(([b,s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('') : '';
     $('#mStats').style.display = p.stats.length ? '' : 'none';
     $$(':scope > img', gal).forEach(im => im.remove());
-    p.photos.forEach(ph => { const im = new Image(); im.onload = () => im.classList.toggle('tall', im.naturalHeight > im.naturalWidth); im.src = F(ph); im.alt = p.title; gal.insertBefore(im, $('#mThumbs')); });
+    p.photos.forEach(ph => { const im = new Image(); im.src = F(ph); im.alt = p.title; gal.insertBefore(im, $('#mThumbs')); });
     $('#mThumbs').innerHTML = p.photos.length > 1 ? p.photos.map((ph,k) => `<button aria-label="Foto ${k+1}"><img src="${F(ph)}" alt=""></button>`).join('') : '';
     $$('#mThumbs button').forEach((b,k) => b.addEventListener('click', () => { showPhoto(k); clearInterval(gTimer); }));
     showPhoto(0);
