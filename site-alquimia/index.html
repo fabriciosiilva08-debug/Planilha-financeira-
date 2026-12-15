@@ -400,6 +400,16 @@ html:not(.js) .reel .scene:last-of-type{display:flex}
 .m-gallery{position:relative;background:#000;min-height:520px}
 .m-gallery>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
 .m-gallery>img.on{opacity:1}
+.m-gallery{overflow:hidden}
+.m-gallery>video{position:absolute;top:0;left:0;right:0;bottom:4.4rem;width:100%;height:calc(100% - 4.4rem);object-fit:contain;background:transparent;opacity:0;pointer-events:none;transition:opacity .6s}
+.m-gallery>video.on{opacity:1;pointer-events:auto}
+.m-gallery>.vbg{position:absolute;inset:0;background:center/cover no-repeat;filter:blur(26px) brightness(.4);transform:scale(1.2);opacity:0;transition:opacity .6s}
+.m-gallery.is-video>.vbg{opacity:1}
+.m-thumbs button.vid{position:relative}
+.m-thumbs button.vid::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.35) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%23fff'/%3E%3C/svg%3E") center/18px no-repeat}
+.lb video{display:none;max-width:94vw;max-height:84vh;border-radius:6px;background:#000}
+.lb.is-video video{display:block}
+@media (max-width:600px){.lb video{max-height:calc(100vh - 15rem);margin-bottom:6rem}}.lb.is-video img{display:none}
 .m-thumbs{position:absolute;left:1rem;right:1rem;bottom:1rem;display:flex;gap:.5rem;z-index:2;overflow-x:auto;scrollbar-width:none;padding:2px}
 .m-thumbs::-webkit-scrollbar{display:none}
 .m-thumbs button{flex:0 0 auto}
@@ -941,6 +951,7 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
 
 <!-- VISUALIZADOR DE FOTOS EM TELA CHEIA -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada" aria-hidden="true">
+  <video id="lbVid" controls playsinline preload="none"></video>
   <img id="lbImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
   <button class="lb-close" id="lbClose" aria-label="Fechar foto ampliada">✕</button>
   <button class="lb-arrow prev" id="lbPrev" aria-label="Foto anterior">←</button>
@@ -971,6 +982,7 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
   const $$ = (s, c=document) => [...c.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const F = n => `assets/fotos/${n}.jpg`;
+  const V = n => `assets/videos/${n}.mp4`;
 
   /* ---------- dados ---------- */
   const PROJECTS = [
@@ -993,7 +1005,7 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
      entrega:'Arquitetura corporativa, iluminação cênica, produtos com destaque individual e um centro de negócios com salas de reunião e lounge.',
      stats:[['5','marcas em um só espaço'],['360°','gestão completa']]},
     {cat:'celebracao', size:'w-wide', title:'Master 40 anos', type:'Celebração Corporativa',
-     cover:'master40-grupo', photos:['master40-grupo','master40-ambiente','master40-painel-historia','master40-exposicao','master40-identidade','master40-escultura','master40-assinaturas','master40-assinatura-homenageada','master40-assinatura-painel','master40-assinatura-2','master40-montagem','master40-palco-montado','master40-churrasco','master40-brigada','master40-equipe-servico','master40-equipe-alquimia','master40-equipe-alquimia-2','master40-discurso','master40-show','master40-cantor','master40-coral','master40-coral-close','master40-homenagem','master40-homenagem-grupo','master40-abraco','master40-salao','master40-palco'],
+     cover:'master40-grupo', video:'master40-reels', photos:['master40-grupo','master40-ambiente','master40-painel-historia','master40-exposicao','master40-identidade','master40-escultura','master40-assinaturas','master40-assinatura-homenageada','master40-assinatura-painel','master40-assinatura-2','master40-montagem','master40-palco-montado','master40-churrasco','master40-brigada','master40-equipe-servico','master40-equipe-alquimia','master40-equipe-alquimia-2','master40-discurso','master40-show','master40-cantor','master40-coral','master40-coral-close','master40-homenagem','master40-homenagem-grupo','master40-abraco','master40-salao','master40-palco'],
      credit:'Fotos: Fotocine | Alex Batistel',
      head:'Uma história de 40 anos merecia mais do que uma <em>comemoração.</em>',
      ctx:'Celebração dos 40 anos da Master, com colaboradores, convidados e parceiros.',
@@ -1189,10 +1201,15 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
   /* modal */
   const modal = $('#modal'), gal = $('#mGallery'); let mi = 0, gi = 0, gTimer;
   const visible = () => $$('.work:not(.hide)').map(w => +w.dataset.i);
+  const media = p => (p.video ? [{v:p.video}] : []).concat((p.photos.length ? p.photos : [p.cover]).map(n => ({i:n})));
   function showPhoto(i){
-    const imgs = $$(':scope > img', gal), th = $$('#mThumbs button');
+    const imgs = $$(':scope > img, :scope > video', gal), th = $$('#mThumbs button');
     gi = (i + imgs.length) % imgs.length;
     imgs.forEach((im,k) => im.classList.toggle('on', k===gi));
+    const cur = imgs[gi], isV = cur && cur.tagName === 'VIDEO';
+    gal.classList.toggle('is-video', isV);
+    $$(':scope > video', gal).forEach(v => { if (v !== cur) v.pause(); });
+    if (isV && !lbOpen) { const pr = cur.play(); if (pr) pr.catch(() => {}); }
     th.forEach((t,k) => t.classList.toggle('on', k===gi));
     if (th[gi]) { const c = $('#mThumbs'); c.scrollTo({left: th[gi].offsetLeft - c.clientWidth/2 + th[gi].offsetWidth/2, behavior:'smooth'}); }
   }
@@ -1211,12 +1228,21 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
     $('#mIg').textContent = p.ig ? 'Assista no Instagram' : 'Ver mais no Instagram';
     $('#mStats').innerHTML = p.stats.length ? `<h4 style="width:100%;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--orange);font-weight:500">Indicadores</h4>` + p.stats.map(([b,s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('') : '';
     $('#mStats').style.display = p.stats.length ? '' : 'none';
-    $$(':scope > img', gal).forEach(im => im.remove());
-    p.photos.forEach(ph => { const im = new Image(); im.src = F(ph); im.alt = p.title; gal.insertBefore(im, $('#mThumbs')); });
-    $('#mThumbs').innerHTML = p.photos.length > 1 ? p.photos.map((ph,k) => `<button aria-label="Foto ${k+1}"><img src="${F(ph)}" alt=""></button>`).join('') : '';
+    $$(':scope > img, :scope > video, :scope > .vbg', gal).forEach(im => im.remove());
+    gal.classList.remove('is-video');
+    const ms = media(p);
+    if (p.video) {
+      const bg = document.createElement('div'); bg.className = 'vbg'; bg.style.backgroundImage = `url(${F(p.video+'-poster')})`; gal.prepend(bg);
+      const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.controls = true; v.preload = 'metadata';
+      v.setAttribute('playsinline',''); v.poster = F(p.video+'-poster'); v.src = V(p.video); v.setAttribute('aria-label', 'Vídeo – ' + p.title);
+      v.addEventListener('ended', () => showPhoto(gi+1));
+      gal.insertBefore(v, $('#mThumbs'));
+    }
+    ms.filter(m => m.i).forEach(m => { const im = new Image(); im.src = F(m.i); im.alt = p.title; gal.insertBefore(im, $('#mThumbs')); });
+    $('#mThumbs').innerHTML = ms.length > 1 ? ms.map((m,k) => m.v ? `<button class="vid" aria-label="Vídeo"><img src="${F(m.v+'-poster')}" alt=""></button>` : `<button aria-label="Foto ${k+1}"><img src="${F(m.i)}" alt=""></button>`).join('') : '';
     $$('#mThumbs button').forEach((b,k) => b.addEventListener('click', () => { showPhoto(k); clearInterval(gTimer); }));
     showPhoto(0);
-    clearInterval(gTimer); if (p.photos.length > 1) gTimer = setInterval(() => showPhoto(gi+1), 3500);
+    clearInterval(gTimer); if (ms.length > 1) gTimer = setInterval(() => { if (!gal.classList.contains('is-video')) showPhoto(gi+1); }, 3500);
     if (!modal.classList.contains('open')) lastFocus = document.activeElement;
     modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
     document.body.style.overflow = 'hidden';
@@ -1225,25 +1251,28 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
   }
   let lastFocus = null;
   /* visualizador em tela cheia */
-  const lb = $('#lb'), lbImg = $('#lbImg'); let li = 0, lbOpen = false, lbFrom = null;
+  const lb = $('#lb'), lbImg = $('#lbImg'), lbVid = $('#lbVid'); let li = 0, lbOpen = false, lbFrom = null;
   const lbShow = k => {
-    const ph = PROJECTS[mi].photos.length ? PROJECTS[mi].photos : [PROJECTS[mi].cover];
+    const ph = media(PROJECTS[mi]);
     li = (k + ph.length) % ph.length;
-    lbImg.src = F(ph[li]); lbImg.alt = PROJECTS[mi].title + ' – foto ' + (li+1);
+    const it = ph[li];
+    lb.classList.toggle('is-video', !!it.v);
+    if (it.v) { if (lbVid.dataset.n !== it.v) { lbVid.poster = F(it.v+'-poster'); lbVid.src = V(it.v); lbVid.dataset.n = it.v; } const pr = lbVid.play(); if (pr) pr.catch(() => {}); }
+    else { lbVid.pause(); lbImg.src = F(it.i); lbImg.alt = PROJECTS[mi].title + ' – foto ' + (li+1); }
     $('#lbCount').textContent = (li+1) + ' / ' + ph.length;
-    $('#lbCredit').textContent = PROJECTS[mi].credit || '';
+    $('#lbCredit').textContent = it.v ? '' : (PROJECTS[mi].credit || '');
     lb.classList.toggle('single', ph.length < 2);
   };
-  const lbOpenAt = k => { clearInterval(gTimer); lbFrom = document.activeElement; lbShow(k); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); lbOpen = true; setTimeout(() => $('#lbClose').focus(), 50); };
-  const lbClose = () => { lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); lbOpen = false; showPhoto(li); if (lbFrom) lbFrom.focus(); };
+  const lbOpenAt = k => { clearInterval(gTimer); $$(':scope > video', gal).forEach(v => v.pause()); lbFrom = document.activeElement; lbShow(k); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); lbOpen = true; setTimeout(() => $('#lbClose').focus(), 50); };
+  const lbClose = () => { lbVid.pause(); lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); lbOpen = false; showPhoto(li); if (lbFrom) lbFrom.focus(); };
   $('#mZoom').addEventListener('click', e => { e.stopPropagation(); lbOpenAt(gi); });
   gal.addEventListener('click', e => { if (e.target.tagName === 'IMG' && e.target.parentElement === gal) lbOpenAt(gi); });
   $('#lbClose').onclick = lbClose; $('#lbPrev').onclick = () => lbShow(li-1); $('#lbNext').onclick = () => lbShow(li+1);
   lb.addEventListener('click', e => { if (e.target === lb) lbClose(); });
   let lx = null;
-  lb.addEventListener('pointerdown', e => lx = e.clientX);
+  lb.addEventListener('pointerdown', e => lx = e.target === lbVid ? null : e.clientX);
   lb.addEventListener('pointerup', e => { if (lx === null) return; const dx = e.clientX - lx; if (Math.abs(dx) > 50) lbShow(li + (dx < 0 ? 1 : -1)); lx = null; });
-  const closeModal = () => { modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); clearInterval(gTimer); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); };
+  const closeModal = () => { $$(':scope > video', gal).forEach(v => v.pause()); modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); clearInterval(gTimer); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); };
   const go = d => { const v = visible(); const k = v.indexOf(mi); openProject(v[(k + d + v.length) % v.length]); };
   $$('.work').forEach(w => {
     w.addEventListener('click', () => openProject(+w.dataset.i));
