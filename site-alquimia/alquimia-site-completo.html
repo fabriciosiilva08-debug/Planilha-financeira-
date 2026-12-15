@@ -5,7 +5,20 @@
 <script>document.documentElement.className+=" js";setTimeout(function(){document.documentElement.classList.add("ready")},4500)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ALQUIMIA Eventos Corporativos — Transformando presença em experiência</title>
-<meta name="description" content="Mais de 25 anos transformando presença em experiência. Estratégia, planejamento, produção e gestão 360° de eventos corporativos, feiras e estandes.">
+<meta name="description" content="Alquimia Eventos Corporativos, de Caxias do Sul/RS: gestão 360° de eventos corporativos, feiras e estandes. Estratégia, planejamento, produção e operação conduzidos com visão, método e sensibilidade.">
+<meta name="theme-color" content="#070707">
+<meta name="geo.region" content="BR-RS">
+<meta name="geo.placename" content="Caxias do Sul">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="ALQUIMIA Eventos Corporativos">
+<meta property="og:title" content="ALQUIMIA Eventos Corporativos | Transformando presença em experiência">
+<meta property="og:description" content="Gestão 360° de eventos corporativos, feiras e estandes. Caxias do Sul/RS, com atuação em diferentes regiões do Brasil.">
+<!-- og:image e og:url: preencher com o endereço definitivo do site (precisam ser URLs absolutas) -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ALQUIMIA Eventos Corporativos">
+<meta name="twitter:description" content="Gestão 360° de eventos corporativos, feiras e estandes.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"ALQUIMIA Eventos Corporativos","description":"Gestão 360° de eventos corporativos, feiras e estandes.","telephone":"+55 54 99183-2301","address":{"@type":"PostalAddress","addressLocality":"Caxias do Sul","addressRegion":"RS","addressCountry":"BR"},"areaServed":"BR","sameAs":["https://instagram.com/alquimia_eventoscorp"]}</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><clipPath id='c'><rect x='21.2' width='80' height='100'/></clipPath><circle cx='50' cy='50' r='48'/><path d='M12 27.1 L58 49.6 C67 54 75.5 56.5 75.5 60.6 C75.5 64 71 64.6 66 64.6 L21.6 64.6' fill='none' clip-path='url(%23c)' stroke='%23F26B1D' stroke-width='9.4' stroke-linejoin='round'/><path d='M14.2 81.2 L42.7 26 L56.5 25.8 Q64.6 25.8 64.6 34.5 L64.6 81.2 L53.1 81.2 L53.1 37.6 L51.6 37.6 L27.1 81.2 Z' fill='%23fff'/><path d='M70 64.6 L21.6 64.6' fill='none' stroke='%23F26B1D' stroke-width='9.4'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,14 +85,11 @@ strong{font-weight:500;color:#fff}
 @keyframes fade{to{opacity:1}}
 @keyframes rise{to{opacity:1;transform:none}}
 
-/* cursor */
-.cursor,.cursor-ring{opacity:0;position:fixed;top:0;left:0;pointer-events:none;border-radius:50%}
-body.has-mouse .cursor,body.has-mouse .cursor-ring{opacity:1}
-.cursor{width:8px;height:8px;background:var(--orange);z-index:998;mix-blend-mode:difference}
-.cursor-ring{width:42px;height:42px;border:1px solid rgba(232,96,12,.5);z-index:997;transition:width .35s var(--ease),height .35s var(--ease),border-color .3s,opacity .3s}
-body.hovering .cursor-ring{width:72px;height:72px;border-color:var(--orange)}
-@media (hover:none){.cursor,.cursor-ring{display:none}}
-.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--orange),var(--blue));z-index:200}
+/* foco visível (teclado) */
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:4px}
+.skip{position:fixed;left:1rem;top:-4rem;z-index:1000;background:var(--orange);color:#000;padding:.7rem 1.2rem;border-radius:6px;font-weight:500;transition:top .3s}
+.skip:focus{top:1rem}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--orange);z-index:200}
 
 /* nav */
 .nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.4rem 0;transition:padding .4s,background .4s}
@@ -111,11 +121,11 @@ body.hovering .cursor-ring{width:72px;height:72px;border-color:var(--orange)}
 .hero-bg{position:absolute;inset:0;overflow:hidden;background:#050506;will-change:transform}
 .blob{position:absolute;border-radius:50%;opacity:.6}
 .blob.o{width:52vw;height:52vw;background:radial-gradient(circle,rgba(232,96,12,.85),rgba(232,96,12,.25) 40%,transparent 68%);right:-14vw;top:-10vw;animation:drift1 16s ease-in-out infinite alternate}
-.blob.b{width:44vw;height:44vw;background:radial-gradient(circle,rgba(31,111,255,.8),rgba(31,111,255,.2) 40%,transparent 68%);left:-16vw;bottom:-22vw;opacity:.35;animation:drift2 19s ease-in-out infinite alternate}
+.blob.b{width:44vw;height:44vw;background:radial-gradient(circle,rgba(255,255,255,.35),rgba(255,255,255,.08) 40%,transparent 68%);left:-16vw;bottom:-22vw;opacity:.2;animation:drift2 19s ease-in-out infinite alternate}
 .blob.o2{width:26vw;height:26vw;background:radial-gradient(circle,rgba(255,154,61,.8),transparent 65%);right:22vw;bottom:-8vw;opacity:.25;animation:drift2 13s ease-in-out infinite alternate-reverse}
 @keyframes drift1{to{transform:translate(-8vw,10vw) scale(1.15)}}
 @keyframes drift2{to{transform:translate(10vw,-8vw) scale(1.1)}}
-.floor{position:absolute;left:-50%;right:-50%;bottom:-10%;height:62%;transform:perspective(520px) rotateX(64deg);transform-origin:bottom;background-image:linear-gradient(rgba(95,176,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(95,176,255,.22) 1px,transparent 1px);background-size:64px 64px;animation:floor 4s linear infinite;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}
+.floor{position:absolute;left:-50%;right:-50%;bottom:-10%;height:62%;transform:perspective(520px) rotateX(64deg);transform-origin:bottom;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:64px 64px;animation:floor 7s linear infinite;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}
 @keyframes floor{to{background-position:0 64px}}
 .grain{position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero-mark{position:absolute;right:-4vw;top:50%;width:min(58vw,760px);transform:translateY(-52%);z-index:1;pointer-events:none;opacity:.9}
@@ -124,15 +134,20 @@ body.hovering .cursor-ring{width:72px;height:72px;border-color:var(--orange)}
 @keyframes glow{50%{opacity:.55}}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(5,5,6,.85) 0%,rgba(5,5,6,.35) 55%,transparent 100%),linear-gradient(180deg,transparent 70%,var(--bg))}
 .neon{position:absolute;inset:0;z-index:1;pointer-events:none;transition:transform .3s ease-out}
-.neon line,.neon path{filter:drop-shadow(0 0 6px var(--blue-glow)) drop-shadow(0 0 18px var(--blue))}
+.neon line{filter:none;opacity:.35}
 .neon .l{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.2s var(--ease) forwards}
 .neon .l2{animation-delay:.3s}.neon .l3{animation-delay:.6s}
-.neon .flick{animation:draw 2.2s .45s var(--ease) forwards,flicker 5s 3s infinite}
+
 @keyframes flicker{0%,19%,21%,23%,80%,100%{opacity:1}20%,22%{opacity:.25}}
 .hero-content{position:relative;z-index:2}
 .hero h1{font-size:clamp(3rem,9.6vw,9.2rem);margin-top:1.4rem}
 .hero h1 .line{display:block;overflow:hidden;padding:0 .05em .04em}
 .js .hero h1 .line>span{transform:translateY(110%)}
+.hero h1 .sig{color:var(--orange)}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:1.4rem;font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(1.2rem,2.2vw,1.8rem);letter-spacing:.02em}
+.hero-tags span{color:#5d5d63;transition:color .6s}
+.hero-tags span.on{color:#fff}
+.hero-tags span+span::before{content:"+";color:var(--orange);margin-right:1.4rem;font-style:normal}
 .ready .hero h1 .line>span{transform:none}
 .hero h1 .line>span{display:inline-block;transition:transform 1.2s var(--ease)}
 .loaded .hero h1 .line>span{transform:none}
@@ -309,6 +324,15 @@ html:not(.js) .reel .scene:last-of-type{display:flex}
 .skills aside p{color:var(--muted)}
 .skills aside .note{margin-top:2.5rem;padding-top:1.6rem;border-top:1px solid var(--line)}
 .skills aside .note b{color:var(--orange);font-weight:500;display:block;margin-bottom:.4rem;font-size:1.05rem}
+.fronts{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.front{padding:2rem 1.8rem;border:1px solid var(--line);border-radius:12px;background:var(--card);position:relative;transition:border-color .4s,transform .5s var(--ease)}
+.front:hover{border-color:rgba(232,96,12,.6);transform:translateY(-4px)}
+.front .n{font-family:var(--display);font-style:italic;font-weight:800;color:var(--orange);font-size:1.1rem}
+.front h3{font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(1.5rem,2.2vw,1.9rem);line-height:1;margin:.8rem 0 .9rem}
+.front p{color:var(--muted);font-size:.9rem}
+.skills .note{padding-top:1.6rem;border-top:1px solid var(--line)}
+.skills .note b{color:var(--orange);font-weight:500;display:block;margin-bottom:.4rem;font-size:1.05rem}
+.skills .note p{color:var(--muted)}
 .skill-list{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem;list-style:none;counter-reset:sk}
 .skill-list li{counter-increment:sk;display:flex;align-items:center;gap:1rem;padding:1.15rem 0;border-top:1px solid var(--line);font-size:.98rem;position:relative;transition:padding .4s var(--ease),color .3s}
 .skill-list li::before{content:counter(sk,decimal-leading-zero);font-family:var(--display);font-style:italic;font-weight:800;color:#4a4a50;font-size:1rem;transition:color .3s}
@@ -357,6 +381,16 @@ html:not(.js) .reel .scene:last-of-type{display:flex}
 .work .plus{position:absolute;top:1.1rem;right:1.1rem;width:44px;height:44px;border-radius:50%;background:var(--orange);color:#000;display:grid;place-items:center;font-size:1.5rem;transform:scale(0) rotate(-90deg);transition:transform .5s var(--ease)}
 .work:hover .plus{transform:none}
 .work.hide{display:none}
+.work .plus{width:auto;padding:0 1rem;border-radius:100px;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;height:36px}
+@media (hover:none),(max-width:860px){.work .plus{transform:none}.work .info p{max-height:80px;opacity:1;margin-top:.5rem}}
+.work:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.port-quote{font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(1.8rem,3.6vw,3.2rem);line-height:1;margin-top:3rem;max-width:900px}
+.m-sec{margin-bottom:1rem}
+.m-sec h4{font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--orange);font-weight:500;margin-bottom:.3rem}
+.m-sec p{color:#bdbdc2;font-size:.9rem}
+.m-fronts{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
+.m-fronts span{font-size:.72rem;padding:.3rem .7rem;border:1px solid var(--line);border-radius:100px;color:#ddd}
+.m-note{font-size:.74rem;color:#7d7d83;border-left:2px solid var(--orange);padding-left:.8rem;margin:.4rem 0 1.2rem}
 
 /* modal projeto */
 .modal{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.9);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:2vw;opacity:0;pointer-events:none;transition:opacity .4s}
@@ -428,7 +462,9 @@ html:not(.js) .reel .scene:last-of-type{display:flex}
 .contact h2 em{font-style:inherit;color:#fff}
 .contact .eyebrow{color:#0a0a0a}.contact .eyebrow::before{background:#0a0a0a}
 .contact-info>p{font-size:1.05rem;max-width:440px;margin-bottom:2rem;font-weight:400}
-.contact-person{font-weight:600;font-size:1.1rem;margin-bottom:.4rem}
+.contact-person{font-weight:600;font-size:1.1rem;margin-bottom:.2rem}
+.contact-place{font-size:.88rem;font-weight:400;margin-bottom:.6rem}
+.chips button[aria-pressed]{}
 .contact-links a{display:flex;align-items:center;gap:1rem;padding:1.05rem 0;border-bottom:1px solid rgba(0,0,0,.2);font-weight:500;transition:padding .4s var(--ease)}
 .contact-links a:hover{padding-left:.8rem}
 .contact-links a small{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;opacity:.7;width:90px}
@@ -486,10 +522,12 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
   .hero-badge{display:none}
   .hero-mark{width:95vw;right:-30vw;top:58%;opacity:.55}
   .rating{text-align:left}
+  .fronts{grid-template-columns:1fr 1fr}
 }
 @media (max-width:600px){
   .steps{grid-template-columns:1fr}
   .skill-list{grid-template-columns:1fr}
+  .fronts{grid-template-columns:1fr}
   .grid{grid-auto-rows:230px}
   .work,.work.w-tall,.work.w-wide,.work.w-lg,.work.w-full{grid-column:span 12;grid-row:span 1}
   .row2{grid-template-columns:1fr}
@@ -532,8 +570,7 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
   </div>
 </div>
 
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
 <div class="progress" id="progress"></div>
 
 <header class="nav" id="nav">
@@ -541,29 +578,30 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
     <a href="#top" class="logo" aria-label="Alquimia Eventos Corporativos"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="alquimia-logo.png" alt="ALQUIMIA Eventos Corporativos"></a>
     <nav>
       <ul>
-        <li><a href="#essencia">Essência</a></li>
-        <li><a href="#fundadora">Quem somos</a></li>
+        <li><a href="#quem-somos">Quem somos</a></li>
+        <li><a href="#o-que-fazemos">O que fazemos</a></li>
         <li><a href="#processo">Como trabalhamos</a></li>
         <li><a href="#projetos">Projetos</a></li>
         <li><a href="#depoimentos">Depoimentos</a></li>
       </ul>
     </nav>
     <a href="#contato" class="btn btn-primary btn-nav"><span>Vamos conversar</span></a>
-    <button class="burger" id="burger" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#essencia">Essência</a>
-  <a href="#fundadora">Quem somos</a>
+  <a href="#quem-somos">Quem somos</a>
+  <a href="#o-que-fazemos">O que fazemos</a>
   <a href="#processo">Como trabalhamos</a>
   <a href="#projetos">Projetos</a>
   <a href="#depoimentos">Depoimentos</a>
-  <a href="#contato" class="orange">Contato</a>
+  <a href="#contato" class="orange">Vamos conversar</a>
   <div class="mm-foot">@alquimia_eventoscorp · (54) 99183-2301</div>
 </div>
 
 <main id="top">
+<span id="conteudo"></span>
 
 <!-- HERO -->
 <section class="hero" id="hero">
@@ -574,22 +612,23 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
     <path class="mr" clip-path="url(#hm-clip)" d="M12 27.1 L58 49.6 C67 54 75.5 56.5 75.5 60.6 C75.5 64 71 64.6 66 64.6 L21.6 64.6"/>
   </svg>
   <svg class="neon" id="neon" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <line class="l" x1="980" y1="-20" x2="1460" y2="520" stroke="#5FB0FF" stroke-width="3"/>
-    <line class="l l2 flick" x1="1120" y1="-20" x2="1460" y2="360" stroke="#5FB0FF" stroke-width="2"/>
+    <line class="l" x1="980" y1="-20" x2="1460" y2="520" stroke="#ffffff" stroke-width="1.5"/>
+    <line class="l l2" x1="1120" y1="-20" x2="1460" y2="360" stroke="#ffffff" stroke-width="1"/>
     <path class="l l3" d="M-20 780 L420 620 L760 660" fill="none" stroke="#E8600C" stroke-width="3" style="filter:drop-shadow(0 0 8px #E8600C)"/>
   </svg>
   <div class="container hero-content">
-    <span class="eyebrow reveal in">Eventos corporativos · Feiras · Estandes</span>
+    <span class="eyebrow reveal in">Gestão 360° de eventos corporativos, feiras e estandes</span>
     <h1 class="display">
       <span class="line"><span>Transformando</span></span>
       <span class="line"><span class="outline">presença em</span></span>
-      <span class="line"><span class="rotator" id="rotator"><b class="on">experiência.</b><b>conexão.</b><b>negócios.</b><b>resultado.</b></span></span>
+      <span class="line"><span class="sig">experiência.</span></span>
     </h1>
+    <p class="hero-tags" id="heroTags" aria-label="Conexão, negócios e resultados"><span class="on">Conexão</span><span>Negócios</span><span>Resultados</span></p>
     <div class="hero-sub">
-      <p>Toda experiência começa muito antes do primeiro convidado chegar. Da estratégia à operação, assumimos a complexidade dos bastidores para entregar tranquilidade a quem investe e uma experiência memorável a quem participa.</p>
+      <p>Toda experiência começa muito antes de o primeiro convidado chegar. Da estratégia à operação, assumimos a complexidade dos bastidores para transformar os objetivos de cada marca em experiências que geram valor.</p>
       <div class="btns">
-        <a href="#contato" class="btn btn-primary magnetic"><span>Fale com a gente</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="#projetos" class="btn btn-ghost magnetic"><span>Ver projetos</span></a>
+        <a href="#contato" class="btn btn-primary"><span>Vamos conversar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#projetos" class="btn btn-ghost"><span>Conheça nossos projetos</span></a>
       </div>
     </div>
   </div>
@@ -615,7 +654,7 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
     <div class="scene" data-d="1400"><img class="full" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="fotos/venice-encontro.jpg" alt=""><div class="big pop">Sensibilidade.</div></div>
     <div class="scene bg-white" data-d="1700"><div class="mid boxed pop">Isso é</div><div class="big rise dl3" style="color:var(--orange);margin-top:.15em">Alquimia.</div></div>
     <div class="scene" data-d="1200"><div class="mid caret" data-type="Então…" style="color:var(--orange)">Então…</div></div>
-    <div class="scene bg-light" data-d="4200"><div class="big rise" style="color:var(--orange)">Vamos<br>transformar<br>juntos?</div><a href="#contato" class="btn btn-primary reel-cta rise dl4"><span>Fale com a gente</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="scene bg-light" data-d="4200"><div class="big rise" style="color:var(--orange)">Vamos<br>transformar<br>juntos?</div><a href="#contato" class="btn btn-primary reel-cta rise dl4"><span>Vamos conversar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   <div class="reel-ui"><div class="reel-bar" id="reelBar"></div><button class="reel-btn" id="reelBtn" aria-label="Pausar">❚❚</button></div>
 </section>
 
@@ -629,33 +668,14 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
   <div class="marquee rev"><div class="marquee-track" id="mq2"><div class="brand" title="Randon Compasi"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="logos/randon-compasi.png" alt="Randon Compasi"></div><div class="brand" title="Randon Redemil"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="logos/randon-redemil.png" alt="Randon Redemil"></div><div class="brand" title="Randon Venice"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="logos/randon-venice.png" alt="Randon Venice"></div><div class="brand" title="RAR Agro &amp; Indústria"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="logos/rar.png" alt="RAR Agro &amp; Indústria"></div><div class="brand" title="Rasip Agro"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="logos/rasip-agro.png" alt="Rasip Agro"></div><div class="brand" title="Steffenon Alimentos"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="logos/steffenon.png" alt="Steffenon Alimentos"></div><div class="brand" title="Racon Consórcios"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="logos/racon.png" alt="Racon Consórcios"></div><div class="brand" title="Rands Soluções Financeiras"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="logos/rands.png" alt="Rands Soluções Financeiras"></div><div class="brand" title="Randon Compasi"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="logos/randon-compasi.png" aria-hidden="true" alt="Randon Compasi"></div><div class="brand" title="Randon Redemil"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="logos/randon-redemil.png" aria-hidden="true" alt="Randon Redemil"></div><div class="brand" title="Randon Venice"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="logos/randon-venice.png" aria-hidden="true" alt="Randon Venice"></div><div class="brand" title="RAR Agro &amp; Indústria"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="logos/rar.png" aria-hidden="true" alt="RAR Agro &amp; Indústria"></div><div class="brand" title="Rasip Agro"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="logos/rasip-agro.png" aria-hidden="true" alt="Rasip Agro"></div><div class="brand" title="Steffenon Alimentos"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="logos/steffenon.png" aria-hidden="true" alt="Steffenon Alimentos"></div><div class="brand" title="Racon Consórcios"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="logos/racon.png" aria-hidden="true" alt="Racon Consórcios"></div><div class="brand" title="Rands Soluções Financeiras"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="logos/rands.png" aria-hidden="true" alt="Rands Soluções Financeiras"></div></div></div>
 </section>
 
-<!-- ANTES DO PRIMEIRO CONVIDADO -->
-<section class="section" id="essencia">
-  <div class="container before">
-    <div class="lines" id="lines">
-      <p>Começa na escuta.</p>
-      <p>Na compreensão dos objetivos.</p>
-      <p>Na construção da estratégia.</p>
-      <p>No cuidado com cada detalhe.</p>
-    </div>
-    <aside>
-      <span class="eyebrow">Antes do primeiro convidado</span>
-      <h2 class="display">Toda experiência começa <span class="orange">muito antes.</span></h2>
-      <p>Ela nasce das ideias. Ganha forma no planejamento. Cresce através das pessoas. E se transforma em algo único quando tudo acontece em perfeita sintonia.</p>
-      <p>Nas conexões que acontecem antes mesmo do evento existir. Porque, quando as portas se abrem, a experiência já começou há muito tempo.</p>
-    </aside>
-    <p class="final reveal">É nessa transformação que a <span class="orange">Alquimia atua.</span></p>
-  </div>
-</section>
-
-<!-- POR QUE ALQUIMIA -->
-<section class="section why" id="porque">
+<!-- QUEM SOMOS -->
+<section class="section why" id="quem-somos">
   <div class="container why-grid">
     <div class="copy">
-      <span class="eyebrow reveal">Por que Alquimia?</span>
+      <span class="eyebrow reveal">Quem somos</span>
       <h2 class="display reveal d1">Alquimia é <span class="orange">transformação.</span></h2>
-      <p class="reveal d2">Ao longo da história, a alquimia representou a busca por unir diferentes elementos para criar algo novo, valioso e significativo. É desse conceito que nasce a nossa essência.</p>
-      <p class="reveal d2">Em cada projeto, estratégia, criatividade, planejamento, pessoas, fornecedores, tecnologia e expectativas precisam trabalhar em sintonia. Nosso papel é transformar a complexidade dos bastidores em uma experiência que faça sentido para quem participa e gere valor para quem investe.</p>
+      <p class="reveal d2">A alquimia sempre representou a busca por unir diferentes elementos para criar algo novo e valioso. É desse conceito que nasce a nossa essência.</p>
+      <p class="reveal d2">Em cada projeto, estratégia, criatividade, planejamento, pessoas, fornecedores e tecnologia precisam trabalhar em sintonia. Nosso papel é transformar a complexidade dos bastidores em uma experiência que faça sentido para quem participa e gere valor para quem investe.</p>
     </div>
     <div class="reveal d1">
       <ul class="transform-list" id="tlist">
@@ -664,13 +684,12 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
         <li><span class="from">Complexidade</span><span class="arrow"></span><span class="to">fluidez.</span></li>
         <li><span class="from">Planejamento</span><span class="arrow"></span><span class="to">resultado.</span></li>
       </ul>
-      <p class="tag">A arte de transformar complexidade em experiência. <span class="orange">Isso é Alquimia.</span></p>
     </div>
   </div>
 </section>
 
 <!-- FUNDADORA -->
-<section class="section" id="fundadora">
+<section class="section" id="fundadora" style="padding-top:0;background:var(--bg-2)">
   <div class="container founder">
     <figure class="founder-photo reveal">
       <img id="founderImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="fotos/fundadora.jpg" alt="Andréia Marcon, fundadora da Alquimia Eventos Corporativos">
@@ -679,11 +698,32 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
     <div>
       <span class="eyebrow reveal">A experiência que deu origem à Alquimia</span>
       <div class="years reveal d1"><b><span class="count" data-to="25">0</span>+</b><span>anos de<br>experiência</span></div>
-      <p class="lead reveal d1" style="margin-bottom:1.2rem">Mais de 25 anos transformados em uma forma própria de fazer eventos.</p>
+      <p class="lead reveal d1" style="margin-bottom:1.2rem">Mais de 25 anos traduzidos em uma forma própria de conduzir eventos.</p>
       <p class="reveal d2">À frente da empresa está <strong>Andréia Marcon</strong>, profissional formada em Relações Públicas, que encontrou nos eventos uma das expressões mais completas daquilo em que acredita: relacionamento, estratégia, pessoas e experiência.</p>
       <p class="reveal d2">Ao longo dessa trajetória, diferentes projetos, segmentos, desafios e contextos construíram um repertório que hoje orienta a forma de pensar e atuar da Alquimia: uma atuação próxima, consultiva e profundamente comprometida com cada entrega.</p>
       <p class="reveal d3">Porque experiência, para nós, não significa apenas saber o que fazer. Significa saber:</p>
       <div class="verbs reveal d3"><span>ouvir</span><span>antecipar</span><span>conectar</span><span>decidir</span><span>cuidar</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE FAZEMOS -->
+<section class="section skills" id="o-que-fazemos">
+  <div class="container">
+    <div class="skills-grid" style="margin-bottom:3rem">
+      <div>
+        <span class="eyebrow reveal">O que fazemos</span>
+        <h2 class="display reveal d1">Estratégia na condução. <span class="orange">Consistência na execução.</span></h2>
+      </div>
+      <div class="note reveal d2" style="align-self:end"><b>Não trabalhamos com uma fórmula pronta.</b><p>Construímos a estrutura necessária para cada projeto, reunindo pessoas, parceiros e soluções em torno de um mesmo objetivo, sob uma única gestão.</p></div>
+    </div>
+    <div class="fronts">
+      <article class="front reveal d1"><span class="n">01</span><h3>Estratégia e gestão</h3><p>Assessoria, planejamento, curadoria de fornecedores, gestão de investimentos e cronogramas, e gestão financeira do projeto.</p></article>
+      <article class="front reveal d2"><span class="n">02</span><h3>Arquitetura e experiência de marca</h3><p>Estandes, cenografia, comunicação visual, ambientação e paisagismo.</p></article>
+      <article class="front reveal d3"><span class="n">03</span><h3>Hospitalidade e relacionamento</h3><p>Alimentos e bebidas, recepção, credenciamento e atendimento.</p></article>
+      <article class="front reveal d1"><span class="n">04</span><h3>Tecnologia e infraestrutura</h3><p>Audiovisual, iluminação, conectividade e soluções técnicas.</p></article>
+      <article class="front reveal d2"><span class="n">05</span><h3>Operação e gestão técnica</h3><p>Equipes, logística, segurança, limpeza, documentação e exigências regulatórias.</p></article>
+      <article class="front reveal d3"><span class="n">06</span><h3>Pós-evento</h3><p>Encerramento operacional, consolidação das entregas e dos resultados.</p></article>
     </div>
   </div>
 </section>
@@ -724,40 +764,14 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
       <div class="step"><div class="dot">02</div><h4>Estratégia</h4><p>Transformamos necessidades em direcionamento e fazemos escolhas coerentes com os objetivos do projeto.</p></div>
       <div class="step"><div class="dot">03</div><h4>Planejamento</h4><p>Organizamos recursos, fornecedores, cronogramas, investimentos, responsabilidades e contingências.</p></div>
       <div class="step"><div class="dot">04</div><h4>Produção</h4><p>Mobilizamos as diferentes frentes para transformar o planejamento em realidade.</p></div>
-      <div class="step"><div class="dot">05</div><h4>Operação</h4><p>Acompanhamos cada etapa de perto, antecipando necessidades e garantindo fluidez e segurança.</p></div>
+      <div class="step"><div class="dot">05</div><h4>Operação</h4><p>Conduzimos e supervisionamos cada etapa da operação, antecipando necessidades e cuidando da fluidez e da segurança.</p></div>
       <div class="step"><div class="dot">06</div><h4>Resultado</h4><p>Entregamos um projeto coerente com seus objetivos, com as pessoas e com o investimento realizado.</p></div>
     </div>
   </div>
 </section>
 
-<!-- COMPETÊNCIAS -->
-<section class="section skills" id="competencias">
-  <div class="container skills-grid">
-    <aside>
-      <span class="eyebrow reveal">O que faz tudo acontecer</span>
-      <h2 class="display reveal d1">Estratégia na condução. <span class="orange">Consistência na execução.</span></h2>
-      <p class="reveal d2">Cada projeto exige uma combinação diferente de competências.</p>
-      <div class="note reveal d3"><b>Não trabalhamos com uma fórmula pronta.</b><p>Construímos a estrutura necessária para cada projeto, reunindo pessoas, parceiros e soluções em torno de um mesmo objetivo.</p></div>
-    </aside>
-    <ul class="skill-list reveal d1">
-      <li>Estratégia e planejamento</li>
-      <li>Criação e experiência de marca</li>
-      <li>Produção e gestão de fornecedores</li>
-      <li>Estandes e cenografia</li>
-      <li>Audiovisual e tecnologia</li>
-      <li>Hospitalidade e A&amp;B</li>
-      <li>Recepção e credenciamento</li>
-      <li>Equipes operacionais</li>
-      <li>Logística</li>
-      <li>Gestão técnica e regulatória</li>
-      <li>Acompanhamento financeiro</li>
-      <li>Operação e pós-evento</li>
-    </ul>
-  </div>
-</section>
-
 <!-- NÚMEROS -->
-<section class="container" aria-label="Números">
+<section class="container" aria-label="Alguns números da nossa trajetória">
   <div class="stats">
     <div class="stat reveal"><b><span class="count" data-to="25">0</span><i>+</i></b><span>anos de experiência</span><small>em eventos corporativos</small></div>
     <div class="stat reveal d1"><b><i>+</i><span class="count" data-to="15">0</span> mil</b><span>pessoas recebidas</span><small>Randon · FENATRAN 2026</small></div>
@@ -771,7 +785,7 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
   <svg class="promise-a" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg>
   <div class="container">
     <span class="eyebrow reveal">Nossa promessa</span>
-    <p class="pre reveal d1" style="margin-top:1.4rem">Você cuida do seu negócio.</p>
+    <p class="pre reveal d1" style="margin-top:1.4rem">Você foca no seu negócio.</p>
     <h2 class="display reveal d2">Nós cuidamos<br><span class="orange">do seu evento.</span></h2>
     <p class="reveal d3">Do primeiro briefing à última entrega. Dos grandes direcionamentos aos detalhes que quase ninguém percebe, mas que fazem toda a diferença.</p>
   </div>
@@ -784,7 +798,7 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
       <div>
         <span class="eyebrow reveal">Experiência que se comprova</span>
         <h2 class="display h2 reveal d1" style="margin-top:1rem">Projetos que traduzem nossa <span class="orange">forma de trabalhar.</span></h2>
-        <p class="reveal d2">Diferentes formatos. Diferentes públicos. Diferentes objetivos. O que permanece é a forma como conduzimos cada projeto. Clique para conhecer cada um.</p>
+        <p class="reveal d2">Diferentes formatos. Diferentes públicos. Diferentes objetivos. O que permanece é a forma como conduzimos cada projeto. Toque em um projeto para ver o case completo.</p>
       </div>
       <div class="filters reveal d2" id="filters">
         <button class="on" data-f="all">Todos</button>
@@ -794,6 +808,7 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
       </div>
     </div>
     <div class="grid" id="grid"></div>
+    <p class="port-quote reveal">A forma como uma marca recebe também <span class="orange">comunica quem ela é.</span></p>
   </div>
 </section>
 
@@ -844,13 +859,14 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
       <h2 class="display">Vamos falar sobre o seu <em>próximo projeto?</em></h2>
       <p>Conte para a gente o que o seu evento precisa gerar. A partir dessa intenção, construímos a solução mais adequada para a sua marca.</p>
       <div class="contact-person">Andréia Marcon</div>
+      <p class="contact-place">Caxias do Sul/RS · atuação em diferentes regiões do Brasil</p>
       <div class="contact-links">
         <a href="https://wa.me/5554991832301" target="_blank" rel="noopener"><small>WhatsApp</small><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.6-1.3a.4.4 0 000-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 001.8-1.3 2.2 2.2 0 00.1-1.3c0-.1-.2-.2-.4-.3z"/></svg>(54) 99183-2301</a>
         <a href="https://instagram.com/alquimia_eventoscorp" target="_blank" rel="noopener"><small>Instagram</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@alquimia_eventoscorp</a>
         <a href="https://abrir.link/CMDeX" target="_blank" rel="noopener"><small>Links</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>abrir.link/CMDeX</a>
       </div>
     </div>
-    <form id="form" novalidate>
+    <form id="form" novalidate aria-label="Conte sobre o seu evento">
       <h3>Conte sobre o seu evento</h3>
       <div class="row2">
         <div class="field"><input id="f-nome" placeholder=" " required><label for="f-nome">Seu nome</label></div>
@@ -860,22 +876,24 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
       <div class="chips" id="chips">
         <button type="button">Aproximar pessoas</button>
         <button type="button">Fortalecer a marca</button>
-        <button type="button" class="on">Gerar negócios</button>
+        <button type="button">Gerar negócios</button>
         <button type="button">Compartilhar conhecimento</button>
         <button type="button">Celebrar uma trajetória</button>
         <button type="button">Construir relacionamento</button>
       </div>
       <span class="chips-label">Formato</span>
       <div class="chips" id="chips2">
-        <button type="button" class="on">Feira / Estande</button>
+        <button type="button">Feira / Estande</button>
         <button type="button">Celebração corporativa</button>
         <button type="button">Evento institucional</button>
         <button type="button">Encontro com clientes</button>
         <button type="button">Painel / Conteúdo</button>
+        <button type="button">Ainda estou definindo o projeto</button>
       </div>
       <div class="field"><textarea id="f-msg" rows="3" placeholder=" "></textarea><label for="f-msg">Data, cidade, número de convidados…</label></div>
       <button class="btn btn-primary" type="submit"><span>Enviar pelo WhatsApp</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <p class="hint">Abriremos o WhatsApp com a sua mensagem pronta para envio.</p>
+      <p class="hint">Abriremos o WhatsApp com a sua mensagem pronta para você revisar e enviar. Se preferir, fale direto pelo WhatsApp, sem preencher nada.</p>
+      <p class="hint privacy">Privacidade: este site não armazena seus dados. As informações seguem apenas na mensagem que você envia pelo WhatsApp.</p>
     </form>
   </div>
 </section>
@@ -889,8 +907,8 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
         <p>Transformando presença em experiência. Estratégia, planejamento e gestão 360° de eventos corporativos.</p>
       </div>
       <nav>
-        <div><h6>Navegação</h6><a href="#essencia">Essência</a><a href="#fundadora">Quem somos</a><a href="#processo">Como trabalhamos</a><a href="#projetos">Projetos</a></div>
-        <div><h6>Contato</h6><a href="https://wa.me/5554991832301" target="_blank" rel="noopener">(54) 99183-2301</a><a href="https://instagram.com/alquimia_eventoscorp" target="_blank" rel="noopener">@alquimia_eventoscorp</a></div>
+        <div><h6>Navegação</h6><a href="#quem-somos">Quem somos</a><a href="#o-que-fazemos">O que fazemos</a><a href="#processo">Como trabalhamos</a><a href="#projetos">Projetos</a><a href="#depoimentos">Depoimentos</a></div>
+        <div><h6>Contato</h6><span style="color:#cfcfcf">Caxias do Sul/RS</span><a href="https://wa.me/5554991832301" target="_blank" rel="noopener">(54) 99183-2301</a><a href="https://instagram.com/alquimia_eventoscorp" target="_blank" rel="noopener">@alquimia_eventoscorp</a></div>
       </nav>
     </div>
     <div class="copy">
@@ -905,7 +923,7 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
 </a>
 
 <!-- MODAL DE PROJETO -->
-<div class="modal" id="modal" aria-hidden="true">
+<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <button class="m-close" id="mClose" aria-label="Fechar">✕</button>
   <div class="modal-box">
     <div class="m-gallery" id="mGallery"><div class="m-thumbs" id="mThumbs"></div></div>
@@ -915,7 +933,7 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
       <div class="headline" id="mHead"></div>
       <div id="mDesc"></div>
       <div class="m-stats" id="mStats"></div>
-      <a class="pill" href="https://instagram.com/alquimia_eventoscorp" target="_blank" rel="noopener">Assista no Instagram</a>
+      <a class="pill" id="mIg" href="https://instagram.com/alquimia_eventoscorp" target="_blank" rel="noopener">Ver mais no Instagram</a>
       <div class="m-nav"><button id="mPrev">← Anterior</button><button id="mNext">Próximo →</button></div>
     </div>
   </div>
@@ -933,57 +951,84 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
     {cat:'feiras', size:'w-lg', title:'Randon | FENATRAN 2026', type:'Estande e Gestão 360°',
      cover:'randon-carreta', photos:[],
      head:'Uma marca do tamanho da sua história precisava de um espaço <em>à altura.</em>',
-     desc:['Na 25ª FENATRAN, a maior feira de transporte rodoviário de cargas da América Latina, a Randon precisava traduzir em um único espaço sua trajetória, sua força no mercado e sua visão para o futuro da mobilidade.',
-           'Conduzimos o projeto de ponta a ponta: do briefing para a montadora à operação dos cinco dias de feira. Arquitetura, comunicação, exposição dos implementos, hospitalidade, recepção, equipes, fornecedores e gestão técnica integrados em uma única entrega.'],
+     ctx:'25ª FENATRAN, a maior feira de transporte rodoviário de cargas da América Latina.',
+     desafio:'Traduzir em um único espaço a trajetória da Randon, sua força no mercado e sua visão para o futuro da mobilidade, recebendo um grande fluxo de público ao longo de cinco dias.',
+     atuacao:'Gestão do projeto de ponta a ponta: do briefing para a montadora à operação dos cinco dias de feira, integrando todas as frentes em uma única condução.',
+     entrega:'Um estande que expôs os implementos, recebeu clientes e parceiros com hospitalidade e funcionou como ambiente de relacionamento e negócios.',
+     fronts:['Arquitetura e comunicação','Exposição dos implementos','Hospitalidade','Recepção','Equipes','Fornecedores','Gestão técnica'],
+     parceiros:'Montagem e execução técnica do estande realizadas por montadora parceira, sob gestão da Alquimia.',
      stats:[['+15 mil','pessoas recebidas'],['1.372 m²','de estande'],['5 dias','de operação']]},
     {cat:'feiras', size:'w-tall', title:'Autopeças Randoncorp | FENATRAN 2026', type:'Arquitetura de Marca e Gestão 360°',
      cover:'randoncorp-estande', photos:[],
      head:'Cinco marcas. <em>Uma única narrativa.</em>',
-     desc:['O desafio era reunir Master Freios, Suspensys, JOST, Castertech e Frasle Mobility em um só ambiente, sem a leitura de estandes independentes, com a Randoncorp como a marca que une todas.',
-           'Arquitetura corporativa, iluminação cênica, produtos com destaque individual e um centro de negócios com salas de reunião e lounge transformaram o espaço em uma vitrine de tecnologia e relacionamento.'],
+     ctx:'FENATRAN 2026, com as marcas de autopeças da Randoncorp reunidas em um só ambiente.',
+     desafio:'Reunir Master Freios, Suspensys, JOST, Castertech e Frasle Mobility sem a leitura de estandes independentes, com a Randoncorp como a marca que une todas.',
+     atuacao:'Gestão 360° do projeto: direcionamento da arquitetura corporativa, da comunicação e da operação, coordenando fornecedores e equipes.',
+     entrega:'Arquitetura corporativa, iluminação cênica, produtos com destaque individual e um centro de negócios com salas de reunião e lounge.',
      stats:[['5','marcas em um só espaço'],['360°','gestão completa']]},
     {cat:'celebracao', size:'w-wide', title:'Master 40 anos', type:'Celebração Corporativa',
      cover:'master40-grupo', photos:[],
      head:'Uma história de 40 anos merecia mais do que uma <em>comemoração.</em>',
-     desc:['Um projeto construído para celebrar uma trajetória, valorizar pessoas e transformar diferentes momentos em uma única experiência.',
-           'A complexidade estava nos bastidores: múltiplos ambientes e frentes acontecendo simultaneamente, fornecedores, equipes, programação e convidados. Nosso trabalho foi orquestrar essa complexidade para que o convidado pudesse simplesmente viver a experiência.'],
+     ctx:'Celebração dos 40 anos da Master, com colaboradores, convidados e parceiros.',
+     desafio:'Múltiplos ambientes e frentes acontecendo ao mesmo tempo: fornecedores, equipes, programação e convidados.',
+     atuacao:'Orquestração dos bastidores, da programação à operação, para que cada momento acontecesse no tempo certo.',
+     entrega:'Um projeto construído para celebrar uma trajetória e valorizar pessoas, em que o convidado pôde simplesmente viver a experiência.',
      stats:[['700','convidados']]},
     {cat:'relacionamento', size:'w-wide', title:'Compasi | Painel Econômico', type:'Conteúdo, Conhecimento e Conexão',
      cover:'compasi-painel', photos:[],
      head:'Há encontros em que a experiência acontece <em>através das ideias.</em>',
-     desc:['Projetos em que conteúdo, convidados, ambiente e dinâmica precisam favorecer conhecimento, reflexão e troca.',
-           'Mais do que produzir uma programação, nosso papel é criar as condições para que boas conversas aconteçam e o conteúdo chegue às pessoas com relevância.'],
+     ctx:'Encontro de conteúdo promovido pela Compasi para clientes e públicos estratégicos.',
+     desafio:'Fazer com que conteúdo, convidados, ambiente e dinâmica favorecessem conhecimento, reflexão e troca.',
+     atuacao:'Planejamento e condução do encontro, do ambiente à dinâmica do palco.',
+     entrega:'Condições para que boas conversas acontecessem e o conteúdo chegasse às pessoas com relevância.',
      stats:[]},
     {cat:'feiras', size:'w-tall', title:'APAS Show | RAR', type:'Feira de Negócios e Experiência de Marca',
      cover:'rar-escada', photos:[],
      head:'Em uma feira, presença não basta. <em>É preciso fazer sentido.</em>',
-     desc:['Na APAS Show, o espaço precisava traduzir a marca, receber pessoas, favorecer relacionamentos e funcionar como ambiente de negócios.',
-           'Da concepção à operação, cada escolha foi pensada para equilibrar identidade, funcionalidade, hospitalidade e experiência, criando um ambiente propício para relacionamento e negócios.'],
+     ctx:'APAS Show, uma das principais feiras do setor supermercadista.',
+     desafio:'Um espaço que traduzisse a marca, recebesse pessoas, favorecesse relacionamentos e funcionasse como ambiente de negócios.',
+     atuacao:'Da concepção à operação, com escolhas que equilibraram identidade, funcionalidade e hospitalidade.',
+     entrega:'Um ambiente propício para relacionamento e negócios, com os produtos em evidência.',
      stats:[]},
     {cat:'celebracao', size:'', title:'Compasi | Inauguração', type:'Evento Institucional',
      cover:'compasi-inauguracao', photos:[],
      head:'Mais do que inaugurar um novo espaço, celebrar a dimensão de uma <em>trajetória.</em>',
-     desc:['A inauguração da Compasi foi concebida como um marco na história da empresa: um momento para apresentar sua estrutura, traduzir a dimensão do negócio e compartilhar essa conquista com clientes, parceiros e públicos estratégicos.'],
+     ctx:'Inauguração da nova estrutura da Compasi.',
+     desafio:'Apresentar a estrutura e traduzir a dimensão do negócio para clientes, parceiros e públicos estratégicos.',
+     atuacao:'Concepção e gestão do evento como um marco na história da empresa, incluindo a hospitalidade e a gastronomia.',
+     entrega:'Um momento para compartilhar essa conquista com quem faz parte dela.',
      stats:[]},
     {cat:'feiras', size:'', title:'Agrotins | Randon Redemil', type:'Feira e Agronegócio',
      cover:'redemil-agrotins', photos:[],
      head:'Presença de marca em um dos principais encontros do <em>agronegócio.</em>',
-     desc:['Presença de marca em um dos principais encontros do agronegócio do Tocantins, reunindo operação, relacionamento e presença comercial em um ambiente de negócios.'],
+     ctx:'Agrotins, um dos principais encontros do agronegócio do Tocantins (edições 2025 e 2026).',
+     desafio:'Garantir presença comercial e relacionamento em um ambiente de negócios distante da sede.',
+     atuacao:'Gestão do estande e da operação, reunindo relacionamento e presença comercial.',
+     entrega:'Um espaço de negócios preparado para receber clientes e gerar aproximação.',
      stats:[]},
     {cat:'relacionamento', size:'', title:'Expointer 2026 | Racon', type:'Relacionamento e Experiência de Marca',
      cover:'racon-expointer', photos:[],
      head:'Aproximar a marca de seus públicos em um ambiente <em>relevante.</em>',
-     desc:['Uma operação pensada para aproximar a marca de seus públicos em um dos ambientes mais relevantes do agronegócio brasileiro.'],
+     ctx:'Expointer 2026, um dos ambientes mais relevantes do agronegócio brasileiro.',
+     desafio:'Aproximar a marca de seus públicos em meio ao grande movimento da feira.',
+     atuacao:'Assessoria e execução do projeto para a feira, com gestão 360°.',
+     entrega:'Uma operação pensada para receber e se relacionar com os públicos da marca.',
      stats:[]},
     {cat:'feiras', size:'', title:'Transposul | Rands', type:'Feira Setorial',
      cover:'rands-transposul', photos:[],
      head:'Relacionamento e aproximação com o mercado de <em>transporte e logística.</em>',
-     desc:['Presença corporativa voltada ao relacionamento com clientes e à aproximação com o mercado de transporte e logística.'],
+     ctx:'Transposul, feira do setor de transporte e logística.',
+     desafio:'Uma presença corporativa voltada ao relacionamento com clientes.',
+     atuacao:'Gestão do espaço e da operação durante a feira.',
+     entrega:'Aproximação com o mercado de transporte e logística.',
      stats:[]},
     {cat:'relacionamento', size:'w-full', title:'Randon Venice | Encontro com clientes', type:'Relacionamento e Hospitalidade Corporativa',
      cover:'venice-encontro', photos:[],
      head:'Hospitalidade e atenção aos detalhes como parte da <em>experiência.</em>',
-     desc:['Um encontro pensado para receber, aproximar e fortalecer relações com clientes em uma atmosfera mais intimista, onde hospitalidade e atenção aos detalhes fizeram parte da experiência.'],
+     ctx:'Encontro com clientes da Randon Venice.',
+     desafio:'Receber, aproximar e fortalecer relações em uma atmosfera mais intimista.',
+     atuacao:'Planejamento e condução do encontro, do ambiente à hospitalidade.',
+     entrega:'Um encontro em que hospitalidade e atenção aos detalhes fizeram parte da experiência.',
      stats:[]}
   ];
 
@@ -994,7 +1039,7 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
     document.body.classList.remove('loading');
     document.body.classList.add('loaded');
   };
-  setTimeout(start, reduce ? 0 : 1500);
+  setTimeout(start, reduce ? 0 : 700);
   $('#year').textContent = new Date().getFullYear();
 
   /* ---------- filme de abertura: cenas em sequência, estilo stories ---------- */
@@ -1045,25 +1090,11 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
   }
 
   /* ---------- rotator ---------- */
-  const words = $$('#rotator b'); let wi = 0;
-  setInterval(() => { words[wi].classList.remove('on'); wi = (wi+1)%words.length; words[wi].classList.add('on'); }, 2600);
-
-  /* ---------- cursor ---------- */
-  const cur = $('#cursor'), ring = $('#cursorRing');
-  let mx = -100, my = -100, rx = mx, ry = my;
-  addEventListener('mousemove', e => { document.body.classList.add('has-mouse'); mx = e.clientX; my = e.clientY; cur.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`; });
-  (function loop(){ rx += (mx-rx)*.15; ry += (my-ry)*.15; ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
-  document.addEventListener('mouseover', e => document.body.classList.toggle('hovering', !!e.target.closest('a,button,.work,.step,.brand,.transform-list li')));
-
-  /* ---------- botões magnéticos ---------- */
-  $$('.magnetic').forEach(b => {
-    b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`; });
-    b.addEventListener('mouseleave', () => b.style.transform = '');
-  });
+  const tags = $$('#heroTags span'); let wi = 0;
+  if (!reduce) setInterval(() => { tags[wi].classList.remove('on'); wi = (wi+1)%tags.length; tags[wi].classList.add('on'); }, 2200);
 
   /* ---------- scroll ---------- */
   const nav = $('#nav'), prog = $('#progress'), heroBg = $('#heroBg'), fImg = $('#founderImg'), fcta = $('#floatCta');
-  const lines = $$('#lines p');
   function onScroll(){
     const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
     nav.classList.toggle('scrolled', y > 40);
@@ -1074,33 +1105,31 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
       const r = fImg.getBoundingClientRect(), p = (r.top + r.height/2 - innerHeight/2) / innerHeight;
       fImg.style.transform = `scale(1.12) translateY(${p*-36}px)`;
     }
-    lines.forEach(l => l.classList.toggle('lit', l.getBoundingClientRect().top < innerHeight*.62));
     let current = '';
     $$('main section[id]').forEach(s => { if (s.getBoundingClientRect().top < innerHeight*.4) current = s.id; });
     $$('.nav ul a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#'+current));
   }
   addEventListener('scroll', onScroll, {passive:true});
 
-  $('#hero').addEventListener('mousemove', e => {
-    if (reduce) return;
-    $('#neon').style.transform = `translate(${(e.clientX/innerWidth-.5)*22}px,${(e.clientY/innerHeight-.5)*22}px)`;
-  });
 
   /* ---------- menu ---------- */
-  $('#burger').addEventListener('click', () => document.body.classList.toggle('menu-open'));
-  $$('#mobileMenu a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
+  const burger = $('#burger');
+  const setMenu = o => { document.body.classList.toggle('menu-open', o); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Fechar menu' : 'Abrir menu'); };
+  burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  $$('#mobileMenu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) setMenu(false); });
 
   /* ---------- transformação (auto + hover) ---------- */
   const tl = $$('#tlist li'); let ti = 0, tTimer;
   const tSet = i => tl.forEach((l,k) => l.classList.toggle('on', k===i));
   const tAuto = () => { clearInterval(tTimer); tTimer = setInterval(() => { ti = (ti+1)%tl.length; tSet(ti); }, 2000); };
   tl.forEach((l,k) => { l.addEventListener('mouseenter', () => { clearInterval(tTimer); ti = k; tSet(k); }); l.addEventListener('mouseleave', tAuto); });
-  tSet(0); tAuto();
+  tSet(0); if (!reduce) tAuto();
 
   /* ---------- perguntas de intenção ---------- */
   const qs = $$('#questions li'); let qi = 0;
   const qSet = i => qs.forEach((q,k) => q.classList.toggle('on', k===i));
-  qSet(0); setInterval(() => { qi = (qi+1)%qs.length; qSet(qi); }, 1700);
+  qSet(0); if (!reduce) setInterval(() => { qi = (qi+1)%qs.length; qSet(qi); }, 2400);
   qs.forEach((q,k) => q.addEventListener('mouseenter', () => { qi = k; qSet(k); }));
 
   /* ---------- processo ---------- */
@@ -1112,11 +1141,11 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
 
   /* ---------- projetos ---------- */
   $('#grid').innerHTML = PROJECTS.map((p,i) => `
-    <figure class="work reveal ${p.size}" data-cat="${p.cat}" data-i="${i}">
+    <figure class="work reveal ${p.size}" data-cat="${p.cat}" data-i="${i}" tabindex="0" role="button" aria-label="Ver case: ${p.title}">
       <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="fotos/${p.cover}.jpg" alt="${p.title}">
       <span class="num">${String(i+1).padStart(2,'0')}</span>
       <figcaption class="info"><small>${p.type}</small><h3>${p.title}</h3><p>${p.head.replace(/<[^>]+>/g,'')}</p></figcaption>
-      <span class="plus">+</span>
+      <span class="plus" aria-hidden="true">+ Ver case</span>
     </figure>`).join('');
 
   $$('#filters button').forEach(b => b.addEventListener('click', () => {
@@ -1143,8 +1172,14 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
     $('#mNum').textContent = String(i+1).padStart(2,'0') + ' · ' + p.type;
     $('#mTitle').textContent = p.title;
     $('#mHead').innerHTML = p.head;
-    $('#mDesc').innerHTML = p.desc.map(d => `<p class="desc">${d}</p>`).join('');
-    $('#mStats').innerHTML = p.stats.map(([b,s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+    const sec = (t, v) => v ? `<div class="m-sec"><h4>${t}</h4><p>${v}</p></div>` : '';
+    $('#mDesc').innerHTML = sec('Contexto', p.ctx) + sec('Desafio', p.desafio) + sec('Atuação da Alquimia', p.atuacao)
+      + (p.fronts ? `<div class="m-sec"><h4>Frentes integradas</h4><div class="m-fronts">${p.fronts.map(f => `<span>${f}</span>`).join('')}</div></div>` : '')
+      + sec('Experiência entregue', p.entrega)
+      + (p.parceiros ? `<p class="m-note">${p.parceiros}</p>` : '');
+    $('#mIg').href = p.ig || 'https://instagram.com/alquimia_eventoscorp';
+    $('#mIg').textContent = p.ig ? 'Assista no Instagram' : 'Ver mais no Instagram';
+    $('#mStats').innerHTML = p.stats.length ? `<h4 style="width:100%;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--orange);font-weight:500">Indicadores</h4>` + p.stats.map(([b,s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('') : '';
     $('#mStats').style.display = p.stats.length ? '' : 'none';
     $$(':scope > img', gal).forEach(im => im.remove());
     (p.photos.length?p.photos:[p.cover]).forEach(ph => { const im = new Image(); im.src = F(ph); im.alt = p.title; gal.insertBefore(im, $('#mThumbs')); });
@@ -1152,17 +1187,30 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
     $$('#mThumbs button').forEach((b,k) => b.addEventListener('click', () => { showPhoto(k); clearInterval(gTimer); }));
     showPhoto(0);
     clearInterval(gTimer); if (p.photos.length > 1) gTimer = setInterval(() => showPhoto(gi+1), 3500);
+    if (!modal.classList.contains('open')) lastFocus = document.activeElement;
     modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
     document.body.style.overflow = 'hidden';
+    $('.modal-box').scrollTop = 0;
+    setTimeout(() => $('#mClose').focus(), 50);
   }
-  const closeModal = () => { modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); clearInterval(gTimer); document.body.style.overflow = ''; };
+  let lastFocus = null;
+  const closeModal = () => { modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); clearInterval(gTimer); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); };
   const go = d => { const v = visible(); const k = v.indexOf(mi); openProject(v[(k + d + v.length) % v.length]); };
-  $$('.work').forEach(w => w.addEventListener('click', () => openProject(+w.dataset.i)));
+  $$('.work').forEach(w => {
+    w.addEventListener('click', () => openProject(+w.dataset.i));
+    w.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProject(+w.dataset.i); } });
+  });
   $('#mClose').onclick = closeModal; $('#mPrev').onclick = () => go(-1); $('#mNext').onclick = () => go(1);
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
   addEventListener('keydown', e => {
     if (!modal.classList.contains('open')) return;
     if (e.key === 'Escape') closeModal(); if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1);
+    if (e.key === 'Tab') {
+      const f = $$('button, a[href]', modal).filter(el => el.offsetParent !== null);
+      const first = f[0], last = f[f.length-1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
   });
 
   /* ---------- depoimentos ---------- */
@@ -1178,7 +1226,8 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
   rSet(0); rAuto();
 
   /* ---------- formulário → WhatsApp ---------- */
-  ['#chips','#chips2'].forEach(id => $(id).addEventListener('click', e => { if (e.target.tagName === 'BUTTON') e.target.classList.toggle('on'); }));
+  $$('#chips button, #chips2 button').forEach(b => b.setAttribute('aria-pressed','false'));
+  ['#chips','#chips2'].forEach(id => $(id).addEventListener('click', e => { if (e.target.tagName === 'BUTTON') { const on = e.target.classList.toggle('on'); e.target.setAttribute('aria-pressed', on); } }));
   $('#form').addEventListener('submit', e => {
     e.preventDefault();
     const nome = $('#f-nome'), ok = !!nome.value.trim();
@@ -1186,11 +1235,13 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
     if (!ok) { nome.focus(); return; }
     const sel = id => $$(`#${id} .on`).map(b => b.textContent).join(', ');
     const emp = $('#f-empresa').value.trim();
-    const msg = [
-      `Olá, Alquimia! Sou ${nome.value.trim()}${emp ? ', da ' + emp : ''}.`,
-      sel('chips') && `Nosso evento precisa: ${sel('chips')}.`,
-      sel('chips2') && `Formato: ${sel('chips2')}.`,
-      $('#f-msg').value.trim()
+    const det = $('#f-msg').value.trim();
+    const msg = 'Olá, Alquimia! Vim pelo site e gostaria de conversar sobre um projeto.\n\n' + [
+      `*Nome:* ${nome.value.trim()}`,
+      emp && `*Empresa:* ${emp}`,
+      sel('chips') && `*O evento precisa:* ${sel('chips')}`,
+      sel('chips2') && `*Formato:* ${sel('chips2')}`,
+      det && `*Detalhes:* ${det}`
     ].filter(Boolean).join('\n');
     window.open('https://wa.me/5554991832301?text=' + encodeURIComponent(msg), '_blank', 'noopener');
   });
