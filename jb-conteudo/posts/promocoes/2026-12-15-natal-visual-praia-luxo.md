@@ -7,8 +7,9 @@ Aproveite o Rio Grande do Norte de 12 a 19/05/2027:
 ✔ Café da manhã
 ✔ Traslados de chegada e saída
 
-A partir de 12x de R$ 272,84 no cartão de crédito ou boleto (valor por pessoa em apto duplo).
-3% de desconto para pagamento à vista.
+A partir de R$ 3.274,04 por pessoa em apartamento duplo.
+Em 12x de R$ 272,84 no cartão de crédito ou boleto bancário.
+3% de desconto para pagamento à vista!
 
 Garanta a sua vaga com a J&B: WhatsApp (54) 98105-1995 ou direct. ✈️
 
