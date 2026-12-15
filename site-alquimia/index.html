@@ -400,7 +400,11 @@ html:not(.js) .reel .scene:last-of-type{display:flex}
 .m-gallery{position:relative;background:#000;min-height:520px}
 .m-gallery>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
 .m-gallery>img.on{opacity:1}
-.m-thumbs{position:absolute;left:1rem;bottom:1rem;display:flex;gap:.5rem;z-index:2}
+.m-thumbs{position:absolute;left:1rem;right:1rem;bottom:1rem;display:flex;gap:.5rem;z-index:2;overflow-x:auto;scrollbar-width:none;padding:2px}
+.m-thumbs::-webkit-scrollbar{display:none}
+.m-thumbs button{flex:0 0 auto}
+.m-gallery>img{object-fit:cover}
+.m-credit{font-size:.68rem;color:#6d6d73;margin:-.4rem 0 1rem}
 .m-thumbs button{width:58px;height:42px;border-radius:6px;overflow:hidden;border:2px solid transparent;opacity:.7;transition:all .3s}
 .m-thumbs button.on{border-color:var(--orange);opacity:1}
 .m-thumbs img{width:100%;height:100%;object-fit:cover}
@@ -965,12 +969,14 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
      entrega:'Arquitetura corporativa, iluminação cênica, produtos com destaque individual e um centro de negócios com salas de reunião e lounge.',
      stats:[['5','marcas em um só espaço'],['360°','gestão completa']]},
     {cat:'celebracao', size:'w-wide', title:'Master 40 anos', type:'Celebração Corporativa',
-     cover:'master40-grupo', photos:['master40-grupo','master40-palco','master40-discurso','master40-salao'],
+     cover:'master40-grupo', photos:['master40-grupo','master40-montagem','master40-brigada','master40-equipe-servico','master40-equipe-alquimia','master40-show','master40-discurso','master40-homenagem','master40-homenagem-grupo','master40-abraco','master40-assinaturas','master40-exposicao','master40-salao','master40-palco'],
+     credit:'Fotos: Fotocine | Alex Batistel',
      head:'Uma história de 40 anos merecia mais do que uma <em>comemoração.</em>',
      ctx:'Celebração dos 40 anos da Master, com colaboradores, convidados e parceiros.',
      desafio:'Múltiplos ambientes e frentes acontecendo ao mesmo tempo: fornecedores, equipes, programação e convidados.',
      atuacao:'Orquestração dos bastidores, da programação à operação, para que cada momento acontecesse no tempo certo.',
      entrega:'Um projeto construído para celebrar uma trajetória e valorizar pessoas, em que o convidado pôde simplesmente viver a experiência.',
+     fronts:['Ambientação e cenografia','Exposição histórica de produtos','Painel de assinaturas','Programação artística','Homenagens','Hospitalidade e A&B','Equipes de serviço','Segurança'],
      stats:[['700','convidados']]},
     {cat:'relacionamento', size:'w-wide', title:'Compasi | Painel Econômico', type:'Conteúdo, Conhecimento e Conexão',
      cover:'compasi-painel', photos:['compasi-painel','compasi-palestra','compasi-palco'],
@@ -1164,6 +1170,7 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
     gi = (i + imgs.length) % imgs.length;
     imgs.forEach((im,k) => im.classList.toggle('on', k===gi));
     th.forEach((t,k) => t.classList.toggle('on', k===gi));
+    if (th[gi]) { const c = $('#mThumbs'); c.scrollTo({left: th[gi].offsetLeft - c.clientWidth/2 + th[gi].offsetWidth/2, behavior:'smooth'}); }
   }
   function openProject(i){
     mi = i; const p = PROJECTS[i];
@@ -1174,7 +1181,8 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
     $('#mDesc').innerHTML = sec('Contexto', p.ctx) + sec('Desafio', p.desafio) + sec('Atuação da Alquimia', p.atuacao)
       + (p.fronts ? `<div class="m-sec"><h4>Frentes integradas</h4><div class="m-fronts">${p.fronts.map(f => `<span>${f}</span>`).join('')}</div></div>` : '')
       + sec('Experiência entregue', p.entrega)
-      + (p.parceiros ? `<p class="m-note">${p.parceiros}</p>` : '');
+      + (p.parceiros ? `<p class="m-note">${p.parceiros}</p>` : '')
+      + (p.credit ? `<p class="m-credit">${p.credit}</p>` : '');
     $('#mIg').href = p.ig || 'https://instagram.com/alquimia_eventoscorp';
     $('#mIg').textContent = p.ig ? 'Assista no Instagram' : 'Ver mais no Instagram';
     $('#mStats').innerHTML = p.stats.length ? `<h4 style="width:100%;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--orange);font-weight:500">Indicadores</h4>` + p.stats.map(([b,s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('') : '';
