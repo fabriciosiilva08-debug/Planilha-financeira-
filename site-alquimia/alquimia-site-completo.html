@@ -404,6 +404,21 @@ html:not(.js) .reel .scene:last-of-type{display:flex}
 .m-thumbs::-webkit-scrollbar{display:none}
 .m-thumbs button{flex:0 0 auto}
 .m-gallery>img{object-fit:cover}
+.m-gallery>img{cursor:zoom-in}
+.m-zoom{position:absolute;top:1rem;left:1rem;z-index:2;display:flex;align-items:center;gap:.45rem;padding:.5rem .85rem;border-radius:100px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.25);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;backdrop-filter:blur(6px);transition:all .3s}
+.m-zoom svg{width:15px;height:15px}
+.m-zoom:hover{background:var(--orange);border-color:var(--orange);color:#000}
+.lb{position:fixed;inset:0;z-index:400;background:#000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s;touch-action:pan-y}
+.lb.open{opacity:1;pointer-events:auto}
+.lb img{max-width:94vw;max-height:84vh;width:auto;height:auto;object-fit:contain;border-radius:6px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8);user-select:none;-webkit-user-drag:none}
+.lb-close{position:absolute;top:1.2rem;right:1.2rem;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.5);font-size:1.2rem;transition:all .3s}
+.lb-arrow{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.5);font-size:1.2rem;transition:all .3s}
+.lb-arrow.prev{left:1.2rem}.lb-arrow.next{right:1.2rem}
+.lb-close:hover,.lb-arrow:hover{background:var(--orange);border-color:var(--orange);color:#000}
+.lb-bar{position:absolute;left:0;right:0;bottom:1.1rem;display:flex;justify-content:center;gap:1.4rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#9a9aa0}
+.lb-bar #lbCount{color:#fff}
+.lb.single .lb-arrow,.lb.single #lbCount{display:none}
+@media (max-width:600px){.lb-arrow{top:auto;bottom:3.2rem;transform:none;width:48px;height:48px}.lb img{max-height:72vh}}
 .m-credit{font-size:.68rem;color:#6d6d73;margin:-.4rem 0 1rem}
 .m-thumbs button{width:58px;height:42px;border-radius:6px;overflow:hidden;border:2px solid transparent;opacity:.7;transition:all .3s}
 .m-thumbs button.on{border-color:var(--orange);opacity:1}
@@ -926,11 +941,20 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.6-1.3a.4.4 0 000-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 001.8-1.3 2.2 2.2 0 00.1-1.3c0-.1-.2-.2-.4-.3z"/></svg>
 </a>
 
+<!-- VISUALIZADOR DE FOTOS EM TELA CHEIA -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada" aria-hidden="true">
+  <img id="lbImg" alt="">
+  <button class="lb-close" id="lbClose" aria-label="Fechar foto ampliada">✕</button>
+  <button class="lb-arrow prev" id="lbPrev" aria-label="Foto anterior">←</button>
+  <button class="lb-arrow next" id="lbNext" aria-label="Próxima foto">→</button>
+  <div class="lb-bar"><span id="lbCount"></span><span id="lbCredit"></span></div>
+</div>
+
 <!-- MODAL DE PROJETO -->
 <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <button class="m-close" id="mClose" aria-label="Fechar">✕</button>
   <div class="modal-box">
-    <div class="m-gallery" id="mGallery"><div class="m-thumbs" id="mThumbs"></div></div>
+    <div class="m-gallery" id="mGallery"><button class="m-zoom" id="mZoom" aria-label="Ampliar foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Ampliar</span></button><div class="m-thumbs" id="mThumbs"></div></div>
     <div class="m-body">
       <small id="mNum"></small>
       <h3 id="mTitle"></h3>
@@ -1202,6 +1226,25 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
     setTimeout(() => $('#mClose').focus(), 50);
   }
   let lastFocus = null;
+  /* visualizador em tela cheia */
+  const lb = $('#lb'), lbImg = $('#lbImg'); let li = 0, lbOpen = false, lbFrom = null;
+  const lbShow = k => {
+    const ph = PROJECTS[mi].photos.length ? PROJECTS[mi].photos : [PROJECTS[mi].cover];
+    li = (k + ph.length) % ph.length;
+    lbImg.src = F(ph[li]); lbImg.alt = PROJECTS[mi].title + ' – foto ' + (li+1);
+    $('#lbCount').textContent = (li+1) + ' / ' + ph.length;
+    $('#lbCredit').textContent = PROJECTS[mi].credit || '';
+    lb.classList.toggle('single', ph.length < 2);
+  };
+  const lbOpenAt = k => { clearInterval(gTimer); lbFrom = document.activeElement; lbShow(k); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); lbOpen = true; setTimeout(() => $('#lbClose').focus(), 50); };
+  const lbClose = () => { lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); lbOpen = false; showPhoto(li); if (lbFrom) lbFrom.focus(); };
+  $('#mZoom').addEventListener('click', e => { e.stopPropagation(); lbOpenAt(gi); });
+  gal.addEventListener('click', e => { if (e.target.tagName === 'IMG' && e.target.parentElement === gal) lbOpenAt(gi); });
+  $('#lbClose').onclick = lbClose; $('#lbPrev').onclick = () => lbShow(li-1); $('#lbNext').onclick = () => lbShow(li+1);
+  lb.addEventListener('click', e => { if (e.target === lb) lbClose(); });
+  let lx = null;
+  lb.addEventListener('pointerdown', e => lx = e.clientX);
+  lb.addEventListener('pointerup', e => { if (lx === null) return; const dx = e.clientX - lx; if (Math.abs(dx) > 50) lbShow(li + (dx < 0 ? 1 : -1)); lx = null; });
   const closeModal = () => { modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); clearInterval(gTimer); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); };
   const go = d => { const v = visible(); const k = v.indexOf(mi); openProject(v[(k + d + v.length) % v.length]); };
   $$('.work').forEach(w => {
@@ -1211,6 +1254,11 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
   $('#mClose').onclick = closeModal; $('#mPrev').onclick = () => go(-1); $('#mNext').onclick = () => go(1);
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
   addEventListener('keydown', e => {
+    if (lbOpen) {
+      if (e.key === 'Escape') lbClose(); else if (e.key === 'ArrowLeft') lbShow(li-1); else if (e.key === 'ArrowRight') lbShow(li+1);
+      else if (e.key === 'Tab') { const f = $$('button', lb); const i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
+      return;
+    }
     if (!modal.classList.contains('open')) return;
     if (e.key === 'Escape') closeModal(); if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1);
     if (e.key === 'Tab') {
