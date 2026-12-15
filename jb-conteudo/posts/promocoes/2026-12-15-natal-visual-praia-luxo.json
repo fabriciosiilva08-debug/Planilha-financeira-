@@ -1,0 +1,47 @@
+{
+ "selo": "Maio 2027",
+ "foto": "assets/fotos/promocoes/natal-ponta-negra.jpg",
+ "credito": "Imagem ilustrativa",
+ "chapeu": "Rio Grande do Norte • Saída de POA",
+ "titulo": "Natal",
+ "regime": "Café da manhã",
+ "detalhes": [
+  {
+   "icone": "aviao",
+   "t": "Aéreo",
+   "d": "Bloqueio desde Porto Alegre"
+  },
+  {
+   "icone": "calendario",
+   "t": "Datas",
+   "d": "12 a 19/05/2027"
+  },
+  {
+   "icone": "cama",
+   "t": "Hospedagem",
+   "d": "07 noites no Visual Praia Hotel, café da manhã"
+  },
+  {
+   "icone": "van",
+   "t": "Serviços",
+   "d": "Traslados de chegada e saída"
+  }
+ ],
+ "aPartirDe": true,
+ "parcelas": [
+  {
+   "n": "12x de",
+   "v": "R$ 272,84",
+   "obs": "no cartão de crédito ou boleto"
+  }
+ ],
+ "base": "Valor por pessoa em apto duplo",
+ "total": "3% de desconto",
+ "totalObs": "para pagamento à vista",
+ "legal": "Cotação realizada em 15/12/2026. Valores por pessoa em apto duplo. Valores e condições sujeitos à alteração sem prévio aviso. Imagem ilustrativa.",
+ "cta": "CHAME A J&B E RESERVE",
+ "fotoPos": "50% 55%",
+ "subtitulo": "Baixa temporada",
+ "tema": "dourado",
+ "fotoExtra": 110
+}
