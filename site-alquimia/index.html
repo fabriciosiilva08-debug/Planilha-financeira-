@@ -1223,6 +1223,24 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
   slides.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; if (Math.abs(dx) > 50) { rSet(ri + (dx < 0 ? 1 : -1)); rAuto(); } sx = null; });
   rSet(0); rAuto();
 
+  /* ---------- WhatsApp direto (sem a página intermediária do wa.me) ---------- */
+  const WA_PHONE = '5554991832301';
+  const WA_MSG = 'Olá, Alquimia! Vim pelo site e gostaria de conversar sobre um projeto.';
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function openWA(text){
+    const q = 'phone=' + WA_PHONE + '&text=' + encodeURIComponent(text || WA_MSG);
+    if (isMobile) {
+      // celular: abre o app do WhatsApp na hora; se o app não abrir, cai no link oficial
+      const t0 = Date.now();
+      location.href = 'whatsapp://send?' + q;
+      setTimeout(() => { if (!document.hidden && Date.now() - t0 < 2500) location.href = 'https://api.whatsapp.com/send?' + q; }, 1600);
+    } else {
+      // computador: abre direto a conversa no WhatsApp Web
+      window.open('https://web.whatsapp.com/send?' + q, '_blank', 'noopener');
+    }
+  }
+  $$('a[href^="https://wa.me/"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openWA(); }));
+
   /* ---------- formulário → WhatsApp ---------- */
   $$('#chips button, #chips2 button').forEach(b => b.setAttribute('aria-pressed','false'));
   ['#chips','#chips2'].forEach(id => $(id).addEventListener('click', e => { if (e.target.tagName === 'BUTTON') { const on = e.target.classList.toggle('on'); e.target.setAttribute('aria-pressed', on); } }));
@@ -1241,7 +1259,7 @@ footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
       sel('chips2') && `*Formato:* ${sel('chips2')}`,
       det && `*Detalhes:* ${det}`
     ].filter(Boolean).join('\n');
-    window.open('https://wa.me/5554991832301?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    openWA(msg);
   });
 
   /* ---------- reveal + contadores (depois de montar o conteúdo) ---------- */
