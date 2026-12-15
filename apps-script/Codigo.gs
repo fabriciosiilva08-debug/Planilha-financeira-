@@ -73,6 +73,8 @@ function onOpen() {
     .addSeparator()
     .addItem('Configurar token da brapi', 'configurarTokenBrapi')
     .addItem('Configurar credenciais Pluggy', 'configurarPluggy')
+    .addSeparator()
+    .addItem('📱 Configurar acesso do app no celular', 'configurarAcessoApp')
     .addToUi();
 }
 
@@ -678,6 +680,146 @@ function sincronizarOpenFinance_() {
     sh.getRange(2, 10, linhas.length, 1).setNumberFormat(FMT_DATA_HORA);
   }
   return true;
+}
+
+/* ======================================================================
+ * API do app no celular (pasta mobile/ do repositório)
+ *
+ * Publique o script como "App da Web" (Implantar > Nova implantação) e
+ * informe no app a URL gerada e a chave criada em
+ * "📱 Configurar acesso do app no celular". Sem a chave, nada é lido nem gravado.
+ * ==================================================================== */
+
+const VERSAO_API = 1;
+
+function doGet() {
+  return json_({ ok: true, app: 'planilha-investimentos', versao: VERSAO_API,
+    mensagem: 'API no ar. O app do celular conversa com ela por POST, usando a sua chave.' });
+}
+
+function doPost(e) {
+  try {
+    const req = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    const chave = PropertiesService.getScriptProperties().getProperty('APP_TOKEN');
+    if (!chave) return json_({ ok: false, erro: 'O acesso do app ainda não foi configurado na planilha (menu 📈 Investimentos).' });
+    if (!req.token || req.token !== chave) return json_({ ok: false, erro: 'Chave de acesso inválida.' });
+
+    switch (req.acao) {
+      case 'dados':
+        return json_(Object.assign({ ok: true, versao: VERSAO_API }, dadosParaApp_()));
+      case 'lancamento':
+        adicionarLancamentoApp_(req.lancamento || {});
+        return json_({ ok: true });
+      case 'atualizar':
+        atualizarTudo();
+        return json_(Object.assign({ ok: true, versao: VERSAO_API }, dadosParaApp_()));
+      default:
+        return json_({ ok: false, erro: `Ação desconhecida: ${req.acao}` });
+    }
+  } catch (err) {
+    console.error('doPost', err);
+    return json_({ ok: false, erro: err.message });
+  }
+}
+
+function dadosParaApp_() {
+  const ativos = lerTabela_(ABAS.CARTEIRA)
+    .filter(l => l[1])
+    .map(l => ({
+      classe: String(l[0] || 'Outro'),
+      ativo: String(l[1]),
+      quantidade: numero_(l[2]),
+      precoMedio: numero_(l[3]),
+      custo: numero_(l[4]),
+      cotacao: numero_(l[5]),
+      valorAtual: numero_(l[6]),
+    }));
+
+  const historico = lerTabela_(ABAS.HISTORICO)
+    .filter(l => l[0])
+    .map(l => ({ data: dataIso_(l[0]), investido: numero_(l[1]), atual: numero_(l[2]) }))
+    .slice(-400);
+
+  const lancamentos = lerTabela_(ABAS.LANCAMENTOS)
+    .filter(l => l[0] && l[3])
+    .map(l => ({
+      data: dataIso_(l[0]), operacao: String(l[1]), classe: String(l[2] || 'Outro'), ativo: String(l[3]),
+      quantidade: numero_(l[4]), preco: numero_(l[5]), taxas: numero_(l[6]),
+    }))
+    .sort((a, b) => b.data.localeCompare(a.data))
+    .slice(0, 30);
+
+  const resumo = SpreadsheetApp.getActive().getSheetByName(ABAS.RESUMO);
+  const atualizado = resumo ? resumo.getRange('B2').getValue() : '';
+
+  return {
+    atualizadoEm: atualizado instanceof Date ? atualizado.toISOString() : null,
+    totais: {
+      investido: ativos.reduce((s, a) => s + a.custo, 0),
+      atual: ativos.reduce((s, a) => s + a.valorAtual, 0),
+    },
+    ativos,
+    historico,
+    lancamentos,
+  };
+}
+
+function adicionarLancamentoApp_(l) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(l.data || ''));
+  if (!m) throw new Error('Data inválida.');
+  const data = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  const operacao = l.operacao === 'Venda' ? 'Venda' : l.operacao === 'Compra' ? 'Compra' : null;
+  if (!operacao) throw new Error('A operação precisa ser Compra ou Venda.');
+  if (!CLASSES.includes(l.classe)) throw new Error(`Classe inválida. Use: ${CLASSES.join(', ')}.`);
+  const ativo = String(l.ativo || '').trim();
+  if (!ativo) throw new Error('Informe o ativo.');
+  const quantidade = numero_(l.quantidade);
+  const preco = numero_(l.preco);
+  const taxas = numero_(l.taxas);
+  if (!(quantidade > 0)) throw new Error('A quantidade precisa ser maior que zero.');
+  if (preco < 0 || taxas < 0) throw new Error('Preço e taxas não podem ser negativos.');
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20 * 1000);
+  try {
+    const sh = aba_(ABAS.LANCAMENTOS);
+    const linha = proximaLinhaVazia_(sh, 1);
+    const nome = CLASSES_B3.includes(l.classe) || l.classe === 'Cripto' ? ativo.toUpperCase() : ativo;
+    // A:G e I separados para não sobrescrever a fórmula da coluna H
+    sh.getRange(linha, 1, 1, 7).setValues([[data, operacao, l.classe, nome, quantidade, preco, taxas]]);
+    sh.getRange(linha, 9).setValue(String(l.observacao || 'Lançado pelo app'));
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function configurarAcessoApp() {
+  const ui = SpreadsheetApp.getUi();
+  const props = PropertiesService.getScriptProperties();
+  let chave = props.getProperty('APP_TOKEN');
+  if (chave) {
+    const r = ui.alert('Acesso do app', 'Já existe uma chave. Quer gerar uma nova?\n(A antiga para de funcionar e você precisará digitar a nova no app.)', ui.ButtonSet.YES_NO);
+    if (r === ui.Button.YES) chave = null;
+  }
+  if (!chave) {
+    chave = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '').slice(0, 8);
+    props.setProperty('APP_TOKEN', chave);
+  }
+  const url = ScriptApp.getService().getUrl();
+  ui.alert('📱 Acesso do app no celular',
+    `Sua chave de acesso (guarde, não compartilhe):\n\n${chave}\n\n` +
+    (url ? `URL do App da Web:\n${url}\n\n` : 'Falta publicar: no Apps Script, Implantar > Nova implantação > tipo "App da Web", Executar como "Eu", Quem pode acessar "Qualquer pessoa". Copie a URL que termina em /exec.\n\n') +
+    'No app, toque em "Conectar planilha" e cole a URL e a chave.',
+    ui.ButtonSet.OK);
+}
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function dataIso_(v) {
+  const d = v instanceof Date ? v : dataBr_(v);
+  return Utilities.formatDate(d, fuso_(), 'yyyy-MM-dd');
 }
 
 /* ======================================================================

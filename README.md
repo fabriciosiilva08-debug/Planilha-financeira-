@@ -85,7 +85,11 @@ Os bancos brasileiros não liberam API direto para pessoa física. O caminho é 
 > Confira os planos e condições da Pluggy antes de usar. Para uso pessoal costuma existir opção gratuita ou de teste, mas isso pode mudar.
 > As credenciais ficam nas *propriedades do script* e não aparecem em nenhuma célula da planilha.
 
-## 6. As abas
+## 6. App no celular (Android e iPhone)
+
+A pasta [`mobile/`](mobile/) tem um app que mostra a carteira no celular, com gráficos, e deixa lançar compras e vendas que vão direto para a planilha. O passo a passo para ligar o app à planilha e publicar nas lojas está em [`mobile/README.md`](mobile/README.md).
+
+## 7. As abas
 
 | Aba | Para que serve |
 |---|---|
