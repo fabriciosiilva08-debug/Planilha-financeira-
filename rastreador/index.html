@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rastreador de paradas</title>
+<meta name="description" content="Acompanha sua localização pelo GPS do celular e avisa quando você para e quando volta a andar, com horário e endereço.">
+<meta name="theme-color" content="#00463c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--bg:light-dark(#fff,#0f1a17);--ink:light-dark(#10201c,#e9f2ee);--mut:light-dark(#5a6b66,#9db1aa);--line:light-dark(#dfe7e4,#25352f);--card:light-dark(#f4f8f6,#16241f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--g);color:#fff;padding:20px 16px 24px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font:700 28px/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 4px}
+header p{margin:0;color:var(--lime);font-size:15px}
+#status{margin-top:18px;background:rgba(255,255,255,.08);border-radius:16px;padding:18px}
+#estado{font:700 34px/1.05 "Inter Tight",Inter,sans-serif;margin:0}
+#estado.parado{color:var(--coral)}#estado.andando{color:var(--lime)}
+#detalhe{margin:6px 0 0;color:#cfe3dc;font-size:15px}
+#gps{margin:10px 0 0;font-size:13px;color:#a9c7bd}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button{font:600 16px Inter,sans-serif;min-height:48px;padding:0 20px;border-radius:12px;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.pri{background:var(--lime);color:var(--g)}
+.sec{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+main{padding:20px 16px 40px}
+h2{font:700 20px/1.2 "Inter Tight",Inter,sans-serif;margin:24px 0 10px}
+.cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{display:block;font-size:14px;color:var(--mut)}
+input{display:block;width:100%;margin-top:4px;font:16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.aviso{background:var(--card);border-left:4px solid var(--coral);padding:12px 14px;border-radius:8px;font-size:14px;margin-top:16px}
+ol{list-style:none;padding:0;margin:0}
+li{border-bottom:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.h{font:700 20px/1.1 "Inter Tight",Inter,sans-serif}
+.d{font-size:14px;color:var(--mut)}
+.end{grid-column:2}
+li a{color:var(--g);font-weight:600}
+:root:not([data-theme=light]) li a{color:light-dark(var(--g),var(--lime))}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--coral);color:#fff;margin-left:6px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tools button{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+#vazio{color:var(--mut)}
+#msg{min-height:1.5em;font-size:14px;color:var(--mut);margin-top:8px}
+@media(prefers-reduced-motion:no-preference){#estado{transition:color .3s}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Rastreador de paradas</h1>
+  <p>Avisa quando você para e quando volta a andar, com horário e endereço.</p>
+  <div id="status">
+    <p id="estado">Desligado</p>
+    <p id="detalhe">Toque em Iniciar e permita localização e notificações.</p>
+    <p id="gps"></p>
+    <div class="btns">
+      <button id="iniciar" class="pri">Iniciar acompanhamento</button>
+      <button id="testar" class="sec">Testar notificação</button>
+    </div>
+  </div>
+</div></header>
+<main class="wrap">
+  <h2>Configuração</h2>
+  <div class="cfg">
+    <label>Minutos parado para contar como parada<input id="min" type="number" min="1" max="120" step="1" value="5" inputmode="numeric"></label>
+    <label>Raio considerado "mesmo lugar" (metros)<input id="raio" type="number" min="20" max="500" step="10" value="50" inputmode="numeric"></label>
+  </div>
+  <div class="aviso">Mantenha esta página aberta. A tela fica ligada enquanto o acompanhamento roda. Com a tela bloqueada, o celular pode pausar o GPS. No iPhone, as notificações só funcionam depois de usar Compartilhar → Adicionar à Tela de Início e abrir por lá.</div>
+
+  <h2>Paradas <span id="cont"></span></h2>
+  <p id="vazio">Nenhuma parada registrada ainda.</p>
+  <ol id="lista"></ol>
+  <div class="tools">
+    <button id="copiar">Copiar histórico</button>
+    <button id="limpar">Limpar histórico</button>
+  </div>
+  <p id="msg" role="status"></p>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const KEY = 'paradas.v1', CFG = 'paradas.cfg.v1';
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+let paradas = load(KEY, []);
+const cfg = Object.assign({ min: 5, raio: 50 }, load(CFG, {}));
+$('min').value = cfg.min; $('raio').value = cfg.raio;
+$('min').onchange = () => { cfg.min = Math.max(1, +$('min').value || 5); save(CFG, cfg); };
+$('raio').onchange = () => { cfg.raio = Math.max(20, +$('raio').value || 50); save(CFG, cfg); };
+
+let swReg = null;
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(r => swReg = r).catch(() => {});
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const hora = t => new Date(t).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+const data = t => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+const dur = ms => { const m = Math.round(ms / 60000); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; };
+const mapa = (lat, lon) => `https://www.google.com/maps?q=${lat.toFixed(6)},${lon.toFixed(6)}`;
+function dist(a, b) {
+  const R = 6371000, r = x => x * Math.PI / 180;
+  const dLat = r(b.lat - a.lat), dLon = r(b.lon - a.lon);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+async function endereco(lat, lon) {
+  try {
+    const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1&accept-language=pt-BR`);
+    const j = await r.json(), a = j.address || {};
+    const rua = [a.road || a.pedestrian || a.footway, a.house_number].filter(Boolean).join(', ');
+    const bairro = a.suburb || a.neighbourhood || a.quarter || '';
+    const cid = a.city || a.town || a.village || a.municipality || '';
+    const txt = [rua, bairro, cid].filter(Boolean).join(' – ');
+    return txt || j.display_name || null;
+  } catch { return null; }
+}
+
+async function notificar(titulo, corpo, url) {
+  if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+  bip();
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  const opt = { body: corpo, icon: 'icon.svg', badge: 'icon.svg', tag: 'parada-' + Date.now(), data: { url } };
+  try {
+    const reg = swReg || (navigator.serviceWorker && await navigator.serviceWorker.ready);
+    if (reg) return reg.showNotification(titulo, opt);
+  } catch {}
+  try { new Notification(titulo, opt); } catch {}
+}
+let ctx = null;
+function bip() {
+  try {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.value = 880; g.gain.value = 0.15;
+    o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.25);
+  } catch {}
+}
+
+function render() {
+  $('vazio').hidden = paradas.length > 0;
+  $('cont').textContent = paradas.length ? `(${paradas.length})` : '';
+  $('lista').innerHTML = paradas.slice().reverse().map(p => {
+    const fim = p.fim ? `até ${hora(p.fim)} · ficou ${dur(p.fim - p.inicio)}` : `<span class="badge">parado agora</span>`;
+    return `<li><span class="h">${hora(p.inicio)}</span>
+      <span class="d">${data(p.inicio)} · ${fim}</span>
+      <span class="end">${esc(p.endereco || 'Endereço não encontrado')} · <a href="${esc(mapa(p.lat, p.lon))}" target="_blank" rel="noopener">ver no mapa</a></span></li>`;
+  }).join('');
+}
+
+// --- Detecção de paradas ---
+let watchId = null, ancora = null, parada = null, wake = null, timer = null, ultimo = null;
+
+function setEstado(txt, cls, det) {
+  $('estado').textContent = txt; $('estado').className = cls || ''; $('detalhe').textContent = det;
+}
+
+async function marcarParada() {
+  const p = { inicio: ancora.t, lat: ancora.lat, lon: ancora.lon, endereco: null, fim: null };
+  parada = p; paradas.push(p); save(KEY, paradas); render();
+  setEstado('Parado', 'parado', `Desde ${hora(p.inicio)} · buscando endereço…`);
+  p.endereco = await endereco(p.lat, p.lon);
+  save(KEY, paradas); render();
+  setEstado('Parado', 'parado', `Desde ${hora(p.inicio)} · ${p.endereco || 'endereço não encontrado'}`);
+  notificar(`Parou às ${hora(p.inicio)}`, p.endereco || `${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}`, mapa(p.lat, p.lon));
+}
+
+function encerrarParada(t) {
+  const p = parada; parada = null;
+  p.fim = t; save(KEY, paradas); render();
+  notificar(`Voltou a andar às ${hora(t)}`, `Ficou parado ${dur(t - p.inicio)} em ${p.endereco || 'local sem endereço'}`, mapa(p.lat, p.lon));
+}
+
+function checar() {
+  if (!ancora || parada) return;
+  const parado = Date.now() - ancora.t;
+  if (parado >= cfg.min * 60000) marcarParada();
+  else setEstado('Em movimento', 'andando', parado > 60000 ? `No mesmo lugar há ${dur(parado)}…` : 'Acompanhando sua posição.');
+}
+
+function posicao(pos) {
+  const c = pos.coords, pt = { lat: c.latitude, lon: c.longitude, t: pos.timestamp || Date.now() };
+  ultimo = pt;
+  $('gps').textContent = `GPS: precisão ±${Math.round(c.accuracy)} m · atualizado ${hora(pt.t)}`;
+  if (c.accuracy > Math.max(100, cfg.raio * 2)) return; // leitura ruim: ignora
+  if (!ancora) { ancora = pt; checar(); return; }
+  if (dist(ancora, pt) > cfg.raio) {
+    if (parada) encerrarParada(pt.t);
+    ancora = pt;
+  }
+  checar();
+}
+
+function erro(e) {
+  const m = { 1: 'Permissão de localização negada. Libere nas configurações do navegador.', 2: 'GPS indisponível no momento.', 3: 'GPS demorou para responder, tentando de novo…' };
+  $('gps').textContent = m[e.code] || 'Erro de GPS.';
+}
+
+async function travarTela() {
+  try { if ('wakeLock' in navigator) wake = await navigator.wakeLock.request('screen'); } catch {}
+}
+document.addEventListener('visibilitychange', () => { if (watchId !== null && document.visibilityState === 'visible') travarTela(); });
+
+async function iniciar() {
+  if (!('geolocation' in navigator)) { setEstado('Sem GPS', '', 'Este navegador não oferece localização.'); return; }
+  if ('Notification' in window && Notification.permission === 'default') { try { await Notification.requestPermission(); } catch {} }
+  bip();
+  // retoma uma parada aberta da sessão anterior
+  const aberta = paradas.find(p => !p.fim);
+  if (aberta) { parada = aberta; ancora = { lat: aberta.lat, lon: aberta.lon, t: aberta.inicio }; }
+  watchId = navigator.geolocation.watchPosition(posicao, erro, { enableHighAccuracy: true, maximumAge: 10000, timeout: 30000 });
+  timer = setInterval(checar, 15000);
+  travarTela();
+  $('iniciar').textContent = 'Parar acompanhamento';
+  setEstado(parada ? 'Parado' : 'Iniciando…', parada ? 'parado' : '', parada ? `Desde ${hora(parada.inicio)}` : 'Aguardando o GPS.');
+  if ('Notification' in window && Notification.permission === 'denied') $('msg').textContent = 'Notificações bloqueadas: você só verá os avisos nesta tela.';
+}
+
+function parar() {
+  navigator.geolocation.clearWatch(watchId); watchId = null;
+  clearInterval(timer); timer = null;
+  try { wake && wake.release(); } catch {} wake = null;
+  ancora = null; parada = null;
+  $('iniciar').textContent = 'Iniciar acompanhamento';
+  setEstado('Desligado', '', 'Acompanhamento pausado.');
+}
+
+$('iniciar').onclick = () => watchId === null ? iniciar() : parar();
+$('testar').onclick = async () => {
+  if ('Notification' in window && Notification.permission === 'default') { try { await Notification.requestPermission(); } catch {} }
+  const perm = 'Notification' in window ? Notification.permission : 'indisponível';
+  notificar('Teste: parou às ' + hora(Date.now()), 'Av. Exemplo, 100 – Centro (notificação de teste)');
+  $('msg').textContent = perm === 'granted' ? 'Notificação de teste enviada.' : `Notificações: ${perm}. ${perm === 'denied' ? 'Libere nas configurações do navegador.' : 'No iPhone, adicione à Tela de Início primeiro.'}`;
+};
+$('copiar').onclick = async () => {
+  const txt = paradas.map(p => `${data(p.inicio)} ${hora(p.inicio)}${p.fim ? '–' + hora(p.fim) + ' (' + dur(p.fim - p.inicio) + ')' : ' (em andamento)'} · ${p.endereco || ''} · ${mapa(p.lat, p.lon)}`).join('\n');
+  try { await navigator.clipboard.writeText(txt || 'Sem paradas.'); $('msg').textContent = 'Histórico copiado.'; }
+  catch { $('msg').textContent = 'Não foi possível copiar.'; }
+};
+let confirmar = 0;
+$('limpar').onclick = () => {
+  if (Date.now() - confirmar > 4000) { confirmar = Date.now(); $('msg').textContent = 'Toque de novo em Limpar para confirmar.'; return; }
+  paradas = parada ? [parada] : []; save(KEY, paradas); render(); $('msg').textContent = 'Histórico limpo.';
+};
+
+// gancho de teste: window.__sim(lat, lon, t)
+window.__sim = (lat, lon, t, acc = 10) => posicao({ coords: { latitude: lat, longitude: lon, accuracy: acc }, timestamp: t });
+render();
+}
+</script>
+</body>
+</html>

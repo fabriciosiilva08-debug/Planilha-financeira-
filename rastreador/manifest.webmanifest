@@ -1,0 +1,10 @@
+{
+  "name": "Rastreador de paradas",
+  "short_name": "Paradas",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#00463c",
+  "theme_color": "#00463c",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
