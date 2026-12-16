@@ -9,8 +9,27 @@ Abra `index.html` no navegador. Os dados do painel são 30 dias simulados de um 
 
 Fotos: Unsplash (licença Unsplash).
 
-## Próximos passos para virar produto
-1. Backend (ex.: Supabase) para gravar os eventos de todos os clientes e ter um login por restaurante.
-2. Painel de edição do cardápio (pratos, fotos/vídeos, preços, esgotado).
-3. Cartões NFC + QR code por mesa apontando para `/{restaurante}?mesa=N`.
+## Abas
+- **Cliente**: o feed.
+- **Painel**: os dados do restaurante.
+- **Editar**: o dono muda nome do restaurante, pratos, fotos (cortadas automaticamente em 720×1280), preços, categorias, etiquetas, ingredientes, ordem do feed e marca "esgotado".
+
+## Dois modos
+- **Demonstração** (padrão, `config.js` vazio): cardápio e dados ficam no navegador. O painel mostra 30 dias simulados + a sua visita.
+- **Servidor** (Supabase): dados reais de todos os clientes, login do dono, fotos no Storage.
+
+### Ligar o modo servidor
+1. Crie um projeto grátis em supabase.com.
+2. Em *SQL Editor*, rode `supabase/schema.sql`.
+3. Em *Authentication > Users*, crie o usuário do dono (e-mail e senha).
+4. Cadastre o restaurante (o SQL está no fim do `schema.sql`).
+5. Em `config.js`, preencha `supabaseUrl`, `supabaseKey` (chave *anon public*) e `restaurante` (o slug).
+6. Hospede a pasta num site estático (Netlify, Vercel, GitHub Pages). Cada restaurante usa o link `seusite.com/?r=slug`.
+
+A página publicada no claude.ai roda só no modo demonstração (ela não pode acessar outros servidores).
+
+## Próximos passos
+1. Página de vendas.
+2. Cadastro de restaurante pelo próprio site (hoje é pelo SQL).
+3. QR codes por mesa gerados automaticamente.
 4. Cobrança por assinatura.
