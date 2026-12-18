@@ -175,6 +175,37 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 .lmsg{font-size:14px;color:var(--mute);min-height:20px;margin:10px 0 0}
 @media(max-width:860px){.edgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.fgrid{grid-template-columns:minmax(0,1fr)}.prev{max-width:160px}#edList li{grid-template-columns:minmax(0,1fr) auto}.mv{grid-column:1/-1;justify-content:flex-end}}
+
+#admin{max-width:1240px;margin:0 auto;padding:12px 16px 48px}
+#admin .kpis{margin-bottom:20px}
+.adgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+table.adt{width:100%;border-collapse:collapse;font-size:15px}
+.adt th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 8px;border-bottom:1px solid var(--line)}
+.adt td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.adt small{color:var(--mute)}
+.adt code{white-space:nowrap;font-size:13px;background:var(--bg);padding:2px 6px;border-radius:6px}
+.adt .mesas{width:72px;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:40px}
+.acoes{display:flex;gap:6px;flex-wrap:wrap}
+.btn.sm{padding:8px 12px;font-size:14px;min-height:40px}
+.cred{margin-top:16px;background:var(--acc2);border-radius:14px;padding:14px}
+.cred textarea,#qrLinks{width:100%;min-height:150px;font:14px/1.5 ui-monospace,Menlo,monospace;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.row2{display:flex;gap:10px;align-items:flex-end}
+.row2 .lbl{flex:1}
+#adMsg{margin:12px 0 0;font-size:14px;min-height:20px}
+#adMsg.ok{color:light-dark(#1d7a3a,#6fd28f)}#adMsg.err{color:light-dark(#b3261e,#ff8a80)}
+#qrBox{margin-top:20px}
+.qrhead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px}
+#qrGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.qrc{border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;background:#fff;color:#111;break-inside:avoid}
+.qrn{font:italic 18px/1.1 "Instrument Serif",Georgia,serif;margin-bottom:8px}
+.qri svg{width:100%;height:auto;display:block}
+.qrc b{display:block;margin-top:8px;font-size:18px}
+.qrc small{color:#666;font-size:12px}
+.qrfail{padding:40px 0;color:#999}
+.unav{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;padding:30px;z-index:7;background:#111}
+@media(max-width:860px){.adgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.adt thead{display:none}.adt tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.adt td{border:0;padding:4px 0;display:flex;gap:10px;align-items:center}.adt td::before{content:attr(data-l);width:7.5em;flex:none;color:var(--mute);font-size:13px}.adt td.empty::before{content:none}.adt td:first-child{display:block;font-size:17px}.adt td:first-child::before{content:none}#qrGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{body *{visibility:hidden!important}#qrSheet,#qrSheet *{visibility:visible!important}#qrSheet{position:absolute;left:0;top:0;width:100%}#qrGrid{grid-template-columns:repeat(3,1fr)}.qrc{border:1px dashed #999}}
 [hidden]{display:none!important}
 @media(max-width:1000px){#cliente{grid-template-columns:minmax(0,1fr) minmax(0,430px)}.side.r{display:none}}
 @media(max-width:760px){
@@ -193,7 +224,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 <body>
 <header class="top">
   <div class="brand">cardápio <b>em feed</b></div>
-  <nav class="seg" aria-label="Trocar visão">
+  <nav class="seg" aria-label="Trocar visão" id="navSeg">
     <a href="#cliente" id="nav-cliente">Cliente</a>
     <a href="#painel" id="nav-painel">Painel</a>
     <a href="#editar" id="nav-editar">Editar</a>
@@ -214,6 +245,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
   </div>
   <div class="phone" id="phone">
     <div class="rest" id="restName">Café Laranja</div>
+    <div class="unav" id="unav" hidden><p>Cardápio indisponível no momento.<br>Peça o cardápio ao garçom.</p></div>
     <div class="chips" id="chips"></div>
     <div class="feed" id="feed"></div>
     <div class="hint" id="hint">↑ deslize para o próximo prato</div>
@@ -321,6 +353,46 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
     </form>
   </div>
 </section>
+<section id="admin" hidden>
+  <div class="edhead"><div><h1>Administração</h1><p id="adNote"></p></div></div>
+  <div class="loginBox" id="adLogin" hidden><form class="box loginForm"><h2>Entrar</h2><p>Acesso do administrador.</p>
+      <label class="lbl">E-mail<input name="email" type="email" autocomplete="username" required></label>
+      <label class="lbl">Senha<input name="senha" type="password" autocomplete="current-password" required></label>
+      <button class="btn">Entrar</button><p class="lmsg"></p></form></div>
+  <div id="adBody">
+    <div class="kpis" id="adKpis"></div>
+    <div class="adgrid">
+      <div class="box">
+        <h2>Restaurantes</h2>
+        <p style="color:var(--mute);font-size:14px;margin:0 0 12px">Pausar tira o cardápio do ar sem apagar nada (útil em caso de atraso no pagamento).</p>
+        <div class="scroll"><table class="adt"><thead><tr><th>Restaurante</th><th>Link</th><th>Pratos</th><th>Visitas 30 d</th><th>Mesas</th><th>Status</th><th>Ações</th></tr></thead><tbody id="adRows"></tbody></table></div>
+      </div>
+      <form class="box" id="adForm" novalidate>
+        <h2>Novo restaurante</h2>
+        <p style="color:var(--mute);font-size:14px;margin:0 0 12px">Cria o restaurante e o login do dono.</p>
+        <label class="lbl">Nome do restaurante<input id="adNome" maxlength="60" placeholder="Bistrô da Praça"></label>
+        <label class="lbl">Link <small>vai no endereço: ?r=link</small><input id="adSlug" maxlength="40" placeholder="bistro-da-praca"></label>
+        <label class="lbl">E-mail do dono<input id="adEmail" type="email" maxlength="120" placeholder="dono@restaurante.com.br"></label>
+        <div class="row2"><label class="lbl">Senha provisória<input id="adSenha" maxlength="64"></label><button type="button" class="btn ghost" id="adGerar" style="margin-bottom:14px">Gerar</button></div>
+        <label class="lbl">Número de mesas<input id="adMesas" type="number" min="0" max="200" value="10"></label>
+        <div class="checks"><label><input type="checkbox" id="adCopiar" checked> Começar com o cardápio de exemplo</label></div>
+        <button class="btn" id="adCriar">Criar restaurante</button>
+        <p id="adMsg" role="status"></p>
+        <div class="cred" id="adCred" hidden>
+          <b>Mensagem para mandar ao dono</b>
+          <textarea id="adCredTxt" readonly></textarea>
+          <button type="button" class="btn ghost sm" id="adCopy">Copiar</button>
+        </div>
+      </form>
+    </div>
+    <div class="box" id="qrBox" hidden>
+      <div class="qrhead"><h2 id="qrT">QR codes</h2><div class="btns"><button class="btn ghost sm" id="qrCopy">Copiar</button><button class="btn sm" id="qrPrint">Imprimir</button></div></div>
+      <p style="color:var(--mute);font-size:14px;margin:0 0 12px">Cada mesa tem seu link. Para cartões NFC, grave o mesmo link no chip (pelo app gratuito NFC Tools, por exemplo).</p>
+      <div id="qrSheet"><div id="qrGrid"></div></div>
+      <details style="margin-top:14px"><summary>Links das mesas (texto)</summary><textarea id="qrLinks" readonly></textarea></details>
+    </div>
+  </div>
+</section>
 </main>
 
 <script src="config.js"></script>
@@ -333,7 +405,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
    - servidor: Supabase, ativado quando config.js tem url e chave
    ========================================================= */
 const CFG=window.CARDAPIO_CONFIG||{};
-try{const r=new URLSearchParams(location.search).get("r");if(r)CFG.restaurante=r}catch(e){}
+let MESA=null;
+try{const q=new URLSearchParams(location.search);const r=q.get("r");if(r)CFG.restaurante=r;const m=parseInt(q.get("mesa"));if(m>0&&m<1000)MESA=m}catch(e){}
 const DEMO_MENU=[
  {id:"burger",cat:"Lanches",nome:"Smash duplo",desc:"Dois blends de 90 g, cheddar inglês, picles da casa e pão brioche.",preco:42,tag:"Mais pedido",img:"img/burger.jpg",ing:["Carne bovina","Cheddar","Picles","Brioche"]},
  {id:"banhmi",cat:"Lanches",nome:"Banh mi de porco",desc:"Baguete crocante, pernil desfiado, cenoura em conserva e coentro.",preco:38,img:"img/banhmi.jpg",ing:["Pernil","Cenoura","Coentro","Baguete"]},
@@ -422,9 +495,9 @@ const fromRow=r=>({id:r.id,ordem:r.ordem,cat:r.cat||"Outros",nome:r.nome,desc:r.
 const Remote={
   remote:true,
   async load(){
-    const {data:r,error}=await sb.from("restaurantes").select("id,nome,slug").eq("slug",CFG.restaurante).maybeSingle();
+    const {data:r,error}=await sb.from("restaurantes").select("id,nome,slug,ativo").eq("slug",CFG.restaurante).maybeSingle();
     if(error||!r)throw new Error("Restaurante “"+(CFG.restaurante||"")+"” não encontrado no servidor.");
-    REST={id:r.id,nome:r.nome};
+    REST={id:r.id,nome:r.nome,ativo:r.ativo!==false};
     const {data:ps,error:e2}=await sb.from("pratos").select("*").eq("restaurante_id",r.id).order("ordem");
     if(e2)throw e2;
     MENU=(ps||[]).map(fromRow);
@@ -449,8 +522,8 @@ const Remote={
     if(error)throw error;
     return sb.storage.from("fotos").getPublicUrl(path).data.publicUrl;
   },
-  track(tipo,prato){sb.from("eventos").insert({restaurante_id:REST.id,sessao,prato_id:prato||null,tipo,ms:0}).then(()=>{},()=>{})},
-  sendView(prato,ms){if(ms>=300)sb.from("eventos").insert({restaurante_id:REST.id,sessao,prato_id:prato,tipo:"view",ms:Math.round(ms)}).then(()=>{},()=>{})},
+  track(tipo,prato){sb.from("eventos").insert({restaurante_id:REST.id,sessao,mesa:MESA,prato_id:prato||null,tipo,ms:0}).then(()=>{},()=>{})},
+  sendView(prato,ms){if(ms>=300)sb.from("eventos").insert({restaurante_id:REST.id,sessao,mesa:MESA,prato_id:prato,tipo:"view",ms:Math.round(ms)}).then(()=>{},()=>{})},
   async painel(){
     const desde=new Date(Date.now()-30*864e5).toISOString();
     const {data,error}=await sb.from("eventos").select("sessao,prato_id,tipo,ms,criado_em").eq("restaurante_id",REST.id).gte("criado_em",desde).limit(50000);
@@ -485,6 +558,7 @@ function renderChips(){
 }
 function renderFeed(){
   $("#restName").textContent=REST.nome;
+  F("unav").hidden=REST.ativo!==false;
   const list=cat==="Tudo"?MENU:MENU.filter(m=>m.cat===cat);
   feed.innerHTML=list.length?list.map(m=>`
   <article class="item${m.esgotado?" out":""}" data-id="${esc(m.id)}">
@@ -743,35 +817,184 @@ async function doLogin(form,out){
   out.textContent="Entrando…";
   const {data,error}=await sb.auth.signInWithPassword({email,password:senha});
   if(error){out.textContent="Não deu certo: "+error.message;return}
-  user=data.user;out.textContent="";go();
+  user=data.user;isAdmin=false;out.textContent="";go();
 }
 document.querySelectorAll(".loginForm").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();doLogin(f,f.querySelector(".lmsg"))}));
-document.addEventListener("click",async e=>{if(e.target.id==="sair"){await sb.auth.signOut();user=null;go()}});
+document.addEventListener("click",async e=>{if(e.target.id==="sair"){await sb.auth.signOut();user=null;isAdmin=false;go()}});
+
+/* ================= administrador (você) ================= */
+const SITE=(CFG.siteUrl||"https://seusite.com.br/").replace(/\/?$/,"/");
+const slugify=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40);
+const senhaProv=()=>{const a="abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789";let s="";const r=crypto.getRandomValues(new Uint32Array(10));for(const x of r)s+=a[x%a.length];return s};
+const linkMesa=(slug,m)=>SITE+"?r="+encodeURIComponent(slug)+(m?"&mesa="+m:"");
+let isAdmin=false;
+
+/* demonstração: restaurantes guardados no navegador */
+const AKEY="cardapioFeed.admin.v1";
+const AdminLocal={
+  remote:false,
+  read(){let d=null;try{d=JSON.parse(localStorage.getItem(AKEY))}catch(e){}
+    return Array.isArray(d)?d:[{id:"demo",slug:"cafe-laranja",nome:"Café Laranja",contato:"dono@cafelaranja.com.br",mesas:12,ativo:true,criado_em:"2026-11-16"}]},
+  write(l){try{localStorage.setItem(AKEY,JSON.stringify(l))}catch(e){}},
+  async list(){
+    return this.read().map(r=>({...r,pratos:r.id==="demo"?MENU.length:(r.pratos||0),visitas:r.id==="demo"?SAMPLE.visitas:0}));
+  },
+  async create(f){
+    const l=this.read();
+    if(l.some(r=>r.slug===f.slug))throw new Error("Já existe um restaurante com o link “"+f.slug+"”.");
+    l.push({id:uid(),slug:f.slug,nome:f.nome,contato:f.email,mesas:f.mesas,ativo:true,pratos:f.copiar?DEMO_MENU.length:0,criado_em:new Date().toISOString().slice(0,10)});
+    this.write(l);return{pendenteConfirmacao:false};
+  },
+  async update(id,patch){const l=this.read();const r=l.find(x=>x.id===id);if(r)Object.assign(r,patch);this.write(l)},
+  async remove(id){if(id==="demo")throw new Error("O restaurante de exemplo não pode ser excluído na demonstração.");this.write(this.read().filter(r=>r.id!==id))}
+};
+
+/* servidor: Supabase */
+const AdminRemote={
+  remote:true,
+  async list(){
+    const {data:rs,error}=await sb.from("restaurantes").select("id,slug,nome,contato,mesas,ativo,criado_em").order("criado_em");
+    if(error)throw error;
+    const {data:ps}=await sb.from("pratos").select("restaurante_id");
+    const desde=new Date(Date.now()-30*864e5).toISOString();
+    const {data:ev}=await sb.from("eventos").select("restaurante_id,sessao").eq("tipo","visita").gte("criado_em",desde).limit(100000);
+    const np={},nv={};
+    for(const p of ps||[])np[p.restaurante_id]=(np[p.restaurante_id]||0)+1;
+    for(const e of ev||[])(nv[e.restaurante_id]||(nv[e.restaurante_id]=new Set)).add(e.sessao);
+    return(rs||[]).map(r=>({...r,criado_em:(r.criado_em||"").slice(0,10),pratos:np[r.id]||0,visitas:nv[r.id]?.size||0}));
+  },
+  async create(f){
+    const {data:ex}=await sb.from("restaurantes").select("id").eq("slug",f.slug).maybeSingle();
+    if(ex)throw new Error("Já existe um restaurante com o link “"+f.slug+"”.");
+    /* cria o login do dono num cliente separado, para não trocar a sua sessão */
+    const tmp=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:"cardapio-tmp"}});
+    const {data:su,error:e1}=await tmp.auth.signUp({email:f.email,password:f.senha});
+    if(e1)throw new Error("Não consegui criar o login do dono: "+e1.message);
+    if(!su.user||(su.user.identities&&su.user.identities.length===0))throw new Error("Esse e-mail já tem login. Use outro e-mail ou cadastre o restaurante pelo SQL.");
+    const {data:r,error:e2}=await sb.from("restaurantes").insert({slug:f.slug,nome:f.nome,dono:su.user.id,contato:f.email,mesas:f.mesas}).select().single();
+    if(e2)throw e2;
+    if(f.copiar){
+      const rows=DEMO_MENU.map((m,i)=>({restaurante_id:r.id,ordem:i,cat:m.cat,nome:m.nome,descricao:m.desc,preco:m.preco,tag:m.tag||null,img:SITE+m.img,ing:m.ing||[],veg:!!m.veg,esgotado:false}));
+      const {error:e3}=await sb.from("pratos").insert(rows);if(e3)throw e3;
+    }
+    return{pendenteConfirmacao:!su.session};
+  },
+  async update(id,patch){const {error}=await sb.from("restaurantes").update(patch).eq("id",id);if(error)throw error},
+  async remove(id){const {error}=await sb.from("restaurantes").delete().eq("id",id);if(error)throw error}
+};
+const Admin=()=>sb?AdminRemote:AdminLocal;
+
+let adList=[],qrFor=null;
+function amsg(t,ok){const m=F("adMsg");m.textContent=t;m.className=ok?"ok":"err"}
+async function renderAdmin(){
+  const A=Admin();
+  if(A.remote&&!user){F("adLogin").hidden=false;F("adBody").hidden=true;F("adNote").textContent="Entre com o seu e-mail de administrador.";return}
+  if(A.remote&&!isAdmin){
+    const {data}=await sb.from("admins").select("user_id").eq("user_id",user.id).maybeSingle();
+    isAdmin=!!data;
+    if(!isAdmin){F("adLogin").hidden=true;F("adBody").hidden=true;F("adNote").innerHTML=`O login <b>${esc(user.email)}</b> não é de administrador. <button class="lnk" id="sair">Sair</button>`;return}
+  }
+  F("adLogin").hidden=true;F("adBody").hidden=false;
+  F("adNote").innerHTML=A.remote?`Conectado como <b>${esc(user.email)}</b>. <button class="lnk" id="sair">Sair</button>`
+    :"Modo demonstração: os restaurantes ficam só neste navegador e nenhum login é criado de verdade. Com o servidor conectado, o cadastro vale para valer.";
+  try{adList=await A.list()}catch(err){amsg(err.message||String(err),false);adList=[]}
+  const ativos=adList.filter(r=>r.ativo);
+  F("adKpis").innerHTML=[["Restaurantes ativos",ativos.length,adList.length-ativos.length?(adList.length-ativos.length)+" pausado(s)":"nenhum pausado"],
+    ["Visitas nos últimos 30 dias",adList.reduce((a,r)=>a+r.visitas,0).toLocaleString("pt-BR"),A.remote?"todos os restaurantes":"exemplo"],
+    ["Pratos cadastrados",adList.reduce((a,r)=>a+r.pratos,0),"somando todos"],
+    ["Mesas com QR",ativos.reduce((a,r)=>a+(+r.mesas||0),0),"nos ativos"]]
+    .map(([a,b,c])=>`<div class="kpi"><small>${a}</small><b>${b}</b><span>${c}</span></div>`).join("");
+  F("adRows").innerHTML=adList.length?adList.map(r=>`<tr>
+    <td data-l="Restaurante"><b>${esc(r.nome)}</b><br><small>${esc(r.contato||"")}</small></td>
+    <td data-l="Link"><code>?r=${esc(r.slug)}</code></td>
+    <td data-l="Pratos">${r.pratos}</td>
+    <td data-l="Visitas 30 d">${r.visitas.toLocaleString("pt-BR")}</td>
+    <td data-l="Mesas"><input class="mesas" type="number" min="0" max="200" value="${+r.mesas||0}" data-m="${esc(r.id)}" aria-label="Mesas de ${esc(r.nome)}"></td>
+    <td data-l="Status"><button class="st${r.ativo?"":" off"}" data-at="${esc(r.id)}" aria-pressed="${!r.ativo}">${r.ativo?"Ativo":"Pausado"}</button></td>
+    <td data-l="Ações" class="acoes"><button class="btn ghost sm" data-qr="${esc(r.id)}">QR codes</button><button class="btn ghost sm" data-rmr="${esc(r.id)}">Excluir</button></td>
+  </tr>`).join(""):`<tr><td colspan="7" class="empty">Nenhum restaurante ainda.</td></tr>`;
+  if(qrFor)renderQR(qrFor);
+}
+function renderQR(id){
+  const r=adList.find(x=>x.id===id);if(!r){F("qrBox").hidden=true;qrFor=null;return}
+  qrFor=id;F("qrBox").hidden=false;
+  F("qrT").textContent="QR codes de "+r.nome;
+  const n=Math.max(0,Math.min(200,+r.mesas||0));
+  const mk=u=>{if(!window.qrcode)return`<div class="qrfail">QR indisponível</div>`;const q=qrcode(0,"M");q.addData(u);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})};
+  F("qrGrid").innerHTML=Array.from({length:n},(_,i)=>{const u=linkMesa(r.slug,i+1);return`<div class="qrc">
+    <div class="qrn">${esc(r.nome)}</div><div class="qri">${mk(u)}</div><b>Mesa ${i+1}</b><small>Aponte a câmera ou encoste o celular</small></div>`}).join("")||`<p class="empty">Defina o número de mesas na tabela.</p>`;
+  F("qrLinks").value=Array.from({length:n},(_,i)=>"Mesa "+(i+1)+": "+linkMesa(r.slug,i+1)).join("\n");
+  F("qrBox").scrollIntoView({behavior:"smooth",block:"start"});
+}
+F("adNome").addEventListener("input",()=>{if(!F("adSlug").dataset.mexeu)F("adSlug").value=slugify(F("adNome").value)});
+F("adSlug").addEventListener("input",()=>{F("adSlug").dataset.mexeu="1";F("adSlug").value=slugify(F("adSlug").value)});
+F("adGerar").addEventListener("click",()=>{F("adSenha").value=senhaProv()});
+F("adForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const f={nome:F("adNome").value.trim(),slug:slugify(F("adSlug").value),email:F("adEmail").value.trim().toLowerCase(),senha:F("adSenha").value,mesas:Math.max(0,Math.min(200,parseInt(F("adMesas").value)||0)),copiar:F("adCopiar").checked};
+  if(!f.nome)return amsg("Informe o nome do restaurante.",false);
+  if(!f.slug)return amsg("Informe o link (ex.: cafe-laranja).",false);
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email))return amsg("Informe um e-mail válido para o dono.",false);
+  if(f.senha.length<8)return amsg("A senha provisória precisa ter pelo menos 8 caracteres.",false);
+  const b=F("adCriar");b.disabled=true;b.textContent="Criando…";
+  try{
+    const res=await Admin().create(f);
+    F("adForm").reset();F("adSlug").dataset.mexeu="";F("adSenha").value=senhaProv();F("adMesas").value=10;
+    F("adCred").hidden=false;
+    F("adCredTxt").value=`Olá! Seu cardápio em feed está pronto.\n\nCardápio dos clientes: ${linkMesa(f.slug)}\nPara editar: ${linkMesa(f.slug)}#editar\nPainel de dados: ${linkMesa(f.slug)}#painel\n\nLogin: ${f.email}\nSenha provisória: ${f.senha}`+(res.pendenteConfirmacao?"\n\nAntes do primeiro acesso, confirme o e-mail que você vai receber.":"");
+    amsg(Admin().remote?"Restaurante criado. Mande a mensagem abaixo para o dono.":"Restaurante criado (demonstração: nenhum login foi criado de verdade).",true);
+    await renderAdmin();
+  }catch(err){amsg(err.message||String(err),false)}
+  finally{b.disabled=false;b.textContent="Criar restaurante"}
+});
+F("adRows").addEventListener("click",async e=>{
+  const at=e.target.closest("[data-at]"),qr=e.target.closest("[data-qr]"),rm=e.target.closest("[data-rmr]");
+  try{
+    if(at){const r=adList.find(x=>x.id===at.dataset.at);await Admin().update(r.id,{ativo:!r.ativo});amsg(r.nome+(r.ativo?" pausado: o cardápio sai do ar.":" reativado."),true);await renderAdmin()}
+    if(qr)renderQR(qr.dataset.qr);
+    if(rm){
+      const r=adList.find(x=>x.id===rm.dataset.rmr);
+      if(rm.dataset.ok!=="1"){rm.dataset.ok="1";rm.textContent="Confirmar";setTimeout(()=>{rm.dataset.ok="";rm.textContent="Excluir"},4000);return}
+      await Admin().remove(r.id);if(qrFor===r.id){qrFor=null;F("qrBox").hidden=true}
+      amsg(r.nome+" excluído, com cardápio e dados.",true);await renderAdmin();
+    }
+  }catch(err){amsg(err.message||String(err),false)}
+});
+F("adRows").addEventListener("change",async e=>{
+  const m=e.target.closest("[data-m]");if(!m)return;
+  try{await Admin().update(m.dataset.m,{mesas:Math.max(0,Math.min(200,parseInt(m.value)||0))});await renderAdmin()}catch(err){amsg(err.message||String(err),false)}
+});
+const copiar=async(id,btn)=>{try{await navigator.clipboard.writeText(F(id).value);btn.textContent="Copiado"}catch(e){F(id).select();btn.textContent="Selecionado: use Ctrl+C"}setTimeout(()=>btn.textContent="Copiar",2500)};
+F("adCopy").addEventListener("click",e=>copiar("adCredTxt",e.currentTarget));
+F("qrCopy").addEventListener("click",e=>copiar("qrLinks",e.currentTarget));
+F("qrPrint").addEventListener("click",()=>{try{window.print()}catch(e){}});
+F("adSenha").value=senhaProv();
 
 /* ================= rotas ================= */
-const ROUTES=["cliente","painel","editar"];
+const ROUTES=["cliente","painel","editar","admin"];
 function route(){const h=location.hash.slice(1);return ROUTES.includes(h)?h:"cliente"}
 function refreshAll(){renderChips();renderFeed();syncList();if(route()==="editar")renderEditor()}
 function go(){
   const r=route();
   if(r!=="cliente"){leave();since=0}else if(cur)since=Date.now();
-  for(const x of ROUTES){F(x).hidden=x!==r;const a=F("nav-"+x);if(r===x)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}
+  for(const x of ROUTES){F(x).hidden=x!==r;const a=F("nav-"+x);if(!a)continue;if(r===x)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}
+  F("navSeg").hidden=r==="admin";
   if(r==="painel")renderPainel();
   if(r==="editar"){renderEditor();if(!editId&&MENU[0]&&F("fNome").value==="")fillForm(MENU[0])}
+  if(r==="admin"){renderAdmin();if(!window.qrcode)loadScript("https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js").then(()=>{if(qrFor)renderQR(qrFor)},()=>{})}
 }
 window.addEventListener("hashchange",go);
 
 /* ================= início ================= */
 function loadScript(u){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=()=>no(new Error("Não consegui carregar a biblioteca do servidor."));document.head.append(s)})}
 async function boot(){
-  if(CFG.supabaseUrl&&CFG.supabaseKey&&CFG.restaurante){
+  if(CFG.supabaseUrl&&CFG.supabaseKey){
     try{
       await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js");
       sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey);
-      Store=Remote;
-      await Store.load();
       user=(await sb.auth.getSession()).data.session?.user||null;
-      Store.track("visita",null);
+      if(CFG.restaurante){Store=Remote;await Store.load();if(REST.ativo!==false)Store.track("visita",null)}
+      else await Store.load();
     }catch(err){
       console.error(err);Store=Local;await Store.load();
       F("bootErr").hidden=false;F("bootErr").textContent="Servidor indisponível ("+(err.message||err)+"). Mostrando o cardápio de demonstração.";
