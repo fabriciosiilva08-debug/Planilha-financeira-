@@ -112,6 +112,15 @@
   .check li{list-style:none;margin-left:-18px}
   .check li::before{content:"☐ ";color:var(--accent);font-weight:700}
   footer{margin-top:60px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+  .t-fem.cover.bgimg{background-size:cover;background-position:center 60%;color:#fff}
+  .t-fem.cover.bgimg::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.15) 40%,rgba(0,0,0,0) 60%,rgba(0,0,0,.45) 100%)}
+  .t-fem.cover.bgimg > *{position:relative}
+  .t-fem.cover.bgimg .big em{color:#fde68a}
+  .t-fem.cover.bgimg .big{margin:14px 0 8px;font-size:34px}
+  .t-fem.cover.bgimg .swipe{margin-top:auto}
+  .realphoto{flex:1;border-radius:14px;background-size:cover;background-position:center 25%;margin:10px 0 12px;position:relative;min-height:0}
+  .ai{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;letter-spacing:.04em}
+  .t-fem.cover.bgimg .ai{left:auto;right:12px;bottom:12px;position:absolute}
 </style>
 </head>
 <body>
@@ -236,7 +245,7 @@ Comenta a palavra do post e recebe o link
 
 <!-- ================= SIMULAÇÃO ================= -->
 <h2>Simulação: três carrosséis prontos</h2>
-<p class="lead">Arraste as telas ou use os botões. Os retângulos tracejados marcam onde entra a foto autorizada do anúncio. Preços, notas e avaliações aparecem como campos para preencher, porque mudam todo dia.</p>
+<p class="lead">Arraste as telas ou use os botões. Na aba Feminino, a modelo foi gerada por IA para mostrar como o post fica com foto de verdade. Nas outras abas, os retângulos tracejados marcam onde entra a foto autorizada do anúncio. Preços, notas e avaliações aparecem como campos para preencher, porque mudam todo dia.</p>
 
 <div class="tabs" id="tabs">
   <button class="on" data-c="masc">👔 Masculino · Camisas de linho</button>
@@ -298,6 +307,15 @@ const item = (t, n, total, ico, name, forWho, extra) => `
   <div class="slide ${t}">
     <div class="num">${String(n).padStart(2,'0')} / ${String(total).padStart(2,'0')}</div>
     ${photo(ico,'Foto do anúncio<br>(liberada pelo programa/vendedor)')}
+    <div class="pname">${name}</div>
+    <div class="row"><span class="chip price">R$ [preço do dia]</span><span class="chip">⭐ [nota] · [nº avaliações]</span>${extra?`<span class="chip">${extra}</span>`:''}</div>
+    <div class="for"><b>Pra quem:</b> ${forWho}</div>
+  </div>`;
+
+const itemImg = (t, n, total, img, name, forWho, extra) => `
+  <div class="slide ${t}">
+    <div class="num">${String(n).padStart(2,'0')} / ${String(total).padStart(2,'0')}</div>
+    <div class="realphoto" style="background-image:url('img/${img}')"><span class="ai">Imagem gerada por IA</span></div>
     <div class="pname">${name}</div>
     <div class="row"><span class="chip price">R$ [preço do dia]</span><span class="chip">⭐ [nota] · [nº avaliações]</span>${extra?`<span class="chip">${extra}</span>`:''}</div>
     <div class="for"><b>Pra quem:</b> ${forWho}</div>
@@ -386,14 +404,14 @@ const C = {
   fem: {
     who:'achadinhos.boutique', kw:'BRANCO',
     slides:[
-      `<div class="slide t-fem cover">
+      `<div class="slide t-fem cover bgimg" style="background-image:url('img/capa.jpg')">
         <div class="kicker">Réveillon 2027 · achadinhos</div>
         <div class="big">10 vestidos <em>brancos</em> com cara de boutique</div>
         <div class="subbig">Parece loja de shopping, é preço de achadinho.</div>
-        <div class="swipe">Arrasta →</div><div class="handle">${H}</div></div>`,
-      item('t-fem',1,10,'👗','Vestido midi branco de alcinha com amarração','quer algo leve pra virada na praia','tem forro'),
-      item('t-fem',2,10,'🤍','Vestido curto de laise','quer textura sem precisar de acessório','laise'),
-      item('t-fem',3,10,'✨','Vestido longo off-white com fenda','vai a festa mais arrumada','fenda lateral'),
+        <div class="swipe">Arrasta →</div><span class="ai">Imagem gerada por IA</span></div>`,
+      itemImg('t-fem',1,10,'capa.jpg','Vestido midi branco de alcinha com amarração','quer algo leve pra virada na praia','tem forro'),
+      itemImg('t-fem',2,10,'laise.jpg','Vestido curto de laise','quer textura sem precisar de acessório','laise'),
+      itemImg('t-fem',3,10,'longo.jpg','Vestido longo off-white com fenda','vai a festa mais arrumada','fenda lateral'),
       `<div class="slide t-fem"><div class="muted" style="font-size:12px;font-weight:700;letter-spacing:.1em">+ 7 VESTIDOS NO DIRECT</div>
         ${photo('🗂️','Mosaico com os vestidos 04 a 10<br>(flat lay ou cabide, sem provador de terceiros)')}
         <div class="pname">Tem tomara que caia, ombro só e plus size</div>
@@ -401,6 +419,7 @@ const C = {
       `<div class="slide t-fem proof">
         <div class="kicker">Antes de comprar</div>
         <h4>Branco que não fica transparente</h4>
+        <div class="realphoto" style="flex:0 0 110px;background-position:center 40%;background-image:url('img/detalhe.jpg')"><span class="ai">Imagem gerada por IA</span></div>
         <ol>
           <li><b>Procure "com forro"</b> na descrição ou pergunte ao vendedor.</li>
           <li><b>Filtre avaliações com foto</b>: mostram o tecido na luz real.</li>
@@ -420,7 +439,8 @@ const C = {
     notes:[
       'É o nicho que mais vendeu na análise da Jul, e também o mais disputado.',
       'Sem provador, use flat lay, cabide e as fotos do próprio anúncio.',
-      'Nunca reposte o provador de outra criadora sem permissão: é o maior risco do nicho.'
+      'Nunca reposte o provador de outra criadora sem permissão: é o maior risco do nicho.',
+      '<b>Sobre a modelo de IA:</b> ela serve de capa, de clima e de mockup. Numa publicação de verdade, a roupa que aparece precisa ser a peça que o link vende. Se a IA desenhar um vestido parecido mas diferente, a cliente compra uma coisa e recebe outra. Uma saída é usar a modelo só na capa e as fotos do anúncio nas telas de peça. Sinalize sempre "imagem gerada por IA".'
     ]
   }
 };
