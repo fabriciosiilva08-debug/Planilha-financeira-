@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Método Achadinhos sem aparecer — Instagram</title>
+<style>
+  :root{
+    --bg:#f6f3ee; --ink:#1d1b19; --muted:#6b645c; --line:#e3ddd4; --card:#fff;
+    --accent:#c2410c; --accent-soft:#fde9dc; --ok:#15803d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:1040px;margin:0 auto;padding:40px 20px 80px}
+  header h1{font-size:34px;line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}
+  header p{color:var(--muted);margin:0;max-width:680px}
+  .pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:99px;margin-bottom:14px}
+  h2{font-size:24px;margin:56px 0 6px;letter-spacing:-.01em}
+  h2 + .lead{color:var(--muted);margin:0 0 20px}
+  h3{font-size:17px;margin:0 0 6px}
+  .grid{display:grid;gap:14px}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .box .n{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+  .box ul{margin:8px 0 0;padding-left:18px}
+  .box li{margin:3px 0}
+  .muted{color:var(--muted)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#faf8f4;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  tr:last-child td{border-bottom:0}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .flow span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px}
+  .flow b{color:var(--accent)}
+  code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+  pre{background:#1d1b19;color:#f6f3ee;padding:16px;border-radius:12px;overflow:auto;font-size:13px;line-height:1.5;white-space:pre-wrap}
+
+  /* ---------- simulador de carrossel ---------- */
+  .tabs{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+  .tabs button{font:inherit;font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:99px;cursor:pointer;color:var(--ink)}
+  .tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .sim{display:grid;grid-template-columns:380px 1fr;gap:28px;align-items:start}
+  @media (max-width:860px){.sim{grid-template-columns:1fr}}
+  .phone{background:#fff;border:1px solid var(--line);border-radius:28px;padding:14px 0 10px;box-shadow:0 20px 50px -25px rgba(0,0,0,.35);width:100%;max-width:380px}
+  .ig-head{display:flex;align-items:center;gap:10px;padding:0 14px 10px}
+  .ig-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#c2410c);display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
+  .ig-name{font-weight:700;font-size:14px}
+  .ig-sub{font-size:12px;color:var(--muted)}
+  .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .track::-webkit-scrollbar{display:none}
+  .slide{flex:0 0 100%;aspect-ratio:4/5;scroll-snap-align:start;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:26px 24px}
+  .counter{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px;z-index:2}
+  .dots{display:flex;justify-content:center;gap:4px;padding:10px 0 4px}
+  .dots i{width:6px;height:6px;border-radius:50%;background:#d4cec5}
+  .dots i.on{background:#3b82f6}
+  .ig-actions{display:flex;gap:14px;padding:6px 14px;font-size:20px}
+  .ig-actions .r{margin-left:auto}
+  .ig-cap{padding:2px 14px 6px;font-size:13px}
+  .ig-cap .publi{display:inline-block;background:#eef2ff;color:#3730a3;font-weight:700;font-size:11px;padding:1px 6px;border-radius:4px;margin-right:4px}
+  .navbtns{display:flex;justify-content:space-between;padding:0 14px 6px}
+  .navbtns button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;cursor:pointer}
+
+  /* tema masculino: linho */
+  .t-linho{background:#efe8dc;color:#2b2620}
+  .t-linho.cover{background:#2b2620;color:#efe8dc}
+  /* tema casa */
+  .t-casa{background:#fff7ed;color:#3a2a1a}
+  .t-casa.cover{background:#c2410c;color:#fff7ed}
+  /* tema feminino */
+  .t-fem{background:#fbf6f1;color:#3b2f2a}
+  .t-fem.cover{background:#f3e6da;color:#3b2f2a}
+
+  .kicker{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+  .big{font-size:40px;line-height:1.02;font-weight:900;letter-spacing:-.03em;margin:auto 0 10px;text-transform:uppercase}
+  .big em{font-style:normal;color:#f59e0b}
+  .t-casa .big em{color:#fde68a}
+  .t-fem .big em{color:#b45309}
+  .subbig{font-size:16px;font-weight:600;opacity:.9}
+  .swipe{margin-top:18px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+  .handle{position:absolute;bottom:14px;left:24px;font-size:11px;opacity:.6;font-weight:600}
+
+  .photo{flex:1;border-radius:14px;border:2px dashed rgba(0,0,0,.18);background:rgba(255,255,255,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;font-size:12px;color:rgba(0,0,0,.5);padding:10px;margin:10px 0 12px}
+  .photo .ico{font-size:46px;line-height:1}
+  .num{font-size:12px;font-weight:800;letter-spacing:.1em;opacity:.7}
+  .pname{font-size:19px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+  .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .chip{font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px;background:rgba(0,0,0,.08)}
+  .chip.price{background:#1d1b19;color:#fff}
+  .for{font-size:13px;margin-top:8px}
+  .for b{font-weight:800}
+
+  .proof h4{font-size:24px;line-height:1.1;margin:6px 0 14px;font-weight:900;letter-spacing:-.02em}
+  .proof ol{margin:0;padding-left:20px;font-size:14px}
+  .proof li{margin:0 0 10px}
+  .proof .note{margin-top:auto;font-size:12px;opacity:.7}
+
+  .cta .kw{display:inline-block;background:#1d1b19;color:#fff;font-weight:900;font-size:34px;padding:6px 16px;border-radius:12px;letter-spacing:.02em;margin:10px 0}
+  .t-linho.cover .kw,.t-casa.cover .kw{background:#f59e0b;color:#1d1b19}
+  .cta .big{font-size:30px;margin-top:auto}
+  .cta ul{list-style:none;padding:0;margin:14px 0 0;font-size:14px;font-weight:600}
+  .cta li{margin:6px 0}
+
+  .side h3{margin-top:0}
+  .dm{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px;font-size:14px}
+  .bubble{max-width:85%;padding:8px 12px;border-radius:16px;margin:6px 0}
+  .bubble.in{background:#efefef}
+  .bubble.out{background:#3b82f6;color:#fff;margin-left:auto}
+  .bubble a{color:#fff;text-decoration:underline}
+  .annot{font-size:13px;color:var(--muted);border-left:3px solid var(--accent);padding-left:10px;margin:10px 0}
+  .warn{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:14px}
+  .check li{list-style:none;margin-left:-18px}
+  .check li::before{content:"☐ ";color:var(--accent);font-weight:700}
+  footer{margin-top:60px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="pill">Método · Achadinhos sem aparecer</span>
+  <h1>Do zero ao primeiro link pago em 4 semanas</h1>
+  <p>Este método pega o plano de largada de 20/12 e transforma em rotina: o que montar uma vez, o que repetir todo dia e como decidir o que fica. No fim tem três carrosséis simulados, um por nicho, para você ver o formato pronto.</p>
+</header>
+
+<!-- ================= O MOTOR ================= -->
+<h2>O motor: um funil de 5 passos</h2>
+<p class="lead">Cada post só tem um trabalho: fazer a pessoa comentar a palavra-chave. O resto é automático.</p>
+<div class="flow">
+  <span>1. Carrossel temático</span><b>→</b>
+  <span>2. Comentário "LINHO"</span><b>→</b>
+  <span>3. Direct automático com os links</span><b>→</b>
+  <span>4. Compra pelo link de afiliado</span><b>→</b>
+  <span>5. Convite para o grupo do WhatsApp</span>
+</div>
+<p class="annot">O passo 5 é o que faz a conta ficar de pé: quem entra no grupo recebe ofertas todo dia, sem depender do alcance do Instagram.</p>
+
+<!-- ================= FASES ================= -->
+<h2>As 4 fases</h2>
+<p class="lead">Não pule a Semana 0. Se postar antes de cadastrar a conta nos programas de afiliados, as vendas podem não ser pagas.</p>
+<div class="grid g4">
+  <div class="box">
+    <div class="n">Semana 0 · 20 a 22/12</div>
+    <h3>Montar a base</h3>
+    <ul>
+      <li>Criar a conta separada, pública, tipo <b>Criador</b></li>
+      <li>Nome com o nicho: ex. <i>@achadinhos.dolinho</i>, <i>@casa.achadinhos</i></li>
+      <li>Bio com uma promessa só (modelos abaixo)</li>
+      <li>Cadastrar o @ como mídia na Shopee e no Mercado Livre</li>
+      <li>Ligar a automação de comentário → direct</li>
+      <li>Criar o grupo/canal de WhatsApp</li>
+    </ul>
+  </div>
+  <div class="box">
+    <div class="n">Semana 1 · 21 a 27/12</div>
+    <h3>Testar os temas</h3>
+    <ul>
+      <li>1 carrossel por dia, seguindo o calendário do plano</li>
+      <li>3 Stories por dia repostando o carrossel com enquete</li>
+      <li>Responder todo comentário na primeira hora</li>
+      <li>Anotar os números na planilha toda noite</li>
+    </ul>
+  </div>
+  <div class="box">
+    <div class="n">Semana 2 · 28/12 a 03/01</div>
+    <h3>Dobrar o vencedor</h3>
+    <ul>
+      <li>Réveillon até 31/12, depois verão</li>
+      <li>O tema que mais pediu link ganha 2 posts novos com peças diferentes</li>
+      <li>Testar 1 Reels: o mesmo carrossel virado vídeo com música</li>
+    </ul>
+  </div>
+  <div class="box">
+    <div class="n">Semanas 3–4 · janeiro</div>
+    <h3>Decidir</h3>
+    <ul>
+      <li>Após 14 posts, aplicar a regra de corte (abaixo)</li>
+      <li>Fixar os 3 melhores posts no perfil</li>
+      <li>Montar o calendário de fevereiro com os temas vencedores</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= PERFIL ================= -->
+<h2>Perfil pronto para colar</h2>
+<p class="lead">A bio diz o que a pessoa ganha, com que frequência e onde clicar.</p>
+<div class="grid g3">
+  <div class="box">
+    <div class="n">Roupas masculinas</div>
+    <pre>Achados masculinos com cara de loja cara 👔
+Peças novas todo dia · preço conferido
+Comenta a palavra do post e recebe o link
+👇 Grupo de ofertas no WhatsApp</pre>
+  </div>
+  <div class="box">
+    <div class="n">Casa / cozinha</div>
+    <pre>Achadinhos que deixam a casa mais fácil 🏠
+Testados nas mãos, sem enrolação
+Comenta a palavra do post e recebe o link
+👇 Grupo de ofertas no WhatsApp</pre>
+  </div>
+  <div class="box">
+    <div class="n">Roupas femininas</div>
+    <pre>Parece boutique, é preço de achadinho ✨
+Looks novos todo dia · preço conferido
+Comenta a palavra do post e recebe o link
+👇 Grupo de ofertas no WhatsApp</pre>
+  </div>
+</div>
+<div class="grid g3" style="margin-top:14px">
+  <div class="box"><h3>Destaques fixos</h3><span class="muted">"Como pedir o link" · "Grupo VIP" · "Réveillon" · "Verão" · "Dúvidas"</span></div>
+  <div class="box"><h3>Link da bio</h3><span class="muted">Uma página com o grupo do WhatsApp em primeiro lugar e as coleções da semana embaixo. Os links do Mercado Livre vão sem encurtar.</span></div>
+  <div class="box"><h3>Foto de perfil</h3><span class="muted">Sem rosto: um ícone ou monograma na cor da marca, que precisa ficar legível pequeno.</span></div>
+</div>
+
+<!-- ================= ROTINA ================= -->
+<h2>A rotina diária de 90 minutos</h2>
+<p class="lead">Dá para fazer à noite e agendar para o horário de pico do dia seguinte.</p>
+<table>
+  <tr><th>Bloco</th><th>Tempo</th><th>O que fazer</th></tr>
+  <tr><td><b>1. Curadoria</b></td><td>25 min</td><td>Abrir os painéis de afiliado e escolher 8 a 10 peças do tema do dia. Filtro: nota alta, muitas avaliações, foto boa liberada para uso e comissão conferida.</td></tr>
+  <tr><td><b>2. Links</b></td><td>10 min</td><td>Gerar o link de afiliado de cada peça e colar na planilha junto com o preço do dia.</td></tr>
+  <tr><td><b>3. Montagem</b></td><td>30 min</td><td>Duplicar o template do Canva, trocar fotos, nomes e preços. A capa sai primeiro: se a capa não para o dedo, o resto nem é visto.</td></tr>
+  <tr><td><b>4. Automação</b></td><td>5 min</td><td>Criar a regra da palavra-chave nova com a mensagem e os links do post.</td></tr>
+  <tr><td><b>5. Publicar e responder</b></td><td>20 min</td><td>Postar com a legenda padrão e ficar 20 minutos respondendo comentário. Repostar nos Stories com uma enquete.</td></tr>
+</table>
+
+<!-- ================= AUTOMAÇÃO ================= -->
+<h2>A automação de comentário → direct</h2>
+<p class="lead">Use uma ferramenta parceira oficial da Meta (ex.: ManyChat). Ela exige conta profissional e pública, por isso a conta separada.</p>
+<div class="grid g3">
+  <div class="box"><div class="n">Gatilho</div><h3>Comentário contém "LINHO"</h3><span class="muted">Uma palavra por post, sem acento e fácil de digitar no celular.</span></div>
+  <div class="box"><div class="n">Resposta pública</div><h3>"Te mandei no direct! 📩"</h3><span class="muted">Varie 3 ou 4 frases para não parecer robô.</span></div>
+  <div class="box"><div class="n">Direct</div><h3>Links + convite do grupo</h3><span class="muted">Mensagem curta com o #publi, os links numerados na ordem do carrossel e o convite do WhatsApp no fim.</span></div>
+</div>
+
+<!-- ================= SIMULAÇÃO ================= -->
+<h2>Simulação: três carrosséis prontos</h2>
+<p class="lead">Arraste as telas ou use os botões. Os retângulos tracejados marcam onde entra a foto autorizada do anúncio. Preços, notas e avaliações aparecem como campos para preencher, porque mudam todo dia.</p>
+
+<div class="tabs" id="tabs">
+  <button class="on" data-c="masc">👔 Masculino · Camisas de linho</button>
+  <button data-c="casa">🏠 Casa · Receber visita</button>
+  <button data-c="fem">✨ Feminino · Vestidos brancos</button>
+</div>
+
+<div id="sims"></div>
+
+<!-- ================= LEGENDA ================= -->
+<h2>Legenda padrão (preenchida para o carrossel de linho)</h2>
+<pre>Comenta LINHO que te mando os 8 links no direct 👇
+Me segue pra receber os links sem erro e manda pro amigo que vai passar a virada de camisa amassada.
+
+8 CAMISAS DE LINHO PRO RÉVEILLON
+Fresca pro calor, arrumada pra foto da meia-noite.
+Separei do off-white ao azul-claro, pra todo bolso.
+
+#publi — links de afiliado: se você comprar por eles, ganho uma comissão, sem custo extra pra você.
+Preços conferidos em 21/12; podem mudar na loja.</pre>
+
+<!-- ================= PLANILHA ================= -->
+<h2>A planilha de controle</h2>
+<p class="lead">Uma linha por post, preenchida 24 horas depois de postar. É o que decide o próximo tema.</p>
+<table>
+  <tr><th>Data</th><th>Tema</th><th>Palavra</th><th>Comentários c/ palavra</th><th>Cliques</th><th>Vendas</th><th>Comissão (R$)</th><th>Entradas no grupo</th></tr>
+  <tr><td>21/12</td><td>Camisas de linho</td><td class="mono">LINHO</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+  <tr><td>22/12</td><td>Bermudas e conjuntos</td><td class="mono">VERAO</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+  <tr><td>23/12</td><td>Tênis brancos</td><td class="mono">TENIS</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</table>
+<div class="grid g3" style="margin-top:14px">
+  <div class="box"><div class="n">Sinal verde</div><h3>Repita o tema</h3><span class="muted">O post teve mais comentários com a palavra do que a média da semana. Faça outra versão com peças novas em até 5 dias.</span></div>
+  <div class="box"><div class="n">Sinal amarelo</div><h3>Troque a capa</h3><span class="muted">Teve cliques mas pouco comentário: o tema interessa e a capa não puxou. Reposte com outra manchete.</span></div>
+  <div class="box"><div class="n">Sinal vermelho</div><h3>Troque o nicho</h3><span class="muted">Depois de 14 posts, nenhum tema gerou pedido de link. O problema é o nicho, não o formato.</span></div>
+</div>
+
+<div class="warn"><b>Antes de cada post:</b> conta cadastrada como mídia nos dois programas · #publi visível na legenda e no direct · preço conferido no dia, com a data escrita · foto do anúncio, do vendedor ou sua, nunca provador de outra criadora · link do Mercado Livre sem encurtar · nunca comprar pelo próprio link.</div>
+
+<h2>Checklist desta semana</h2>
+<div class="box">
+  <ul class="check">
+    <li>Escolher o nicho (sugestão: masculino, que tem a mesma comissão da moda e menos concorrência)</li>
+    <li>Criar a conta de criador e colar a bio</li>
+    <li>Cadastrar o @ na Shopee e no Mercado Livre e esperar a aprovação</li>
+    <li>Criar o grupo do WhatsApp e a página do link da bio</li>
+    <li>Configurar a automação com a palavra do primeiro post</li>
+    <li>Montar o template do carrossel no Canva a partir da simulação acima</li>
+    <li>Postar o primeiro carrossel na segunda, 21/12</li>
+  </ul>
+</div>
+
+<footer>Simulação para planejamento. Comissões e regras dos programas mudam: confirme no painel de afiliado antes de cada post.</footer>
+</div>
+
+<script>
+const H = '@seu.perfil.achadinhos';
+const photo = (ico, txt) => `<div class="photo"><div class="ico">${ico}</div><div>${txt}</div></div>`;
+const item = (t, n, total, ico, name, forWho, extra) => `
+  <div class="slide ${t}">
+    <div class="num">${String(n).padStart(2,'0')} / ${String(total).padStart(2,'0')}</div>
+    ${photo(ico,'Foto do anúncio<br>(liberada pelo programa/vendedor)')}
+    <div class="pname">${name}</div>
+    <div class="row"><span class="chip price">R$ [preço do dia]</span><span class="chip">⭐ [nota] · [nº avaliações]</span>${extra?`<span class="chip">${extra}</span>`:''}</div>
+    <div class="for"><b>Pra quem:</b> ${forWho}</div>
+  </div>`;
+
+const C = {
+  masc: {
+    who:'achadinhos.dolinho', kw:'LINHO',
+    slides:[
+      `<div class="slide t-linho cover">
+        <div class="kicker">Réveillon 2027 · achadinhos</div>
+        <div class="big">8 camisas de <em>linho</em> pro Réveillon</div>
+        <div class="subbig">Cara de loja de grife, preço de achadinho.</div>
+        <div class="swipe">Arrasta →</div><div class="handle">${H}</div></div>`,
+      item('t-linho',1,8,'👕','Camisa de linho manga curta off-white','quer ficar fresco sem parecer desleixado','gola padre'),
+      item('t-linho',2,8,'👔','Camisa de linho manga longa azul-claro','vai a uma festa mais arrumada e quer dobrar a manga','dá pra dobrar'),
+      item('t-linho',3,8,'🧥','Camisa de viscolinho bege oversized','gosta de caimento solto e não quer passar roupa','amassa menos'),
+      `<div class="slide t-linho"><div class="muted" style="font-size:12px;font-weight:700;letter-spacing:.1em">+ 5 PEÇAS NO DIRECT</div>
+        ${photo('🗂️','Mosaico com as peças 04 a 08<br>(miniaturas das fotos dos anúncios)')}
+        <div class="pname">Tem opção com bolso, listrada e conjunto com bermuda</div>
+        <div class="for">Todos os links vão juntos quando você comenta a palavra.</div></div>`,
+      `<div class="slide t-linho proof">
+        <div class="kicker">Antes de comprar</div>
+        <h4>Como não cair em "linho" que não é linho</h4>
+        <ol>
+          <li><b>Leia a composição</b> na descrição: 100% linho é mais fresco; viscolinho amassa menos e custa menos.</li>
+          <li><b>Meça uma camisa sua</b> de axila a axila e compare com a tabela de medidas do anúncio.</li>
+          <li><b>Veja as fotos das avaliações</b>: elas mostram a cor de verdade, sem filtro.</li>
+        </ol>
+        <div class="note">Esta tela substitui o provador: é ela que dá confiança pra clicar.</div></div>`,
+      `<div class="slide t-linho cover cta">
+        <div class="kicker">Quer os 8 links?</div>
+        <div class="big">Comenta a palavra que eu te mando no direct</div>
+        <div><span class="kw">LINHO</span></div>
+        <ul><li>📌 Salva pra não perder antes da virada</li><li>👥 Manda pro amigo da camisa amassada</li><li>➕ Segue pra receber os links sem erro</li></ul>
+        <div class="handle">${H} · #publi</div></div>`
+    ],
+    cap:'<b>achadinhos.dolinho</b> Comenta LINHO que te mando os 8 links no direct 👇 … <span class="publi">#publi</span>',
+    comment:'LINHO',
+    dm:`Opa! Aqui estão as 8 camisas de linho 👇<br><br>1. Off-white manga curta → <a>link</a><br>2. Azul-claro manga longa → <a>link</a><br>3. Viscolinho bege → <a>link</a><br>… (até a 8)<br><br>#publi: links de afiliado, sem custo extra pra você. Preços de 21/12.<br><br>Quer achado todo dia? Entra no grupo → <a>WhatsApp</a>`,
+    notes:[
+      'A capa tem número + ocasião + benefício. Em 1 segundo a pessoa sabe o que ganha.',
+      'Cada tela de peça tem 1 foto, 1 preço e 1 frase de "pra quem". Nada de parágrafo.',
+      'A tela 5 agrupa as peças restantes: o post fica curto, e o interesse fica para o direct.',
+      'A tela de prova é o que dá confiança sem você aparecer.',
+      'A última tela pede uma ação só e repete a palavra em letra grande.'
+    ]
+  },
+  casa: {
+    who:'casa.achadinhos', kw:'VISITA',
+    slides:[
+      `<div class="slide t-casa cover">
+        <div class="kicker">Fim de ano · casa cheia</div>
+        <div class="big">10 itens pra receber <em>visita</em> sem stress</div>
+        <div class="subbig">Do aperitivo à louça, tudo resolvido antes da campainha tocar.</div>
+        <div class="swipe">Arrasta →</div><div class="handle">${H}</div></div>`,
+      item('t-casa',1,10,'🧊','Forma de gelo com tampa empilhável','vai receber muita gente e sempre falta gelo','cabe na porta'),
+      item('t-casa',2,10,'🍽️','Tábua de frios com potinhos','quer montar mesa bonita em 10 minutos','vira foto'),
+      item('t-casa',3,10,'🥤','Dispenser de bebida com torneira','não quer ficar servindo copo a noite toda','5 litros'),
+      `<div class="slide t-casa"><div class="muted" style="font-size:12px;font-weight:700;letter-spacing:.1em">+ 7 ITENS NO DIRECT</div>
+        ${photo('🗂️','Mosaico com os itens 04 a 10')}
+        <div class="pname">Tem porta-copos, organizador de geladeira e escorredor dobrável</div>
+        <div class="for">Os 10 links vão juntos no direct.</div></div>`,
+      `<div class="slide t-casa proof">
+        <div class="kicker">Mostrado nas mãos</div>
+        <h4>O teste de 15 segundos que vende sozinho</h4>
+        ${photo('🤲','Foto ou vídeo só das mãos usando o item<br>(produto seu, em casa)')}
+        <div class="note">Casa é o nicho em que você pode mostrar o produto real sem aparecer, e isso converte mais que foto de anúncio.</div></div>`,
+      `<div class="slide t-casa cover cta">
+        <div class="kicker">Quer a lista completa?</div>
+        <div class="big">Comenta a palavra que eu te mando no direct</div>
+        <div><span class="kw">VISITA</span></div>
+        <ul><li>📌 Salva pra usar na véspera</li><li>👥 Manda pra quem vai receber a família</li><li>➕ Segue pra receber os links sem erro</li></ul>
+        <div class="handle">${H} · #publi</div></div>`
+    ],
+    cap:'<b>casa.achadinhos</b> Comenta VISITA que te mando os 10 links no direct 👇 … <span class="publi">#publi</span>',
+    comment:'VISITA',
+    dm:`Oi! Lista pra receber visita 👇<br><br>1. Forma de gelo empilhável → <a>link</a><br>2. Tábua de frios → <a>link</a><br>3. Dispenser de bebida → <a>link</a><br>… (até o 10)<br><br>#publi: links de afiliado, sem custo extra pra você. Preços de 21/12.<br><br>Grupo de ofertas da casa → <a>WhatsApp</a>`,
+    notes:[
+      'Casa é o nicho mais fácil de produzir sem rosto: as mãos bastam.',
+      'A dor ("sem stress") vende mais que a lista de produtos.',
+      'A tela de prova com produto real comprado por você vira o diferencial frente aos perfis que só repostam anúncio.',
+      'Comissão de casa no ML fica em torno de 12%; eletrônicos, 5%. Prefira utilidades a gadgets.'
+    ]
+  },
+  fem: {
+    who:'achadinhos.boutique', kw:'BRANCO',
+    slides:[
+      `<div class="slide t-fem cover">
+        <div class="kicker">Réveillon 2027 · achadinhos</div>
+        <div class="big">10 vestidos <em>brancos</em> com cara de boutique</div>
+        <div class="subbig">Parece loja de shopping, é preço de achadinho.</div>
+        <div class="swipe">Arrasta →</div><div class="handle">${H}</div></div>`,
+      item('t-fem',1,10,'👗','Vestido midi branco de alcinha com amarração','quer algo leve pra virada na praia','tem forro'),
+      item('t-fem',2,10,'🤍','Vestido curto de laise','quer textura sem precisar de acessório','laise'),
+      item('t-fem',3,10,'✨','Vestido longo off-white com fenda','vai a festa mais arrumada','fenda lateral'),
+      `<div class="slide t-fem"><div class="muted" style="font-size:12px;font-weight:700;letter-spacing:.1em">+ 7 VESTIDOS NO DIRECT</div>
+        ${photo('🗂️','Mosaico com os vestidos 04 a 10<br>(flat lay ou cabide, sem provador de terceiros)')}
+        <div class="pname">Tem tomara que caia, ombro só e plus size</div>
+        <div class="for">Os 10 links vão juntos no direct.</div></div>`,
+      `<div class="slide t-fem proof">
+        <div class="kicker">Antes de comprar</div>
+        <h4>Branco que não fica transparente</h4>
+        <ol>
+          <li><b>Procure "com forro"</b> na descrição ou pergunte ao vendedor.</li>
+          <li><b>Filtre avaliações com foto</b>: mostram o tecido na luz real.</li>
+          <li><b>Confira a tabela de medidas</b> pelo busto e pelo quadril, não só pelo P/M/G.</li>
+        </ol>
+        <div class="note">Sem provador, esta tela é o que gera confiança. E fica longe do risco de usar foto de outra criadora.</div></div>`,
+      `<div class="slide t-fem cover cta">
+        <div class="kicker">Quer os 10 links?</div>
+        <div class="big">Comenta a palavra que eu te mando no direct</div>
+        <div><span class="kw">BRANCO</span></div>
+        <ul><li>📌 Salva pra decidir com calma</li><li>👥 Manda pra amiga da virada</li><li>➕ Segue pra receber os links sem erro</li></ul>
+        <div class="handle">${H} · #publi</div></div>`
+    ],
+    cap:'<b>achadinhos.boutique</b> Comenta BRANCO que te mando os 10 links no direct 👇 … <span class="publi">#publi</span>',
+    comment:'BRANCO',
+    dm:`Oii! Os 10 vestidos brancos 👇<br><br>1. Midi de alcinha → <a>link</a><br>2. Curto de laise → <a>link</a><br>3. Longo com fenda → <a>link</a><br>… (até o 10)<br><br>#publi: links de afiliado, sem custo extra pra você. Preços de 21/12.<br><br>Grupo de achadinhos → <a>WhatsApp</a>`,
+    notes:[
+      'É o nicho que mais vendeu na análise da Jul, e também o mais disputado.',
+      'Sem provador, use flat lay, cabide e as fotos do próprio anúncio.',
+      'Nunca reposte o provador de outra criadora sem permissão: é o maior risco do nicho.'
+    ]
+  }
+};
+
+function render(key){
+  const c = C[key], n = c.slides.length;
+  document.getElementById('sims').innerHTML = `
+  <div class="sim">
+    <div class="phone">
+      <div class="ig-head"><div class="ig-av">A</div><div><div class="ig-name">${c.who}</div><div class="ig-sub">Links de afiliado · #publi</div></div></div>
+      <div style="position:relative">
+        <div class="counter" id="cnt">1/${n}</div>
+        <div class="track" id="track">${c.slides.join('')}</div>
+      </div>
+      <div class="dots" id="dots">${c.slides.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
+      <div class="ig-actions"><span>♡</span><span>💬</span><span>➤</span><span class="r">🔖</span></div>
+      <div class="ig-cap">${c.cap}</div>
+      <div class="navbtns"><button id="prev">← Anterior</button><button id="next">Próxima →</button></div>
+    </div>
+    <div class="side">
+      <h3>Por que essa estrutura funciona</h3>
+      ${c.notes.map(t=>`<p class="annot">${t}</p>`).join('')}
+      <h3 style="margin-top:22px">O que acontece depois do comentário</h3>
+      <div class="dm">
+        <div class="muted" style="font-size:12px;margin-bottom:4px">Comentário no post</div>
+        <div class="bubble in"><b>cliente_exemplo</b> ${c.comment}</div>
+        <div class="bubble in" style="background:#f7f7f7"><b>${c.who}</b> Te mandei no direct! 📩</div>
+        <div class="muted" style="font-size:12px;margin:10px 0 4px">Direct automático (segundos depois)</div>
+        <div class="bubble out">${c.dm}</div>
+      </div>
+    </div>
+  </div>`;
+  const tr = document.getElementById('track'), dots=[...document.querySelectorAll('#dots i')], cnt=document.getElementById('cnt');
+  const cur = () => Math.round(tr.scrollLeft / tr.clientWidth);
+  tr.addEventListener('scroll', ()=>{ const i=cur(); dots.forEach((d,j)=>d.classList.toggle('on',i===j)); cnt.textContent=`${i+1}/${n}`; });
+  document.getElementById('prev').onclick=()=>tr.scrollTo({left:(cur()-1)*tr.clientWidth,behavior:'smooth'});
+  document.getElementById('next').onclick=()=>tr.scrollTo({left:(cur()+1)*tr.clientWidth,behavior:'smooth'});
+}
+document.getElementById('tabs').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  render(b.dataset.c);
+});
+render('masc');
+</script>
+</body>
+</html>
