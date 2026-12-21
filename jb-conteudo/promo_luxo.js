@@ -112,7 +112,8 @@ ${p.base?`<div class=base>${esc(p.base)}</div>`:''}${p.total?`<div class=tot><b>
 ${p.legal?`<div class=legal>${esc(p.legal)}</div>`:''}
 <div class=foot><div class=wa>${WA}<div class=sep></div><div><div class=l>Garanta a sua vaga no WhatsApp</div><div class=num>${esc((MARCA.whatsapp||'').trim())}</div></div></div></div>
 <div class=cta><span>${esc(p.cta||'CHAME A J&B E RESERVE')}</span></div></body></html>`;}
-(async()=>{const f=path.resolve(process.argv[2]);const p=JSON.parse(fs.readFileSync(f,'utf8'));
+module.exports={OURO,ONDAS_DOURADO,LOGO_MO};
+if(require.main===module)(async()=>{const f=path.resolve(process.argv[2]);const p=JSON.parse(fs.readFileSync(f,'utf8'));
  const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:1920}});
  await pg.setContent(html(p),{waitUntil:'networkidle'});await pg.evaluate(()=>document.fonts.ready);
  const av=await pg.evaluate(()=>{const q=s=>document.querySelector(s),r=s=>q(s).getBoundingClientRect();

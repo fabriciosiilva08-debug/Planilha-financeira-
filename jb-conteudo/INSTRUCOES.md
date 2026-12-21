@@ -74,7 +74,7 @@ Elegante, acolhedor e consultivo, em português do Brasil. Frases curtas, sem ex
   Com narração: no JSON, "audio" (arquivo em videos/), "inicios" (segundo em que cada mês começa, pelas pausas do silencedetect), "fimEm" e "duracao".
 
 ### Post interativo "escolha um" (post_escolha.js)
-- `node post_escolha.js posts/AAAA-MM-DD/slug.json`: feed 1080x1350 com fundo marrom, moldura dourada, título grande e 4 fotos numeradas (2x2) para o público comentar o número. Pedido do usuário em 21/12/2026 por algo "mais chamativo". Exemplo: posts/2026-12-21/feed-escolha-um-2027.json.
+- `node post_escolha.js posts/AAAA-MM-DD/slug.json`: feed 1080x1350 no layout das promoções (tema dourado), título grande e 4 fotos numeradas (2x2) para o público comentar o número. Pedido do usuário em 21/12/2026 por algo "mais chamativo". Exemplo: posts/2026-12-21/feed-escolha-um-2027.json.
 
 ### Reels emocional de cortes rápidos (reels_frases.js)
 - `node reels_frases.js videos/NN-slug.json`: clipes reais 9:16 (Pixabay, nunca marcados como IA) trocando a cada 1,5–2 s, frases centralizadas em branco com destaque dourado (*palavra*), logo e WhatsApp só no encerramento, sem preço. Sem áudio (música entra no app). Exemplo: videos/12-pare-de-adiar-2027.json, clipes em assets/videos/reels-2027/ (CREDITOS.md).
