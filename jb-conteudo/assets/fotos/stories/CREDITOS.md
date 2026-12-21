@@ -18,3 +18,4 @@
 - hotel-recepcao.jpg: Helena Lopes — https://unsplash.com/photos/QpjyqYy5R-U
 - estatua-liberdade.jpg: Pierre Blaché — https://unsplash.com/photos/VMNG8BYFQfs
 - aviao-janelas.jpg: Fabio Sasso — https://unsplash.com/photos/q6wJ3pFWN3Y
+- copacabana.jpg: Azzedine Rouichi — https://unsplash.com/photos/4-BJYtXl9OI

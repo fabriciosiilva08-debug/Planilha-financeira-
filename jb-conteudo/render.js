@@ -106,8 +106,20 @@ body.feed{height:1350px}
 .comfoto .ic{width:104px;height:104px}.comfoto .ic svg{width:56px;height:56px}.comfoto .ic b{font-size:48px}
 .comfoto .t{font-size:37px}.comfoto .d{font-size:28px;margin-top:4px}
 .comfoto .cur{padding:22px 10px 28px}.comfoto .big{font-size:170px}.comfoto .txt{font-size:39px;line-height:1.38}
-.ph .cred{position:absolute;right:24px;top:18px;font-size:16px;color:rgba(255,255,255,.85);text-shadow:0 1px 4px rgba(0,0,0,.6)}`;
-function html(p){let body;const F=p.formato==='feed';const FO=!!p.foto&&!F;const fs1=F?(p.titulo.length>40?64:74):FO?(p.titulo.length>40?70:80):(p.titulo.length>40?80:92);
+.ph .cred{position:absolute;right:24px;top:18px;font-size:16px;color:rgba(255,255,255,.85);text-shadow:0 1px 4px rgba(0,0,0,.6)}
+/* feed (1080x1350) com foto: "formato":"feed" + "foto" */
+.feedfoto .logo{top:26px;width:150px}
+.feedfoto .ph{left:74px;right:74px;top:176px;height:330px}
+.feedfoto .wrap{top:470px}
+.feedfoto .tag{padding:12px 44px;font-size:25px}
+.feedfoto .kick{margin:24px 0 -20px;font-size:21px}
+.feedfoto h1{margin:26px 0 4px}
+.feedfoto .swoosh{width:300px;height:24px;margin:0 0 12px 110px}
+.feedfoto .item{gap:22px;padding:14px 0}
+.feedfoto .ic{width:84px;height:84px}.feedfoto .ic svg{width:46px;height:46px}.feedfoto .ic b{font-size:38px}
+.feedfoto .t{font-size:31px}.feedfoto .d{font-size:24px;margin-top:2px}
+.feedfoto .cur{padding:14px 10px 18px}.feedfoto .big{font-size:120px}.feedfoto .txt{font-size:31px;line-height:1.35}`;
+function html(p){let body;const F=p.formato==='feed';const FO=!!p.foto;const fs1=F?(FO?(p.titulo.length>40?56:64):(p.titulo.length>40?64:74)):FO?(p.titulo.length>40?70:80):(p.titulo.length>40?80:92);
  const ph=FO?`<div class=ph><img src="data:image/jpeg;base64,${fs.readFileSync(path.resolve(__dirname,p.foto)).toString('base64')}" style="object-position:${p.fotoPos||'50% 50%'}">${p.fotoCredito?`<div class=cred>${esc(p.fotoCredito)}</div>`:''}</div>`:'';
  const kick=p.chapeu?`<div class=kick>${esc(p.chapeu)}</div>`:'';
  const sw=`<svg class=swoosh viewBox="0 0 420 34"><path d="M4 26 C120 6 300 4 416 20" fill="none" stroke="#5a3620" stroke-width="4" stroke-linecap="round"/></svg>`;
@@ -118,7 +130,7 @@ function html(p){let body;const F=p.formato==='feed';const FO=!!p.foto&&!F;const
  const num=(MARCA.whatsapp||'').trim();
  const wa=`<div class=wa>${WA}<div class=sep></div><div>`+(num?`<div class=l>Dúvidas? Chame no WhatsApp</div><div class=num>${esc(num)}</div>`
   :`<div class=num style="font-size:40px">${esc(MARCA.whatsapp_rotulo||'Fale com a J&B no WhatsApp')}</div>`)+`</div></div>`;
- return `<!doctype html><html><head><meta charset=utf-8><style>${css}</style></head><body class="${F?'feed':FO?'comfoto':''}"><div class=frame><div class=paper><div class=glow></div>
+ return `<!doctype html><html><head><meta charset=utf-8><style>${css}</style></head><body class="${F?(FO?'feed feedfoto':'feed'):FO?'comfoto':''}"><div class=frame><div class=paper><div class=glow></div>
  <img class=logo src="${LOGO}">${ph}
  <div class=wrap><div class=tag>${esc(p.tag||(p.tipo==='dica'?'Dica da consultora':'Você sabia?'))}</div>${body}</div>
  <svg class=wave viewBox="0 0 1000 300" preserveAspectRatio="none"><defs><linearGradient id=g x1=0 x2=1><stop offset=0 stop-color="#c3955c"/><stop offset=.5 stop-color="#f1d9ad"/><stop offset=1 stop-color="#b9864f"/></linearGradient></defs>

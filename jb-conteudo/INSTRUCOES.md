@@ -24,7 +24,7 @@ A cada execução, produza **1 story** (1080×1920) de dicas OU curiosidades sob
 6. Adicione uma linha em `historico.md`: `AAAA-MM-DD HHhMM | tipo | tema | arquivo`.
 
 ## Identidade visual (layout padrão)
-- Formatos: story 1080x1920 (padrão) ou feed 1080x1350 com `"formato":"feed"` no JSON (mesmo visual).
+- Formatos: story 1080x1920 (padrão) ou feed 1080x1350 com `"formato":"feed"` no JSON (mesmo visual; com `"foto"`, o feed também leva a foto no topo).
 - FOTO OBRIGATÓRIA nos stories diários (pedido da agência em 03/12/2026): todo story de dica/curiosidade leva `"foto"` (Unsplash, registrando o download, mostrando o lugar ou tema certo), salva em `assets/fotos/stories/` com crédito no CREDITOS.md, e `"fotoCredito":"Foto: Nome / Unsplash"` no JSON. Ajuste o enquadramento com `"fotoPos"` e confira o PNG.
 - Todas as artes usam o layout champanhe/dourado do `render.js` (definido pelo usuário em 30/11/2026):
   fundo dourado com moldura arredondada em dourado, papel creme por dentro, selo dourado ("Dica da consultora" /
