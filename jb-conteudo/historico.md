@@ -71,3 +71,4 @@
 2026-12-05 15h53 | curiosidade | Estátua da Liberdade (NY), inaugurada em 28/10/1886, presente da França, cobre ficou verde pela oxidação | posts/2026-12-05/15h53-estatua-liberdade.json
 2026-12-05 17h53 | dica | qual assento escolher (janela para descansar, corredor para se movimentar, saída de emergência tem regras da companhia) | posts/2026-12-05/17h53-escolher-assento.json
 2026-12-21 10h00 | curiosidade | Réveillon de Copacabana: ~2,6 milhões na praia na virada para 2026 (Riotur), +5 milhões na cidade, título do Guinness (post feed) | posts/2026-12-21/10h00-reveillon-copacabana.json
+2026-12-21 feed | interativo | escolha um destino para 2027 (Maldivas, Paris, Noronha, Sintra) | posts/2026-12-21/feed-escolha-um-2027.json
