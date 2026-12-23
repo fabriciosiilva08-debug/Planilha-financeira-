@@ -1,0 +1,18 @@
+{
+ "titulo": "Seguro viagem e telemedicina — com fotos",
+ "creditos": "Fotos: Danijela Prijovic, Rodrigo Rodrigues, Aconitum, Borna Hržina e yousef alfuhigi / Unsplash",
+ "cenas": [
+  {"ini":0,"fim":5.6,"foto":"assets/fotos/seguro/01-viajante.jpg","mov":"in","tipo":"capa","tag":"Dica da consultora","chapeu":"Seguro viagem","titulo":"Passou mal *na viagem*?"},
+  {"ini":5.6,"fim":12.6,"foto":"assets/fotos/seguro/03-videochamada.jpg","mov":"out","tipo":"itens","chapeu":"Telemedicina","titulo":"Médico *por vídeo*","itens":[
+    {"icone":"relogio","t":"Muitos planos oferecem consulta pelo app","em":6.8},
+    {"icone":"check","t":"Ideal para casos simples, sem sair do hotel","em":9.4}]},
+  {"ini":12.6,"fim":19.4,"foto":"assets/fotos/seguro/02-emergencia.jpg","mov":"dir","tipo":"itens","chapeu":"Atenção","titulo":"Não substitui *a emergência*","itens":[
+    {"icone":"alerta","t":"Em urgência, ligue para a central 24h do seguro","em":13.8},
+    {"icone":"documento","t":"Tenha o número da apólice sempre à mão","em":16.4}]},
+  {"ini":19.4,"fim":26.2,"foto":"assets/fotos/seguro/04-europa.jpg","mov":"in","tipo":"numero","chapeu":"Europa (Espaço Schengen)","numero":"30","unidade":"mil euros","texto":"de cobertura médica mínima: o seguro é *exigido na entrada*"},
+  {"ini":26.2,"fim":32.2,"foto":"assets/fotos/seguro/05-aeroporto.jpg","mov":"esq","tipo":"itens","titulo":"Confira *antes de embarcar*","itens":[
+    {"icone":"globo","t":"Cobertura no destino e em todos os dias da viagem","em":27.2},
+    {"icone":"remedio","t":"Se a telemedicina está inclusa no plano","em":29.4}]},
+  {"ini":32.2,"fim":39,"tipo":"cta","titulo":"Viaje *protegido* com a J&B","cta":"SALVE E MANDE PARA QUEM VAI VIAJAR","fotos":["assets/fotos/seguro/01-viajante.jpg","assets/fotos/seguro/03-videochamada.jpg","assets/fotos/seguro/04-europa.jpg"]}
+ ]
+}

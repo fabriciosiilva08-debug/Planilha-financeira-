@@ -1,0 +1,47 @@
+{
+ "selo": "Bloqueio aéreo",
+ "foto": "assets/fotos/promocoes/salvador-farol-da-barra.jpg",
+ "credito": "Imagem ilustrativa",
+ "chapeu": "Saída de Porto Alegre (POA)",
+ "titulo": "Salvador",
+ "regime": "Café da manhã",
+ "detalhes": [
+  {
+   "icone": "aviao",
+   "t": "Aéreo",
+   "d": "GOL, classe econômica, somente bagagem de mão"
+  },
+  {
+   "icone": "calendario",
+   "t": "Datas",
+   "d": "16/01/2027 a 22/01/2027"
+  },
+  {
+   "icone": "cama",
+   "t": "Hospedagem",
+   "d": "Golden Park Salvador By Nacional Inn, 6 noites, café da manhã"
+  },
+  {
+   "icone": "van",
+   "t": "Serviços",
+   "d": "Transfer de chegada e saída + City Tour Histórico"
+  }
+ ],
+ "aPartirDe": true,
+ "parcelas": [
+  {
+   "n": "10x de",
+   "v": "R$ 197,64",
+   "obs": ""
+  }
+ ],
+ "base": "Por pessoa em apto duplo",
+ "total": "R$ 1.877,58",
+ "totalObs": "no PIX, por pessoa",
+ "legal": "Valores por pessoa em Reais. Sujeito a disponibilidade e alterações sem prévio aviso. Parcelamento em até 10x, respeitando parcela mínima de R$ 150,00. Imagens meramente ilustrativas. Condições completas na legenda.",
+ "cta": "CHAME A J&B E RESERVE",
+ "fotoPos": "50% 60%",
+ "subtitulo": "Aéreo + Hotel + Transfer",
+ "tema": "dourado",
+ "fotoExtra": 110
+}

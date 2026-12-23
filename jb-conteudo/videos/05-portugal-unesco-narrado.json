@@ -1,0 +1,62 @@
+{
+ "titulo": "Portugal: 3 paradas Patrimônio Mundial — com narração e fotos",
+ "creditos": "Fotos: Angel Ceballos, Eslam Tolba, Julia Solonina e Marco D'Abramo / Unsplash",
+ "cenas": [
+  {
+   "ini": 0,
+   "fim": 5.2,
+   "foto": "assets/fotos/portugal/01-torre-de-belem.jpg",
+   "mov": "in",
+   "tipo": "capa",
+   "tag": "Roteiro da consultora",
+   "chapeu": "Portugal",
+   "titulo": "3 paradas que são *Patrimônio Mundial*"
+  },
+  {
+   "ini": 5.2,
+   "fim": 12.8,
+   "foto": "assets/fotos/portugal/02-jeronimos.jpg",
+   "mov": "out",
+   "tipo": "numero",
+   "chapeu": "Parada 1 · Lisboa",
+   "numero": "1983",
+   "ano": true,
+   "texto": "*Mosteiro dos Jerónimos e Torre de Belém*: Patrimônio da UNESCO desde esse ano"
+  },
+  {
+   "ini": 12.8,
+   "fim": 20.85,
+   "foto": "assets/fotos/portugal/03-sintra-pena.jpg",
+   "mov": "dir",
+   "tipo": "numero",
+   "chapeu": "Parada 2 · Sintra",
+   "numero": "1995",
+   "ano": true,
+   "texto": "a *paisagem cultural de Sintra*, com palácios no alto da serra, entrou na lista"
+  },
+  {
+   "ini": 20.85,
+   "fim": 27.3,
+   "foto": "assets/fotos/portugal/04-porto.jpg",
+   "mov": "esq",
+   "tipo": "numero",
+   "chapeu": "Parada 3 · Porto",
+   "numero": "1996",
+   "ano": true,
+   "texto": "foi a vez do *centro histórico do Porto*, à beira do rio Douro"
+  },
+  {
+   "ini": 27.3,
+   "fim": 33.6,
+   "tipo": "cta",
+   "titulo": "Monte seu roteiro com a *J&B*",
+   "cta": "SALVE E MANDE PARA QUEM SONHA COM PORTUGAL",
+   "fotos": [
+    "assets/fotos/portugal/01-torre-de-belem.jpg",
+    "assets/fotos/portugal/03-sintra-pena.jpg",
+    "assets/fotos/portugal/04-porto.jpg"
+   ]
+  }
+ ],
+ "audio": "05-portugal-unesco-narracao.mp3"
+}

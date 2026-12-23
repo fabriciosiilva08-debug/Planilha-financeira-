@@ -1,0 +1,55 @@
+{
+ "selo": "Super promoção",
+ "foto": "assets/fotos/promocoes/westin-piscina-2-hd.jpg",
+ "credito": "Imagem ilustrativa",
+ "chapeu": "Porto de Galinhas • Pernambuco",
+ "titulo": "The Westin",
+ "regime": "All Inclusive",
+ "detalhes": [
+  {
+   "icone": "aviao",
+   "t": "Aéreo",
+   "d": "Voo direto desde Porto Alegre (bloqueio)"
+  },
+  {
+   "icone": "calendario",
+   "t": "Saída",
+   "d": "29/04/2027"
+  },
+  {
+   "icone": "cama",
+   "t": "Hospedagem",
+   "d": "The Westin Porto de Galinhas, 6 noites"
+  },
+  {
+   "icone": "talheres",
+   "t": "Regime",
+   "d": "All Inclusive"
+  },
+  {
+   "icone": "van",
+   "t": "Serviços",
+   "d": "Traslados de chegada e saída"
+  }
+ ],
+ "aPartirDe": true,
+ "parcelas": [
+  {
+   "n": "12x de",
+   "v": "R$ 832,91",
+   "obs": "no cartão"
+  },
+  {
+   "n": "ou 15x de",
+   "v": "R$ 666,33",
+   "obs": "no boleto Santander"
+  }
+ ],
+ "base": "Preço por pessoa em apto duplo",
+ "total": "R$ 9.995,00",
+ "totalObs": "por pessoa",
+ "legal": "Cotação realizada em 02/12/2026. Parcelamento em 15x válido até 06/12/2026. Valores e condições sujeitos a alteração sem prévio aviso, válidos somente para a data mencionada. Taxas inclusas. Imagem ilustrativa.",
+ "cta": "CHAME A J&B E RESERVE",
+ "fotoPos": "50% 72%",
+ "subtitulo": "Porto de Galinhas"
+}

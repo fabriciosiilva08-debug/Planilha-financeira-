@@ -1,0 +1,87 @@
+{
+ "titulo": "Cânion Itaimbezinho (RS) — com narração e fotos",
+ "audio": "02-itaimbezinho-narracao.mp3",
+ "creditos": "Fotos: Jaime Spaniol, Rafael Stromdahl e Alex Teixeira / Unsplash",
+ "cenas": [
+  {
+   "ini": 0,
+   "fim": 4.3,
+   "foto": "assets/fotos/itaimbezinho/01-borda-araucarias.jpg",
+   "mov": "in",
+   "tipo": "capa",
+   "tag": "Você sabia?",
+   "chapeu": "Rio Grande do Sul",
+   "titulo": "Um *abismo* aqui pertinho"
+  },
+  {
+   "ini": 4.3,
+   "fim": 11.3,
+   "foto": "assets/fotos/itaimbezinho/02-paredoes.jpg",
+   "mov": "esq",
+   "tipo": "numero",
+   "numero": "720",
+   "unidade": "m",
+   "figura": "profundidade",
+   "texto": "de profundidade nos paredões do *Cânion Itaimbezinho*, em Cambará do Sul"
+  },
+  {
+   "ini": 11.3,
+   "fim": 17.1,
+   "foto": "assets/fotos/itaimbezinho/03-vale.jpg",
+   "mov": "dir",
+   "tipo": "numero",
+   "numero": "5,8",
+   "unidade": "km",
+   "figura": "distancia",
+   "texto": "de extensão, no Parque Nacional de *Aparados da Serra*"
+  },
+  {
+   "ini": 17.1,
+   "fim": 20.75,
+   "foto": "assets/fotos/itaimbezinho/04-cachoeira.jpg",
+   "mov": "in",
+   "tipo": "itens",
+   "titulo": "Trilhas para *explorar*",
+   "itens": [
+    {
+     "icone": "mapa",
+     "t": "Pela borda do cânion"
+    },
+    {
+     "icone": "globo",
+     "t": "Pelo fundo do cânion"
+    }
+   ]
+  },
+  {
+   "ini": 20.75,
+   "fim": 25.1,
+   "foto": "assets/fotos/itaimbezinho/05-campos.jpg",
+   "mov": "out",
+   "tipo": "itens",
+   "titulo": "Antes de ir, *confira*",
+   "itens": [
+    {
+     "icone": "check",
+     "t": "Regras de visitação"
+    },
+    {
+     "icone": "relogio",
+     "t": "Previsão do tempo"
+    }
+   ]
+  },
+  {
+   "ini": 25.1,
+   "fim": 30.6,
+   "tipo": "cta",
+   "titulo": "Bora conhecer os *cânions do Sul*?",
+   "cta": "SALVE E MANDE PARA QUEM AMA A SERRA",
+   "fotos": [
+    "assets/fotos/itaimbezinho/01-borda-araucarias.jpg",
+    "assets/fotos/itaimbezinho/04-cachoeira.jpg",
+    "assets/fotos/itaimbezinho/03-vale.jpg"
+   ]
+  }
+ ]
+}

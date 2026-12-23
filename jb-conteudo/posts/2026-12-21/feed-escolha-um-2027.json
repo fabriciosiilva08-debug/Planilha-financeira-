@@ -1,0 +1,33 @@
+{
+ "chapeu": "PLANOS|PARA 2027",
+ "titulo": "Só pode escolher *um*",
+ "sub": "Qual destino é a sua cara no próximo ano?",
+ "opcoes": [
+  {
+   "nome": "Maldivas",
+   "lugar": "Oceano Índico",
+   "foto": "assets/fotos/maldivas/01-bangalos.jpg",
+   "pos": "50% 55%"
+  },
+  {
+   "nome": "Paris",
+   "lugar": "França",
+   "foto": "assets/fotos/paris/02-torre-eiffel.jpg",
+   "pos": "50% 35%"
+  },
+  {
+   "nome": "Noronha",
+   "lugar": "Pernambuco",
+   "foto": "assets/fotos/meses/09-noronha.jpg",
+   "pos": "55% 45%"
+  },
+  {
+   "nome": "Sintra",
+   "lugar": "Portugal",
+   "foto": "assets/fotos/portugal/03-sintra-pena.jpg",
+   "pos": "50% 35%"
+  }
+ ],
+ "pedido": "Comente o *número* do seu destino",
+ "creditos": "Fotos: Ishan @seefromthesky, Gheorghe Lupan, Allan Rodrigues e Julia Solonina / Unsplash"
+}

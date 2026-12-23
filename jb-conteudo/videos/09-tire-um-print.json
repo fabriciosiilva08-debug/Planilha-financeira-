@@ -1,0 +1,142 @@
+{
+ "titulo": "Tire um print e descubra seu próximo destino",
+ "chamada": "Tire um *print* e descubra seu próximo destino!",
+ "rodape": "Comente qual destino saiu pra você ✈️",
+ "porCartao": 0.18,
+ "voltas": 4,
+ "creditos": "Fotos: Unsplash (créditos na legenda)",
+ "destinos": [
+  {
+   "nome": "Rio de Janeiro",
+   "local": "Rio de Janeiro, Brasil",
+   "regiao": "Brasil • Sudeste",
+   "foto": "assets/fotos/sorteio/rio.jpg"
+  },
+  {
+   "nome": "Salvador",
+   "local": "Bahia, Brasil",
+   "regiao": "Brasil • Nordeste",
+   "foto": "assets/fotos/sorteio/bahia.jpg"
+  },
+  {
+   "nome": "Lisboa",
+   "local": "Portugal",
+   "regiao": "Europa",
+   "foto": "assets/fotos/portugal/01-torre-de-belem.jpg"
+  },
+  {
+   "nome": "Nova York",
+   "local": "Estados Unidos",
+   "regiao": "América do Norte",
+   "foto": "assets/fotos/sorteio/nova-york.jpg"
+  },
+  {
+   "nome": "Fernando de Noronha",
+   "local": "Pernambuco, Brasil",
+   "regiao": "Brasil • Nordeste",
+   "foto": "assets/fotos/sorteio/noronha.jpg"
+  },
+  {
+   "nome": "Roma",
+   "local": "Itália",
+   "regiao": "Europa",
+   "foto": "assets/fotos/sorteio/roma.jpg"
+  },
+  {
+   "nome": "Bonito",
+   "local": "Mato Grosso do Sul, Brasil",
+   "regiao": "Brasil • Centro-Oeste",
+   "foto": "assets/fotos/sorteio/bonito.jpg"
+  },
+  {
+   "nome": "Kyoto",
+   "local": "Japão",
+   "regiao": "Ásia",
+   "foto": "assets/fotos/sorteio/kyoto.jpg"
+  },
+  {
+   "nome": "Florianópolis",
+   "local": "Santa Catarina, Brasil",
+   "regiao": "Brasil • Sul",
+   "foto": "assets/fotos/sorteio/florianopolis.jpg"
+  },
+  {
+   "nome": "Machu Picchu",
+   "local": "Peru",
+   "regiao": "América do Sul",
+   "foto": "assets/fotos/sorteio/machu-picchu.jpg"
+  },
+  {
+   "nome": "Paris",
+   "local": "França",
+   "regiao": "Europa",
+   "foto": "assets/fotos/paris/01-torre-sena.jpg"
+  },
+  {
+   "nome": "Manaus",
+   "local": "Amazonas, Brasil",
+   "regiao": "Brasil • Norte",
+   "foto": "assets/fotos/sorteio/amazonas.jpg"
+  },
+  {
+   "nome": "Santorini",
+   "local": "Ilhas Cíclades, Grécia",
+   "regiao": "Europa",
+   "foto": "assets/fotos/sorteio/santorini.jpg"
+  },
+  {
+   "nome": "Jericoacoara",
+   "local": "Ceará, Brasil",
+   "regiao": "Brasil • Nordeste",
+   "foto": "assets/fotos/sorteio/jericoacoara.jpg"
+  },
+  {
+   "nome": "Torres del Paine",
+   "local": "Patagônia, Chile",
+   "regiao": "América do Sul",
+   "foto": "assets/fotos/sorteio/torres-del-paine.jpg"
+  },
+  {
+   "nome": "Cairo e Gizé",
+   "local": "Egito",
+   "regiao": "África",
+   "foto": "assets/fotos/egito/01-esfinge-piramide.jpg"
+  },
+  {
+   "nome": "Ouro Preto",
+   "local": "Minas Gerais, Brasil",
+   "regiao": "Brasil • Sudeste",
+   "foto": "assets/fotos/sorteio/ouro-preto.jpg"
+  },
+  {
+   "nome": "Tailândia",
+   "local": "Ilhas Phi Phi",
+   "regiao": "Ásia",
+   "foto": "assets/fotos/sorteio/tailandia.jpg"
+  },
+  {
+   "nome": "Bariloche",
+   "local": "Patagônia, Argentina",
+   "regiao": "América do Sul",
+   "foto": "assets/fotos/sorteio/bariloche.jpg"
+  },
+  {
+   "nome": "Tulum",
+   "local": "México",
+   "regiao": "América do Norte",
+   "foto": "assets/fotos/sorteio/tulum.jpg"
+  },
+  {
+   "nome": "Porto",
+   "local": "Portugal",
+   "regiao": "Europa",
+   "foto": "assets/fotos/portugal/04-porto.jpg"
+  },
+  {
+   "nome": "Maldivas",
+   "local": "Oceano Índico",
+   "regiao": "Ásia",
+   "foto": "assets/fotos/maldivas/01-bangalos.jpg"
+  }
+ ]
+}

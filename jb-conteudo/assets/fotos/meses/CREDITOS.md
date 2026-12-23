@@ -1,0 +1,13 @@
+# Créditos (Unsplash, licença Unsplash)
+- 01-florianopolis.jpg (Lagoinha do Leste): Thayran Melo — https://unsplash.com/photos/MxAL9uR0V54
+- 02-salvador.jpg (Pelourinho): Celso Hashimoto — https://unsplash.com/photos/ITt1J1byT6Y
+- 03-bento-goncalves.jpg (uvas, Vale dos Vinhedos): Mauro Lima — https://unsplash.com/photos/LnmgRTR7otc
+- 04-chapada-veadeiros.jpg (Cachoeira do Segredo): Caio Arbulu — https://unsplash.com/photos/X1IppEcCdzM
+- 05-jalapao.jpg: Charles Betito Filho — https://unsplash.com/photos/F9vf_wOJOYA
+- 06-gramado.jpg (Igreja Matriz São Pedro): Nathan Mateus — https://unsplash.com/photos/YEXZr0NrfPY
+- 07-lencois.jpg: Seiji Seiji — https://unsplash.com/photos/ZfTyzRFRYIA
+- 08-jericoacoara.jpg: André Luís Rocha — https://unsplash.com/photos/WmjTN4t5bDY
+- 09-noronha.jpg (Morro Dois Irmãos): Allan Rodrigues — https://unsplash.com/photos/20HcuRSRK14
+- 10-porto-de-galinhas.jpg: Mayumi Maciel — https://unsplash.com/photos/bsjLuzUQiOE
+- 11-foz-do-iguacu.jpg (Cataratas do Iguaçu): Victor Rutka — https://unsplash.com/photos/fIlnerIMSAw
+- 12-rio.jpg (Pão de Açúcar): Peter Burdon — https://unsplash.com/photos/TieEFFMIq7A

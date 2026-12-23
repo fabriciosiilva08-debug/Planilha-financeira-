@@ -1,0 +1,72 @@
+{
+ "titulo": "Maldivas em números — com fotos",
+ "creditos": "Fotos: Ishan @seefromthesky, Shifaaz shamoon, Rayyu Maldives e Moosa Haleem / Unsplash",
+ "cenas": [
+  {
+   "ini": 0,
+   "fim": 5.6,
+   "foto": "assets/fotos/maldivas/01-bangalos.jpg",
+   "mov": "in",
+   "tipo": "capa",
+   "tag": "Você sabia?",
+   "chapeu": "Maldivas",
+   "titulo": "O *paraíso* em números"
+  },
+  {
+   "ini": 5.6,
+   "fim": 12.8,
+   "foto": "assets/fotos/maldivas/02-atol-aereo.jpg",
+   "mov": "out",
+   "tipo": "numero",
+   "chapeu": "Cerca de",
+   "numero": "1.190",
+   "texto": "ilhas de coral, em *26 atolos* no Oceano Índico"
+  },
+  {
+   "ini": 12.8,
+   "fim": 20.4,
+   "foto": "assets/fotos/maldivas/03-barco-resort.jpg",
+   "mov": "dir",
+   "tipo": "numero",
+   "chapeu": "Visto de turista",
+   "numero": "30",
+   "unidade": "dias",
+   "texto": "de visto *grátis na chegada* ao país"
+  },
+  {
+   "ini": 20.4,
+   "fim": 28.4,
+   "foto": "assets/fotos/maldivas/04-praia.jpg",
+   "mov": "in",
+   "tipo": "itens",
+   "chapeu": "Na imigração",
+   "titulo": "Tenha em *mãos*",
+   "itens": [
+    {
+     "icone": "passaporte",
+     "t": "Passaporte válido"
+    },
+    {
+     "icone": "aviao",
+     "t": "Passagem de saída do país"
+    },
+    {
+     "icone": "documento",
+     "t": "Reserva de hospedagem"
+    }
+   ]
+  },
+  {
+   "ini": 28.4,
+   "fim": 36,
+   "tipo": "cta",
+   "titulo": "Seu *paraíso* com a J&B",
+   "cta": "SALVE E MANDE PARA QUEM SONHA COM AS MALDIVAS",
+   "fotos": [
+    "assets/fotos/maldivas/01-bangalos.jpg",
+    "assets/fotos/maldivas/02-atol-aereo.jpg",
+    "assets/fotos/maldivas/04-praia.jpg"
+   ]
+  }
+ ]
+}

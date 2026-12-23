@@ -1,0 +1,77 @@
+{
+ "titulo": "Paris: 3 curiosidades — com narração e fotos",
+ "creditos": "Fotos: Svetlana Gumerova, Gheorghe Lupan, Riley Bathauer e Patrick Langwallner / Unsplash",
+ "cenas": [
+  {
+   "ini": 0,
+   "fim": 4.85,
+   "foto": "assets/fotos/paris/01-torre-sena.jpg",
+   "mov": "in",
+   "tipo": "capa",
+   "tag": "Roteiro da consultora",
+   "chapeu": "França",
+   "titulo": "Paris: 3 *curiosidades*"
+  },
+  {
+   "ini": 4.85,
+   "fim": 11.4,
+   "foto": "assets/fotos/paris/02-torre-eiffel.jpg",
+   "mov": "out",
+   "tipo": "numero",
+   "chapeu": "Torre Eiffel",
+   "numero": "330",
+   "unidade": "m",
+   "texto": "de altura com a antena. Inaugurada em *1889*"
+  },
+  {
+   "ini": 11.4,
+   "fim": 17.0,
+   "foto": "assets/fotos/paris/03-rio-sena.jpg",
+   "mov": "esq",
+   "tipo": "numero",
+   "chapeu": "Rio Sena",
+   "numero": "1991",
+   "ano": true,
+   "texto": "as *margens do Sena* viram Patrimônio Mundial da UNESCO"
+  },
+  {
+   "ini": 17.0,
+   "fim": 22.55,
+   "foto": "assets/fotos/paris/04-louvre.jpg",
+   "mov": "dir",
+   "tipo": "itens",
+   "chapeu": "No caminho",
+   "titulo": "Ao longo do *Sena*",
+   "itens": [
+    {
+     "icone": "globo",
+     "t": "Catedral de Notre-Dame",
+     "em": 18.3
+    },
+    {
+     "icone": "camera",
+     "t": "Sainte-Chapelle",
+     "em": 20.2
+    },
+    {
+     "icone": "mapa",
+     "t": "Museu do Louvre",
+     "em": 21.4
+    }
+   ]
+  },
+  {
+   "ini": 22.55,
+   "fim": 28.8,
+   "tipo": "cta",
+   "titulo": "Monte seu roteiro com a *J&B*",
+   "cta": "SALVE E MANDE PARA QUEM SONHA COM PARIS",
+   "fotos": [
+    "assets/fotos/paris/02-torre-eiffel.jpg",
+    "assets/fotos/paris/03-rio-sena.jpg",
+    "assets/fotos/paris/04-louvre.jpg"
+   ]
+  }
+ ],
+ "audio": "07-paris-narracao.mp3"
+}

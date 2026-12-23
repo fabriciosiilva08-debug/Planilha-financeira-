@@ -1,0 +1,17 @@
+{
+ "titulo": "Vacina de febre amarela e CIVP — com fotos",
+ "creditos": "Fotos: Dima Solomin, Spencer Davis, charlesdeluvio, Bastian Ragas e Edgar Pereira / Unsplash",
+ "cenas": [
+  {"ini":0,"fim":6.2,"foto":"assets/fotos/vacina/01-vacina.jpg","mov":"in","tipo":"capa","tag":"Dica da consultora","chapeu":"Viagem internacional","titulo":"Seu destino pede *vacina*?"},
+  {"ini":6.2,"fim":13.4,"foto":"assets/fotos/vacina/02-passaportes.jpg","mov":"out","tipo":"itens","chapeu":"Passo 1 de 3","titulo":"Confira o *destino*","itens":[
+    {"icone":"globo","t":"Alguns países exigem o CIVP na entrada","em":7.2},
+    {"icone":"remedio","t":"Vacina contra febre amarela","em":10.2}]},
+  {"ini":13.4,"fim":20.4,"foto":"assets/fotos/vacina/03-celular.jpg","mov":"dir","tipo":"itens","chapeu":"Passo 2 de 3","titulo":"Emita *online e grátis*","itens":[
+    {"icone":"documento","t":"App Meu SUS Digital","em":15.0},
+    {"icone":"check","t":"Ou pelo site gov.br","em":17.2}]},
+  {"ini":20.4,"fim":27.2,"foto":"assets/fotos/vacina/04-aeroporto.jpg","mov":"in","tipo":"numero","chapeu":"Passo 3 de 3","numero":"10","unidade":"dias","texto":"depois da dose: só então o certificado *passa a valer*"},
+  {"ini":27.2,"fim":32.2,"foto":"assets/fotos/vacina/05-viajante.jpg","mov":"esq","tipo":"itens","titulo":"Dose única, *vale para sempre*","itens":[
+    {"icone":"passaporte","t":"Leve o CIVP junto com o passaporte","em":29.2}]},
+  {"ini":32.2,"fim":40,"tipo":"cta","titulo":"Viaje *sem susto* com a J&B","cta":"SALVE E MANDE PARA QUEM VAI VIAJAR","fotos":["assets/fotos/vacina/01-vacina.jpg","assets/fotos/vacina/02-passaportes.jpg","assets/fotos/vacina/04-aeroporto.jpg"]}
+ ]
+}

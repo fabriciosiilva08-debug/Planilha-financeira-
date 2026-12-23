@@ -1,0 +1,77 @@
+{
+ "titulo": "Egito: a última maravilha de pé — com narração e fotos",
+ "creditos": "Fotos: Alex Azabache, Eugene Tkachenko, rosario janza e Hatem Ramadan / Unsplash",
+ "cenas": [
+  {
+   "ini": 0,
+   "fim": 5.7,
+   "foto": "assets/fotos/egito/01-esfinge-piramide.jpg",
+   "mov": "in",
+   "tipo": "capa",
+   "tag": "Você sabia?",
+   "chapeu": "Egito",
+   "titulo": "A última *maravilha* ainda de pé"
+  },
+  {
+   "ini": 5.7,
+   "fim": 13.4,
+   "foto": "assets/fotos/egito/02-grande-piramide.jpg",
+   "mov": "out",
+   "tipo": "numero",
+   "chapeu": "Grande Pirâmide de Gizé",
+   "numero": "146",
+   "unidade": "m",
+   "texto": "de altura original. Hoje, tem *cerca de 138 m*"
+  },
+  {
+   "ini": 13.4,
+   "fim": 21.85,
+   "foto": "assets/fotos/egito/03-piramide-camelo.jpg",
+   "mov": "dir",
+   "tipo": "numero",
+   "chapeu": "Grande Museu Egípcio",
+   "numero": "2025",
+   "ano": true,
+   "texto": "abriu ao lado das pirâmides, com o *tesouro de Tutancâmon*"
+  },
+  {
+   "ini": 21.85,
+   "fim": 29.5,
+   "foto": "assets/fotos/egito/04-felucca-nilo.jpg",
+   "mov": "in",
+   "tipo": "itens",
+   "chapeu": "Antes de embarcar",
+   "titulo": "Documentos em *dia*",
+   "itens": [
+    {
+     "icone": "passaporte",
+     "t": "Brasileiros precisam de visto",
+     "em": 22.9
+    },
+    {
+     "icone": "documento",
+     "t": "e-Visa ou visto na chegada",
+     "em": 24.6
+    },
+    {
+     "icone": "remedio",
+     "t": "Confira se o CIVP é exigido",
+     "em": 26.8
+    }
+   ]
+  },
+  {
+   "ini": 29.5,
+   "fim": 35.1,
+   "tipo": "cta",
+   "titulo": "Viva o Egito com a *J&B*",
+   "cta": "SALVE E MANDE PARA QUEM SONHA COM O EGITO",
+   "fotos": [
+    "assets/fotos/egito/01-esfinge-piramide.jpg",
+    "assets/fotos/egito/02-grande-piramide.jpg",
+    "assets/fotos/egito/04-felucca-nilo.jpg"
+   ]
+  }
+ ],
+ "audio": "08-egito-narracao.mp3"
+}
