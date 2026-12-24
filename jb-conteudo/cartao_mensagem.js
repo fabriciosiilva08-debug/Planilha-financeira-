@@ -25,6 +25,8 @@ body{width:1080px;height:${H}px;position:relative;overflow:hidden;font-family:'N
 .noel{position:absolute;right:${ST?30:22}px;top:${ST?240:190}px;width:${ST?280:225}px;filter:drop-shadow(0 10px 18px rgba(60,35,15,.28));transform:rotate(8deg)}
 .noelimg{position:absolute;right:${ST?44:34}px;top:${ST?250:196}px;width:${ST?200:165}px;height:${ST?200:165}px;border-radius:50%;padding:5px;background:${OURO};box-shadow:0 10px 22px rgba(60,35,15,.32)}
 .noelimg img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.noelimg.inteiro{width:${ST?230:180}px;height:auto;border-radius:22px}
+.noelimg.inteiro img{height:auto;border-radius:18px}
 .ass{position:absolute;left:0;right:0;bottom:${ST?150:50}px;text-align:center}
 .ass .a{font-size:${px(26)};font-weight:600;color:#4a2a16}
 .ass .b{margin-top:6px;font-size:${px(24)};font-weight:800;letter-spacing:.2em;color:#3d200f;display:flex;align-items:center;justify-content:center;gap:18px}
@@ -58,7 +60,7 @@ const AZUL=p.tema==='azul'?`body{background:radial-gradient(ellipse at 50% 30%,#
 const hlg=t=>esc(t).replace(/\*(.+?)\*/g,`<span style="${GRAD}">$1</span>`);
 const corpo=p.blocos.map((b,i)=>`${b.tipo==='final'||b.linha?'<div class=ln></div>':''}<div class="${b.tipo}${b.tipo==='final'&&b.texto.length<20?' grande':''}">${hlg(b.texto)}</div>`).join('');
 const html=`<!doctype html><html><head><meta charset=utf-8><style>${css}${AZUL}</style></head><body>${ONDAS_DOURADO}
-<img class=logo src="${AZUL?LOGO:LOGO_MO}">${p.papaiNoelImg?`<div class=noelimg><img src="data:image/jpeg;base64,${fs.readFileSync(require('path').resolve(__dirname,p.papaiNoelImg)).toString('base64')}"></div>`:p.papaiNoel?NOEL:''}<div class=box>${corpo}</div>
+<img class=logo src="${AZUL?LOGO:LOGO_MO}">${p.papaiNoelImg?`<div class="noelimg${p.papaiNoelInteiro?' inteiro':''}"><img src="data:image/${p.papaiNoelImg.endsWith('.png')?'png':'jpeg'};base64,${fs.readFileSync(require('path').resolve(__dirname,p.papaiNoelImg)).toString('base64')}"></div>`:p.papaiNoel?NOEL:''}<div class=box>${corpo}</div>
 <div class=wa><div>${WA}<div class=n>${esc((MARCA.whatsapp||'').trim())}</div></div></div>
 <div class=ass><div class=a>${esc(p.assinatura[0])}</div><div class=b><i></i>${esc(p.assinatura[1].toUpperCase())}<i></i></div></div></body></html>`;
 (async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:H}});

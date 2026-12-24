@@ -27,5 +27,6 @@
  ],
  "tema": "azul",
  "papaiNoel": true,
- "papaiNoelImg": "assets/natal/papai-noel-recorte.jpg"
+ "papaiNoelImg": "assets/natal/papai-noel.png",
+ "papaiNoelInteiro": true
 }
