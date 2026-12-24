@@ -22,6 +22,7 @@ body{width:1080px;height:${H}px;position:relative;overflow:hidden;font-family:'N
 .texto{font-size:${px(30)};font-weight:600;line-height:1.42;color:#4a2a16}
 .final{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:${px(64)};line-height:1.1;${GRAD};padding:0 6px}
 .final.grande{font-size:${px(104)};line-height:1.05}
+.noel{position:absolute;right:${ST?30:22}px;top:${ST?240:190}px;width:${ST?280:225}px;filter:drop-shadow(0 10px 18px rgba(60,35,15,.28));transform:rotate(8deg)}
 .ass{position:absolute;left:0;right:0;bottom:${ST?150:50}px;text-align:center}
 .ass .a{font-size:${px(26)};font-weight:600;color:#4a2a16}
 .ass .b{margin-top:6px;font-size:${px(24)};font-weight:800;letter-spacing:.2em;color:#3d200f;display:flex;align-items:center;justify-content:center;gap:18px}
@@ -29,13 +30,32 @@ body{width:1080px;height:${H}px;position:relative;overflow:hidden;font-family:'N
 .wa{position:absolute;left:0;right:0;bottom:${ST?250:142}px;display:flex;justify-content:center}
 .wa>div{display:flex;align-items:center;gap:18px;color:#3d200f;border-radius:70px;padding:10px 40px 10px 28px;background:${OURO};border:3px solid #f3d790}
 .wa svg{width:44px;height:44px}.wa .n{font-size:34px;font-weight:800}`;
+// "papaiNoel": true desenha um Papai Noel (ilustração vetorial própria) no canto superior direito.
+const NOEL=`<svg class=noel viewBox="0 0 240 260" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id=nr x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#e2453c"/><stop offset=1 stop-color="#a81f24"/></linearGradient>
+<linearGradient id=ng x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#f7dc9a"/><stop offset=.5 stop-color="#d9a94e"/><stop offset=1 stop-color="#b07c30"/></linearGradient>
+<radialGradient id=nf cx=.5 cy=.4 r=.6><stop offset=0 stop-color="#ffe2cc"/><stop offset=1 stop-color="#f3bd98"/></radialGradient></defs>
+<path d="M58 104C66 52 112 22 160 30c30 5 52 26 62 56l-20 6C190 64 172 52 150 52c-30 0-58 22-66 56Z" fill="url(#nr)"/>
+<path d="M200 84c8 14 14 32 14 50" fill="none" stroke="url(#nr)" stroke-width="22" stroke-linecap="round"/>
+<circle cx="214" cy="146" r="17" fill="#fffaf2" stroke="url(#ng)" stroke-width="3"/>
+<ellipse cx="120" cy="140" rx="56" ry="50" fill="url(#nf)"/>
+<path d="M54 112c0-14 30-24 66-24s66 10 66 24-30 20-66 20-66-6-66-20Z" fill="#fffaf2" stroke="url(#ng)" stroke-width="3"/>
+<path d="M62 150c-6 30 6 64 28 82 10 8 20 14 30 16 10-2 20-8 30-16 22-18 34-52 28-82-8 12-20 18-34 18-8-8-16-12-24-12s-16 4-24 12c-14 0-26-6-34-18Z" fill="#fffaf2" stroke="url(#ng)" stroke-width="3"/>
+<path d="M120 164c-10-8-28-10-40-2 8 10 26 12 40 4 14 8 32 6 40-4-12-8-30-6-40 2Z" fill="#fffaf2" stroke="url(#ng)" stroke-width="2.5"/>
+<circle cx="100" cy="138" r="5.5" fill="#3d200f"/><circle cx="140" cy="138" r="5.5" fill="#3d200f"/>
+<circle cx="102" cy="136" r="1.6" fill="#fff"/><circle cx="142" cy="136" r="1.6" fill="#fff"/>
+<path d="M92 126q8-6 16 0M132 126q8-6 16 0" fill="none" stroke="#fffaf2" stroke-width="4" stroke-linecap="round"/>
+<circle cx="86" cy="152" r="9" fill="#f08a7a" opacity=".55"/><circle cx="154" cy="152" r="9" fill="#f08a7a" opacity=".55"/>
+<ellipse cx="120" cy="154" rx="9" ry="7.5" fill="#ea8f7c"/>
+<path d="M112 186q8 6 16 0" fill="none" stroke="#c8553f" stroke-width="3" stroke-linecap="round"/>
+</svg>`;
 // "tema":"azul": fundo azul-marinho com dourado (como o cartão de fim de ano enviado pela agência em 24/12/2026).
 const AZUL=p.tema==='azul'?`body{background:radial-gradient(ellipse at 50% 30%,#1f3566 0,#152650 50%,#0d1a3a 100%);color:#f6efe2}
 .abre,.ass .b{color:#fbf5ea}.texto,.ass .a{color:#ece3d2}.wv{opacity:.85}`:'';
 const hlg=t=>esc(t).replace(/\*(.+?)\*/g,`<span style="${GRAD}">$1</span>`);
 const corpo=p.blocos.map((b,i)=>`${b.tipo==='final'||b.linha?'<div class=ln></div>':''}<div class="${b.tipo}${b.tipo==='final'&&b.texto.length<20?' grande':''}">${hlg(b.texto)}</div>`).join('');
 const html=`<!doctype html><html><head><meta charset=utf-8><style>${css}${AZUL}</style></head><body>${ONDAS_DOURADO}
-<img class=logo src="${AZUL?LOGO:LOGO_MO}"><div class=box>${corpo}</div>
+<img class=logo src="${AZUL?LOGO:LOGO_MO}">${p.papaiNoel?NOEL:''}<div class=box>${corpo}</div>
 <div class=wa><div>${WA}<div class=n>${esc((MARCA.whatsapp||'').trim())}</div></div></div>
 <div class=ass><div class=a>${esc(p.assinatura[0])}</div><div class=b><i></i>${esc(p.assinatura[1].toUpperCase())}<i></i></div></div></body></html>`;
 (async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:H}});
