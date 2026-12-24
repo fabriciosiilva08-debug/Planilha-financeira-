@@ -27,6 +27,10 @@ body{width:1080px;height:${H}px;position:relative;overflow:hidden;font-family:'N
 .noelimg img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .noelimg.inteiro{width:${ST?230:180}px;height:auto;border-radius:22px}
 .noelimg.inteiro img{height:auto;border-radius:18px}
+.noelint{position:absolute;right:${ST?-40:-34}px;bottom:${ST?-20:-14}px;height:${ST?560:470}px;filter:drop-shadow(0 18px 30px rgba(40,20,8,.35))}
+body.int .box{left:60px;right:${ST?470:450}px}
+body.int .wa,body.int .ass{right:${ST?470:450}px}
+body.int .final.grande{font-size:${px(84)}}body.int .ass .b{letter-spacing:.12em}body.int .ass .b i{display:none}
 .ass{position:absolute;left:0;right:0;bottom:${ST?150:50}px;text-align:center}
 .ass .a{font-size:${px(26)};font-weight:600;color:#4a2a16}
 .ass .b{margin-top:6px;font-size:${px(24)};font-weight:800;letter-spacing:.2em;color:#3d200f;display:flex;align-items:center;justify-content:center;gap:18px}
@@ -34,6 +38,7 @@ body{width:1080px;height:${H}px;position:relative;overflow:hidden;font-family:'N
 .wa{position:absolute;left:0;right:0;bottom:${ST?250:142}px;display:flex;justify-content:center}
 .wa>div{display:flex;align-items:center;gap:18px;color:#3d200f;border-radius:70px;padding:10px 40px 10px 28px;background:${OURO};border:3px solid #f3d790}
 .wa svg{width:44px;height:44px}.wa .n{font-size:34px;font-weight:800}`;
+// "papaiNoelIntegrado": "assets/...png" (sem fundo) põe o Papai Noel grande no canto inferior direito, integrado à arte; o texto vai para a esquerda.
 // "papaiNoelImg": "assets/...jpg" põe a foto enviada num círculo dourado pequeno no canto (no lugar do desenho).
 // "papaiNoel": true desenha um Papai Noel (ilustração vetorial própria) no canto superior direito.
 const NOEL=`<svg class=noel viewBox="0 0 240 260" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -59,10 +64,10 @@ const AZUL=p.tema==='azul'?`body{background:radial-gradient(ellipse at 50% 30%,#
 .abre,.ass .b{color:#fbf5ea}.texto,.ass .a{color:#ece3d2}.wv{opacity:.85}`:'';
 const hlg=t=>esc(t).replace(/\*(.+?)\*/g,`<span style="${GRAD}">$1</span>`);
 const corpo=p.blocos.map((b,i)=>`${b.tipo==='final'||b.linha?'<div class=ln></div>':''}<div class="${b.tipo}${b.tipo==='final'&&b.texto.length<20?' grande':''}">${hlg(b.texto)}</div>`).join('');
-const html=`<!doctype html><html><head><meta charset=utf-8><style>${css}${AZUL}</style></head><body>${ONDAS_DOURADO}
-<img class=logo src="${AZUL?LOGO:LOGO_MO}">${p.papaiNoelImg?`<div class="noelimg${p.papaiNoelInteiro?' inteiro':''}"><img src="data:image/${p.papaiNoelImg.endsWith('.png')?'png':'jpeg'};base64,${fs.readFileSync(require('path').resolve(__dirname,p.papaiNoelImg)).toString('base64')}"></div>`:p.papaiNoel?NOEL:''}<div class=box>${corpo}</div>
+const html=`<!doctype html><html><head><meta charset=utf-8><style>${css}${AZUL}</style></head><body class="${p.papaiNoelIntegrado?'int':''}">${ONDAS_DOURADO}
+<img class=logo src="${AZUL?LOGO:LOGO_MO}">${!p.papaiNoelIntegrado&&p.papaiNoelImg?`<div class="noelimg${p.papaiNoelInteiro?' inteiro':''}"><img src="data:image/${p.papaiNoelImg.endsWith('.png')?'png':'jpeg'};base64,${fs.readFileSync(require('path').resolve(__dirname,p.papaiNoelImg)).toString('base64')}"></div>`:p.papaiNoel?NOEL:''}<div class=box>${corpo}</div>
 <div class=wa><div>${WA}<div class=n>${esc((MARCA.whatsapp||'').trim())}</div></div></div>
-<div class=ass><div class=a>${esc(p.assinatura[0])}</div><div class=b><i></i>${esc(p.assinatura[1].toUpperCase())}<i></i></div></div></body></html>`;
+${p.papaiNoelIntegrado?`<img class=noelint src="data:image/png;base64,${fs.readFileSync(require('path').resolve(__dirname,p.papaiNoelIntegrado)).toString('base64')}">`:''}<div class=ass><div class=a>${esc(p.assinatura[0])}</div><div class=b><i></i>${esc(p.assinatura[1].toUpperCase())}<i></i></div></div></body></html>`;
 (async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:H}});
  await pg.setContent(html,{waitUntil:'networkidle'});
  const av=await pg.evaluate(()=>{const x=document.querySelector('.box');return x.scrollHeight>x.clientHeight+2?'AVISO: texto não cabe':'ok'});

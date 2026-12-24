@@ -14,7 +14,7 @@
   },
   {
    "tipo": "texto",
-   "texto": "Obrigada por confiar à J&B os seus sonhos e as suas viagens ao longo deste ano."
+   "texto": "Obrigada por confiar à J&B os seus sonhos e as suas viagens ao longo deste ano."
   },
   {
    "tipo": "final",
@@ -26,7 +26,5 @@
   "J&B Consultoria de Viagens"
  ],
  "tema": "azul",
- "papaiNoel": true,
- "papaiNoelImg": "assets/natal/papai-noel.png",
- "papaiNoelInteiro": true
+ "papaiNoelIntegrado": "assets/natal/papai-noel-sem-fundo.png"
 }
