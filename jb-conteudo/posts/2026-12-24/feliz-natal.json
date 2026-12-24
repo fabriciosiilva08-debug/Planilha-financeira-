@@ -1,0 +1,28 @@
+{
+ "blocos": [
+  {
+   "tipo": "abre",
+   "texto": "Neste Natal,"
+  },
+  {
+   "tipo": "destaque",
+   "texto": "que a magia aconteça em cada detalhe!"
+  },
+  {
+   "tipo": "texto",
+   "texto": "Que a sua casa se encha de luz, paz e boas companhias, e que cada abraço deste dia guarde um carinho especial."
+  },
+  {
+   "tipo": "texto",
+   "texto": "Obrigada por confiar à J&B os seus sonhos e as suas viagens ao longo deste ano."
+  },
+  {
+   "tipo": "final",
+   "texto": "Feliz Natal!"
+  }
+ ],
+ "assinatura": [
+  "Com carinho,",
+  "J&B Consultoria de Viagens"
+ ]
+}
