@@ -1,0 +1,28 @@
+{
+ "blocos": [
+  {
+   "tipo": "abre",
+   "texto": "Esse ano foi muito especial,"
+  },
+  {
+   "tipo": "destaque",
+   "texto": "porque você fez parte dele!"
+  },
+  {
+   "tipo": "texto",
+   "texto": "Cada momento, cada experiência e cada conquista tiveram um significado ainda maior por ter você presente nessa caminhada."
+  },
+  {
+   "tipo": "texto",
+   "texto": "Que o próximo ano venha repleto de alegrias, saúde, sonhos realizados e novas viagens."
+  },
+  {
+   "tipo": "final",
+   "texto": "Obrigada por fazer parte da minha história!"
+  }
+ ],
+ "assinatura": [
+  "Com carinho,",
+  "J&B Consultoria de Viagens"
+ ]
+}
