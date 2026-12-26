@@ -148,7 +148,7 @@ WhatsApp (54) 98105-1995
 
 #Viagem #Viajar #Turismo #ViagemDosSonhos #Ferias2027 #PartiuViajar
 
-## 14-mensagem-fim-de-ano (Reels ~58 s, sem áudio: escolher música suave no app)
+## 14-mensagem-fim-de-ano (Reels narrado ~65 s, mensagem de fim de ano)
 Mais um ano chega ao fim… ✨
 
 Quando olhamos para trás, percebemos que as melhores lembranças não estão nas coisas que conquistamos, mas nos momentos que vivemos.
@@ -157,8 +157,8 @@ Neste final de ano, queremos agradecer a cada cliente que confiou em nós para f
 
 Que 2027 seja um ano de novos horizontes, descobertas, encontros especiais e sonhos realizados. 🤎
 
-A J&B Consultoria de Viagens deseja a você e à sua família um Feliz Natal e um Ano Novo repleto de experiências inesquecíveis.
+A J&B Consultoria de Viagens deseja a você e à sua família um Ano Novo repleto de experiências inesquecíveis.
 
 Nos encontramos no seu próximo destino! ✈️
 
-#feliznatal #anonovo #gratidao #viagem #2027 #jbconsultoriadeviagens
+#anonovo #feliz2027 #gratidao #viagem #2027 #jbconsultoriadeviagens

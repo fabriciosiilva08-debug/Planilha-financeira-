@@ -143,25 +143,25 @@
   {
    "src": "assets/videos/reels-2027/09-casal-praia.mp4",
    "ini": 0,
-   "dur": 2.43,
+   "dur": 2.012,
    "x": 0.5
   },
   {
    "src": "assets/videos/reels-2027/28-por-do-sol-praia.mp4",
    "ini": 0,
-   "dur": 2.43,
+   "dur": 2.012,
    "x": 0.5
   },
   {
    "src": "assets/videos/reels-2027/06-casal-silhueta.mp4",
    "ini": 0,
-   "dur": 2.43,
+   "dur": 2.012,
    "x": 0.5
   },
   {
    "src": "assets/videos/reels-2027/21-amigos-praia.mp4",
    "ini": 0,
-   "dur": 2.43,
+   "dur": 2.012,
    "x": 0.5
   },
   {
@@ -230,15 +230,13 @@
   },
   {
    "de": 52.88,
-   "ate": 62.6,
-   "texto": "A J&B Consultoria de Viagens deseja a você e à sua família um *Feliz Natal*",
-   "sub": "e um Ano Novo repleto de experiências inesquecíveis.",
-   "subDe": 58.85
+   "ate": 60.93,
+   "texto": "A J&B Consultoria de Viagens deseja a você e à sua família um *Ano Novo* repleto de experiências inesquecíveis."
   }
  ],
  "fim": {
-  "de": 62.6,
-  "textoDe": 64.4,
+  "de": 60.93,
+  "textoDe": 62.73,
   "titulo": "Nos encontramos no seu *próximo destino*!",
   "texto": "Com carinho, J&B Consultoria de Viagens"
  },
