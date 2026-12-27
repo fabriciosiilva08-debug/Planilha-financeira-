@@ -1,6 +1,6 @@
 Estamos de férias! ☀️✈️
 
-De 26 de dezembro a 04 de janeiro, a J&B fará uma pausa para recarregar as energias e voltar com tudo para planejar com você as viagens de 2027.
+De 27 de dezembro até 04 de janeiro, a J&B fará uma pausa para recarregar as energias e voltar com tudo para planejar com você as viagens de 2027.
 
 Deixe sua mensagem no WhatsApp (54) 98105-1995 que responderemos assim que retornarmos. 📲
 

@@ -1,7 +1,7 @@
 {
  "blocos": [
   {"tipo": "abre", "texto": "Estamos de férias!"},
-  {"tipo": "destaque", "texto": "De 26 de dezembro a 04\u00a0de\u00a0janeiro"},
+  {"tipo": "destaque", "texto": "De 27 de dezembro até 04\u00a0de\u00a0janeiro"},
   {"tipo": "texto", "texto": "A J&B fará uma pausa para recarregar as energias e voltar com tudo para planejar com você as viagens\u00a0de\u00a02027."},
   {"tipo": "texto", "texto": "Deixe sua mensagem no WhatsApp que responderemos assim que retornarmos."},
   {"tipo": "final", "texto": "Até breve!"}
