@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Presets Verão 50</title>
+<meta name="claude:search" content="Catálogo interativo de 50 presets de cor para foto e vídeo de verão, praia e natureza. A pessoa escolhe um look, arrasta para comparar antes e depois, ajusta a intensidade e testa na própria foto ou vídeo. Também conhecido como pacote de presets Lightroom e LUTs. Fundo branco com faixa azul-mar e destaque coral.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071b1f);--ink:light-dark(#08272c,#eaf5f4);--sea:light-dark(#005e69,#004650);--soft:light-dark(#dff2f0,#10343a);--hot:light-dark(#c8321a,#ff8064);--onhot:light-dark(#fff,#1d0500)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,5vw,48px);line-height:1.05}h2{font-size:30px;line-height:1.1}h3{font-size:19px}
+.in{max-width:1240px;margin:auto;padding:0 max(16px,3vw)}
+.top{background:var(--sea);color:#fff;padding:22px 0 26px}
+.top .in{display:grid;gap:16px}
+.view{position:relative;background:#00343b;border-radius:10px;overflow:hidden;touch-action:pan-y;cursor:ew-resize;display:grid;place-items:center}
+.view canvas{display:block;max-width:100%;max-height:62vh}
+.tag{position:absolute;bottom:10px;background:#00262bd9;color:#fff;padding:2px 10px;border-radius:5px;font-size:14px;pointer-events:none}
+.now{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:center}
+.now strong{font-size:25px;line-height:1.15;display:block}
+.step{display:flex;gap:8px}
+button,.up{font:inherit;font-weight:600;min-height:44px;border:0;border-radius:8px;padding:8px 15px;cursor:pointer;background:#ffffff24;color:#fff;display:inline-flex;align-items:center}
+button[aria-pressed=true]{background:#fff;color:#00454d}
+:focus-visible,.up:focus-within{outline:3px solid #ffb199;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.up{background:#ff7a5c;color:#250600}.up input{position:absolute;opacity:0;width:1px;height:1px}
+.int{display:flex;gap:12px;align-items:center;flex:1 1 230px;min-height:44px}input[type=range]{flex:1;accent-color:#ff7a5c;height:44px}
+main.in{padding-top:28px;padding-bottom:44px}
+.cats{margin-bottom:18px}.cats button{background:var(--soft);color:var(--ink)}.cats button[aria-pressed=true]{background:var(--sea);color:#fff}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:18px 12px}
+#grid button{display:block;background:none;color:var(--ink);padding:0;text-align:start;border-radius:8px;line-height:1.3}
+#grid canvas{width:100%;aspect-ratio:3/2;border-radius:8px;display:block;margin-bottom:6px;background:var(--soft)}
+#grid button[aria-pressed=true] canvas{outline:4px solid var(--hot);outline-offset:-4px}
+#grid button[aria-pressed=true] span{color:var(--hot)}
+.how{background:var(--soft);padding:40px 0 48px}.how .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 36px;margin-top:22px}
+.how p{margin-top:5px;max-width:62ch}.how small{display:block;margin-top:28px;font-size:14px}
+#err:empty{display:none}#err{background:#fff;color:#8a1c08;padding:10px 14px;border-radius:8px}
+</style></head><body>
+<header class="top"><div class="in">
+<h1>50 presets de verão, praia e natureza</h1>
+<div class="view" id="view"><canvas id="main" role="img" aria-label="Comparação antes e depois do preset"></canvas><span class="tag" style="left:10px">Antes</span><span class="tag" style="right:10px">Depois</span></div>
+<p id="err" role="alert"></p>
+<div class="now"><div aria-live="polite"><strong id="nm"></strong><span id="ds"></span></div><div class="step"><button id="prev">Anterior</button><button id="next">Próximo</button></div></div>
+<div class="row"><span class="row" id="pics"></span><label class="up" for="file">Testar minha foto ou vídeo<input type="file" id="file" accept="image/*,video/*"></label>
+<label class="int" for="amt">Intensidade <input type="range" id="amt" min="0" max="100" value="100"><output id="pc">100%</output></label></div>
+</div></header>
+<main class="in"><div class="row cats" id="cats"></div><div id="grid"></div></main>
+<section class="how"><div class="in"><h2>Como instalar</h2><div class="g">
+<div><h3>Lightroom no celular</h3><p>Abra uma foto, toque em Predefinições, nos três pontos e em Importar predefinições. Escolha o arquivo <b>Lightroom-celular.zip</b>, sem descompactar.</p></div>
+<div><h3>Lightroom Classic e Camera Raw</h3><p>No painel Predefinições, clique em + (ou nos três pontos), depois em Importar, e selecione os .xmp.</p></div>
+<div><h3>Premiere Pro</h3><p>Em Cor Lumetri, abra Criativo, Look, Procurar e escolha o .cube. A intensidade fica logo abaixo.</p></div>
+<div><h3>DaVinci Resolve</h3><p>Em Configurações do projeto, Gerenciamento de cores, abra a pasta de LUTs, copie os .cube para lá e atualize a lista.</p></div>
+<div><h3>CapCut no computador</h3><p>Em Ajuste, abra LUT e importe o .cube. No celular, essa opção depende da versão do aplicativo.</p></div>
+<div><h3>Final Cut Pro</h3><p>Aplique o efeito LUT personalizado ao clipe e escolha o .cube.</p></div>
+<div><h3>Vídeo gravado em Log</h3><p>Converta primeiro para Rec.709 e só então aplique o preset. Os LUTs foram feitos para imagem com cor normal.</p></div>
+<div><h3>Ajuste fino</h3><p>Acerte exposição e balanço de branco antes. Em pele, comece com 60 a 80% de intensidade.</p></div>
+</div><small>A prévia mostra a cor do LUT de vídeo. No Lightroom, o preset ainda soma textura, claridade, vinheta e grão. Sua foto ou vídeo fica no seu aparelho. Fotos de exemplo: Unsplash.</small></div></section>
+<script>
+{
+const DATA=/*DATA*/;
+const $=i=>document.getElementById(i),N=17,err=m=>$('err').textContent=m;
+const glc=document.createElement('canvas'),gl=glc.getContext('webgl2',{preserveDrawingBuffer:true,premultipliedAlpha:false});
+let cur=0,cat='Todos',src=null,split=.5,amt=1,vid=null,url=null;
+const list=()=>DATA.looks.map((l,i)=>i).filter(i=>cat==='Todos'||DATA.looks[i].c===cat);
+let U={},tex=[];
+if(gl){
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))err(gl.getShaderInfoLog(o));return o};
+ const pr=gl.createProgram();
+ gl.attachShader(pr,sh(gl.VERTEX_SHADER,`#version 300 es
+ out vec2 u;void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1);u=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0,1);}`));
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`#version 300 es
+ precision highp float;precision highp sampler3D;in vec2 u;out vec4 o;uniform sampler2D im;uniform sampler3D lut;uniform float sp,am;
+ void main(){vec3 c=texture(im,u).rgb;vec3 d=texture(lut,c*(${N-1}./${N}.)+.5/${N}.).rgb;o=vec4(u.x<sp?c:mix(c,d,am),1);}`));
+ gl.linkProgram(pr);gl.useProgram(pr);
+ for(const k of['im','lut','sp','am'])U[k]=gl.getUniformLocation(pr,k);
+ gl.uniform1i(U.im,0);gl.uniform1i(U.lut,1);
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+ for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+ gl.activeTexture(gl.TEXTURE1);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+ const raw=Uint8Array.from(atob(DATA.lut),c=>c.charCodeAt(0)),S=N*N*N*3;
+ tex=DATA.looks.map((l,i)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_3D,t);gl.texImage3D(gl.TEXTURE_3D,0,gl.RGB8,N,N,N,0,gl.RGB,gl.UNSIGNED_BYTE,raw.subarray(i*S,i*S+S));
+  for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T,gl.TEXTURE_WRAP_R])gl.texParameteri(gl.TEXTURE_3D,k,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);return t});
+}else err('Este navegador não tem WebGL 2, necessário para a prévia. Os arquivos do pacote funcionam normalmente.');
+const load=(s)=>{gl.activeTexture(gl.TEXTURE0);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,s);gl.activeTexture(gl.TEXTURE1)};
+const pass=(i,sp,am,cv)=>{if(glc.width!==cv.width||glc.height!==cv.height){glc.width=cv.width;glc.height=cv.height}gl.viewport(0,0,cv.width,cv.height);gl.bindTexture(gl.TEXTURE_3D,tex[i]);gl.uniform1f(U.sp,sp);gl.uniform1f(U.am,am);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);cv.getContext('2d').drawImage(glc,0,0)};
+const small=document.createElement('canvas');small.width=300;small.height=200;
+const big=()=>{if(!gl||!src)return;load(vid||src);const m=$('main');pass(cur,split,amt,m);const x=m.getContext('2d'),w=Math.max(2,m.width/450);x.fillStyle='#fff';x.fillRect(split*m.width-w/2,0,w,m.height)};
+const thumbs=()=>{if(!gl||!src)return;const s=vid||src,w=s.videoWidth||s.width,h=s.videoHeight||s.height,k=Math.max(300/w,200/h);small.getContext('2d').drawImage(s,(300-w*k)/2,(200-h*k)/2,w*k,h*k);load(small);for(const c of $('grid').querySelectorAll('canvas'))pass(+c.dataset.i,0,1,c);big()};
+const info=()=>{const l=DATA.looks[cur];$('nm').textContent=String(cur+1).padStart(2,'0')+' '+l.n;$('ds').textContent=l.d;for(const b of $('grid').children)b.setAttribute('aria-pressed',+b.dataset.i===cur)};
+const grid=()=>{$('grid').innerHTML=list().map(i=>`<button data-i="${i}"><canvas width="300" height="200" data-i="${i}"></canvas><span>${String(i+1).padStart(2,'0')} ${DATA.looks[i].n}</span></button>`).join('');info();thumbs()};
+const setSrc=(s,w,h)=>{const k=Math.min(1,1600/Math.max(w,h)),m=$('main');m.width=Math.round(w*k);m.height=Math.round(h*k);if(s.tagName==='VIDEO'){vid=s;src=s}else{vid=null;const c=document.createElement('canvas');c.width=m.width;c.height=m.height;c.getContext('2d').drawImage(s,0,0,c.width,c.height);src=c}thumbs()};
+const stop=()=>{if(vid)vid.pause();vid=null;if(url)URL.revokeObjectURL(url);url=null;err('')};
+const pic=n=>{stop();const im=new Image();im.onload=()=>setSrc(im,im.naturalWidth,im.naturalHeight);im.src=DATA.pics[n].s;[...$('pics').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===n))};
+const go=i=>{cur=i;info();if(!vid)big()};
+const step=d=>{const l=list(),k=l.indexOf(cur);go(l[(k+d+l.length)%l.length])};
+const loop=()=>{if(vid){big();requestAnimationFrame(loop)}};
+$('pics').innerHTML=DATA.pics.map((p,i)=>`<button data-i="${i}">${p.n}</button>`).join('');
+$('cats').innerHTML=['Todos',...new Set(DATA.looks.map(l=>l.c))].map(c=>`<button aria-pressed="${c==='Todos'}">${c}</button>`).join('');
+$('pics').onclick=e=>{const b=e.target.closest('button');if(b)pic(+b.dataset.i)};
+$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;for(const x of $('cats').children)x.setAttribute('aria-pressed',x===b);if(!list().includes(cur))cur=list()[0];grid()};
+$('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;go(+b.dataset.i);$('view').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('amt').oninput=e=>{amt=e.target.value/100;$('pc').textContent=e.target.value+'%';big()};
+const drag=e=>{const r=$('main').getBoundingClientRect();split=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));big()};
+$('view').onpointerdown=e=>{$('view').setPointerCapture(e.pointerId);drag(e)};$('view').onpointermove=e=>{if(e.buttons)drag(e)};
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;stop();const u=url=URL.createObjectURL(f);for(const b of $('pics').children)b.setAttribute('aria-pressed',false);
+ if(f.type.startsWith('video')){const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.onloadeddata=()=>{if(url!==u)return;setSrc(v,v.videoWidth,v.videoHeight);v.play().catch(()=>{});loop()};v.onerror=()=>{if(url===u)err('Não consegui abrir este vídeo no navegador. Tente um MP4 (H.264).')};v.src=u}
+ else{const im=new Image();im.onload=()=>{if(url===u)setSrc(im,im.naturalWidth,im.naturalHeight)};im.onerror=()=>{if(url===u)err('Não consegui abrir esta imagem. Tente JPG, PNG ou WebP.')};im.src=u}e.target.value=''};
+cur=11;grid();pic(0);
+}
+</script></body></html>

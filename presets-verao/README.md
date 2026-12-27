@@ -1,0 +1,9 @@
+# Presets Verão 50
+
+50 looks de verão, praia e natureza para foto (`xmp/`, Lightroom) e vídeo (LUT `.cube`).
+
+- `looks.py`: as receitas; edite aqui para mudar um look.
+- `python3 gerar.py saida`: gera os `.xmp` e os `.cube` (requer numpy). Os `.cube` somam cerca de 45 MB e por isso não ficam no repositório.
+- `python3 testar.py`: confere degradês, tons de pele e suavidade.
+- `python3 montar.py fotos saida`: monta o zip e a página de prévia (requer também Pillow).
+- `LEIA-ME.txt`: como instalar em cada programa.

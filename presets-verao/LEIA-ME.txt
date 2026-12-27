@@ -1,0 +1,28 @@
+PRESETS VERÃO 50 - verão, praia e natureza
+
+O QUE TEM AQUI
+  Foto - Lightroom (xmp)   50 presets para Lightroom e Camera Raw
+  Video - LUT (cube)       os mesmos 50 looks como LUT 33x33x33
+  Lightroom-celular.zip    os 50 presets para importar no celular
+  Ver os presets.html      abre no navegador e mostra todos; teste com a sua foto ou vídeo
+
+FOTO
+  Lightroom no celular: abra uma foto > Predefinições > três pontos > Importar
+    predefinições > escolha Lightroom-celular.zip (não descompacte).
+  Lightroom Classic: Revelação > painel Predefinições > + > Importar predefinições.
+  Photoshop: Filtro > Camera Raw > Predefinições > três pontos > Importar.
+
+VÍDEO
+  Premiere Pro: Cor Lumetri > Criativo > Look > Procurar.
+  DaVinci Resolve: Configurações do projeto > Gerenciamento de cores > Abrir pasta
+    de LUTs; copie os .cube e atualize a lista.
+  Final Cut Pro: efeito LUT personalizado.
+  CapCut no computador: Ajuste > LUT > Importar. No celular depende da versão.
+  Os nomes dos menus podem variar um pouco conforme a versão.
+
+DICAS
+  - Acerte exposição e balanço de branco antes de aplicar.
+  - Com pessoas, comece com 60 a 80% de intensidade.
+  - Vídeo em Log: converta para Rec.709 antes do LUT.
+  - Foto e vídeo ficam muito próximos, mas não idênticos: textura, claridade,
+    vinheta e grão só existem no preset de foto.
