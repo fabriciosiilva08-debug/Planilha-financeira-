@@ -1,0 +1,127 @@
+<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="Adobe XMP Core 7.0">
+ <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <rdf:Description rdf:about=""
+   xmlns:crs="http://ns.adobe.com/camera-raw-settings/1.0/"
+   crs:PresetType="Normal"
+   crs:Cluster=""
+   crs:UUID="013C0656F803590599520652D9322562"
+   crs:SupportsAmount2="True"
+   crs:SupportsAmount="True"
+   crs:SupportsColor="True"
+   crs:SupportsMonochrome="True"
+   crs:SupportsHighDynamicRange="True"
+   crs:SupportsNormalDynamicRange="True"
+   crs:SupportsSceneReferred="True"
+   crs:SupportsOutputReferred="True"
+   crs:RequiresRGBTables="False"
+   crs:CameraModelRestriction=""
+   crs:Copyright=""
+   crs:ContactInfo=""
+   crs:Version="15.0"
+   crs:ProcessVersion="11.0"
+   crs:Exposure2012="+0.02"
+   crs:Contrast2012="+15"
+   crs:Highlights2012="-30"
+   crs:Shadows2012="+5"
+   crs:Whites2012="-15"
+   crs:Blacks2012="0"
+   crs:Texture="+15"
+   crs:Clarity2012="+22"
+   crs:Dehaze="0"
+   crs:Vibrance="0"
+   crs:Saturation="0"
+   crs:ConvertToGrayscale="True"
+   crs:GrayMixerRed="+8"
+   crs:GrayMixerOrange="+14"
+   crs:GrayMixerYellow="+12"
+   crs:GrayMixerGreen="0"
+   crs:GrayMixerAqua="-12"
+   crs:GrayMixerBlue="-20"
+   crs:GrayMixerPurple="-4"
+   crs:GrayMixerMagenta="+4"
+   crs:SplitToningShadowHue="32"
+   crs:SplitToningShadowSaturation="32"
+   crs:SplitToningHighlightHue="46"
+   crs:SplitToningHighlightSaturation="26"
+   crs:SplitToningBalance="0"
+   crs:ColorGradeMidtoneHue="38"
+   crs:ColorGradeMidtoneSat="18"
+   crs:ColorGradeShadowLum="0"
+   crs:ColorGradeMidtoneLum="0"
+   crs:ColorGradeHighlightLum="0"
+   crs:ColorGradeBlending="50"
+   crs:ColorGradeGlobalHue="0"
+   crs:ColorGradeGlobalSat="0"
+   crs:ColorGradeGlobalLum="0"
+   crs:PostCropVignetteAmount="-72"
+   crs:PostCropVignetteMidpoint="22"
+   crs:PostCropVignetteFeather="80"
+   crs:PostCropVignetteRoundness="50"
+   crs:PostCropVignetteStyle="1"
+   crs:PostCropVignetteHighlightContrast="0"
+   crs:GrainAmount="45"
+   crs:GrainSize="42"
+   crs:GrainFrequency="50"
+   crs:ToneCurveName2012="Custom"
+   crs:HasSettings="True">
+   <crs:Name>
+    <rdf:Alt>
+     <rdf:li xml:lang="x-default">30 Daguerreótipo</rdf:li>
+    </rdf:Alt>
+   </crs:Name>
+   <crs:ShortName>
+    <rdf:Alt>
+     <rdf:li xml:lang="x-default"></rdf:li>
+    </rdf:Alt>
+   </crs:ShortName>
+   <crs:SortName>
+    <rdf:Alt>
+     <rdf:li xml:lang="x-default"></rdf:li>
+    </rdf:Alt>
+   </crs:SortName>
+   <crs:Group>
+    <rdf:Alt>
+     <rdf:li xml:lang="x-default">Efeitos 50 · Filme e grão</rdf:li>
+    </rdf:Alt>
+   </crs:Group>
+   <crs:Description>
+    <rdf:Alt>
+     <rdf:li xml:lang="x-default">Retrato do século XIX, com bordas escuras.</rdf:li>
+    </rdf:Alt>
+   </crs:Description>
+   <crs:ToneCurvePV2012>
+    <rdf:Seq>
+     <rdf:li>0, 0</rdf:li>
+     <rdf:li>255, 255</rdf:li>
+    </rdf:Seq>
+   </crs:ToneCurvePV2012>
+   <crs:ToneCurvePV2012Red>
+    <rdf:Seq>
+     <rdf:li>0, 19</rdf:li>
+     <rdf:li>64, 68</rdf:li>
+     <rdf:li>128, 125</rdf:li>
+     <rdf:li>192, 178</rdf:li>
+     <rdf:li>255, 230</rdf:li>
+    </rdf:Seq>
+   </crs:ToneCurvePV2012Red>
+   <crs:ToneCurvePV2012Green>
+    <rdf:Seq>
+     <rdf:li>0, 19</rdf:li>
+     <rdf:li>64, 68</rdf:li>
+     <rdf:li>128, 125</rdf:li>
+     <rdf:li>192, 178</rdf:li>
+     <rdf:li>255, 230</rdf:li>
+    </rdf:Seq>
+   </crs:ToneCurvePV2012Green>
+   <crs:ToneCurvePV2012Blue>
+    <rdf:Seq>
+     <rdf:li>0, 19</rdf:li>
+     <rdf:li>64, 68</rdf:li>
+     <rdf:li>128, 125</rdf:li>
+     <rdf:li>192, 178</rdf:li>
+     <rdf:li>255, 230</rdf:li>
+    </rdf:Seq>
+   </crs:ToneCurvePV2012Blue>
+  </rdf:Description>
+ </rdf:RDF>
+</x:xmpmeta>

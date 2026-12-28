@@ -26,6 +26,9 @@ def smooth(x, a, b):
 
 def channel_points(l):
     """Curvas R,G,B (0-255): fade, teto e temperatura. Iguais no .xmp e no .cube."""
+    if l.get("curves"):                        # curva própria: (x, R, G, B)
+        x, *c = (np.array(v, float) for v in l["curves"])
+        return x, c
     w, t = l["warm"], l["tint"]
     xs = np.array([0, 64, 128, 192, 255.])
     lo, hi = l["fade"] * 1.35, 255 - l["cap"] * 1.8
@@ -180,11 +183,12 @@ def xmp(l):
              ColorGradeGlobalSat=0, ColorGradeGlobalLum=0, PostCropVignetteAmount=sg(vig), PostCropVignetteMidpoint=50,
              PostCropVignetteFeather=70, PostCropVignetteRoundness=0, PostCropVignetteStyle=1, PostCropVignetteHighlightContrast=0,
              GrainAmount=gr, GrainSize=25, GrainFrequency=50, ToneCurveName2012="Custom", HasSettings="True")
+    a.update(l.get("extra", {}))
     attrs = "\n".join(f'   crs:{k}="{esc(str(v))}"' for k, v in a.items())
     alt = lambda t, v: f'   <crs:{t}>\n    <rdf:Alt>\n     <rdf:li xml:lang="x-default">{esc(v)}</rdf:li>\n    </rdf:Alt>\n   </crs:{t}>\n'
     seq = lambda t, pts: f"   <crs:{t}>\n    <rdf:Seq>\n" + "".join(f"     <rdf:li>{int(x)}, {int(y)}</rdf:li>\n" for x, y in pts) + f"    </rdf:Seq>\n   </crs:{t}>\n"
     xs, cs = channel_points(l)
-    body = alt("Name", f'{l["n"]:02d} {l["name"]}') + alt("ShortName", "") + alt("SortName", "") + alt("Group", f'Verão 50 · {l["cat"]}') + alt("Description", l["desc"])
+    body = alt("Name", f'{l["n"]:02d} {l["name"]}') + alt("ShortName", "") + alt("SortName", "") + alt("Group", f'{l.get("pacote", "Verão 50")} · {l["cat"]}') + alt("Description", l["desc"])
     body += seq("ToneCurvePV2012", [(0, 0), (255, 255)])
     for nm, c in zip(("Red", "Green", "Blue"), cs):
         body += seq(f"ToneCurvePV2012{nm}", zip(xs, c))

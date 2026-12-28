@@ -7,3 +7,7 @@
 - `python3 testar.py`: confere degradês, tons de pele e suavidade.
 - `python3 montar.py fotos saida`: monta o zip e a página de prévia (requer também Pillow).
 - `LEIA-ME.txt`: como instalar em cada programa.
+
+## Efeitos 50
+
+50 efeitos só para foto, em `xmp-efeitos/`. Receitas em `efeitos.py`; `python3 montar_efeitos.py fotos saida` confere, gera o zip e as amostras.
