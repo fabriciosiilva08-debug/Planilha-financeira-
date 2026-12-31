@@ -1,0 +1,11 @@
+{
+ "blocos": [
+  {"tipo": "abre", "texto": "Que 2027 chegue"},
+  {"tipo": "destaque", "texto": "repleto de novos destinos!"},
+  {"tipo": "texto", "texto": "Que o novo ano traga saúde, paz e muitas histórias para contar, cada uma delas vivida em uma viagem\u00a0inesquecível."},
+  {"tipo": "texto", "texto": "Obrigada por confiar à J&B os seus sonhos ao longo de 2026. Será uma alegria seguir planejando cada um deles com\u00a0você."},
+  {"tipo": "final", "texto": "Feliz Ano Novo!"}
+ ],
+ "assinatura": ["Com carinho,", "J&B Consultoria de Viagens"],
+ "tema": "azul"
+}
