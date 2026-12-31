@@ -75,6 +75,7 @@ Elegante, acolhedor e consultivo, em português do Brasil. Frases curtas, sem ex
 
 ### Cartão de mensagem (cartao_mensagem.js)
 - `node cartao_mensagem.js posts/AAAA-MM-DD/slug.json [--story]`: agradecimentos e datas comemorativas no layout das promoções (tema dourado, "mais clean"), feed 1080x1350 ou story 1080x1920, com WhatsApp e assinatura. Exemplo: posts/2026-12-24/agradecimento-fim-de-ano.json.
+- `"fogos": true` desenha fogos de artifício dourados (vetor próprio) ao redor do texto. Exemplo: posts/2026-12-31/feliz-ano-novo.json.
 
 ### Post interativo "escolha um" (post_escolha.js)
 - `node post_escolha.js posts/AAAA-MM-DD/slug.json`: feed 1080x1350 no layout das promoções (tema dourado), título grande e 4 fotos numeradas (2x2) para o público comentar o número. Pedido do usuário em 21/12/2026 por algo "mais chamativo". Exemplo: posts/2026-12-21/feed-escolha-um-2027.json.

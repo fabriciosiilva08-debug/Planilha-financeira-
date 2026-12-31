@@ -59,12 +59,30 @@ const NOEL=`<svg class=noel viewBox="0 0 240 260" xmlns="http://www.w3.org/2000/
 <ellipse cx="120" cy="154" rx="9" ry="7.5" fill="#ea8f7c"/>
 <path d="M112 186q8 6 16 0" fill="none" stroke="#c8553f" stroke-width="3" stroke-linecap="round"/>
 </svg>`;
+// "fogos": true desenha fogos de artifício dourados (vetor próprio) no espaço livre acima e ao redor do texto.
+function burst(cx,cy,r,n,rot,op){let o='';for(let i=0;i<n;i++){const a=(i/n)*Math.PI*2+rot,r1=r*.28,r2=r*(i%2?.78:1);
+ const x1=cx+Math.cos(a)*r1,y1=cy+Math.sin(a)*r1,x2=cx+Math.cos(a)*r2,y2=cy+Math.sin(a)*r2;
+ o+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="url(#fg)" stroke-width="${(r/38).toFixed(1)}" stroke-linecap="round"/>`+
+ `<circle cx="${(cx+Math.cos(a)*(r2+r*.1)).toFixed(1)}" cy="${(cy+Math.sin(a)*(r2+r*.1)).toFixed(1)}" r="${(r/30).toFixed(1)}" fill="url(#fg)"/>`;}
+ for(let i=0;i<n;i++){const a=(i/n)*Math.PI*2+rot+Math.PI/n,rr=r*.55;o+=`<circle cx="${(cx+Math.cos(a)*rr).toFixed(1)}" cy="${(cy+Math.sin(a)*rr).toFixed(1)}" r="${(r/55).toFixed(1)}" fill="#e9c77a"/>`;}
+ return `<g opacity="${op}">${o}<circle cx="${cx}" cy="${cy}" r="${(r/16).toFixed(1)}" fill="url(#fg)"/></g>`;}
+function rastro(x,y1,y2,op){return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="url(#ft)" stroke-width="3" stroke-linecap="round" opacity="${op}"/>`;}
+function brilho(x,y,s,op){return `<path d="M${x} ${y-s}Q${x} ${y} ${x+s} ${y}Q${x} ${y} ${x} ${y+s}Q${x} ${y} ${x-s} ${y}Q${x} ${y} ${x} ${y-s}Z" fill="url(#fg)" opacity="${op}"/>`;}
+const FOGOS=p.fogos?(()=>{const L=ST?
+ {b:[[200,420,130,16,0,.9],[880,360,105,14,.2,.85],[290,150,46,12,.1,.55],[720,560,55,12,.3,.5],[140,1500,62,12,.15,.5],[940,1500,68,14,.05,.55]],
+  r:[[200,680,570],[880,580,490]],s:[[560,430,16],[480,520,10],[640,320,11],[1000,640,13],[80,760,12],[320,1560,12],[780,1550,14]]}:
+ {b:[[190,330,120,16,0,.9],[900,280,95,14,.2,.85],[330,150,48,12,.1,.55],[760,420,52,12,.3,.5],[120,1010,52,12,.15,.45],[960,1000,58,14,.05,.5]],
+  r:[[190,560,470],[900,480,400]],s:[[560,330,16],[470,400,10],[640,250,11],[1010,560,12],[70,620,12],[260,1060,11],[820,1070,12]]};
+ return `<svg class=fogos viewBox="0 0 1080 ${H}" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id=fg x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#f3d590"/><stop offset=.5 stop-color="#c9963f"/><stop offset=1 stop-color="#9c6b26"/></linearGradient>
+<linearGradient id=ft x1=0 y1=1 x2=0 y2=0><stop offset=0 stop-color="#c9963f" stop-opacity="0"/><stop offset=1 stop-color="#c9963f" stop-opacity=".8"/></linearGradient></defs>
+${L.b.map(x=>burst(...x)).join('')}${L.r.map(x=>rastro(...x,.65)).join('')}${L.s.map(x=>brilho(...x,.7)).join('')}</svg>`;})():'';
 // "tema":"azul": fundo azul-marinho com dourado (como o cartão de fim de ano enviado pela agência em 24/12/2026).
 const AZUL=p.tema==='azul'?`body{background:radial-gradient(ellipse at 50% 30%,#1f3566 0,#152650 50%,#0d1a3a 100%);color:#f6efe2}
 .abre,.ass .b{color:#fbf5ea}.texto,.ass .a{color:#ece3d2}.wv{opacity:.85}`:'';
 const hlg=t=>esc(t).replace(/\*(.+?)\*/g,`<span style="${GRAD}">$1</span>`);
 const corpo=p.blocos.map((b,i)=>`${b.tipo==='final'||b.linha?'<div class=ln></div>':''}<div class="${b.tipo}${b.tipo==='final'&&b.texto.length<20?' grande':''}">${hlg(b.texto)}</div>`).join('');
-const html=`<!doctype html><html><head><meta charset=utf-8><style>${css}${AZUL}</style></head><body class="${p.papaiNoelIntegrado?'int':''}">${ONDAS_DOURADO}
+const html=`<!doctype html><html><head><meta charset=utf-8><style>${css}${AZUL}.fogos{position:absolute;left:0;top:0;width:1080px;height:${H}px;z-index:0;pointer-events:none}.box,.logo,.wa,.ass{z-index:1}</style></head><body class="${p.papaiNoelIntegrado?'int':''}">${ONDAS_DOURADO}${FOGOS}
 <img class=logo src="${AZUL?LOGO:LOGO_MO}">${!p.papaiNoelIntegrado&&p.papaiNoelImg?`<div class="noelimg${p.papaiNoelInteiro?' inteiro':''}"><img src="data:image/${p.papaiNoelImg.endsWith('.png')?'png':'jpeg'};base64,${fs.readFileSync(require('path').resolve(__dirname,p.papaiNoelImg)).toString('base64')}"></div>`:p.papaiNoel?NOEL:''}<div class=box>${corpo}</div>
 <div class=wa><div>${WA}<div class=n>${esc((MARCA.whatsapp||'').trim())}</div></div></div>
 ${p.papaiNoelIntegrado?`<img class=noelint src="data:image/png;base64,${fs.readFileSync(require('path').resolve(__dirname,p.papaiNoelIntegrado)).toString('base64')}">`:''}<div class=ass><div class=a>${esc(p.assinatura[0])}</div><div class=b><i></i>${esc(p.assinatura[1].toUpperCase())}<i></i></div></div></body></html>`;
