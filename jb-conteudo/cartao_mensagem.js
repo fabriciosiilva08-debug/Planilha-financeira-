@@ -77,13 +77,20 @@ const FOGOS=p.fogos?(()=>{const L=ST?
 <linearGradient id=fg x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#f3d590"/><stop offset=.5 stop-color="#c9963f"/><stop offset=1 stop-color="#9c6b26"/></linearGradient>
 <linearGradient id=ft x1=0 y1=1 x2=0 y2=0><stop offset=0 stop-color="#c9963f" stop-opacity="0"/><stop offset=1 stop-color="#c9963f" stop-opacity=".8"/></linearGradient></defs>
 ${L.b.map(x=>burst(...x)).join('')}${L.r.map(x=>rastro(...x,.65)).join('')}${L.s.map(x=>brilho(...x,.7)).join('')}</svg>`;})():'';
+// "foto": "assets/...jpg" põe uma foto real num quadro com moldura dourada abaixo do logo; o texto desce. "fotoCredito": "Foto: Nome / Pixabay".
+const FT=ST?{t:300,h:470}:{t:224,h:262};
+const FOTO=p.foto?`<div class=foto><img src="data:image/jpeg;base64,${fs.readFileSync(require('path').resolve(__dirname,p.foto)).toString('base64')}">${p.fotoCredito?`<span>${esc(p.fotoCredito)}</span>`:''}</div>`:'';
+const FOTOCSS=p.foto?`.foto{position:absolute;left:${ST?90:100}px;right:${ST?90:100}px;top:${FT.t}px;height:${FT.h}px;border-radius:28px;padding:5px;background:${OURO};box-shadow:0 14px 30px rgba(60,35,15,.25);z-index:1}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:${p.fotoPos||'50% 50%'};border-radius:24px;display:block}
+.foto span{position:absolute;right:22px;top:14px;font-size:15px;color:rgba(255,255,255,.75)}
+.box{top:${FT.t+FT.h+(ST?40:24)}px!important}`:'';
 // "tema":"azul": fundo azul-marinho com dourado (como o cartão de fim de ano enviado pela agência em 24/12/2026).
 const AZUL=p.tema==='azul'?`body{background:radial-gradient(ellipse at 50% 30%,#1f3566 0,#152650 50%,#0d1a3a 100%);color:#f6efe2}
 .abre,.ass .b{color:#fbf5ea}.texto,.ass .a{color:#ece3d2}.wv{opacity:.85}`:'';
 const hlg=t=>esc(t).replace(/\*(.+?)\*/g,`<span style="${GRAD}">$1</span>`);
 const corpo=p.blocos.map((b,i)=>`${b.tipo==='final'||b.linha?'<div class=ln></div>':''}<div class="${b.tipo}${b.tipo==='final'&&b.texto.length<20?' grande':''}">${hlg(b.texto)}</div>`).join('');
-const html=`<!doctype html><html><head><meta charset=utf-8><style>${css}${AZUL}.fogos{position:absolute;left:0;top:0;width:1080px;height:${H}px;z-index:0;pointer-events:none}.box,.logo,.wa,.ass{z-index:1}</style></head><body class="${p.papaiNoelIntegrado?'int':''}">${ONDAS_DOURADO}${FOGOS}
-<img class=logo src="${AZUL?LOGO:LOGO_MO}">${!p.papaiNoelIntegrado&&p.papaiNoelImg?`<div class="noelimg${p.papaiNoelInteiro?' inteiro':''}"><img src="data:image/${p.papaiNoelImg.endsWith('.png')?'png':'jpeg'};base64,${fs.readFileSync(require('path').resolve(__dirname,p.papaiNoelImg)).toString('base64')}"></div>`:p.papaiNoel?NOEL:''}<div class=box>${corpo}</div>
+const html=`<!doctype html><html><head><meta charset=utf-8><style>${css}${AZUL}${FOTOCSS}.fogos{position:absolute;left:0;top:0;width:1080px;height:${H}px;z-index:0;pointer-events:none}.box,.logo,.wa,.ass{z-index:1}</style></head><body class="${p.papaiNoelIntegrado?'int':''}">${ONDAS_DOURADO}${FOGOS}
+<img class=logo src="${AZUL?LOGO:LOGO_MO}">${FOTO}${!p.papaiNoelIntegrado&&p.papaiNoelImg?`<div class="noelimg${p.papaiNoelInteiro?' inteiro':''}"><img src="data:image/${p.papaiNoelImg.endsWith('.png')?'png':'jpeg'};base64,${fs.readFileSync(require('path').resolve(__dirname,p.papaiNoelImg)).toString('base64')}"></div>`:p.papaiNoel?NOEL:''}<div class=box>${corpo}</div>
 <div class=wa><div>${WA}<div class=n>${esc((MARCA.whatsapp||'').trim())}</div></div></div>
 ${p.papaiNoelIntegrado?`<img class=noelint src="data:image/png;base64,${fs.readFileSync(require('path').resolve(__dirname,p.papaiNoelIntegrado)).toString('base64')}">`:''}<div class=ass><div class=a>${esc(p.assinatura[0])}</div><div class=b><i></i>${esc(p.assinatura[1].toUpperCase())}<i></i></div></div></body></html>`;
 (async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:H}});

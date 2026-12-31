@@ -25,5 +25,7 @@
   "Com carinho,",
   "J&B Consultoria de Viagens"
  ],
- "fogos": true
+ "foto": "assets/fotos/datas/fogos-dourados.jpg",
+ "fotoCredito": "Foto: christels / Pixabay",
+ "fotoPos": "50% 45%"
 }

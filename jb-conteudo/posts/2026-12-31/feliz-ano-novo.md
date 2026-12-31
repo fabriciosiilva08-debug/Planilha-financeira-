@@ -10,3 +10,5 @@ Com carinho,
 J&B Consultoria de Viagens
 
 #feliz2027 #anonovo #felizanonovo #gratidao #viagem #jbconsultoriadeviagens
+
+Foto: christels / Pixabay
