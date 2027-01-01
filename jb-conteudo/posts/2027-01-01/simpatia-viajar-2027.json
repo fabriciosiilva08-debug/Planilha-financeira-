@@ -1,0 +1,32 @@
+{
+ "titulo": "Simpatia para *viajar*",
+ "sub": "Qual você fez (ou vai fazer) para viajar mais em 2027?",
+ "opcoes": [
+  {
+   "nome": "Volta com a mala",
+   "lugar": "no quarteirão, à meia-noite",
+   "foto": "assets/fotos/stories/mala-etiqueta.jpg",
+   "pos": "40% 50%"
+  },
+  {
+   "nome": "Passaporte na mão",
+   "lugar": "na hora da virada",
+   "foto": "assets/fotos/vacina/02-passaportes.jpg",
+   "pos": "50% 50%"
+  },
+  {
+   "nome": "Destinos no papel",
+   "lugar": "guardados na carteira",
+   "foto": "assets/fotos/datas/caderno-mapa.jpg",
+   "pos": "60% 50%"
+  },
+  {
+   "nome": "Moeda estrangeira",
+   "lugar": "para o ano todo",
+   "foto": "assets/fotos/stories/dolar-euro.jpg",
+   "pos": "50% 50%"
+  }
+ ],
+ "pedido": "Comente o *número* da sua simpatia",
+ "creditos": "Fotos: Marija Zaric, Spencer Davis e Eric Prouzet / Unsplash; DariuszSankowski / Pixabay"
+}

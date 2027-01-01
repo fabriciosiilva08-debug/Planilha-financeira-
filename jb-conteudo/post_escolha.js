@@ -5,14 +5,14 @@
 //   "foto":"assets/...jpg","pos":"50% 50%"} x4],"pedido":"Comente o número do seu destino","creditos":"Fotos: ..."}
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const {WA,LOGO,MARCA,esc,hl}=require('./render.js');
-const p=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+const p=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));const ST=process.argv.includes('--story');const H=ST?1920:1350;
 const img=f=>'data:image/jpeg;base64,'+fs.readFileSync(path.resolve(__dirname,f)).toString('base64');
 const {OURO,ONDAS_DOURADO,LOGO_MO}=require('./promo_luxo.js');
 // Visual = layout padrão das promoções (tema dourado): fundo branco perolado com seda dourada, logo de anel dourado e
 // letras marrons, título marrom com destaque dourado, molduras douradas, botão de WhatsApp dourado e CTA espaçado.
 const css=`@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,600;6..12,700;6..12,800;6..12,900&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:'Nunito Sans',sans-serif;color:#3d200f;
+body{width:1080px;height:${H}px;position:relative;overflow:hidden;font-family:'Nunito Sans',sans-serif;color:#3d200f;
  background:radial-gradient(ellipse at 50% 35%,#ffffff 0,#fbf8f3 50%,#f2ebe0 100%)}
 .wv{position:absolute;pointer-events:none}
 .logo{position:absolute;top:20px;left:50%;width:196px;transform:translateX(-50%)}
@@ -39,7 +39,13 @@ h1 .hi{font-style:italic;font-weight:700;background:linear-gradient(180deg,#e9bd
 .cta{position:absolute;left:0;right:0;top:1264px;display:flex;align-items:center;justify-content:center;gap:20px;font-size:23px;font-weight:800;letter-spacing:.24em;color:#3d200f}
 .cta i{width:80px;height:2.5px;background:linear-gradient(90deg,rgba(176,124,48,0),#b07c30 30%,#b07c30 70%,rgba(176,124,48,0))}
 .cred{position:absolute;left:60px;right:60px;top:1312px;text-align:center;font-size:13px;color:rgba(61,32,15,.55)}`;
-const html=`<!doctype html><html><head><meta charset=utf-8><style>${css}</style></head><body>${ONDAS_DOURADO}
+// --story: 1080x1920, mesma identidade, cartões mais altos e tudo dentro da área segura do Instagram.
+const STCSS=ST?`.logo{top:60px;width:230px}.kick{top:330px}
+h1{top:${p.chapeu?372:340}px;font-size:96px}.sub{top:${p.chapeu?490:462}px;left:90px;right:90px;font-size:34px;line-height:1.3}
+.grid{top:${p.chapeu?620:600}px;height:960px;left:56px;right:56px;gap:24px}.op .n{width:84px;height:84px}.op .n div{font-size:44px}
+.op .tx b{font-size:40px}.op .tx span{font-size:19px;letter-spacing:.12em}
+.ped{top:1612px;font-size:48px}.foot{top:1690px}.cta{top:1808px}.cred{top:1858px;font-size:14px}`:'';
+const html=`<!doctype html><html><head><meta charset=utf-8><style>${css}${STCSS}</style></head><body>${ONDAS_DOURADO}
 <img class=logo src="${LOGO_MO}">${p.chapeu?`<div class=kick><i></i>${esc(p.chapeu.replace(/\|/g,' ').toUpperCase())}<i></i></div>`:''}
 <h1>${hl(p.titulo)}</h1>${p.sub?`<div class=sub>${esc(p.sub)}</div>`:''}
 <div class=grid>${p.opcoes.map((o,i)=>`<div class=op><img src="${img(o.foto)}" style="object-position:${o.pos||'50% 50%'}"><div class=sh></div>
@@ -48,7 +54,7 @@ const html=`<!doctype html><html><head><meta charset=utf-8><style>${css}</style>
 <div class=foot><div class=wa>${WA}<div class=sep></div><div><div class=l>Planeje com a J&amp;B no WhatsApp</div><div class=num>${esc((MARCA.whatsapp||'').trim())}</div></div></div></div>
 <div class=cta><i></i>${esc(p.cta||'CHAME A J&B E PLANEJE')}<i></i></div>
 ${p.creditos?`<div class=cred>${esc(p.creditos)}</div>`:''}</body></html>`;
-(async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:1350}});
+(async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:H}});
  await pg.setContent(html,{waitUntil:'networkidle'});
- const av=await pg.evaluate(()=>[...document.querySelectorAll('h1,.sub,.ped')].filter(e=>e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().height>(e.tagName==='H1'?100:70)).map(e=>'AVISO: texto grande: '+e.textContent));
- const out=process.argv[2].replace(/\.json$/,'.png');await pg.screenshot({path:out});await b.close();console.log(out,av.length?av.join(' | '):'ok')})();
+ const av=await pg.evaluate((ST)=>[...document.querySelectorAll('h1,.sub,.ped')].filter(e=>e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().height>(e.tagName==='H1'?(ST?115:100):(ST?95:70))).map(e=>'AVISO: texto grande: '+e.textContent),ST);
+ const out=process.argv[2].replace(/\.json$/,ST?'-story.png':'.png');await pg.screenshot({path:out});await b.close();console.log(out,av.length?av.join(' | '):'ok')})();
